@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indy's Catering | Molukse catering en foodtrailer uit Barneveld</title>
+<meta name="description" content="Molukse catering uit Barneveld, op traditionele wijze van oma Coos. Voor feesten, bedrijfsmaaltijden, met de foodtrailer op locatie of als kookworkshop.">
+<meta property="og:title" content="Indy's Catering, Molukse catering uit Barneveld">
+<meta property="og:image" content="assets/site-03.jpg">
+<link rel="icon" href="assets/google-06.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kunyit: '#F1B521',
+          sambal: '#B5321C',
+          sambaldark: '#8E2512',
+          rendang: '#2A1A10',
+          rijst: '#FFFBF0',
+          riet: '#C9A46A',
+        },
+        fontFamily: {
+          kop: ['"Bricolage Grotesque"', 'sans-serif'],
+          body: ['Figtree', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, sans-serif; }
+  .kop { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "wdth" 85; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Rieten bord: gevlochten rand rond foto's */
+  .bord {
+    border-radius: 9999px;
+    padding: clamp(10px, 1.6vw, 20px);
+    background:
+      repeating-conic-gradient(from 0deg, #C9A46A 0 2.5deg, #A7803F 2.5deg 5deg);
+    box-shadow: 0 30px 60px -25px rgba(94, 54, 10, .55), inset 0 0 0 3px rgba(42, 26, 16, .15);
+  }
+  .bord > .binnen {
+    border-radius: 9999px; overflow: hidden; height: 100%; width: 100%;
+    box-shadow: 0 0 0 4px #E3C58E, 0 0 0 7px #A7803F;
+  }
+  .bord img { width: 100%; height: 100%; object-fit: cover; }
+
+  .vlecht-lijn {
+    height: 10px;
+    background: repeating-linear-gradient(90deg, #C9A46A 0 10px, #A7803F 10px 20px);
+  }
+
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #2A1A10; outline-offset: 3px;
+  }
+  .op-donker a:focus-visible { outline-color: #F1B521; }
+
+  .menu-item { display: flex; align-items: baseline; gap: .5rem; }
+  .menu-item .stip { flex: 1; border-bottom: 2px dotted rgba(241, 181, 33, .35); transform: translateY(-4px); }
+
+  /* Eén entree-moment in de hero, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-bord { animation: draai-in 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .js .hero-tekst > * { animation: op 0.7s cubic-bezier(.2,.8,.2,1) both; }
+    .js .hero-tekst > *:nth-child(2) { animation-delay: .08s; }
+    .js .hero-tekst > *:nth-child(3) { animation-delay: .16s; }
+    .js .hero-tekst > *:nth-child(4) { animation-delay: .24s; }
+    .js .hero-tekst > *:nth-child(5) { animation-delay: .32s; }
+  }
+  @keyframes draai-in { from { transform: rotate(-14deg) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes op { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-rijst text-rendang antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-rijst focus:p-3">Naar de inhoud</a>
+
+<div class="bg-rendang text-rijst/80 text-[13px] text-center py-2 px-4">
+  Demo voor Indys Catering, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-rijst hover:text-kunyit">Hagenweb</a>
+</div>
+
+<header class="bg-kunyit">
+  <nav class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-20" aria-label="Hoofdmenu">
+    <a href="#" class="flex items-center gap-3" aria-label="Indy's Catering, naar boven">
+      <img src="assets/google-06.jpg" alt="" class="w-14 h-14 rounded-full mix-blend-multiply object-cover scale-[1.55]">
+      <span class="kop text-2xl font-extrabold leading-none">Indy's<span class="block text-[13px] font-semibold tracking-normal opacity-80 mt-0.5">Moluccan soulfood</span></span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 font-semibold text-[15px]">
+      <li><a href="#aanbod" class="hover:underline underline-offset-4 decoration-2">Aanbod</a></li>
+      <li><a href="#menukaart" class="hover:underline underline-offset-4 decoration-2">Menukaart</a></li>
+      <li><a href="#werkwijze" class="hover:underline underline-offset-4 decoration-2">Werkwijze</a></li>
+      <li><a href="#reviews" class="hover:underline underline-offset-4 decoration-2">Reviews</a></li>
+      <li><a href="#contact" class="hover:underline underline-offset-4 decoration-2">Contact</a></li>
+    </ul>
+    <a href="tel:+31630246203" class="knop hidden sm:inline-flex items-center gap-2 bg-rendang text-rijst font-semibold rounded-full px-5 py-3 hover:bg-sambal">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      06 30 24 62 03
+    </a>
+    <a href="#contact" class="sm:hidden font-semibold underline underline-offset-4 decoration-2">Contact</a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section class="bg-kunyit relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[1.05fr_1fr] items-center gap-10 lg:gap-6 pt-6 pb-14 lg:pt-10 lg:pb-24">
+    <div class="hero-tekst relative z-10">
+      <p class="font-semibold text-[15px] md:text-base">Molukse catering uit Barneveld</p>
+      <h1 class="kop font-extrabold text-[2.9rem] leading-[0.95] sm:text-6xl lg:text-[5.6rem] mt-3">Moluks eten, zoals oma Coos het maakt.</h1>
+      <p class="mt-5 text-lg md:text-xl max-w-md leading-relaxed">Zoon en moeder koken voor je feest, teamuitje of bedrijfsmaaltijd. Jij kiest de gerechten, wij zetten het neer en iedereen schept lekker zelf op.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31630246203" class="knop inline-flex items-center gap-3 bg-sambal hover:bg-sambaldark text-white font-bold text-lg rounded-full pl-6 pr-7 py-4 shadow-[0_12px_30px_-10px_rgba(142,37,18,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 06 30 24 62 03
+        </a>
+        <a href="mailto:info@indys-catering.nl?subject=Offerte%20aanvragen" class="font-semibold underline underline-offset-4 decoration-2 hover:text-sambal">Of vraag een offerte aan</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-[15px] font-medium">
+        <span class="text-sambal tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+        5,0 op Google, uit 7 reviews
+      </p>
+    </div>
+
+    <div class="relative lg:-mr-40 xl:-mr-56">
+      <div class="hero-bord bord aspect-square w-full max-w-[560px] lg:max-w-[720px] mx-auto">
+        <div class="binnen"><img src="assets/site-03.jpg" alt="Gasten scheppen op bij het Molukse buffet van Indy's: bami, rendang, eieren en gekleurde kroepoek" class="object-[45%_center]"></div>
+      </div>
+    </div>
+  </div>
+  <div class="vlecht-lijn"></div>
+</section>
+
+<!-- AANBOD -->
+<section id="aanbod" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1]">Iets te vieren? Wij nemen het koken uit handen.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-rendang/80">Een feest is niet compleet zonder goed en lekker eten. Of het nu om tien gasten gaat of om een hele familiedag: we koken in het hele land.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-12 gap-6 md:gap-8">
+      <!-- Catering -->
+      <article class="md:col-span-7 group">
+        <div class="rounded-[28px] overflow-hidden aspect-[4/3] bg-riet/30">
+          <img src="assets/site-01.jpg" alt="Een gast schept rendang op uit een bain-marie tijdens een feest" class="w-full h-full object-cover object-[center_40%]">
+        </div>
+        <h3 class="kop font-bold text-3xl mt-6">Catering voor feesten en partijen</h3>
+        <p class="mt-3 text-lg leading-relaxed text-rendang/80 max-w-xl">Verjaardag, familiedag, bruiloft of jubileum. Je kiest vijf tot zeven gerechten en wij leveren alles warm in bain-maries, met rieten borden en bestek erbij.</p>
+      </article>
+
+      <!-- Foodtrailer -->
+      <article class="md:col-span-5 md:mt-28">
+        <div class="rounded-t-full overflow-hidden aspect-[4/5] bg-riet/30">
+          <img src="assets/google-04.jpg" alt="De zwarte foodtrailer van Indy's met open luik, een gast wacht op zijn bord" class="w-full h-full object-cover object-[38%_center]">
+        </div>
+        <h3 class="kop font-bold text-3xl mt-6">De foodtrailer op locatie</h3>
+        <p class="mt-3 text-lg leading-relaxed text-rendang/80">We zetten onze foodtrailer neer op jouw plek en scheppen vanuit daar vers op. Een blikvanger op elk feest.</p>
+      </article>
+
+      <!-- Bedrijfsmaaltijden -->
+      <article class="md:col-span-5 bg-rendang text-rijst rounded-[28px] p-8 md:p-10 op-donker">
+        <h3 class="kop font-bold text-3xl text-kunyit">Bedrijfsmaaltijden</h3>
+        <p class="mt-4 text-lg leading-relaxed text-rijst/85">Wordt er bij jullie vaak overgewerkt, in drukke periodes of het hele jaar door? Zet je team een voordelige, echte maaltijd voor in plaats van elke week fastfood. Ook voor een teamuitje.</p>
+        <a href="mailto:info@indys-catering.nl?subject=Bedrijfsmaaltijden" class="inline-block mt-6 font-semibold underline underline-offset-4 decoration-2 decoration-kunyit hover:text-kunyit">Vraag naar de mogelijkheden</a>
+      </article>
+
+      <!-- Kookworkshop -->
+      <article class="md:col-span-7 bg-sambal text-rijst rounded-[28px] p-8 md:p-10 relative overflow-hidden op-donker">
+        <h3 class="kop font-bold text-3xl md:text-4xl">Kookworkshop met oma Coos</h3>
+        <p class="mt-4 text-lg leading-relaxed text-rijst/90 max-w-lg">Onder begeleiding van oma Coos maken jullie samen een complete Molukse maaltijd. Voor beginners en gevorderden. Heb je een bepaald gerecht in gedachten? Deel het met ons, we denken graag mee.</p>
+        <a href="mailto:info@indys-catering.nl?subject=Kookworkshop" class="inline-block mt-6 font-semibold underline underline-offset-4 decoration-2 decoration-kunyit hover:text-kunyit">Workshop aanvragen</a>
+        <div class="absolute -right-16 -bottom-16 w-48 h-48 rounded-full opacity-25" style="background:repeating-conic-gradient(#F1B521 0 2.5deg, transparent 2.5deg 5deg)" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WIE WE ZIJN -->
+<section class="bg-kunyit/25 py-20 md:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div class="bord aspect-square w-full max-w-[520px] mx-auto md:-ml-10">
+      <div class="binnen"><img src="assets/google-03.jpg" alt="Het team van Indy's lacht vanuit de foodtrailer" class="object-[60%_center]"></div>
+    </div>
+    <div>
+      <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1]">Een Molukse familie uit Barneveld.</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-rendang/85 max-w-xl">
+        <p>Wij zijn een Molukse zoon en moeder uit Barneveld, vlak bij Amersfoort. Indy's staat voor traditioneel, betaalbaar en gruwelijk lekker Indisch-Moluks eten.</p>
+        <p>Niet alleen op grootmoeders wijze: het meeste wordt bereid door oma Coos zelf. Met veel ervaring, enthousiasme en flexibele afspraken. Vrijwel alles is mogelijk.</p>
+      </div>
+      <blockquote class="mt-8 border-l-4 border-sambal pl-5 max-w-xl">
+        <p class="kop text-2xl font-semibold leading-snug">"Zo leuk hoe moeder en zoon dit samen organiseren, je proeft en ervaart de liefde zie ze hierin steken."</p>
+        <footer class="mt-2 text-[15px] text-rendang/70">Atty Al Rifai - Aalberts, op Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MENUKAART -->
+<section id="menukaart" class="bg-rendang text-rijst py-20 md:py-28 op-donker">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16">
+      <div class="lg:sticky lg:top-8 self-start">
+        <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1] text-kunyit">Menukaart</h2>
+        <p class="mt-5 text-lg leading-relaxed text-rijst/80">Meestal kies je vijf tot zeven gerechten. Zo krijg je een flink, gevarieerd bord en kun je meerdere keren opscheppen.</p>
+        <div class="mt-6 rounded-2xl border border-riet/40 p-5">
+          <p class="font-semibold text-kunyit">Standaard erbij</p>
+          <p class="mt-1 text-rijst/85 leading-relaxed">Zelfgemaakte kroepoek, satesaus, stokbrood en garnering, zoals gebakken uitjes. Geserveerd op traditionele rieten borden.</p>
+        </div>
+        <p class="mt-6 text-rijst/70 leading-relaxed">Dit is een greep uit de eindeloze mogelijkheden van oma Coos. Zin in iets dat er niet tussen staat? Vraag het gerust.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-x-12 gap-y-12">
+        <div>
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40">Vleesgerechten</h3>
+          <ul class="mt-4 space-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Rendang</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Rundvlees</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sate ajam</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Sate van kip</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Daging smoor</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gesmoorde kip</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Prikandel</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Aardappels met corned beef</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sambal goreng basah</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gesmoord rundvlees met ketjap</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Gebakken kippetjes</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gebakken kipkluifjes</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40">Vegetarisch</h3>
+          <ul class="mt-4 space-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Tempeh tahoe</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Tofu en sojabonen</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sambal goreng telor</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gekookt ei in kokossaus</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Maiskoekjes</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gefrituurde maiskoekjes</p></li>
+          </ul>
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40 mt-10">Rijst en bami</h3>
+          <ul class="mt-4 space-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Nasi kuning</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gele rijst</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Nasi putih</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Witte rijst</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Bami goreng</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Rijk gevuld met kip en groenten, vegetarisch kan ook</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40">Groenten</h3>
+          <ul class="mt-4 space-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Atjar</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Wortel, paprika, zilveruitjes en augurk</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sajoer boontjes</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Sperziebonen en paprika</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Zoetzure komkommer</span><span class="stip"></span></div></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sajoer tjampoer</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Geroerbakte sperziebonen, wortel, paprika en spitskool</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40">Bijgerechten</h3>
+          <ul class="mt-4 space-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sambal</span><span class="stip"></span></div></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Kroepoek</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">In verschillende kleuren</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Gevlochten kroepoek</span><span class="stip"></span></div></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Rempeyek</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Hartige koek met pinda's</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Sambal goreng kentang</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Indonesische snack van chipsfriet</p></li>
+          </ul>
+        </div>
+        <div class="sm:col-span-2">
+          <h3 class="kop text-2xl font-bold text-kunyit pb-3 border-b border-riet/40">Snacks</h3>
+          <ul class="mt-4 grid sm:grid-cols-2 gap-x-12 gap-y-3">
+            <li><div class="menu-item"><span class="font-semibold text-lg">Loempia</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Met kip</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Panada</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gevuld met tonijn</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Pasteitje</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Gevuld met kip of gehakt, doperwten en wortel</p></li>
+            <li><div class="menu-item"><span class="font-semibold text-lg">Lemper</span><span class="stip"></span></div><p class="text-rijst/65 text-[15px]">Rolletjes kleefrijst met kip of gehakt</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1] max-w-3xl">Zo regelen we jouw catering.</h2>
+    <p class="mt-5 text-lg leading-relaxed text-rendang/80 max-w-2xl">Nog geen plan? Geen probleem. We denken met je mee en hebben genoeg ideeën.</p>
+    <ol class="mt-14 grid md:grid-cols-4 gap-10 md:gap-8">
+      <li class="border-t-4 border-kunyit pt-6">
+        <span class="kop text-5xl font-extrabold text-sambal">1</span>
+        <h3 class="kop text-2xl font-bold mt-3">Vertel wat je viert</h3>
+        <p class="mt-2 leading-relaxed text-rendang/80">Bel of mail ons. We horen graag hoe je het voor je ziet en hoeveel gasten er komen.</p>
+      </li>
+      <li class="border-t-4 border-kunyit pt-6">
+        <span class="kop text-5xl font-extrabold text-sambal">2</span>
+        <h3 class="kop text-2xl font-bold mt-3">Kies je gerechten</h3>
+        <p class="mt-2 leading-relaxed text-rendang/80">Vijf tot zeven gerechten van de menukaart, of iets wat er niet op staat.</p>
+      </li>
+      <li class="border-t-4 border-kunyit pt-6">
+        <span class="kop text-5xl font-extrabold text-sambal">3</span>
+        <h3 class="kop text-2xl font-bold mt-3">Offerte op maat</h3>
+        <p class="mt-2 leading-relaxed text-rendang/80">Een vast bedrag per persoon, afhankelijk van het aantal gerechten en gasten. Geen verrassingen achteraf.</p>
+      </li>
+      <li class="border-t-4 border-kunyit pt-6">
+        <span class="kop text-5xl font-extrabold text-sambal">4</span>
+        <h3 class="kop text-2xl font-bold mt-3">Wij komen koken</h3>
+        <p class="mt-2 leading-relaxed text-rendang/80">Warm geleverd in bain-maries met borden en bestek, of vers opgeschept vanuit de foodtrailer.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-kunyit py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1] max-w-2xl">"Echt zo heerlijk gegeten!"</h2>
+      <p class="text-lg font-semibold"><span class="text-sambal tracking-[0.15em]" aria-hidden="true">★★★★★</span> 5,0 op Google, uit 7 reviews</p>
+    </div>
+    <div class="mt-12 columns-1 md:columns-2 lg:columns-3 gap-6 [&>figure]:mb-6">
+      <figure class="break-inside-avoid bg-rijst rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Echt zo heerlijk gegeten! Gideon en zijn partner hebben het eten verzorgd op onze familiedag en het was echt een feest. De hoeveelheden waren ruim een we raden aan om de spekkoek erbij te bestellen, echt zo lekker."</blockquote>
+        <figcaption class="mt-5 font-semibold">Violeta Casas</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-rendang text-rijst rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Wij hebben Indy's catering gevraagd voor ons jaarlijkse teamuitje. Heerlijk gegeten met veel variatie. Alles kwam in au bain-maries incl. bordjes en bestek. Goede communicatie en snelle service. Dank!"</blockquote>
+        <figcaption class="mt-5 font-semibold text-kunyit">Meinoe, Helder Onderwijsadvies</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-rijst rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Bij Indy’s Catering werken ontzettend lieve mensen en ze maken heerlijke Molukse gerechten. Echt een aanrader voor op elk feestje!!"</blockquote>
+        <figcaption class="mt-5 font-semibold">Jacqueline</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-rijst rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Voor en verjaardag met een man of tien zocht ik een cateraar, Indys eten kwam via Google naar boven en de beoordelingen kloppen helemaal. Het eten was uitstekend: lekker, vlot bezorgd en gevarieerd. Gideon beantwoorde vragen snel en dacht ook mee. Een top-cateraar, ik zal hier zeker weer naartoe gaan…"</blockquote>
+        <figcaption class="mt-5 font-semibold">E.E. van de Beek</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-sambal text-rijst rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Heerlijk gegeten, zeker een aanrader! Ideaal om de catering op een feestje uit handen te geven en iedereen zelf lekker te laten opscheppen en te kiezen waar ze zin in hebben. Zo leuk hoe moeder en zoon dit samen organiseren, je proeft en ervaart de liefde zie ze hierin steken…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Atty Al Rifai - Aalberts</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- IMPRESSIE -->
+<section class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1]">Een kijkje op locatie.</h2>
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-5">
+      <img src="assets/site-06.jpg" alt="Gasten op een tuinfeest met hun gevulde rieten borden bij het buffet" class="col-span-2 md:col-span-7 md:row-span-2 w-full h-full object-cover rounded-3xl aspect-[4/3] md:aspect-auto">
+      <img src="assets/site-04.jpg" alt="Uitserveren vanuit de foodtrailer op een zomerse avond" class="md:col-span-5 w-full aspect-[4/3] object-cover rounded-3xl">
+      <img src="assets/site-05.jpg" alt="Bruidspaar in de tuin naast de foodtrailer van Indy's" class="md:col-span-5 w-full aspect-[4/3] object-cover rounded-3xl">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-rendang text-rijst op-donker">
+  <div class="vlecht-lijn"></div>
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-14">
+    <div>
+      <h2 class="kop font-extrabold text-4xl md:text-6xl leading-[1] text-kunyit">Zin gekregen? Laat het ons weten.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-rijst/80 max-w-lg">Vertel ons wat je viert, voor hoeveel mensen en wanneer. Je krijgt een offerte op maat.</p>
+      <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-5">
+        <a href="tel:+31630246203" class="knop inline-flex justify-center items-center gap-3 bg-sambal hover:bg-sambaldark text-white font-bold text-lg rounded-full px-7 py-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 06 30 24 62 03
+        </a>
+        <a href="mailto:info@indys-catering.nl" class="font-semibold text-lg underline underline-offset-4 decoration-2 decoration-kunyit hover:text-kunyit">info@indys-catering.nl</a>
+      </div>
+      <dl class="mt-12 grid sm:grid-cols-2 gap-6 text-rijst/85">
+        <div><dt class="font-semibold text-kunyit">Adres</dt><dd class="mt-1">Lange Voren<br>3773 BX Barneveld</dd></div>
+        <div><dt class="font-semibold text-kunyit">Werkgebied</dt><dd class="mt-1">Het hele land</dd></div>
+      </dl>
+    </div>
+
+    <form action="mailto:info@indys-catering.nl" method="post" enctype="text/plain" class="bg-rijst text-rendang rounded-[28px] p-7 md:p-9 grid gap-5">
+      <h3 class="kop text-2xl font-bold">Offerte aanvragen</h3>
+      <label class="grid gap-1.5 font-semibold">Naam
+        <input name="naam" required autocomplete="name" class="font-normal rounded-xl border-2 border-riet/50 bg-white px-4 py-3 focus:border-rendang outline-none">
+      </label>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <label class="grid gap-1.5 font-semibold">E-mail
+          <input type="email" name="email" required autocomplete="email" class="font-normal rounded-xl border-2 border-riet/50 bg-white px-4 py-3 focus:border-rendang outline-none">
+        </label>
+        <label class="grid gap-1.5 font-semibold">Aantal gasten
+          <input type="number" name="gasten" min="1" class="font-normal rounded-xl border-2 border-riet/50 bg-white px-4 py-3 focus:border-rendang outline-none">
+        </label>
+      </div>
+      <label class="grid gap-1.5 font-semibold">Wat vier je, en wanneer?
+        <textarea name="bericht" rows="4" class="font-normal rounded-xl border-2 border-riet/50 bg-white px-4 py-3 focus:border-rendang outline-none"></textarea>
+      </label>
+      <button type="submit" class="knop justify-self-start bg-rendang hover:bg-sambal text-rijst font-bold rounded-full px-7 py-3.5">Verstuur aanvraag</button>
+    </form>
+  </div>
+  <footer class="border-t border-rijst/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-wrap gap-x-8 gap-y-2 justify-between text-[14px] text-rijst/60">
+      <p>Indy's Catering, op traditionele wijze van oma Coos</p>
+      <p>KVK 88089541</p>
+    </div>
+  </footer>
+</section>
+</main>
+
+<!-- Belknop altijd binnen bereik op mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-rendang/95 backdrop-blur flex gap-3">
+  <a href="tel:+31630246203" class="knop flex-1 inline-flex justify-center items-center gap-2 bg-sambal text-white font-bold rounded-full py-3.5">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bellen
+  </a>
+  <a href="mailto:info@indys-catering.nl" class="knop flex-1 inline-flex justify-center items-center bg-rijst text-rendang font-bold rounded-full py-3.5">Mailen</a>
+</div>
+
+</body>
+</html>
