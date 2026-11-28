@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Oosten Catering | Foodtruck en buffet uit Amersfoort</title>
+<meta name="description" content="Foodtruck en buffetcatering uit Amersfoort. All-in tarieven, halal, vega en allergiewensen mogelijk. Bel 033 462 1828.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          truck: '#17150F', paneel: '#221F18', lijn: '#3A342A',
+          messing: '#D9B26F', gloed: '#FFD9A0', room: '#F3EBDD', grijs: '#A89F8E'
+        },
+        fontFamily: {
+          kop: ['Gloock', 'Georgia', 'serif'],
+          body: ['Figtree', 'system-ui', 'sans-serif'],
+          merk: ['"Josefin Sans"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #17150F; color: #F3EBDD; font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #D9B26F; color: #17150F; }
+  :focus-visible { outline: 2px solid #FFD9A0; outline-offset: 3px; border-radius: 4px; }
+
+  /* Korrel tegen het platte digitale gevoel */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Lampjesslinger, zoals boven het luik van de truck */
+  .lampjes { height: 44px; background: url(assets/lampjes.svg) repeat-x center top / 240px 44px; }
+  .lampjes-klein { height: 30px; background: url(assets/lampjes.svg) repeat-x center top / 164px 30px; }
+  .js .lampjes { animation: aan 1.6s steps(1, end) .3s both; }
+  @keyframes aan { 0% { opacity: .25; } 18% { opacity: .9; } 26% { opacity: .35; } 40% { opacity: 1; } 100% { opacity: 1; } }
+
+  /* Luikvorm: schuine luifel bovenaan de foto */
+  .luik { clip-path: polygon(0 11%, 100% 0, 100% 100%, 0 100%); }
+  .luifel { position: relative; }
+  .luifel::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11%;
+    background: linear-gradient(to bottom right, transparent calc(50% - 2px), #D9B26F calc(50% - 1px), #D9B26F calc(50% + 1px), transparent calc(50% + 2px));
+    transform: translateY(-14px); pointer-events: none;
+  }
+
+  .menu-regel { display: flex; align-items: baseline; gap: .6rem; }
+  .menu-regel .punt { flex: 1; border-bottom: 1px dotted #5a5142; transform: translateY(-4px); min-width: 1.5rem; }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(1px) scale(.98); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .lampjes { animation: none; }
+    .knop, .knop:hover { transition: none; transform: none; }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="font-body pb-[76px] md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-messing focus:text-truck focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="relative z-20 bg-messing text-truck text-[13px] font-medium text-center px-4 py-1.5">
+  Demo voor Het Oosten Catering, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="relative z-20 border-b border-lijn/70">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-8 h-[68px] md:h-[78px] flex items-center justify-between gap-6">
+    <a href="#" class="flex flex-col leading-none text-messing" aria-label="Het Oosten Catering, naar boven">
+      <span class="font-merk font-light text-[30px] md:text-[34px] tracking-[-0.02em] lowercase">het oosten</span>
+      <span class="font-merk text-[8.5px] md:text-[9.5px] tracking-[0.42em] pl-[2px] mt-0.5 text-messing/90">ESTD&nbsp;&nbsp;CATERING&nbsp;&nbsp;1991</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] text-room/80" aria-label="Hoofdmenu">
+      <a href="#aanbod" class="hover:text-messing transition-colors">Foodtruck en buffet</a>
+      <a href="#kaart" class="hover:text-messing transition-colors">De kaart</a>
+      <a href="#reviews" class="hover:text-messing transition-colors">Reviews</a>
+      <a href="#verhaal" class="hover:text-messing transition-colors">Ons verhaal</a>
+      <a href="#contact" class="hover:text-messing transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31334621828" class="knop hidden sm:inline-flex items-center gap-2 rounded-full border border-messing/60 text-messing px-4 py-2 text-[15px] font-semibold hover:bg-messing hover:text-truck">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      033 462 1828
+    </a>
+  </div>
+</header>
+
+<main id="inhoud" class="relative z-10">
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="lampjes absolute inset-x-0 top-0" aria-hidden="true"></div>
+    <div aria-hidden="true" class="absolute -top-40 left-1/2 w-[900px] h-[500px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,217,160,.13),transparent)]"></div>
+    <div class="relative max-w-[1240px] mx-auto px-5 md:px-8 pt-12 md:pt-24 pb-14 md:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-5">
+        <p class="text-messing text-[15px] font-medium mb-5">Foodtruck en buffet uit Amersfoort</p>
+        <h1 class="font-kop text-[42px] leading-[1.02] sm:text-6xl lg:text-[68px] lg:leading-[1] tracking-[-0.015em]">Jij viert het feest. Wij zorgen voor het eten.</h1>
+        <p class="mt-6 text-[17px] md:text-lg leading-relaxed text-room/80 max-w-[30rem]">Met onze foodtruck of een buffet op locatie nemen we het eten helemaal uit handen. Duidelijke afspraken, vaste mensen en ruim voldoende voor al je gasten.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href="tel:+31334621828" class="knop inline-flex items-center gap-3 rounded-full bg-messing text-truck px-7 py-4 text-lg font-bold shadow-[0_10px_30px_-10px_rgba(217,178,111,.6)] hover:bg-gloed">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            Bel 033 462 1828
+          </a>
+          <a href="#kaart" class="text-room font-semibold underline decoration-messing/60 underline-offset-[6px] hover:text-messing">Bekijk de kaart en prijzen</a>
+        </div>
+        <p class="mt-8 flex items-center gap-3 text-[15px] text-room/75">
+          <span class="text-messing tracking-[2px]" aria-hidden="true">★★★★<span class="opacity-40">★</span></span>
+          <span><strong class="text-room font-semibold">4.4</strong> uit 416 Google-reviews</span>
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <figure class="luifel pt-4">
+          <img src="assets/site-09.webp" alt="De zwarte foodtruck van Het Oosten met open luik en lampjes, gasten halen eten op een verjaardag" class="luik w-full aspect-[4/3] sm:aspect-[16/10] object-cover object-[62%_50%] rounded-b-[22px]" width="1024" height="473">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Twee manieren -->
+  <section id="aanbod" class="border-t border-lijn/70 bg-paneel/60">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="grid lg:grid-cols-12 gap-6 mb-14">
+        <h2 class="lg:col-span-6 font-kop text-4xl md:text-[54px] leading-[1.05]">Catering nodig? Laat dat maar aan ons over.</h2>
+        <p class="lg:col-span-5 lg:col-start-8 text-lg leading-relaxed text-room/75 self-end">Bedrijfsfeest, bruiloft, open dag of verjaardag: je wilt dat het eten goed is en dat alles gewoon klopt. Wij zorgen voor de smaak, een nette opbouw en een strakke uitvoering. Jij organiseert het moment.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 lg:gap-14">
+        <!-- Foodtruck -->
+        <article>
+          <img src="assets/google-03.jpg" alt="Foodtruck van Het Oosten met open luik en lampjes op locatie" class="w-full aspect-[4/3] object-cover rounded-[22px]" loading="lazy" width="1600" height="1200">
+          <div class="mt-7 flex items-baseline justify-between gap-4 flex-wrap">
+            <h3 class="font-kop text-3xl md:text-[38px]">Foodtruck op locatie</h3>
+            <p class="text-messing font-semibold">vanaf €12,95 p.p.</p>
+          </div>
+          <p class="mt-3 text-room/75 leading-relaxed max-w-[34rem]">We rijden stad en land af met onze truck. Al onze foodtruckconcepten zijn op basis van onbeperkt eten: je gasten lopen twee uur lang aan. En voordat we weggaan, drinken we graag nog een drankje met je.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>2 uur onbeperkt eten</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Vanaf 25 personen</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Door heel Nederland</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Tarieven zijn all-in</li>
+          </ul>
+          <a href="#kaart-foodtruck" class="inline-block mt-7 font-semibold text-messing underline underline-offset-[6px] decoration-messing/50 hover:decoration-messing">Bekijk de foodtruckconcepten</a>
+        </article>
+
+        <!-- Buffet -->
+        <article class="md:mt-24">
+          <img src="assets/google-01.jpg" alt="Joseph zet een warm Aziatisch buffet klaar bij een bedrijfsfeest, met borden en drankjes" class="w-full aspect-[4/3] object-cover object-[70%_50%] rounded-[22px]" loading="lazy" width="1600" height="1200">
+          <div class="mt-7 flex items-baseline justify-between gap-4 flex-wrap">
+            <h3 class="font-kop text-3xl md:text-[38px]">Buffet op locatie</h3>
+            <p class="text-messing font-semibold">vanaf €19,50 p.p.</p>
+          </div>
+          <p class="mt-3 text-room/75 leading-relaxed max-w-[34rem]">Van opbouw tot presentatie en afbouw: het staat strak en verzorgd. Er is altijd ruim genoeg voor iedereen, en voordat we afronden lopen we samen nog even alles na.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Vanaf 10 personen</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Borden en bestek inbegrepen</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Al onze gerechten zijn halal</li>
+            <li class="flex gap-2.5"><span class="text-messing" aria-hidden="true">✓</span>Vega en allergiewensen</li>
+          </ul>
+          <a href="#kaart-buffet" class="inline-block mt-7 font-semibold text-messing underline underline-offset-[6px] decoration-messing/50 hover:decoration-messing">Bekijk de buffetten</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- De kaart -->
+  <section id="kaart" class="relative border-t border-lijn/70">
+    <div class="lampjes-klein absolute inset-x-0 top-0 opacity-80" aria-hidden="true"></div>
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 pt-24 md:pt-32 pb-20 md:pb-28">
+      <div class="max-w-2xl">
+        <h2 class="font-kop text-4xl md:text-[54px] leading-[1.05]">De kaart</h2>
+        <p class="mt-4 text-lg text-room/75 leading-relaxed">Alle prijzen zijn per persoon en all-in. Iets anders in gedachten? Dan maken we een concept op maat.</p>
+      </div>
+
+      <div class="mt-14 grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        <div class="lg:col-span-6 flex flex-col gap-10">
+        <!-- Foodtruck kaart -->
+        <div id="kaart-foodtruck" class=" rounded-[26px] bg-paneel border border-lijn p-6 sm:p-9 scroll-mt-8">
+          <div class="flex items-baseline justify-between gap-4 border-b border-lijn pb-4 mb-5">
+            <h3 class="font-kop text-[30px]">Foodtruck</h3>
+            <p class="text-sm text-grijs">2 uur onbeperkt eten</p>
+          </div>
+          <ul class="space-y-3.5 text-[16px]">
+            <li class="menu-regel"><span class="min-w-0"><span>Snacktruck</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 60 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 60 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€12,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Loaded Fries Truck</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 50 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 50 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€15,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Korean Nights</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 45 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 45 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€16,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Der Bratwagen</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 40 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 40 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€17,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Shoarma Truck</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 40 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 40 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€18,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Burger Bar</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 35 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 35 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€19,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Loaded Fries Deluxe</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 35 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 35 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€19,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Fish ’n Chips Truck</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 35 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 35 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€20,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>American Streetfood</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 35 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 35 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€21,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Asian Fingerfood</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 35 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 35 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€22,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Streetfood Bites</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€29,95</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Concept op maat</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="text-right font-semibold text-messing whitespace-nowrap">in overleg</span></li>
+          </ul>
+        </div>
+
+
+        <!-- Buffet kaart -->
+        <div id="kaart-buffet" class="rounded-[26px] bg-paneel border border-lijn p-6 sm:p-9 scroll-mt-8">
+          <div class="flex items-baseline justify-between gap-4 border-b border-lijn pb-4 mb-5">
+            <h3 class="font-kop text-[30px]">Buffetten</h3>
+            <p class="text-sm text-grijs">borden en bestek inbegrepen</p>
+          </div>
+          <ul class="space-y-3.5 text-[16px]">
+            <li class="menu-regel"><span class="min-w-0"><span>Saté Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€19,50</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Shoarma Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 15 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 15 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€23</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Aziatisch Buffet A</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 10 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 10 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€24</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Aziatisch Buffet B</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 10 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 10 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€25</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Stamppot Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€25</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Buffet van de Chef</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 10 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 10 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€26</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Aziatisch Buffet C</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 10 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 10 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€27</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Italiaans Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€28</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Vlees Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 15 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 15 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€28</span></li>
+            <li class="menu-regel"><span class="min-w-0"><span>Koud Vis Buffet</span><span class="block sm:hidden text-grijs text-[13px] mt-0.5">vanaf 25 pers.</span></span><span class="punt"></span><span class="hidden sm:inline text-grijs text-sm whitespace-nowrap">vanaf 25 pers.</span><span class="min-w-[56px] text-right font-semibold text-messing tabular-nums">€29</span></li>
+          </ul>
+          <p class="mt-7 pt-5 border-t border-lijn text-[15px] text-grijs leading-relaxed">Alles is halal. Vegetarisch eten of rekening houden met een allergie? Geef het door, dan passen we het aan.</p>
+        </div>
+        </div>
+
+        <!-- Fotostrook -->
+        <div class="hidden lg:flex lg:col-span-6 flex-col gap-5 lg:sticky lg:top-8">
+          <img src="assets/site-07.webp" alt="Fish 'n chips met citroen in een bakje, voor de foodtruck" class="w-full aspect-[4/3] object-cover rounded-[22px]" loading="lazy">
+          <div class="grid grid-cols-2 gap-5">
+            <img src="assets/site-02.webp" alt="Kippenvleugels met sesam en dipsaus" class="w-full aspect-[3/4] object-cover rounded-[22px]" loading="lazy">
+            <img src="assets/site-06.webp" alt="Shoarma in pita met knoflooksaus" class="w-full aspect-[3/4] object-cover rounded-[22px]" loading="lazy">
+          </div>
+          <div class="grid grid-cols-2 gap-5">
+            <img src="assets/site-05.webp" alt="Koud visbuffet met zalm, garnalencocktails en stokbrood" class="w-full aspect-[3/4] object-cover rounded-[22px]" loading="lazy">
+            <img src="assets/site-08.webp" alt="Chafing dishes met rundvlees in saus en kip zoetzuur" class="w-full aspect-[3/4] object-cover rounded-[22px]" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Fotostrook mobiel -->
+      <div class="lg:hidden mt-10 -mx-5 px-5 flex gap-4 overflow-x-auto snap-x pb-2">
+        <img src="assets/site-07.webp" alt="Fish 'n chips met citroen in een bakje" class="snap-start shrink-0 w-[78%] aspect-[4/3] object-cover rounded-[18px]" loading="lazy">
+        <img src="assets/site-06.webp" alt="Shoarma in pita met knoflooksaus" class="snap-start shrink-0 w-[78%] aspect-[4/3] object-cover rounded-[18px]" loading="lazy">
+        <img src="assets/site-05.webp" alt="Koud visbuffet met zalm en garnalen" class="snap-start shrink-0 w-[78%] aspect-[4/3] object-cover rounded-[18px]" loading="lazy">
+        <img src="assets/site-08.webp" alt="Chafing dishes met rundvlees en kip zoetzuur" class="snap-start shrink-0 w-[78%] aspect-[4/3] object-cover rounded-[18px]" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="border-t border-lijn/70 bg-paneel/60">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-5">
+          <h2 class="font-kop text-4xl md:text-[54px] leading-[1.05]">Wat gasten zeggen</h2>
+          <p class="mt-5 flex items-center gap-3 text-room/80">
+            <span class="text-messing text-xl tracking-[3px]" aria-hidden="true">★★★★<span class="opacity-40">★</span></span>
+            <span><strong class="text-room">4.4</strong> uit 416 reviews op Google</span>
+          </p>
+          <figure class="mt-10 lg:mt-14">
+            <blockquote class="font-kop text-[22px] md:text-[30px] leading-[1.28] text-room">
+              “Als je op zoek bent naar een goede foodtruck met lekkere gerechtjes die voor ons uitgeserveerd werden,  die echt in alles meedenken, geweldige service verlenen, de foodtruck op de meest uitdagende plek geparkeerd kregen en ook nog eens ontzettend aardige gasten zijn, zoek dan niet verder! Deze foodtruck moet je hebben”
+            </blockquote>
+            <figcaption class="mt-6 text-messing font-semibold">S. van Uden <span class="text-grijs font-normal">op Google, 5 van 5</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-5 content-start items-start">
+          <figure class="rounded-[20px] border border-lijn bg-truck/60 p-6">
+            <p class="text-messing tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</p>
+            <blockquote class="mt-3 leading-relaxed text-room/85">“Joseph is met zijn foodtruck op ons bedrijfsfeest geweest en we heeft ons een ontzettend positieve ervaring gegeven. Flexibel, communicatief en gewoon erg lekker eten! Collega's allemaal blij verrast door de kwaliteit! Nogmaals bedankt voor de gezelligheid.”</blockquote>
+            <figcaption class="mt-4 font-semibold">Sam Kartodirdjo</figcaption>
+          </figure>
+          <figure class="rounded-[20px] border border-lijn bg-truck/60 p-6 sm:mt-12">
+            <p class="text-messing tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</p>
+            <blockquote class="mt-3 leading-relaxed text-room/85">“Wat een ontzettend mooi feestje hebben wij gehad met dit bedrijf .<br>Alles is hier goed geregeld , de communicatie,  gezellig personeel , en echt heerlijk eten.<br>Kortom een echte aanrader”</blockquote>
+            <figcaption class="mt-4 font-semibold">Gertjan Versluis</figcaption>
+          </figure>
+          <figure class="rounded-[20px] border border-lijn bg-truck/60 p-6">
+            <p class="text-messing tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</p>
+            <blockquote class="mt-3 leading-relaxed text-room/85">“Echt een aanrader als je een feestje hebt! Het contact begon al goed. Duidelijk, transparant en zeer vriendelijk. Het eten was heerlijk, ruim voldoende voor iedereen en voor ieder wat wils. Ik heb genoten en je hoeft je niet drukt te maken over het eten tijdens je feestje. Bedankt! ...”</blockquote>
+            <figcaption class="mt-4 font-semibold">Arjen Diana Mila-Mae Roelofs</figcaption>
+          </figure>
+          <figure class="rounded-[20px] border border-lijn bg-truck/60 p-6 sm:mt-12">
+            <p class="text-messing tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</p>
+            <blockquote class="mt-3 leading-relaxed text-room/85">“Wij hebben ons bedrijfsborrel Het Oosten laten komen. Contact voorafgaande de bestelling was goed en transparant.<br>Bij aankomst waren ze ruim op tijd aanwezig waardoor we alles goed konden afstemmen en voorbereiden.<br>We hebben uiteraard eerst een snack voorgeproefd. ...”</blockquote>
+            <figcaption class="mt-4 font-semibold">David Raaijmaakers</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ons verhaal -->
+  <section id="verhaal" class="border-t border-lijn/70">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-10">
+        <div class="relative">
+          <img src="assets/site-01.webp" alt="Portret van Joseph, eigenaar van Het Oosten Catering, lachend in de keuken" class="w-full aspect-[4/5] object-cover object-top rounded-[50%_50%_22px_22px/36%_36%_22px_22px]" loading="lazy" width="795" height="1024">
+          <p class="absolute -bottom-5 left-5 rounded-full bg-messing text-truck px-5 py-2.5 font-semibold text-[14px] sm:text-[15px] whitespace-nowrap">Joseph, het gezicht achter Het Oosten</p>
+        </div>
+      </div>
+      <div class="lg:col-span-7 pt-6 lg:pt-0">
+        <h2 class="font-kop text-4xl md:text-[54px] leading-[1.05]">Sinds 1991, altijd in beweging</h2>
+        <p class="mt-5 text-lg text-room/75 leading-relaxed max-w-[38rem]">Wat begon als restaurant in Amersfoort is nu een cateraar met trucks en buffetten. Het jasje is veranderd, de passie niet.</p>
+
+        <ol class="mt-12 relative border-l border-lijn ml-2 space-y-10">
+          <li class="pl-8 relative">
+            <span class="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-gloed shadow-[0_0_14px_4px_rgba(255,217,160,.45)]" aria-hidden="true"></span>
+            <p class="font-kop text-2xl text-messing">1991</p>
+            <p class="mt-1.5 text-room/80 leading-relaxed max-w-[36rem]">Het Oosten begint als Wok het Oosten: een restaurant in Amersfoort met een oriëntaalse keuken en cateringservice. Het groeit uit tot een begrip in de regio.</p>
+            <img src="assets/google-07.jpg" alt="De oude gevel van Wok het Oosten in Amersfoort" class="mt-5 w-full max-w-[26rem] aspect-[16/9] object-cover rounded-[16px] opacity-90" loading="lazy">
+          </li>
+          <li class="pl-8 relative">
+            <span class="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-gloed shadow-[0_0_14px_4px_rgba(255,217,160,.45)]" aria-hidden="true"></span>
+            <p class="font-kop text-2xl text-messing">Enkele jaren later</p>
+            <p class="mt-1.5 text-room/80 leading-relaxed max-w-[36rem]">Joseph neemt het restaurant op 21-jarige leeftijd over. Het blijft in de familie en draait jarenlang met succes.</p>
+          </li>
+          <li class="pl-8 relative">
+            <span class="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-gloed shadow-[0_0_14px_4px_rgba(255,217,160,.45)]" aria-hidden="true"></span>
+            <p class="font-kop text-2xl text-messing">2023</p>
+            <p class="mt-1.5 text-room/80 leading-relaxed max-w-[36rem]">Joseph sluit het restaurant om meer tijd met zijn gezin te hebben. De catering blijft, als Wok het Oosten Oriental Partycatering.</p>
+          </li>
+          <li class="pl-8 relative">
+            <span class="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-gloed shadow-[0_0_14px_4px_rgba(255,217,160,.45)]" aria-hidden="true"></span>
+            <p class="font-kop text-2xl text-messing">2024</p>
+            <p class="mt-1.5 text-room/80 leading-relaxed max-w-[36rem]">Joseph en Tom, die eerder de marketing van het restaurant deed, slaan de handen ineen. De eerste foodtruck rijdt uit onder de naam Asia Bites.</p>
+          </li>
+          <li class="pl-8 relative">
+            <span class="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-gloed shadow-[0_0_14px_4px_rgba(255,217,160,.45)]" aria-hidden="true"></span>
+            <p class="font-kop text-2xl text-messing">2026</p>
+            <p class="mt-1.5 text-room/80 leading-relaxed max-w-[36rem]">Van alleen Aziatisch naar meerdere keukens en concepten. Dat vraagt om een naam die past bij wie we nu zijn: Het Oosten Catering.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extra's -->
+  <section class="border-t border-lijn/70 bg-paneel/60">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-20 md:py-24">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 class="font-kop text-4xl md:text-[46px] leading-[1.05]">Alles via één aanspreekpunt</h2>
+          <p class="mt-4 text-room/75 leading-relaxed">Naast het eten regelen we ook de mensen en de spullen eromheen. Zo hoef je niet meerdere partijen in te schakelen.</p>
+        </div>
+        <div class="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+          <div class="border-t-2 border-messing pt-6">
+            <h3 class="font-kop text-[26px]">Personeel inhuren</h3>
+            <p class="mt-3 text-room/75 leading-relaxed">Bediening, uitgifte, barpersoneel of hulp bij op- en afbouw. Bij grotere aantallen gasten of een uitgebreider concept raden we het actief aan. We werken met representatieve, ervaren mensen en stemmen dit vooraf duidelijk met je af.</p>
+          </div>
+          <div class="border-t-2 border-messing pt-6">
+            <h3 class="font-kop text-[26px]">Aankleding en materialen</h3>
+            <p class="mt-3 text-room/75 leading-relaxed">Bars, biertaps, bartafels, tafels, stoelen, tafelrokken en wat je verder nodig hebt om je locatie compleet te maken. We denken mee over je setting, leveren op tijd en bouwen het netjes op.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="relative border-t border-lijn/70 overflow-hidden">
+    <div class="lampjes-klein absolute inset-x-0 top-0 opacity-80" aria-hidden="true"></div>
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 pt-24 md:pt-32 pb-20 md:pb-28 grid lg:grid-cols-12 gap-14">
+      <div class="lg:col-span-6">
+        <h2 class="font-kop text-4xl md:text-[60px] leading-[1.02]">Vertel ons over je feest.</h2>
+        <p class="mt-5 text-lg text-room/75 leading-relaxed max-w-[32rem]">Bel ons gerust, ook voor last minute wensen. We zijn elke dag bereikbaar van 12:00 tot 21:00.</p>
+        <a href="tel:+31334621828" class="knop mt-9 inline-flex items-center gap-3 rounded-full bg-messing text-truck px-7 py-4 text-lg font-bold hover:bg-gloed">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel 033 462 1828
+        </a>
+        <dl class="mt-12 grid sm:grid-cols-2 gap-8 text-[16px]">
+          <div>
+            <dt class="text-grijs text-sm mb-1">E-mail</dt>
+            <dd><a href="mailto:info@hetoostencatering.nl" class="font-semibold hover:text-messing underline decoration-lijn underline-offset-4">info@hetoostencatering.nl</a></dd>
+          </div>
+          <div>
+            <dt class="text-grijs text-sm mb-1">Adres</dt>
+            <dd class="font-semibold leading-snug">Zevenhuizerstraat 130<br>3828 BH Amersfoort</dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-grijs text-sm mb-1">Bereikbaar</dt>
+            <dd class="font-semibold">Maandag t/m zondag, 12:00 tot 21:00</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="lg:col-span-6 rounded-[26px] bg-paneel border border-lijn p-6 sm:p-9 space-y-5" action="mailto:info@hetoostencatering.nl" method="post" enctype="text/plain">
+        <h3 class="font-kop text-[28px]">Vraag een offerte aan</h3>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-sm text-grijs">Naam</span>
+            <input name="naam" required autocomplete="name" class="mt-1.5 w-full rounded-xl bg-truck border border-lijn px-4 py-3 text-room focus:border-messing focus:outline-none">
+          </label>
+          <label class="block">
+            <span class="text-sm text-grijs">Telefoon</span>
+            <input name="telefoon" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-xl bg-truck border border-lijn px-4 py-3 text-room focus:border-messing focus:outline-none">
+          </label>
+          <label class="block">
+            <span class="text-sm text-grijs">Datum van je feest</span>
+            <input name="datum" type="date" class="mt-1.5 w-full rounded-xl bg-truck border border-lijn px-4 py-3 text-room focus:border-messing focus:outline-none [color-scheme:dark]">
+          </label>
+          <label class="block">
+            <span class="text-sm text-grijs">Aantal gasten</span>
+            <input name="gasten" type="number" min="10" inputmode="numeric" class="mt-1.5 w-full rounded-xl bg-truck border border-lijn px-4 py-3 text-room focus:border-messing focus:outline-none">
+          </label>
+        </div>
+        <fieldset>
+          <legend class="text-sm text-grijs mb-2">Waar denk je aan?</legend>
+          <div class="flex flex-wrap gap-3">
+            <label class="cursor-pointer"><input type="radio" name="soort" value="Foodtruck" class="peer sr-only" checked><span class="inline-block rounded-full border border-lijn px-4 py-2 peer-checked:bg-messing peer-checked:text-truck peer-checked:border-messing peer-focus-visible:ring-2 peer-focus-visible:ring-gloed">Foodtruck</span></label>
+            <label class="cursor-pointer"><input type="radio" name="soort" value="Buffet" class="peer sr-only"><span class="inline-block rounded-full border border-lijn px-4 py-2 peer-checked:bg-messing peer-checked:text-truck peer-checked:border-messing peer-focus-visible:ring-2 peer-focus-visible:ring-gloed">Buffet</span></label>
+            <label class="cursor-pointer"><input type="radio" name="soort" value="Weet ik nog niet" class="peer sr-only"><span class="inline-block rounded-full border border-lijn px-4 py-2 peer-checked:bg-messing peer-checked:text-truck peer-checked:border-messing peer-focus-visible:ring-2 peer-focus-visible:ring-gloed">Weet ik nog niet</span></label>
+          </div>
+        </fieldset>
+        <label class="block">
+          <span class="text-sm text-grijs">Vertel iets over je feest</span>
+          <textarea name="bericht" rows="4" class="mt-1.5 w-full rounded-xl bg-truck border border-lijn px-4 py-3 text-room focus:border-messing focus:outline-none" placeholder="Soort feest, locatie, wensen"></textarea>
+        </label>
+        <button type="submit" class="knop w-full rounded-full border-2 border-messing text-messing font-bold py-3.5 hover:bg-messing hover:text-truck">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="relative z-10 border-t border-lijn/70">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-grijs">
+    <div class="flex flex-col leading-none text-messing">
+      <span class="font-merk font-light text-[26px] lowercase">het oosten</span>
+      <span class="font-merk text-[8px] tracking-[0.42em] mt-0.5">ESTD&nbsp;&nbsp;CATERING&nbsp;&nbsp;1991</span>
+    </div>
+    <p>Zevenhuizerstraat 130, Amersfoort &nbsp;|&nbsp; <a href="tel:+31334621828" class="hover:text-messing">033 462 1828</a> &nbsp;|&nbsp; <a href="mailto:info@hetoostencatering.nl" class="hover:text-messing">info@hetoostencatering.nl</a></p>
+    <p>© 2026 Het Oosten Catering</p>
+  </div>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<div class="md:hidden fixed inset-x-0 bottom-0 z-30 bg-truck/95 backdrop-blur border-t border-lijn px-4 py-3 flex gap-3">
+  <a href="tel:+31334621828" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-messing text-truck font-bold py-3">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Bel 033 462 1828
+  </a>
+  <a href="mailto:info@hetoostencatering.nl" class="inline-flex items-center justify-center rounded-full border border-lijn px-4 text-room font-semibold" aria-label="Mail Het Oosten Catering">Mail</a>
+</div>
+
+</body>
+</html>
