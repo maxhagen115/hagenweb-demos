@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Buitenkeuken Catering | Lunch, borrelhapjes en buffetten in Amersfoort</title>
+<meta name="description" content="Belegde broodjes, borrelhapjes en buffetten, kant-en-klaar bezorgd op locatie in Amersfoort, Leusden, Soest en omgeving. Bel 06 25298591.">
+<link rel="icon" href="assets/logo-oud.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0e3b42',
+        petrol: '#12808d',
+        mint: '#e4f1ef',
+        paper: '#f7faf9',
+        mosterd: '#e3ae1b',
+      },
+      fontFamily: {
+        kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { -webkit-font-smoothing: antialiased; }
+  .kop { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .hero-foto { border-radius: 50% 50% 1.25rem 1.25rem / 70% 70% 1.25rem 1.25rem; }
+  @media (min-width: 640px) { .hero-foto { border-radius: 999px 999px 1.5rem 1.5rem; } }
+  .schuin { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  .schuin-l { clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%); }
+  .prijs { font-variant-numeric: tabular-nums; }
+  .stip { background-image: radial-gradient(rgba(14,59,66,.22) 1px, transparent 1px); background-size: 7px 7px; }
+  .btn-bel { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; box-shadow: 0 10px 24px -10px rgba(170,120,0,.65); }
+  .btn-bel:hover { background-color: #f0bd2e; transform: translateY(-2px); }
+  .btn-bel:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e3ae1b; outline-offset: 3px; }
+  .gelegenheid:hover .gel-foto { transform: scale(1.05) rotate(-2deg); }
+  .gel-foto { transition: transform .4s ease; }
+  /* Eén intro-moment, alleen als JS draait en beweging gewenst is */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .intro { animation: omhoog .8s cubic-bezier(.2,.7,.2,1) both; }
+    .js .intro-2 { animation-delay: .12s; }
+    .js .intro-3 { animation-delay: .24s; }
+    .js .intro-foto { animation: foto 1s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes omhoog { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes foto { from { transform: scale(.94) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-paper text-ink font-sans pb-20 md:pb-0">
+
+<!-- Demo-balk -->
+<div class="bg-ink text-white/80 text-[13px] text-center py-2 px-4">
+  Demo voor De Buitenkeuken Catering B.V., gemaakt door <a href="https://hagenweb.nl" class="text-white font-semibold underline underline-offset-2 hover:text-mosterd">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="De Buitenkeuken, naar boven">
+      <svg viewBox="0 0 48 56" class="h-10 md:h-11 w-auto" aria-hidden="true">
+        <path d="M0 0h48v40L24 56 0 40z" fill="#12808d"/>
+        <path d="M14 34c0 0 2 6 10 6s10-6 10-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 12v14M15 12v5a2 2 0 0 0 4 0v-5M24 12v14M31 12c-3 2-3 8 0 9v5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="leading-none">
+        <span class="block text-[11px] font-semibold text-petrol tracking-wide">de</span>
+        <span class="kop block text-[22px] md:text-[24px] font-extrabold text-ink -mt-0.5">Buitenkeuken</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#lunch" class="hover:text-petrol transition-colors">Lunch</a>
+      <a href="#borrel" class="hover:text-petrol transition-colors">Borrelhapjes</a>
+      <a href="#buffetten" class="hover:text-petrol transition-colors">Buffetten</a>
+      <a href="#over-ons" class="hover:text-petrol transition-colors">Over ons</a>
+      <a href="#contact" class="hover:text-petrol transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31625298591" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-white px-5 py-2.5 text-[15px] font-semibold hover:bg-petrol transition-colors">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      06 25298591
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-y-0 right-0 w-full lg:w-[46%] bg-mint" aria-hidden="true"></div>
+  <div class="absolute right-0 bottom-0 w-1/2 h-40 stip opacity-60 hidden lg:block" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-5 lg:gap-6 pt-5 pb-14 md:pt-16 lg:py-20 items-center">
+    <div class="lg:col-span-7 relative z-10 order-2 lg:order-1">
+      <p class="intro text-petrol font-semibold text-[15px] md:text-base">Catering in Amersfoort en omgeving</p>
+      <h1 class="intro intro-2 kop font-extrabold text-[40px] leading-[0.98] sm:text-6xl lg:text-[84px] mt-3 max-w-[11ch]">Jij de vrijmibo, wij de bitterballen.</h1>
+      <p class="intro intro-3 mt-4 md:mt-6 text-base md:text-xl leading-relaxed text-ink/80 max-w-[34rem]">Broodjes voor de vergadering, hapjes voor de borrel of een buffet voor het personeelsfeest. Wij bezorgen alles kant-en-klaar op locatie, jij geniet met je gasten.</p>
+      <div class="intro intro-3 mt-6 md:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31625298591" class="btn-bel inline-flex items-center gap-3 rounded-full bg-mosterd text-ink px-7 py-4 md:px-8 md:py-[18px] text-lg md:text-xl font-bold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 06 25298591
+        </a>
+        <a href="#contact" class="font-semibold text-ink underline decoration-mosterd decoration-[3px] underline-offset-[6px] hover:text-petrol">Liever een offerte</a>
+      </div>
+      <p class="intro intro-3 mt-7 flex items-center gap-2 text-[15px] text-ink/70">
+        <span class="text-mosterd tracking-[2px] text-lg" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-ink">4,6</strong> op Google</span>
+      </p>
+    </div>
+    <div class="lg:col-span-5 order-1 lg:order-2 relative">
+      <figure class="intro-foto relative mx-auto w-full sm:w-[60%] lg:w-full max-w-[460px]">
+        <img src="assets/site-15.webp" alt="Bitterballen in een kom met mosterd en zoete-aardappelfriet" class="hero-foto w-full h-[210px] sm:h-auto sm:aspect-[4/5] object-cover object-[50%_45%] sm:object-[50%_60%] shadow-[0_30px_60px_-25px_rgba(14,59,66,.55)]">
+        <figcaption class="hidden sm:block absolute -left-4 sm:-left-10 bottom-8 bg-white rounded-2xl px-4 py-3 shadow-lg shadow-ink/10 text-sm leading-snug max-w-[13rem] rotate-[-3deg]">
+          <span class="block font-semibold">Gratis bezorgd</span>
+          <span class="text-ink/70">in het centrum van Amersfoort</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Jij ..., wij ... -->
+<section class="bg-ink text-white py-16 md:py-24" aria-labelledby="gelegenheden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="md:flex md:items-end md:justify-between gap-10">
+      <h2 id="gelegenheden" class="kop font-bold text-3xl md:text-5xl max-w-xl">Wat organiseer jij? Dan weten wij wat er op tafel komt.</h2>
+      <p class="mt-4 md:mt-0 text-white/70 max-w-sm">Voor vergaderingen, trainingen, recepties, netwerkborrels, personeelsfeesten en klant- of partnerdagen.</p>
+    </div>
+    <ul class="mt-10 md:mt-14 border-t border-white/15">
+      <li>
+        <a href="#lunch" class="gelegenheid group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-4 md:gap-8 py-5 md:py-7 border-b border-white/15">
+          <span class="kop text-[26px] md:text-5xl font-bold leading-tight">Jij de vergadering,<span class="block md:hidden text-mosterd">wij de broodjes.</span></span>
+          <span class="kop hidden md:block text-5xl font-bold text-mosterd leading-tight">wij de broodjes.</span>
+          <img src="assets/site-01.webp" alt="" class="gel-foto w-20 h-20 md:w-28 md:h-28 rounded-full object-cover">
+        </a>
+      </li>
+      <li>
+        <a href="#borrel" class="gelegenheid group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-4 md:gap-8 py-5 md:py-7 border-b border-white/15">
+          <span class="kop text-[26px] md:text-5xl font-bold leading-tight">Jij de receptie,<span class="block md:hidden text-mosterd">wij de hapjes.</span></span>
+          <span class="kop hidden md:block text-5xl font-bold text-mosterd leading-tight">wij de hapjes.</span>
+          <img src="assets/google-05.jpg" alt="" class="gel-foto w-20 h-20 md:w-28 md:h-28 rounded-full object-cover">
+        </a>
+      </li>
+      <li>
+        <a href="#buffetten" class="gelegenheid group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-4 md:gap-8 py-5 md:py-7 border-b border-white/15">
+          <span class="kop text-[26px] md:text-5xl font-bold leading-tight">Jij het personeelsfeest,<span class="block md:hidden text-mosterd">wij het buffet.</span></span>
+          <span class="kop hidden md:block text-5xl font-bold text-mosterd leading-tight">wij het buffet.</span>
+          <img src="assets/site-05.webp" alt="" class="gel-foto w-20 h-20 md:w-28 md:h-28 rounded-full object-cover">
+        </a>
+      </li>
+      <li>
+        <a href="#buffetten" class="gelegenheid group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-4 md:gap-8 py-5 md:py-7 border-b border-white/15">
+          <span class="kop text-[26px] md:text-5xl font-bold leading-tight">Jij de zomeravond,<span class="block md:hidden text-mosterd">wij de barbecue.</span></span>
+          <span class="kop hidden md:block text-5xl font-bold text-mosterd leading-tight">wij de barbecue.</span>
+          <img src="assets/google-07.jpg" alt="" class="gel-foto w-20 h-20 md:w-28 md:h-28 rounded-full object-cover object-[70%_70%]">
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Lunch -->
+<section id="lunch" class="py-16 md:py-28" aria-labelledby="lunch-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <p class="text-petrol font-semibold">Lunch op kantoor</p>
+        <h2 id="lunch-kop" class="kop font-extrabold text-4xl md:text-6xl mt-2 leading-[1.02]">Vers belegd, op tijd op tafel.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-md">Kies je broodjes (reken op twee per persoon), vul aan met verse smoothies of fruitsalade en wij bezorgen alles op het afgesproken moment. Liever afhalen? Dat kan ook.</p>
+        <dl class="mt-8 grid grid-cols-2 gap-px bg-ink/10 rounded-2xl overflow-hidden max-w-md">
+          <div class="bg-white p-4"><dt class="text-sm text-ink/60">Broodjes</dt><dd class="kop text-2xl font-bold prijs">vanaf €4,95</dd></div>
+          <div class="bg-white p-4"><dt class="text-sm text-ink/60">Bestellen</dt><dd class="kop text-2xl font-bold">24 uur vooraf</dd></div>
+        </dl>
+        <figure class="mt-8 relative max-w-md">
+          <img src="assets/site-12.webp" alt="Groot belegd broodje met ham, kaas en rucola" class="w-full aspect-[5/4] object-cover rounded-[2rem]">
+        </figure>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-[0_20px_50px_-30px_rgba(14,59,66,.35)]">
+        <h3 class="kop text-2xl md:text-3xl font-bold">Onze belegde broodjes</h3>
+        <ul class="mt-6 divide-y divide-ink/10">
+          <li class="py-4"><p class="font-semibold text-lg">Gerookte zalm</p><p class="text-ink/70">Roomkaas met bieslook en truffelmayo</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Tonijnsalade</p><p class="text-ink/70">Frissé sla en kappertjes</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Caprese <span class="ml-1 text-xs font-semibold text-petrol bg-mint rounded px-1.5 py-0.5 align-middle">vega</span></p><p class="text-ink/70">Tomaat, mozzarella, pesto en verse peper</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Gegrilde ambachtelijke boerenham</p><p class="text-ink/70">Smeersel en mosterd-dillesaus</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Gegrilde kipfilet met tuinkruiden</p><p class="text-ink/70">Sriracha-mayonaise, sla en rode ui</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Pompoenbol met oude kaas</p><p class="text-ink/70">Bionda-sla, tomaat, komkommer en preischeut</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Meergranenbroodje met eiersalade</p><p class="text-ink/70">Eiersalade en bieslook</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Maïsbol gezond</p><p class="text-ink/70">Gekookt ei, komkommer, tomaat, kaas en preischeut</p></li>
+          <li class="py-4"><p class="font-semibold text-lg">Carpaccio</p><p class="text-ink/70">Padano kaas, rucola en truffelmayonaise</p></li>
+        </ul>
+      </div>
+      <div class="mt-6 grid sm:grid-cols-[1fr_auto] gap-6 items-stretch">
+        <div class="bg-mint rounded-[2rem] p-6 sm:p-8">
+          <h3 class="kop text-2xl font-bold">Erbij: smoothies en fruit</h3>
+          <ul class="mt-4 space-y-1.5 text-ink/80">
+            <li>Smoothie ananas en mango</li>
+            <li>Smoothie framboos en aardbei</li>
+            <li>Smoothie aardbei en banaan</li>
+            <li>Fruitsalade van ananas, meloen, aardbei en druiven</li>
+          </ul>
+          <p class="mt-4 text-sm text-ink/70">Ook melk, karnemelk of verse jus d'orange is mogelijk. Vraag ernaar.</p>
+        </div>
+        <img src="assets/site-13.webp" alt="Rode smoothie met munt" class="hidden sm:block w-48 h-full object-cover rounded-[2rem]">
+      </div>
+      <p class="mt-6 text-ink/70">Gratis levering in het centrum van Amersfoort, daarbuiten in overleg. Bestellen kan telefonisch via <a href="tel:+31625298591" class="font-semibold text-ink underline decoration-mosterd decoration-2 underline-offset-4">06 25298591</a> of via het <a href="#contact" class="font-semibold text-ink underline decoration-mosterd decoration-2 underline-offset-4">formulier</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Borrel -->
+<section id="borrel" class="bg-mint py-16 md:py-28 relative overflow-hidden" aria-labelledby="borrel-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-7">
+        <p class="text-petrol font-semibold">Borrelhapjes</p>
+        <h2 id="borrel-kop" class="kop font-extrabold text-4xl md:text-6xl mt-2 leading-[1.02]">Klein van formaat, groot in smaak.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-xl">Een bruschetta met carpacciorolletje, een warm bladerdeeghapje met kipcurry of een stukje quiche: voor de informele vrijmibo en de chique receptie. Jij kiest hoeveel en welke, wij zorgen voor een mooie presentatie.</p>
+      </div>
+      <div class="lg:col-span-5 flex lg:justify-end gap-4">
+        <img src="assets/site-14.webp" alt="Bruschetta met gegrilde groenten en feta" class="w-1/2 lg:w-44 aspect-[3/4] object-cover rounded-[1.5rem] rotate-[-3deg]">
+        <img src="assets/google-05.jpg" alt="Amuses in glaasjes, verzorgd door De Buitenkeuken" class="w-1/2 lg:w-44 aspect-[3/4] object-cover rounded-[1.5rem] rotate-[2deg] translate-y-4">
+      </div>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-9">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="kop text-2xl md:text-3xl font-bold">Koud</h3>
+          <span class="text-sm text-ink/60">per stuk, incl. btw</span>
+        </div>
+        <ul class="mt-5 divide-y divide-ink/10 prijs">
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met steak-tartaar en piccalilly</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met carpacciorolletje en truffelmayo</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met rillettes van gerookte makreel</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Wrapje met eiersalade en beenham</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met gerookte zalm en dille</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met tonijn en wasabi</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Wrapje met hummus en crudité</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met gedroogde ham en rucola</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met paddenstoelentapenade</span><span class="font-semibold shrink-0">€ 2,35</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met krabsalade en garnaal</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met pepperoni en feta met bieslook</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+          <li class="flex justify-between gap-4 py-2.5"><span>Bruschetta met olijf-tomatentapenade</span><span class="font-semibold shrink-0">€ 2,95</span></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-6">
+        <div class="bg-ink text-white rounded-[2rem] p-6 sm:p-9">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="kop text-2xl md:text-3xl font-bold">Warm</h3>
+            <span class="text-sm text-white/60">per stuk, incl. btw</span>
+          </div>
+          <ul class="mt-5 divide-y divide-white/15 prijs">
+            <li class="flex justify-between gap-4 py-2.5"><span>Piccolini (vega)</span><span class="font-semibold">€ 2,95</span></li>
+            <li class="flex justify-between gap-4 py-2.5"><span>Carré van quiche lorraine</span><span class="font-semibold">€ 2,95</span></li>
+            <li class="flex justify-between gap-4 py-2.5"><span>Mini saucijzenbroodje</span><span class="font-semibold">€ 2,95</span></li>
+            <li class="flex justify-between gap-4 py-2.5"><span>Mini kaasbroodje (vega)</span><span class="font-semibold">€ 2,95</span></li>
+            <li class="flex justify-between gap-4 py-2.5"><span>Bladerdeeghapje met kipcurry</span><span class="font-semibold">€ 2,95</span></li>
+            <li class="flex justify-between gap-4 py-2.5"><span>Bladerdeeghapje met groenten (vega)</span><span class="font-semibold">€ 2,95</span></li>
+          </ul>
+        </div>
+        <div class="rounded-[2rem] border-2 border-ink/15 p-6 sm:p-9 flex-1 flex flex-col justify-between gap-5">
+          <p class="text-lg leading-relaxed">Bestel minimaal <strong>48 uur</strong> van tevoren. Speciale wensen? Laat het weten, we denken graag mee.</p>
+          <a href="tel:+31625298591" class="self-start inline-flex items-center gap-2 rounded-full bg-ink text-white px-6 py-3 font-semibold hover:bg-petrol transition-colors">Hapjes bestellen: 06 25298591</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Buffetten -->
+<section id="buffetten" class="py-16 md:py-28" aria-labelledby="buffet-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <p class="text-petrol font-semibold">Buffetten vanaf 20 personen</p>
+        <h2 id="buffet-kop" class="kop font-extrabold text-4xl md:text-6xl mt-2 leading-[1.02]">Wij koken, bezorgen en doen de afwas.</h2>
+      </div>
+      <p class="lg:col-span-5 text-lg leading-relaxed text-ink/80">Warme en koude buffetten, kant-en-klaar op locatie. Dieetwensen en allergieën geef je gewoon door. Na afloop halen we de vuile vaat op, zodat jij zorgeloos kunt genieten.</p>
+    </div>
+
+    <div class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+      <article>
+        <img src="assets/site-04.webp" alt="Daging roedjak met rode pepers" class="w-full aspect-[4/3] object-cover rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Aziatisch buffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Klassiekers als ajam saté, babi pangang en daging roedjak, met volop vegetarische keuzes.</p>
+      </article>
+      <article class="lg:mt-12">
+        <img src="assets/site-05.webp" alt="Spaghetti met tomatensaus" class="w-full aspect-[4/3] object-cover rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Italiaans buffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Van carpaccio en antipasti tot romige pasta's en lasagne. Voor wie houdt van la dolce vita.</p>
+      </article>
+      <article>
+        <img src="assets/site-06.webp" alt="Hotdog met ingemaakte ui en relish" class="w-full aspect-[4/3] object-cover rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Streetfood buffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Hotdogs, ribs, falafel en pulled pork: comfortfood met wereldse smaken.</p>
+      </article>
+      <article>
+        <img src="assets/site-10.webp" alt="Beef bourguignon in een gietijzeren pan" class="w-full aspect-[4/3] object-cover rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Monnikenbuffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Verfijnd en luxe: beef bourguignon, gestoomde tongrolletjes en huisgemarineerde zalm.</p>
+      </article>
+      <article class="lg:mt-12">
+        <img src="assets/google-02.jpg" alt="Warme gerechten in aardewerken schaaltjes" class="w-full aspect-[4/3] object-cover rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Kloosterbuffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Een mix van warm en koud met pure ingrediënten, van runder sukade tot lasagne en frisse salades.</p>
+      </article>
+      <article>
+        <img src="assets/google-07.jpg" alt="Kamado-barbecue bij een strandfeest met palmen en parasols" class="w-full aspect-[4/3] object-cover object-[60%_75%] rounded-2xl sm:rounded-[1.5rem]">
+        <h3 class="kop text-xl sm:text-2xl font-bold mt-3 sm:mt-4 leading-tight">Barbecuebuffet</h3>
+        <p class="mt-1.5 text-sm sm:text-base text-ink/75">Barbecue aan huis of op de zaak, voor een zomeravond met vrienden of een bedrijfsfeest.</p>
+      </article>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-px bg-ink/10 rounded-[1.5rem] overflow-hidden">
+      <div class="bg-paper p-6"><h3 class="kop text-xl font-bold">Vegetarisch buffet</h3><p class="mt-1 text-ink/75">Van lasagne tot jackfruitstoof, gevulde paprika en groenteballetjes.</p></div>
+      <div class="bg-paper p-6"><h3 class="kop text-xl font-bold">Biologisch buffet</h3><p class="mt-1 text-ink/75">Biologische ingrediënten, ambachtelijke vleeswaren en seizoensgroenten.</p></div>
+      <div class="bg-paper p-6"><h3 class="kop text-xl font-bold">Hollands stamppottenbuffet</h3><p class="mt-1 text-ink/75">Boerenkool, zuurkool, rundersukade en rookworst. Stevige winterkost.</p></div>
+    </div>
+
+    <!-- Werkwijze -->
+    <div class="mt-16 md:mt-20 bg-ink text-white rounded-[2rem] p-7 sm:p-10 lg:p-14 relative overflow-hidden">
+      <h3 class="kop text-3xl md:text-4xl font-bold max-w-lg">Zo gaat een buffet bij ons</h3>
+      <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <li><span class="kop text-mosterd text-4xl font-extrabold">1</span><p class="mt-2 font-semibold text-lg">Kies je buffet</p><p class="text-white/70 mt-1">Bel of mail ons met je datum en het aantal gasten.</p></li>
+        <li><span class="kop text-mosterd text-4xl font-extrabold">2</span><p class="mt-2 font-semibold text-lg">Geef je wensen door</p><p class="text-white/70 mt-1">Dieetvoorkeuren, allergieën of een thema: we stemmen het af.</p></li>
+        <li><span class="kop text-mosterd text-4xl font-extrabold">3</span><p class="mt-2 font-semibold text-lg">Wij bezorgen</p><p class="text-white/70 mt-1">Kant-en-klaar op jouw locatie, binnen of buiten.</p></li>
+        <li><span class="kop text-mosterd text-4xl font-extrabold">4</span><p class="mt-2 font-semibold text-lg">Wij ruimen op</p><p class="text-white/70 mt-1">We halen de vuile vaat op en doen de afwas.</p></li>
+      </ol>
+      <p class="mt-8 text-sm text-white/60">Wijzigingen in het buffet en dieetwensen kunnen een prijsaanpassing tot gevolg hebben.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Over ons -->
+<section id="over-ons" class="bg-mint py-16 md:py-28" aria-labelledby="over-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <figure class="lg:col-span-6 relative">
+      <img src="assets/google-04.jpg" alt="Een gerecht wordt opgediend tijdens een evenement van De Buitenkeuken" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover object-[60%_50%] rounded-[2rem] rounded-tl-[7rem] sm:rounded-tl-[10rem]">
+      <div class="absolute -bottom-6 -right-2 sm:right-6 w-28 h-28 stip rounded-full -z-0" aria-hidden="true"></div>
+    </figure>
+    <div class="lg:col-span-6">
+      <p class="text-petrol font-semibold">Over ons</p>
+      <h2 id="over-kop" class="kop font-extrabold text-4xl md:text-5xl mt-2 leading-[1.05]">Een jong team met veel horeca-ervaring.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink/80">Bij De Buitenkeuken wordt alles met passie en kennis bereid. Met jarenlange ervaring in de horeca in Amersfoort weten we hoe je smaak, kwaliteit en service combineert. We werken zoveel mogelijk met lokale leveranciers en seizoensproducten, en we letten op verpakkingen en voedselverspilling.</p>
+      <ul class="mt-8 space-y-4">
+        <li class="flex gap-4"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-mosterd shrink-0"></span><p><strong>Ambachtelijke kwaliteit.</strong> <span class="text-ink/75">Buffetten, broodjes en hapjes met verse, lokale ingrediënten en veel aandacht bereid.</span></p></li>
+        <li class="flex gap-4"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-mosterd shrink-0"></span><p><strong>Maatwerk.</strong> <span class="text-ink/75">Afgestemd op jouw wensen, inclusief dieetvoorkeuren en thema's.</span></p></li>
+        <li class="flex gap-4"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-mosterd shrink-0"></span><p><strong>Elke locatie.</strong> <span class="text-ink/75">Binnen of buiten, op kantoor of in de tuin.</span></p></li>
+        <li class="flex gap-4"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-mosterd shrink-0"></span><p><strong>Breed aanbod.</strong> <span class="text-ink/75">Van traditionele gerechten tot internationale specialiteiten.</span></p></li>
+        <li class="flex gap-4"><span class="mt-2 w-2.5 h-2.5 rounded-full bg-mosterd shrink-0"></span><p><strong>Ervaren team.</strong> <span class="text-ink/75">Vriendelijk en zorgvuldig, tot in de puntjes verzorgd.</span></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="py-16 md:py-24" aria-labelledby="review-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="review-kop" class="kop font-extrabold text-4xl md:text-5xl">Wat gasten zeggen</h2>
+      <p class="flex items-center gap-2 text-ink/70"><span class="text-mosterd tracking-[2px] text-lg" aria-hidden="true">★★★★★</span><strong class="text-ink">4,6</strong> uit 5 op Google</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-12 gap-6">
+      <figure class="md:col-span-7 bg-petrol text-white rounded-[2rem] p-8 sm:p-12">
+        <p class="text-mosterd tracking-[3px]" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="kop text-2xl sm:text-3xl md:text-[34px] font-bold leading-snug mt-4">"Heerlijke amuses en fantastische hapjes verzorgd voor ons feest.  Perfecte kwaliteit en mooi geserveerd.  Voor ons volgende feest zeker weer."</blockquote>
+        <figcaption class="mt-6 text-white/80">Dimitri van Schaik, via Google</figcaption>
+      </figure>
+      <figure class="md:col-span-5 bg-white rounded-[2rem] p-8 sm:p-10 border border-ink/10 md:mt-12">
+        <p class="text-mosterd tracking-[3px]" aria-label="4 van 5 sterren">★★★★<span class="text-ink/20">★</span></p>
+        <blockquote class="mt-4 text-lg leading-relaxed">"Frigerio Service in Food verzorgt al je cateringen waar je maar wilt. De  jarenlange ervaring van Frigerio in gerenommeerde restaurants zijn te proeven en te zien. Een van de de vele specialiteiten op lokatie is de Greenegg, waar heerlijke grill gerechten op gemaakt worden."</blockquote>
+        <figcaption class="mt-5 text-ink/60">Aart Jan Romijn, via Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-ink text-white py-16 md:py-28 relative overflow-hidden" aria-labelledby="contact-kop">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 id="contact-kop" class="kop font-extrabold text-4xl md:text-6xl leading-[1.02]">Wat mogen we voor je klaarmaken?</h2>
+      <p class="mt-5 text-lg text-white/75 max-w-md">Bel voor een bestelling of offerte. Ben je in Amersfoort, Leusden, Soest of ergens anders in de regio: wij komen naar je toe.</p>
+      <a href="tel:+31625298591" class="btn-bel mt-8 inline-flex items-center gap-3 rounded-full bg-mosterd text-ink px-8 py-4 text-xl font-bold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        06 25298591
+      </a>
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-[15px]">
+        <div><dt class="text-white/55">Vast nummer</dt><dd class="mt-1"><a href="tel:+31334321891" class="font-semibold hover:text-mosterd">033 432 1891</a></dd></div>
+        <div><dt class="text-white/55">E-mail</dt><dd class="mt-1"><a href="mailto:info@debuitenkeuken.nl" class="font-semibold hover:text-mosterd">info@debuitenkeuken.nl</a></dd></div>
+        <div><dt class="text-white/55">Adres</dt><dd class="mt-1 font-semibold">Nijverheidsweg-Noord 130-26<br>3812 PN Amersfoort</dd></div>
+        <div>
+          <dt class="text-white/55">Openingstijden</dt>
+          <dd class="mt-1 prijs">
+            <span class="flex justify-between max-w-[14rem]"><span>ma t/m vr</span><span class="font-semibold">09:00 tot 19:00</span></span>
+            <span class="flex justify-between max-w-[14rem]"><span>zaterdag</span><span class="font-semibold">09:00 tot 14:00</span></span>
+            <span class="flex justify-between max-w-[14rem]"><span>zondag</span><span class="font-semibold">gesloten</span></span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div class="lg:col-span-6">
+      <form class="bg-white text-ink rounded-[2rem] p-7 sm:p-10" action="#" onsubmit="event.preventDefault(); this.querySelector('[data-ok]').hidden=false; this.reset();">
+        <h3 class="kop text-2xl md:text-3xl font-bold">Liever teruggebeld?</h3>
+        <p class="mt-2 text-ink/70">Laat je naam en nummer achter, dan bellen we je terug om je bestelling of offerte te bespreken.</p>
+        <div class="mt-6 space-y-4">
+          <label class="block"><span class="text-sm font-semibold">Naam</span>
+            <input required name="naam" autocomplete="name" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 focus:border-petrol focus:outline-none"></label>
+          <label class="block"><span class="text-sm font-semibold">Telefoonnummer</span>
+            <input required type="tel" name="telefoon" autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 focus:border-petrol focus:outline-none"></label>
+          <label class="block"><span class="text-sm font-semibold">Waar gaat het over?</span>
+            <select name="onderwerp" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 focus:border-petrol focus:outline-none">
+              <option>Lunch en broodjes</option>
+              <option>Borrelhapjes</option>
+              <option>Buffet</option>
+              <option>Barbecue</option>
+              <option>Iets anders</option>
+            </select></label>
+          <label class="block"><span class="text-sm font-semibold">Datum en aantal gasten <span class="font-normal text-ink/50">(optioneel)</span></span>
+            <input name="details" class="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 focus:border-petrol focus:outline-none" placeholder="Bijv. vrijdag de 12e, 40 personen"></label>
+        </div>
+        <button type="submit" class="mt-6 w-full rounded-full bg-ink text-white py-4 font-semibold text-lg hover:bg-petrol transition-colors">Bel mij terug</button>
+        <p data-ok hidden class="mt-4 rounded-xl bg-mint px-4 py-3 text-sm font-medium">Bedankt. We bellen je zo snel mogelijk terug.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-ink text-white/60 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-sm">
+    <p><span class="text-white font-semibold">De Buitenkeuken Catering B.V.</span>, Amersfoort</p>
+    <p class="flex flex-wrap gap-x-6 gap-y-1"><span>KvK 95552537</span><span>Btw NL867178085B01</span><a href="mailto:info@debuitenkeuken.nl" class="hover:text-white">info@debuitenkeuken.nl</a></p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-paper/95 backdrop-blur border-t border-ink/10 flex gap-3">
+  <a href="tel:+31625298591" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-mosterd text-ink py-3.5 font-bold text-[17px]">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel ons
+  </a>
+  <a href="mailto:info@debuitenkeuken.nl" class="inline-flex items-center justify-center rounded-full border-2 border-ink/20 px-5 font-semibold">Mail</a>
+</div>
+
+</body>
+</html>

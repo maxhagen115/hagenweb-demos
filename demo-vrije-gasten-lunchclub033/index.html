@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrije-Gasten | Lunchclub 033: lunchbezorging en catering in Amersfoort</title>
+<meta name="description" content="Verse broodjes, lunchboxen en catering voor bedrijven in Amersfoort. Vers bereid en bezorgd op het afgesproken moment. Gratis bezorging op bedrijventerrein Calveen.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          olijf: '#55613F',
+          diep: '#2F3726',
+          salie: '#8C9A82',
+          zacht: '#DDE3D3',
+          papier: '#F2F3EC',
+          korst: '#A35A22',
+          korstdonker: '#874816',
+        },
+        fontFamily: {
+          kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          tekst: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .pin-schaduw { background: radial-gradient(closest-side, rgba(47,55,38,.35), rgba(47,55,38,0)); }
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #A35A22; outline-offset: 3px; border-radius: 4px; }
+  .korrel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.22 0 0 0 0 0.15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Eén moment beweging: de pin valt op zijn plek. Alleen met JS en zonder reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .pin-val { animation: pinval .9s cubic-bezier(.2,.9,.3,1.15) both .15s; }
+    html.js .pin-val-schaduw { animation: schaduw .9s ease-out both .15s; }
+  }
+  @keyframes pinval { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes schaduw { from { transform: scaleX(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-diep antialiased">
+
+<!-- SVG-vorm van de kaartpin uit het logo, schaalt mee met het element -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <clipPath id="pinvorm" clipPathUnits="objectBoundingBox">
+    <path d="M0.5,1 C0.42,0.9 0.2,0.74 0.1,0.64 A0.5,0.4 0 1 1 0.9,0.64 C0.8,0.74 0.58,0.9 0.5,1 Z"/>
+  </clipPath>
+</svg>
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<div class="bg-diep text-zacht text-center text-[12px] sm:text-[13px] py-2 px-3">
+  Demo voor Vrije-Gasten Lunchclub033, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-white hover:text-zacht">Hagenweb</a>
+</div>
+
+<header class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-6">
+  <a href="#" class="flex items-center gap-3 text-olijf" aria-label="Vrije-Gasten Lunchclub 033, naar boven">
+    <span class="inline-flex flex-col items-center leading-none font-kop font-extrabold tracking-[0.08em] text-[19px]">
+      <span>VRIJE</span>
+      <span class="my-[3px] rounded-[3px] bg-olijf text-papier font-tekst font-semibold tracking-[0.06em] text-[7.5px] px-1.5 py-[2px]">MET SMAAK GEREGELD</span>
+      <span>GASTEN</span>
+    </span>
+    <span class="hidden sm:block h-9 w-px bg-salie/50"></span>
+    <span class="hidden sm:block font-kop font-semibold text-[15px] leading-tight text-diep/80">Lunchclub<br>033</span>
+  </a>
+  <nav class="flex items-center gap-7 text-[15px] font-medium">
+    <a href="#aanbod" class="hidden md:inline hover:text-korst transition-colors">Aanbod</a>
+    <a href="#bestellen" class="hidden md:inline hover:text-korst transition-colors">Zo bestel je</a>
+    <a href="#contact" class="hidden md:inline hover:text-korst transition-colors">Contact</a>
+    <a href="tel:0338886016" class="knop hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-olijf text-olijf px-4 py-2 font-semibold hover:bg-olijf hover:text-papier">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      033 888 6016
+    </a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-16 md:pt-10 md:pb-24 grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-6 items-center">
+    <div>
+      <p class="font-semibold text-olijf text-[15px] mb-4">Lunchbezorging en catering in Amersfoort</p>
+      <h1 class="font-kop font-extrabold text-[44px] leading-[1] sm:text-6xl lg:text-[64px] lg:leading-[1] tracking-[-0.03em] text-diep">
+        <span class="block">Lunch op tafel.</span>
+        <span class="block lg:whitespace-nowrap">Met smaak geregeld.</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl leading-relaxed text-diep/80 max-w-[30rem]">
+        Verse broodjes en complete lunches voor je team, vergadering of training. Wij maken alles vers en bezorgen het op het moment dat jij wilt.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="tel:0338886016" class="knop inline-flex items-center justify-center gap-3 rounded-full bg-korst hover:bg-korstdonker text-white font-semibold text-lg px-8 py-4 shadow-[0_10px_24px_-10px_rgba(135,72,22,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 033 888 6016
+        </a>
+        <a href="mailto:info@vrije-gasten.nl?subject=Lunch%20bestellen" class="font-semibold text-olijf underline decoration-2 underline-offset-[6px] decoration-salie hover:decoration-korst self-start sm:self-auto">
+          Of mail je bestelling
+        </a>
+      </div>
+      <p class="mt-8 flex items-center gap-3 text-[15px] text-diep/75">
+        <span class="flex text-korst" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 20 20"><defs><linearGradient id="half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="currentColor" stop-opacity=".25"/></linearGradient></defs><path fill="url(#half)" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+        </span>
+        <span><strong class="text-diep">4,5</strong> uit 150 Google-reviews</span>
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[400px] md:max-w-[460px]">
+      <div class="pin-val relative aspect-[4/5]" style="clip-path:url(#pinvorm)">
+        <img src="assets/google-02.jpg" alt="Grote schaal met belegde stokbroodjes met rucola, salami, ei en kaas" class="absolute inset-0 w-full h-full object-cover object-[50%_40%] scale-[1.15]">
+      </div>
+      <div class="pin-val-schaduw pin-schaduw mx-auto mt-3 h-6 w-1/3 rounded-[50%]" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ALLEEN BEZORGING -->
+  <section class="bg-olijf text-papier korrel">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-12 grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-12 items-center">
+      <svg class="w-12 h-12 text-zacht" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h24v20H4zM28 19h8l6 7v6h-14z"/><circle cx="12" cy="35" r="4" fill="#55613F"/><circle cx="35" cy="35" r="4" fill="#55613F"/></svg>
+      <div>
+        <h2 class="font-kop font-bold text-2xl sm:text-3xl tracking-[-0.01em]">Wij komen naar jou toe.</h2>
+        <p class="mt-2 text-zacht text-[17px] leading-relaxed max-w-2xl">We richten ons volledig op bezorging en catering. Afhalen of langskomen op de Ruimtevaart kan daarom niet meer. Zo hebben we alle aandacht voor jouw lunch.</p>
+      </div>
+      <dl class="text-[15px] leading-relaxed md:text-right">
+        <dt class="text-zacht">Bezorging</dt>
+        <dd class="font-semibold text-white text-lg">ma t/m vr, 09:00 tot 14:30</dd>
+        <dd class="text-zacht">za en zo op aanvraag</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- AANBOD -->
+  <section id="aanbod" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Voor jezelf, je team of de hele zaal.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-diep/80">Of je nu één lunch bestelt of een groep collega's te eten geeft: we denken mee en zorgen voor iets lekkers dat past bij jouw dag.</p>
+    </div>
+
+    <div class="mt-16 md:mt-20 space-y-20 md:space-y-28">
+      <article class="grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <div class="md:col-span-7">
+          <img src="assets/google-04.jpg" alt="Ciabatta belegd met kip, spek, tomaat, komkommer, rucola en saus" class="w-full aspect-[4/3] object-cover rounded-[28px] rounded-br-[120px]">
+        </div>
+        <div class="md:col-span-5">
+          <h3 class="font-kop font-bold text-3xl tracking-[-0.015em]">Verse broodjes en lunchspecialiteiten</h3>
+          <p class="mt-4 text-[17px] leading-relaxed text-diep/80">Rijk belegde broodjes, elke dag vers bereid. Van een losse lunch voor jezelf tot complete luncharrangementen voor het hele kantoor.</p>
+        </div>
+      </article>
+
+      <article class="grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <div class="md:col-span-5 md:order-2 md:col-start-8">
+          <div class="relative overflow-hidden rounded-[28px] rounded-tl-[120px] bg-[#8b9a87] aspect-[4/3] md:aspect-[4/5]">
+            <img src="assets/google-05.jpg" alt="Rij stokbroodjes met salami, brie, tomaat, ei en rucola op een groene achtergrond" class="absolute inset-0 w-full h-full object-cover object-right">
+          </div>
+        </div>
+        <div class="md:col-span-6 md:order-1">
+          <h3 class="font-kop font-bold text-3xl tracking-[-0.015em]">Lunch(voordeel)boxen voor de vergadering</h3>
+          <p class="mt-4 text-[17px] leading-relaxed text-diep/80">Goed en voedzaam eten tijdens een meeting. Een box met ambachtelijke stokbroodjes, verse jus d'orange en/of melk. Een energieboost waarmee iedereen scherp blijft tot het laatste agendapunt.</p>
+          <p class="mt-5 inline-block border-l-4 border-korst pl-4 text-[15px] font-semibold text-korstdonker">Binnenkort beschikbaar. Vraag gerust alvast naar de mogelijkheden.</p>
+        </div>
+      </article>
+
+      <article class="grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <div class="md:col-span-7">
+          <img src="assets/google-07.jpg" alt="Toonbank vol verse ingrediënten: kaas, ei, tomaat, komkommer, zalm, ham en spek" class="w-full aspect-[4/3] object-cover object-[60%_60%] rounded-[28px] rounded-bl-[120px]">
+        </div>
+        <div class="md:col-span-5">
+          <h3 class="font-kop font-bold text-3xl tracking-[-0.015em]">Catering en maatwerk</h3>
+          <p class="mt-4 text-[17px] leading-relaxed text-diep/80">Voor vergaderingen, trainingen, evenementen en zakelijke bijeenkomsten. Vertel ons wat je nodig hebt, dan stellen we samen de lunch samen. Met persoonlijke service en oog voor detail.</p>
+          <a href="mailto:info@vrije-gasten.nl?subject=Catering%20aanvraag" class="mt-6 inline-block font-semibold text-olijf underline decoration-2 underline-offset-[6px] decoration-salie hover:decoration-korst">Vraag catering aan</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ZO BESTEL JE -->
+  <section id="bestellen" class="bg-zacht/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05] max-w-xl">Zo regel je de lunch.</h2>
+      <ol class="mt-10 md:mt-12 grid md:grid-cols-3 gap-7 md:gap-8">
+        <li class="md:pr-6">
+          <span class="font-kop font-extrabold text-5xl text-salie">1</span>
+          <h3 class="mt-2 font-kop font-bold text-xl">Bestellen</h3>
+          <p class="mt-2 text-[17px] leading-relaxed text-diep/80">Via onze webshop, of bel of mail ons als je iets op maat wilt.</p>
+        </li>
+        <li class="md:pr-6 md:border-l md:border-salie/50 md:pl-8">
+          <span class="font-kop font-extrabold text-5xl text-salie">2</span>
+          <h3 class="mt-2 font-kop font-bold text-xl">Vers bereid</h3>
+          <p class="mt-2 text-[17px] leading-relaxed text-diep/80">Wij maken je bestelling vers klaar in onze keuken in Amersfoort.</p>
+        </li>
+        <li class="md:border-l md:border-salie/50 md:pl-8">
+          <span class="font-kop font-extrabold text-5xl text-salie">3</span>
+          <h3 class="mt-2 font-kop font-bold text-xl">Op tafel</h3>
+          <p class="mt-2 text-[17px] leading-relaxed text-diep/80">We bezorgen op het afgesproken moment, in de regio Amersfoort.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CALVEEN + PICK-UP POINT -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-6">
+    <div class="rounded-[28px] bg-olijf text-papier p-8 sm:p-10 korrel">
+      <svg class="w-10 h-12 text-zacht" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 45C14 38 3 28 3 18a17 17 0 0 1 34 0c0 10-11 20-17 27z"/><circle cx="20" cy="18" r="6"/></svg>
+      <h2 class="mt-6 font-kop font-bold text-3xl tracking-[-0.015em]">Op Calveen? Dan bezorgen we gratis.</h2>
+      <p class="mt-4 text-zacht text-[17px] leading-relaxed">Zit je bedrijf op bedrijventerrein Calveen, dan betaal je geen bezorgkosten. Daarbuiten bezorgen we in de hele regio Amersfoort.</p>
+    </div>
+    <div class="rounded-[28px] border-2 border-olijf/30 p-8 sm:p-10">
+      <svg class="w-10 h-12 text-olijf" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 20h30v24H5zM2 12h36v8H2zM20 12v32M20 12c-4-8-12-8-12-3s12 3 12 3 12 2 12-3-8-5-12 3"/></svg>
+      <h2 class="mt-6 font-kop font-bold text-3xl tracking-[-0.015em] text-diep">Een pick-up point bij jou op locatie</h2>
+      <p class="mt-4 text-[17px] leading-relaxed text-diep/80">We brengen de afgesproken lunch dagelijks vers en snel naar jouw organisatie. Benieuwd wat dat voor jullie kan betekenen? Neem vrijblijvend contact op.</p>
+      <a href="mailto:info@vrije-gasten.nl?subject=Pick-up%20point%20op%20locatie" class="mt-6 inline-block font-semibold text-olijf underline decoration-2 underline-offset-[6px] decoration-salie hover:decoration-korst">Bespreek een pick-up point</a>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
+    <figure class="relative md:grid md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-3">
+        <p class="font-kop font-extrabold text-7xl tracking-[-0.04em] text-olijf leading-none">4,5</p>
+        <p class="mt-2 text-[15px] text-diep/70">gemiddeld uit 150 Google-reviews</p>
+      </div>
+      <div class="mt-8 md:mt-0 md:col-span-9">
+        <blockquote class="font-kop font-medium text-2xl sm:text-[32px] leading-[1.3] tracking-[-0.01em] text-diep">
+          “Ook bij het regelen van een zakelijk lunch stond alles op tijd klaar en kon ik direct door naar mijn vergadering. En zeker niet onbelangrijk de broodjes zijn lekker :)”
+        </blockquote>
+        <figcaption class="mt-6 text-[15px] text-diep/70"><span class="font-semibold text-diep">shareenR</span>, Google-review, 5 sterren</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <!-- GROET -->
+  <section class="bg-zacht/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24 grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-7">
+        <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Wij doen waar we goed in zijn.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-diep/80 max-w-xl">Kwalitatieve lunches bereiden en bezorgen, met persoonlijke service en aandacht voor detail. Daar draait het bij ons om, al jaren, voor bedrijven, teams en organisaties in Amersfoort en omgeving.</p>
+        <p class="mt-8 text-lg leading-relaxed">Met smaakmakende groet,<br><span class="font-kop font-bold text-2xl text-olijf">Dennis en Menno</span></p>
+      </div>
+      <aside class="md:col-span-5 md:border-l md:border-salie/60 md:pl-10 self-end">
+        <h3 class="font-kop font-bold text-xl">Samen met Too Good To Go</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-diep/80">Wereldwijd wordt meer dan een derde van al het eten verspild. Goed eten weggooien is zonde, daarom werken we samen met Too Good To Go. Zo redden we samen eten.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-5">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Zullen we je lunch regelen?</h2>
+      <p class="mt-5 text-lg leading-relaxed text-diep/80">Bel ons voor een bestelling of een vraag. Liever mailen? Ook prima, we denken graag mee.</p>
+      <a href="tel:0338886016" class="knop mt-8 inline-flex items-center gap-3 rounded-full bg-korst hover:bg-korstdonker text-white font-semibold text-lg px-8 py-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Bel 033 888 6016
+      </a>
+      <dl class="mt-10 space-y-5 text-[16px]">
+        <div>
+          <dt class="text-diep/60 text-[14px]">E-mail</dt>
+          <dd><a href="mailto:info@vrije-gasten.nl" class="font-semibold text-olijf hover:text-korst">info@vrije-gasten.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-diep/60 text-[14px]">Bezorging</dt>
+          <dd class="font-semibold">ma t/m vr, 09:00 tot 14:30<br><span class="font-normal">za en zo op aanvraag</span></dd>
+        </div>
+        <div>
+          <dt class="text-diep/60 text-[14px]">Keuken (geen afhaal of bezoek)</dt>
+          <dd>Ruimtevaart 40, 3824 MX Amersfoort</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="md:col-span-7 rounded-[28px] bg-white/70 border border-zacht p-7 sm:p-10 space-y-5" action="mailto:info@vrije-gasten.nl" method="post" enctype="text/plain">
+      <h3 class="font-kop font-bold text-2xl">Stuur een aanvraag</h3>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="text-[14px] font-semibold">Naam</span>
+          <input required name="Naam" autocomplete="name" class="mt-1.5 w-full rounded-xl border border-salie/60 bg-white px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-olijf/30">
+        </label>
+        <label class="block">
+          <span class="text-[14px] font-semibold">Bedrijf</span>
+          <input name="Bedrijf" autocomplete="organization" class="mt-1.5 w-full rounded-xl border border-salie/60 bg-white px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-olijf/30">
+        </label>
+        <label class="block">
+          <span class="text-[14px] font-semibold">E-mail</span>
+          <input required type="email" name="E-mail" autocomplete="email" class="mt-1.5 w-full rounded-xl border border-salie/60 bg-white px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-olijf/30">
+        </label>
+        <label class="block">
+          <span class="text-[14px] font-semibold">Telefoon</span>
+          <input type="tel" name="Telefoon" autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-salie/60 bg-white px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-olijf/30">
+        </label>
+      </div>
+      <label class="block">
+        <span class="text-[14px] font-semibold">Waar kunnen we je mee helpen?</span>
+        <textarea name="Bericht" rows="5" placeholder="Bijvoorbeeld: lunch voor 12 personen, dinsdag om 12:00, vergadering op Calveen." class="mt-1.5 w-full rounded-xl border border-salie/60 bg-white px-4 py-3 placeholder:text-diep/40 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-olijf/30"></textarea>
+      </label>
+      <button type="submit" class="knop rounded-full bg-olijf hover:bg-diep text-papier font-semibold px-7 py-3.5">Verstuur aanvraag</button>
+    </form>
+  </section>
+</main>
+
+<footer class="bg-diep text-zacht pb-24 sm:pb-0">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+    <div>
+      <p class="font-kop font-bold text-2xl text-papier">Vrije-Gasten | Lunchclub 033</p>
+      <p class="mt-3 text-[15px] leading-relaxed">Ruimtevaart 40, 3824 MX Amersfoort<br>
+        <a href="tel:0338886016" class="hover:text-white">033 888 6016</a> &nbsp;|&nbsp; <a href="mailto:info@vrije-gasten.nl" class="hover:text-white">info@vrije-gasten.nl</a><br>
+        KvK 42027246</p>
+    </div>
+    <p class="text-[14px] text-zacht/80">
+      © 2026 Vrije-Gasten en Lunchclub 033 Amersfoort &nbsp;|&nbsp;
+      <a href="https://vrije-gasten.nl/privacy-policy/" class="underline underline-offset-2 hover:text-white">Privacy policy</a> &nbsp;|&nbsp;
+      <a href="https://vrije-gasten.nl/algemene-voorwaarden/" class="underline underline-offset-2 hover:text-white">Algemene voorwaarden</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Belbalk op mobiel -->
+<div class="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-papier/95 backdrop-blur border-t border-zacht px-4 py-3 flex gap-3">
+  <a href="tel:0338886016" class="knop flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-korst text-white font-semibold py-3.5">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel ons
+  </a>
+  <a href="mailto:info@vrije-gasten.nl?subject=Lunch%20bestellen" class="knop inline-flex items-center justify-center rounded-full border-2 border-olijf text-olijf font-semibold px-5">Mail</a>
+</div>
+
+</body>
+</html>
