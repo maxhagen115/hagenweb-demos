@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool te Winkel, Winterswijk | Rijles auto, aanhanger en motor</title>
+<meta name="description" content="Rijschool te Winkel in Winterswijk, sinds 1962. Rijles voor auto (B, ook automaat), auto met aanhanger (BE) en motor (A). Bel 0543 517 900.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        merk: '#1458A8',
+        weg: '#0E2A4D',
+        geel: '#F2B705',
+        asfalt: '#EEF1F4',
+        eu: '#0B3A8C',
+      },
+      fontFamily: {
+        kop: ['Overpass', 'system-ui', 'sans-serif'],
+        tekst: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Sans 3', system-ui, sans-serif; color: #0E2A4D; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Overpass', system-ui, sans-serif; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .tab { font-variant-numeric: tabular-nums; }
+
+  /* Belknop als Nederlandse kentekenplaat */
+  .plaat {
+    display: inline-flex; align-items: stretch; border-radius: 7px; overflow: hidden;
+    background: #F2B705; color: #111; border: 2px solid #111;
+    box-shadow: 0 10px 24px -10px rgba(8, 24, 48, .55);
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .plaat:hover { transform: translateY(-2px); background: #FFC414; box-shadow: 0 16px 30px -12px rgba(8, 24, 48, .6); }
+  .plaat:active { transform: translateY(1px); }
+  .plaat:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .plaat .strook {
+    background: #0B3A8C; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 0 .7rem; font-family: 'Overpass', sans-serif; font-weight: 800; font-size: .7rem; letter-spacing: .04em;
+  }
+  .plaat .nummer { font-family: 'Overpass', sans-serif; font-weight: 900; letter-spacing: .01em; padding: .8rem 1.25rem .65rem; line-height: 1; display: flex; flex-direction: column; justify-content: center; }
+  .plaat .nummer small { font-weight: 700; font-size: .72rem; letter-spacing: .02em; opacity: .75; margin-bottom: .3rem; }
+
+  /* Hero-foto met schuine rand */
+  .schuin-mob { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  @media (min-width: 1024px) {
+    .schuin-desk { clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+  }
+
+  /* Bordlijn: witte binnenrand zoals een verkeersbord */
+  .bord { box-shadow: inset 0 0 0 6px #1458A8, inset 0 0 0 9px rgba(255,255,255,.9); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #F2B705; outline-offset: 2px; }
+  .belbalk { transition: transform .3s ease; }
+  html.js .belbalk { transform: translateY(110%); }
+  html.js .belbalk.zichtbaar { transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .plaat { transition: none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-weg text-white/80 text-[13px] text-center py-1.5 px-4">
+  Demo voor Rijschool te Winkel, gemaakt door <a href="https://hagenweb.nl" class="text-white font-semibold underline underline-offset-2 hover:text-geel">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white border-b border-weg/10 sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[68px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0">
+      <img src="assets/logo-oud.png" alt="Logo Rijschool te Winkel" class="h-11 w-11">
+      <span class="font-kop font-extrabold text-[19px] leading-none tracking-tight text-weg">Rijschool<br class="sm:hidden"> <span class="text-merk">te Winkel</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-semibold text-weg/80" aria-label="Hoofdmenu">
+      <a href="#opleidingen" class="hover:text-merk transition-colors">Opleidingen</a>
+      <a href="#ervaringen" class="hover:text-merk transition-colors">Ervaringen</a>
+      <a href="#praktisch" class="hover:text-merk transition-colors">Rittenkaart</a>
+      <a href="#contact" class="hover:text-merk transition-colors">Contact</a>
+    </nav>
+    <a href="tel:0543517900" class="flex items-center gap-2 font-kop font-extrabold text-merk text-[17px] hover:text-weg transition-colors">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline tab">0543 517 900</span><span class="sm:hidden">Bel</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section id="top" class="relative bg-merk text-white overflow-hidden">
+  <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
+    <img src="assets/site-01.jpg" alt="Witte lesauto van Rijschool te Winkel met L-bord, geparkeerd onder de bomen"
+         class="schuin-mob schuin-desk w-full h-[250px] sm:h-[380px] lg:h-full object-cover object-[60%_55%]">
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="lg:w-[50%] pt-6 pb-14 sm:pt-10 lg:pt-28 lg:pb-32 xl:pt-32 xl:pb-36">
+      <p class="font-kop font-bold text-white/75 text-[15px] lg:text-base">Rijschool in Winterswijk, sinds 1962</p>
+      <h1 class="mt-3 font-kop font-black text-[2.6rem] leading-[0.98] sm:text-6xl lg:text-[4.6rem] tracking-[-0.025em]">Rustig en duidelijk naar je rijbewijs.</h1>
+      <p class="mt-5 lg:mt-7 text-lg lg:text-xl leading-relaxed text-white/85 max-w-[30rem]">Rijles in de auto, met aanhanger of op de motor. Woon je in Winterswijk of directe omgeving? Dan halen we je thuis op.</p>
+      <div class="mt-7 lg:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:0543517900" class="plaat">
+          <span class="strook" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            NL
+          </span>
+          <span class="nummer"><small>Bel voor je eerste les</small><span class="text-[1.6rem] sm:text-[1.85rem] tab">0543 517 900</span></span>
+        </a>
+        <a href="#opleidingen" class="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-geel">Bekijk de opleidingen</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-white/80">
+        <span class="text-geel tracking-[2px]" aria-hidden="true">★★★★<span class="relative inline-block"><span class="text-white/30">★</span><span class="absolute inset-0 overflow-hidden w-1/2">★</span></span></span>
+        <span><strong class="text-white">4,5</strong> op Google, uit 11 reviews</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Opleidingen -->
+<section id="opleidingen" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-black text-4xl lg:text-[3.2rem] leading-[1.02] tracking-[-0.02em]">Welk rijbewijs ga je halen?</h2>
+      <p class="mt-4 text-lg text-weg/75 leading-relaxed">Een goede rijopleiding is de basis voor een veilige toekomst op de weg. Bij ons kun je terecht voor drie opleidingen, elk op maat.</p>
+    </div>
+
+    <!-- Auto B -->
+    <article class="mt-14 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-5 relative">
+        <img src="assets/site-02.jpg" alt="Handen aan het stuur van een lesauto" class="w-full aspect-[4/3] object-cover rounded-[4px]">
+        <img src="assets/site-07.jpg" alt="Dashboard en stuur van de Mercedes lesauto" class="hidden sm:block absolute -bottom-10 -right-6 w-[46%] aspect-[4/3] object-cover rounded-[4px] border-[6px] border-white shadow-[0_20px_40px_-20px_rgba(14,42,77,.5)]">
+      </div>
+      <div class="lg:col-span-7 lg:pl-6 sm:pt-6 lg:pt-0">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-[3px] border-weg pb-3">
+          <h3 class="font-kop font-black text-[1.75rem] sm:text-3xl lg:text-4xl tracking-[-0.015em]">Personenauto <span class="text-merk">B</span></h3>
+          <p class="font-kop font-extrabold text-xl tab whitespace-nowrap">€ 68,00 <span class="text-sm font-bold text-weg/60">per uur</span></p>
+        </div>
+        <p class="mt-5 text-lg leading-relaxed text-weg/85 max-w-[38rem]">We stemmen de opleiding af op jou. Je krijgt zo veel mogelijk les van dezelfde instructeur, zodat je niet elke keer opnieuw hoeft te beginnen.</p>
+        <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4 text-[17px]">
+          <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 shrink-0 bg-geel rotate-45"></span><span><strong class="font-semibold">Thuis opgehaald</strong> als je in Winterswijk of directe omgeving woont.</span></li>
+          <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 shrink-0 bg-geel rotate-45"></span><span><strong class="font-semibold">Eén of meer uur per week</strong>, of twee uur achter elkaar.</span></li>
+          <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 shrink-0 bg-geel rotate-45"></span><span><strong class="font-semibold">Ook in een automaat</strong> kun je bij ons les krijgen.</span></li>
+          <li class="flex gap-3"><span class="mt-2 w-2.5 h-2.5 shrink-0 bg-geel rotate-45"></span><span><strong class="font-semibold">Voordeliger met een rittenkaart</strong> van 5, 10, 20 of 30 lessen.</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- BE en Motor -->
+    <div class="mt-24 lg:mt-32 grid lg:grid-cols-2 gap-16 lg:gap-14">
+      <article>
+        <img src="assets/site-12.jpg" alt="Zwarte lesbus van Rijschool te Winkel met blauwe aanhanger" class="w-full aspect-[16/10] object-cover rounded-[4px]">
+        <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-[3px] border-weg pb-3">
+          <h3 class="font-kop font-black text-[1.6rem] sm:text-3xl tracking-[-0.015em]">Auto met aanhanger <span class="text-merk">BE</span></h3>
+          <p class="font-kop font-extrabold text-xl tab whitespace-nowrap">€ 65,00 <span class="text-sm font-bold text-weg/60">per uur</span></p>
+        </div>
+        <p class="mt-5 text-[17px] leading-relaxed text-weg/85">Ongeveer zes praktijklessen en een praktijkexamen. Eerst vragen we je examen aan, ongeveer twee weken ervoor begin je met de lessen.</p>
+        <p class="mt-3 text-[17px] leading-relaxed text-weg/85">Je leert vooruit en achteruit rijden met de combinatie, aan- en afkoppelen, de voertuigcontrole en alles over de bijbehorende voertuigdocumenten. In overleg met je instructeur kun je extra lessen volgen.</p>
+        <p class="mt-5 text-[15px] font-semibold bg-asfalt px-4 py-3 rounded-[4px]">Voorwaarde: je bent 18 en hebt je rijbewijs B.</p>
+      </article>
+
+      <article>
+        <img src="assets/google-01.jpg" alt="Motorrijder op een rode motor tijdens een les" class="w-full aspect-[16/10] object-cover object-[50%_70%] rounded-[4px]">
+        <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-[3px] border-weg pb-3">
+          <h3 class="font-kop font-black text-[1.6rem] sm:text-3xl tracking-[-0.015em]">Motor <span class="text-merk">A</span></h3>
+          <p class="font-kop font-extrabold text-xl tab whitespace-nowrap">€ 65,00 <span class="text-sm font-bold text-weg/60">per uur</span></p>
+        </div>
+        <p class="mt-5 text-[17px] leading-relaxed text-weg/85">Welk motorrijbewijs je haalt, hangt af van het vermogen van de motor, je leeftijd en je ervaring.</p>
+        <dl class="mt-4 divide-y divide-weg/10 border-y border-weg/10 text-[16px] tab">
+          <div class="py-3 grid grid-cols-[5.5rem_1fr] gap-3"><dt><strong class="font-kop font-black text-lg">A1</strong><br><span class="text-[14px] text-weg/60">lichte motor</span></dt><dd class="text-weg/85">Examen vanaf 18 jaar, lessen al vanaf 17.</dd></div>
+          <div class="py-3 grid grid-cols-[5.5rem_1fr] gap-3"><dt><strong class="font-kop font-black text-lg">A2</strong><br><span class="text-[14px] text-weg/60">middelzwaar</span></dt><dd class="text-weg/85">Examen vanaf 20 jaar, lessen al vanaf 19.</dd></div>
+          <div class="py-3 grid grid-cols-[5.5rem_1fr] gap-3"><dt><strong class="font-kop font-black text-lg">A</strong><br><span class="text-[14px] text-weg/60">zware motor</span></dt><dd class="text-weg/85">Vanaf 22 jaar als je 2 jaar je A2 hebt, of rechtstreeks vanaf 24. Tussen 21 en 24 kan het ook, met code 80 op je rijbewijs.</dd></div>
+        </dl>
+        <p class="mt-5 text-[15px] font-semibold bg-asfalt px-4 py-3 rounded-[4px]">Bij de lessen heb je je rijbewijs B of je theoriecertificaat A nodig.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Ervaringen -->
+<section id="ervaringen" class="bg-merk text-white py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <figure class="lg:col-span-7">
+      <span class="block font-kop font-black text-geel text-7xl leading-none h-10" aria-hidden="true">“</span>
+      <blockquote class="font-kop font-extrabold text-[1.6rem] sm:text-3xl lg:text-[2.35rem] leading-[1.2] tracking-[-0.01em]">
+        Heel blij met Rijschool Te Winkel! Nick legde alles duidelijk uit en was geduldig en rustig. In één keer geslaagd bij het CBR in Doetinchem. Bedankt, Nick, echt een aanrader
+      </blockquote>
+      <figcaption class="mt-6 flex items-center gap-3 text-white/80">
+        <span class="text-geel tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+        <span><strong class="text-white font-semibold">Nia Mariatus S you</strong> op Google</span>
+      </figcaption>
+    </figure>
+    <div class="lg:col-span-5 flex flex-col gap-6 lg:pt-14">
+      <figure class="bg-weg/40 rounded-[4px] p-6 lg:p-7">
+        <blockquote class="text-[17px] leading-relaxed text-white/90">“Al jaren erg tevreden over deze verkeersschool. Zowel ik als enkele familieleden van mij zijn erg tevreden met de manier van lesgeven: Altijd rustig en duidelijk. Hij volgt geen standaard-routine, maar past zijn aanpak aan aan degene die hij lesgeeft. Ik kan iedereen deze rijschool adviseren.”</blockquote>
+        <figcaption class="mt-4 text-[15px] text-white/75"><span class="text-geel tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span> <strong class="text-white font-semibold ml-1">Chris</strong></figcaption>
+      </figure>
+      <figure class="bg-weg/40 rounded-[4px] p-6 lg:p-7">
+        <blockquote class="text-[17px] leading-relaxed text-white/90">“Via deze school mijn rijbewijs gehaald. Tevreden.”</blockquote>
+        <figcaption class="mt-4 text-[15px] text-white/75"><span class="text-geel tracking-[2px]" aria-label="4 van 5 sterren">★★★★<span class="text-white/30">★</span></span> <strong class="text-white font-semibold ml-1">Sas Ubbink</strong></figcaption>
+      </figure>
+      <p class="text-white/75 text-[15px]">Gemiddeld <strong class="text-white">4,5 van de 5</strong> uit 11 Google-reviews.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Praktisch -->
+<section id="praktisch" class="bg-asfalt py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 order-2 lg:order-1">
+      <h2 class="font-kop font-black text-4xl lg:text-[3.2rem] leading-[1.02] tracking-[-0.02em]">Bespaar met de rittenkaart.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-weg/80 max-w-[34rem]">Je kunt per les afrekenen bij je instructeur in de auto, contant of met de pin. Neem je liever meer lessen tegelijk, koop dan een rittenkaart. Hoe meer lessen, hoe goedkoper elke les wordt.</p>
+      <div class="mt-8 flex flex-wrap gap-3" aria-label="Rittenkaarten">
+        <span class="font-kop font-black text-2xl bg-white border-2 border-weg rounded-[5px] w-16 h-14 grid place-items-center tab">5</span>
+        <span class="font-kop font-black text-2xl bg-white border-2 border-weg rounded-[5px] w-16 h-14 grid place-items-center tab">10</span>
+        <span class="font-kop font-black text-2xl bg-white border-2 border-weg rounded-[5px] w-16 h-14 grid place-items-center tab">20</span>
+        <span class="font-kop font-black text-2xl bg-white border-2 border-weg rounded-[5px] w-16 h-14 grid place-items-center tab">30</span>
+        <span class="self-center text-[15px] text-weg/70 ml-1">lessen per kaart</span>
+      </div>
+      <p class="mt-4 text-[15px] text-weg/60">De rittenkaart is niet inwisselbaar.</p>
+      <div class="mt-10 pt-8 border-t border-weg/15 max-w-[34rem]">
+        <h3 class="font-kop font-extrabold text-xl">Langskomen op kantoor</h3>
+        <p class="mt-2 text-[17px] leading-relaxed text-weg/80">Aan de Gasthuisstraat 51 hebben we een kantoor met balie en een kantine. Na een telefonische afspraak kun je hier terecht voor je vragen, om je aan te melden, of om je lessen, praktijkexamen of tussentijdse toets te betalen.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <img src="assets/site-06.jpg" alt="De witte lesauto van Rijschool te Winkel met L-bord, van achteren" class="w-full aspect-[4/3] object-cover rounded-[4px]">
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="font-kop font-black text-4xl lg:text-[3.2rem] leading-[1.02] tracking-[-0.02em] max-w-2xl">Klaar om te beginnen? Bel even.</h2>
+    <p class="mt-4 text-lg text-weg/75 max-w-xl leading-relaxed">Aanmelden, een vraag over je examen of een rittenkaart? Bel ons, of laat een bericht achter.</p>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-14">
+      <div class="lg:col-span-5">
+        <a href="tel:0543517900" class="plaat">
+          <span class="strook" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            NL
+          </span>
+          <span class="nummer"><small>Bel de rijschool</small><span class="text-[1.6rem] tab">0543 517 900</span></span>
+        </a>
+        <dl class="mt-8 space-y-5 text-[17px]">
+          <div>
+            <dt class="text-[14px] font-semibold text-weg/55">Mobiel</dt>
+            <dd class="tab"><a href="tel:0653410672" class="font-semibold hover:text-merk">06 53 41 06 72</a><span class="text-weg/30 mx-2">/</span><a href="tel:0615065190" class="font-semibold hover:text-merk">06 15 06 51 90</a></dd>
+          </div>
+          <div>
+            <dt class="text-[14px] font-semibold text-weg/55">E-mail</dt>
+            <dd><a href="mailto:info@tewinkel.nl" class="font-semibold text-merk underline underline-offset-4 decoration-merk/30 hover:decoration-merk">info@tewinkel.nl</a></dd>
+          </div>
+          <div>
+            <dt class="text-[14px] font-semibold text-weg/55">Adres</dt>
+            <dd>Gasthuisstraat 51, 7101 DT Winterswijk<br><span class="text-weg/65 text-[15px]">Kantoorbezoek alleen na telefonische afspraak</span></dd>
+          </div>
+          <div>
+            <dt class="text-[14px] font-semibold text-weg/55">Openingstijden</dt>
+            <dd>
+              <table class="mt-1 tab text-[16px]">
+                <tr><td class="pr-6 py-0.5">Maandag t/m vrijdag</td><td>07:45 tot 21:15</td></tr>
+                <tr><td class="pr-6 py-0.5">Zaterdag</td><td>07:45 tot 12:30</td></tr>
+                <tr><td class="pr-6 py-0.5 text-weg/55">Zondag</td><td class="text-weg/55">gesloten</td></tr>
+              </table>
+            </dd>
+          </div>
+        </dl>
+        <figure class="mt-10">
+          <img src="assets/google-03.jpg" alt="De Gasthuisstraat in Winterswijk met het uithangbord van Verkeersschool te Winkel" class="w-full aspect-[16/10] object-cover object-left rounded-[4px]">
+          <figcaption class="mt-2 text-[14px] text-weg/60">Je vindt ons aan de Gasthuisstraat, herkenbaar aan het bord.</figcaption>
+        </figure>
+      </div>
+
+      <form id="formulier" class="lg:col-span-7 bg-asfalt rounded-[6px] p-6 sm:p-9 lg:p-10 self-start" onsubmit="event.preventDefault(); document.getElementById('verzonden').hidden=false; this.reset();">
+        <h3 class="font-kop font-extrabold text-2xl">Stuur een bericht</h3>
+        <p class="mt-1 text-weg/70">We nemen zo snel mogelijk contact met je op.</p>
+        <div class="mt-7 grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-[15px] font-semibold">Naam</span>
+            <input required name="naam" autocomplete="name" class="mt-1.5 w-full rounded-[4px] border-2 border-weg/15 bg-white px-4 py-3 focus:border-merk outline-none">
+          </label>
+          <label class="block">
+            <span class="text-[15px] font-semibold">Telefoon of e-mail</span>
+            <input required name="contact" class="mt-1.5 w-full rounded-[4px] border-2 border-weg/15 bg-white px-4 py-3 focus:border-merk outline-none">
+          </label>
+        </div>
+        <fieldset class="mt-5">
+          <legend class="text-[15px] font-semibold">Waarvoor?</legend>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <label class="cursor-pointer"><input type="radio" name="opleiding" value="Auto B" class="peer sr-only" checked><span class="block px-4 py-2 rounded-[4px] border-2 border-weg/15 bg-white font-semibold peer-checked:border-merk peer-checked:bg-merk peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-geel transition-colors">Auto (B)</span></label>
+            <label class="cursor-pointer"><input type="radio" name="opleiding" value="Aanhanger BE" class="peer sr-only"><span class="block px-4 py-2 rounded-[4px] border-2 border-weg/15 bg-white font-semibold peer-checked:border-merk peer-checked:bg-merk peer-checked:text-white transition-colors">Aanhanger (BE)</span></label>
+            <label class="cursor-pointer"><input type="radio" name="opleiding" value="Motor A" class="peer sr-only"><span class="block px-4 py-2 rounded-[4px] border-2 border-weg/15 bg-white font-semibold peer-checked:border-merk peer-checked:bg-merk peer-checked:text-white transition-colors">Motor (A)</span></label>
+            <label class="cursor-pointer"><input type="radio" name="opleiding" value="Rittenkaart" class="peer sr-only"><span class="block px-4 py-2 rounded-[4px] border-2 border-weg/15 bg-white font-semibold peer-checked:border-merk peer-checked:bg-merk peer-checked:text-white transition-colors">Rittenkaart</span></label>
+          </div>
+        </fieldset>
+        <label class="block mt-5">
+          <span class="text-[15px] font-semibold">Je bericht</span>
+          <textarea name="bericht" rows="4" class="mt-1.5 w-full rounded-[4px] border-2 border-weg/15 bg-white px-4 py-3 focus:border-merk outline-none"></textarea>
+        </label>
+        <button type="submit" class="mt-6 w-full sm:w-auto bg-weg text-white font-kop font-extrabold text-lg px-8 py-3.5 rounded-[4px] hover:bg-merk active:translate-y-px transition-colors">Bericht versturen</button>
+        <p id="verzonden" hidden class="mt-4 font-semibold text-merk">Bedankt, je bericht is verstuurd. We nemen contact met je op.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-weg text-white/70 pb-24 md:pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-[15px]">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" class="h-10 w-10 bg-white rounded-full p-0.5">
+      <span><strong class="text-white font-kop font-extrabold">Rijschool te Winkel</strong><br>Gasthuisstraat 51, Winterswijk</span>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href="tel:0543517900" class="hover:text-geel tab">0543 517 900</a>
+      <a href="mailto:info@tewinkel.nl" class="hover:text-geel">info@tewinkel.nl</a>
+      <span>© 2026 Rijschool te Winkel</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="belbalk md:hidden fixed inset-x-0 bottom-0 z-40 p-3 bg-white/95 backdrop-blur border-t border-weg/10">
+  <a href="tel:0543517900" class="plaat w-full">
+    <span class="strook" aria-hidden="true">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      NL
+    </span>
+    <span class="nummer flex-1 !flex-row items-center justify-center gap-2 !py-3 text-xl"><span class="text-[15px] font-bold">Bel</span><span class="tab">0543 517 900</span></span>
+  </a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('belbalk');function c(){b.classList.toggle('zichtbaar',scrollY>560)}addEventListener('scroll',c,{passive:true});c();})();
+</script>
+</body>
+</html>

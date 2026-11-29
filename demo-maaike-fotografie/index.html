@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maaike Fotografie | Trouwfotograaf in Zwolle</title>
+  <meta name="description" content="Maaike ten Brinke fotografeert jullie trouwdag in Zwolle en omgeving. Ontspannen, onopvallend en met oog voor detail. Winnaar van 31 Wedisson Awards.">
+  <meta property="og:title" content="Maaike Fotografie | Trouwfotograaf in Zwolle">
+  <meta property="og:description" content="Onzichtbaar aanwezig. Alles gezien. Trouwreportages, loveshoots en handgemaakte trouwalbums.">
+  <meta property="og:image" content="assets/site-01.jpg">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papier: '#FCFBFA',
+            inkt: '#2B2628',
+            grijs: '#6E6669',
+            hart: '#D6337F',
+            hartdonker: '#B8246A',
+            blos: '#F6E6EC',
+            lijn: '#E7E1E3',
+          },
+          fontFamily: {
+            kop: ['Gloock', 'Georgia', 'serif'],
+            tekst: ['Figtree', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    /* De hero-foto krijgt de inkeping uit het MF-monogram: een V bovenin met het hartje erin. */
+    .notch-wrap { --x: 30%; --w: 46px; --d: 54px; }
+    @media (min-width: 1024px) {
+      .notch-wrap { --x: 26%; --w: 78px; --d: 92px; }
+    }
+    .notch {
+      clip-path: polygon(0 0, calc(var(--x) - var(--w)) 0, var(--x) var(--d), calc(var(--x) + var(--w)) 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .notch-heart { left: var(--x); }
+
+    .btn-hart { transition: background-color .2s ease, transform .2s ease; }
+    .btn-hart:hover { background-color: #B8246A; }
+    .btn-hart:active { transform: translateY(1px); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #D6337F; outline-offset: 3px;
+    }
+
+    .foto { background: #E7E1E3; }
+    .foto img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    @media (hover: hover) { .foto:hover img { transform: scale(1.025); } }
+
+    /* Eén rustig moment bij laden, alleen als JS draait en beweging gewenst is. */
+    @media (prefers-reduced-motion: no-preference) {
+      html.js .hero-foto { animation: onthul 1.1s cubic-bezier(.2,.7,.2,1) both; }
+      html.js .hero-hart { animation: hart 0.6s .9s cubic-bezier(.3,1.6,.5,1) both; }
+    }
+    @keyframes onthul { from { transform: translateY(14px); filter: brightness(1.25) contrast(.85); } to { transform: none; filter: none; } }
+    @keyframes hart { from { transform: translate(-50%, -12px) scale(.4); } to { transform: translate(-50%, 0) scale(1); } }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-inkt font-tekst pb-16 md:pb-0">
+
+  <!-- Demo-balk -->
+  <div class="bg-inkt text-papier/90 text-[13px] text-center px-4 py-2">
+    Demo voor Maaike Fotografie, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a>
+  </div>
+
+  <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-12 focus:left-4 bg-white px-3 py-2 z-50">Naar de inhoud</a>
+
+  <!-- Header -->
+  <header class="max-w-[1320px] mx-auto px-5 md:px-10 h-[68px] md:h-[84px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3" aria-label="Maaike Fotografie, naar boven">
+      <img src="assets/logo.png" alt="" class="h-8 md:h-9 w-auto">
+      <span class="font-kop text-[19px] md:text-[21px] leading-none">Maaike Fotografie</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] text-grijs" aria-label="Hoofdmenu">
+      <a href="#werk" class="hover:text-inkt transition-colors">Werk</a>
+      <a href="#boeken" class="hover:text-inkt transition-colors">Mogelijkheden</a>
+      <a href="#album" class="hover:text-inkt transition-colors">Trouwalbum</a>
+      <a href="#ervaringen" class="hover:text-inkt transition-colors">Ervaringen</a>
+      <a href="#datum" class="hover:text-inkt transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31615323649" class="hidden sm:inline-flex items-center gap-2 text-[15px] font-medium hover:text-hart transition-colors">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      06 15323649
+    </a>
+  </header>
+
+  <main id="inhoud">
+
+    <!-- Hero -->
+    <section class="max-w-[1320px] mx-auto px-5 md:px-10 pb-16 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1 lg:pb-10">
+          <p class="text-[15px] text-grijs mb-3 md:mb-6">Trouwfotograaf in Zwolle</p>
+          <h1 class="font-kop text-[40px] leading-[1.02] md:text-[64px] xl:text-[76px] tracking-[-0.015em]">Onzichtbaar aanwezig. Alles gezien.</h1>
+          <p class="mt-4 md:mt-7 text-[17px] md:text-[19px] leading-relaxed text-grijs max-w-[30rem]">Ik fotografeer jullie trouwdag ontspannen en onopvallend, zodat jullie later precies terugzien hoe het voelde.</p>
+          <div class="mt-6 md:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#datum" class="btn-hart inline-flex items-center justify-center bg-hart text-white text-[17px] font-semibold px-7 py-4 rounded-full shadow-[0_10px_30px_-12px_rgba(214,51,127,.7)]">Is onze datum nog vrij?</a>
+            <a href="tel:+31615323649" class="text-[16px] font-medium underline decoration-lijn decoration-2 underline-offset-[6px] hover:decoration-hart transition-colors">Of bel 06 15323649</a>
+          </div>
+          <p class="mt-8 flex items-center gap-3 text-[15px] text-grijs">
+            <span class="flex gap-0.5 text-hart" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.7l6-.7z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.7l6-.7z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.7l6-.7z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.7l6-.7z"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L1.4 7.7l6-.7z"/></svg>
+            </span>
+            <span><strong class="text-inkt font-semibold">5,0</strong> op Google, uit 6 reviews</span>
+          </p>
+        </div>
+
+        <div class="notch-wrap lg:col-span-7 order-1 lg:order-2 relative -mx-5 md:mx-0">
+          <div class="hero-foto notch h-[31svh] min-h-[230px] md:h-[60vh] lg:h-[calc(100svh-150px)] lg:min-h-[560px] lg:max-h-[760px] overflow-hidden">
+            <img src="assets/site-01.jpg" alt="Bruidspaar lacht samen met twee jongens tijdens de ceremonie, gefotografeerd tussen de gasten door" class="w-full h-full object-cover object-[55%_40%]">
+          </div>
+          <svg class="hero-hart notch-heart absolute top-1 lg:top-2 -translate-x-1/2 w-9 h-9 lg:w-14 lg:h-14 text-hart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.4-4.5-9.9-9.2C.4 8.4 2.4 4 6.4 4c2.3 0 3.9 1.3 5.6 3.4C13.7 5.3 15.3 4 17.6 4c4 0 6 4.4 4.3 7.8C19.4 16.5 12 21 12 21z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hoe ik werk -->
+    <section class="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-28 border-t border-lijn">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+        <figure class="lg:col-span-7 foto overflow-hidden rounded-[3px]">
+          <img src="assets/site-02.jpg" alt="Bruid, bruidegom en kinderen rennen lachend door een smal straatje met bakstenen huizen" class="w-full aspect-[16/10] object-cover">
+        </figure>
+        <div class="lg:col-span-5">
+          <h2 class="font-kop text-[34px] md:text-[46px] leading-[1.05] tracking-[-0.01em]">Jullie zijn met elkaar bezig. Ik met de rest.</h2>
+          <div class="mt-6 space-y-4 text-[17px] leading-[1.7] text-grijs max-w-[34rem]">
+            <p>Op jullie trouwdag werk ik onopvallend, ontspannen en ongedwongen. Geen urenlang poseren, wel de blik naar elkaar, de lach van een kind en dat ene detail dat later alles terugbrengt.</p>
+            <p>Ik fotografeer met twee Canon EOS R6 camera's, professionele full frame camera's, om het maximale uit elke foto te halen. Vooraf bereid ik alles tot in detail voor, zodat jullie je nergens zorgen over hoeven te maken.</p>
+          </div>
+          <blockquote class="mt-8 pl-5 border-l-2 border-hart">
+            <p class="font-kop text-[22px] leading-snug">"Photography is a love affair with life."</p>
+            <footer class="mt-2 text-[14px] text-grijs">Het motto van Maaike</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werk -->
+    <section id="werk" class="py-16 md:py-24 bg-white">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
+          <h2 class="font-kop text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.01em] max-w-[18ch]">Een greep uit recente trouwdagen</h2>
+          <p class="text-[16px] text-grijs max-w-[26rem]">Van een zeilschip op het water tot een betonnen brug, van het strand tot het bos. Elk paar krijgt zijn eigen verhaal.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-2.5 md:gap-4">
+          <figure class="foto col-span-2 md:col-span-7 overflow-hidden"><img src="assets/google-03.jpg" alt="Bruidspaar staat op het voordek van een traditioneel zeilschip, zwart-wit" class="w-full h-full aspect-square md:aspect-auto md:h-[640px] object-cover object-[30%_50%]"></figure>
+          <div class="col-span-2 md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-2.5 md:gap-4">
+            <figure class="foto overflow-hidden"><img src="assets/site-05.jpg" alt="Silhouet van een bruidspaar tussen dennenbomen op een zandheuvel" class="w-full aspect-[4/5] md:aspect-auto md:h-[312px] object-cover"></figure>
+            <figure class="foto overflow-hidden"><img src="assets/google-02.jpg" alt="Bruidspaar kust op een boot terwijl de sluier in de wind wegwaait" class="w-full aspect-[4/5] md:aspect-auto md:h-[312px] object-cover object-[50%_45%]"></figure>
+          </div>
+
+          <figure class="foto md:col-span-4 overflow-hidden"><img src="assets/site-11.jpg" alt="Bruidspaar op een houten brug in het bos, zwart-wit" class="w-full aspect-[3/4] md:h-[520px] md:aspect-auto object-cover"></figure>
+          <figure class="foto md:col-span-4 overflow-hidden"><img src="assets/google-01.jpg" alt="Bruidspaar kust in een groen bos, omlijst door bladeren" class="w-full aspect-[3/4] md:h-[520px] md:aspect-auto object-cover object-[52%_50%]"></figure>
+          <figure class="foto col-span-2 md:col-span-4 overflow-hidden"><img src="assets/site-09.jpg" alt="Bruidspaar kust onder een kroonluchter, van onderen gefotografeerd" class="w-full aspect-[16/10] md:h-[520px] md:aspect-auto object-cover"></figure>
+
+          <figure class="foto col-span-2 md:col-span-8 overflow-hidden"><img src="assets/site-10.jpg" alt="Bruidspaar kust op een uitgestrekt strand, van bovenaf gefotografeerd langs een touw" class="w-full aspect-[16/9] md:h-[520px] md:aspect-auto object-cover"></figure>
+          <figure class="foto col-span-2 md:col-span-4 overflow-hidden"><img src="assets/site-07.jpg" alt="Bruidspaar onder een betonnen brug, zwart-wit" class="w-full aspect-[16/10] md:h-[520px] md:aspect-auto object-cover object-[38%_50%]"></figure>
+
+          <figure class="foto md:col-span-5 overflow-hidden"><img src="assets/site-04.jpg" alt="Bruidegom kust de bruid op het voorhoofd voor een landhuis aan het water" class="w-full aspect-[3/4] md:h-[440px] md:aspect-auto object-cover object-[68%_50%]"></figure>
+          <figure class="foto md:col-span-7 overflow-hidden"><img src="assets/site-03.jpg" alt="Bruidspaar loopt hand in hand over een zonnige bomenlaan" class="w-full aspect-[3/4] md:h-[440px] md:aspect-auto object-cover"></figure>
+        </div>
+
+        <!-- Locaties -->
+        <div class="mt-16 md:mt-24 grid lg:grid-cols-12 gap-6 lg:gap-12">
+          <h3 class="lg:col-span-3 font-kop text-[26px] leading-tight">Hier mocht ik al trouwen vastleggen</h3>
+          <p class="lg:col-span-9 text-[19px] md:text-[23px] leading-[1.6] text-grijs">
+            Onder Ons in Dalfsen, De Agnietenberg in Zwolle, Kasteel De Essenburgh in Hierden, De Havixhorst, Landgoed Het Laer in Ommen, Hotel Zwartewater in Zwartsluis, het Dominicanenklooster in Zwolle, Herberg Molencaten in Hattem, Huis Nieuw Rande in Deventer, het Woudagemaal in Lemmer, Havezate Den Alerdinck, het Openluchtbad in Zwolle, Terschelling, <span class="text-inkt">Borgo Belfiore in Italië</span> en <span class="text-inkt">Marbella in Spanje</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mogelijkheden -->
+    <section id="boeken" class="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-28">
+      <div class="grid lg:grid-cols-12 gap-6 mb-12 md:mb-16">
+        <h2 class="lg:col-span-6 font-kop text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.01em]">Van loveshoot tot jubileum</h2>
+        <p class="lg:col-span-5 lg:col-start-8 self-end text-[17px] leading-relaxed text-grijs">Gaan jullie trouwen? Gefeliciteerd. Jullie staan een mooie, drukke tijd te wachten. Dit kunnen jullie bij mij boeken.</p>
+      </div>
+
+      <div class="divide-y divide-lijn border-y border-lijn">
+        <article class="grid md:grid-cols-12 gap-5 md:gap-10 py-8 md:py-10 items-center">
+          <h3 class="md:col-span-3 font-kop text-[30px] md:text-[38px] leading-none">Loveshoot</h3>
+          <p class="md:col-span-5 text-[17px] leading-relaxed text-grijs max-w-[34rem]"><span class="text-inkt font-medium">Show your love.</span> Een ontspannen shoot met z'n tweeën, bijvoorbeeld voor jullie trouwkaart. Meteen een mooie manier om elkaar te leren kennen voor de grote dag.</p>
+          <figure class="md:col-span-4 foto overflow-hidden"><img src="assets/google-04.jpg" alt="Man kust vrouw op het voorhoofd tegen een oude bakstenen muur" class="w-full aspect-[3/2] object-cover"></figure>
+        </article>
+        <article class="grid md:grid-cols-12 gap-5 md:gap-10 py-8 md:py-10 items-center">
+          <h3 class="md:col-span-3 font-kop text-[30px] md:text-[38px] leading-none">Trouwreportage</h3>
+          <p class="md:col-span-5 text-[17px] leading-relaxed text-grijs max-w-[34rem]"><span class="text-inkt font-medium">De dag zelf.</span> Van de voorbereidingen tot het feest leg ik alle waardevolle momenten en emoties vast. Kort na de bruiloft krijgen jullie al een eerste preview.</p>
+          <figure class="md:col-span-4 foto overflow-hidden"><img src="assets/google-05.jpg" alt="Bruidspaar omhelst elkaar onder een bloemenboog in het bos" class="w-full aspect-[3/2] object-cover"></figure>
+        </article>
+        <article class="grid md:grid-cols-12 gap-5 md:gap-10 py-8 md:py-10 items-center">
+          <h3 class="md:col-span-3 font-kop text-[30px] md:text-[38px] leading-none">Celebrate your love</h3>
+          <p class="md:col-span-5 text-[17px] leading-relaxed text-grijs max-w-[34rem]"><span class="text-inkt font-medium">Na de bruiloft.</span> Een shoot bij jullie jubileum, of jullie nu 1, 5, 10 jaar of langer getrouwd zijn. De trouwjurk mag, als jullie dat willen, gewoon nog een keer aan.</p>
+          <figure class="md:col-span-4 foto overflow-hidden"><img src="assets/google-06.jpg" alt="Bruidspaar loopt hand in hand over een weiland onder een wolkenlucht" class="w-full aspect-[3/2] object-cover object-[50%_60%]"></figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="bg-blos">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-24 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5 flex items-end gap-5">
+          <span class="font-kop text-hart text-[140px] md:text-[220px] leading-[.78] tracking-[-0.04em]">31</span>
+          <span class="font-kop text-[26px] md:text-[34px] leading-[1.05] pb-2">Wedisson<br>Awards</span>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 space-y-4 text-[17px] leading-[1.7] text-inkt/80">
+          <p>Wedisson is een internationale wedstrijd voor bruidsfotografen. Elke maand kiest een vakjury de beste foto's: minder dan 5% van de duizenden inzendingen wordt geselecteerd. Ik mocht er inmiddels 31 winnen.</p>
+          <p>Ik ben member van de Wedisson Awards en de Masters. En meer dan 100 bruidsparen gingen jullie voor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trouwalbum -->
+    <section id="album" class="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-5 lg:order-2">
+          <h2 class="font-kop text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.01em]">Een album om in te bladeren</h2>
+          <p class="mt-6 text-[17px] leading-[1.7] text-grijs">Jullie mooiste foto's, gebundeld in een strak album. Mijn albums worden met de hand gemaakt en hebben lay-flat pagina's die naadloos in elkaar overlopen. Er is keuze uit meerdere kleuren, formaten en afwerkingen.</p>
+          <ol class="mt-10 space-y-6">
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <span class="font-kop text-hart text-[22px] leading-none pt-0.5">1</span>
+              <p class="text-[16px] leading-relaxed"><span class="font-semibold">Offerte.</span> <span class="text-grijs">Interesse in een album? Dan maak ik een offerte op maat.</span></p>
+            </li>
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <span class="font-kop text-hart text-[22px] leading-none pt-0.5">2</span>
+              <p class="text-[16px] leading-relaxed"><span class="font-semibold">Jullie kiezen.</span> <span class="text-grijs">Jullie bepalen zelf welke foto's erin komen. Ik zorg voor de opmaak.</span></p>
+            </li>
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <span class="font-kop text-hart text-[22px] leading-none pt-0.5">3</span>
+              <p class="text-[16px] leading-relaxed"><span class="font-semibold">Proefdruk.</span> <span class="text-grijs">Jullie zien eerst een proefdruk. Iets aanpassen kan gewoon.</span></p>
+            </li>
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <span class="font-kop text-hart text-[22px] leading-none pt-0.5">4</span>
+              <p class="text-[16px] leading-relaxed"><span class="font-semibold">Productie.</span> <span class="text-grijs">Na jullie akkoord laat ik het album maken bij een hoogwaardige leverancier.</span></p>
+            </li>
+          </ol>
+        </div>
+        <div class="lg:col-span-7 lg:order-1 grid grid-cols-2 gap-0 self-start shadow-[0_30px_60px_-30px_rgba(43,38,40,.45)]">
+          <figure class="foto overflow-hidden relative after:absolute after:inset-y-0 after:right-0 after:w-10 after:bg-gradient-to-l after:from-black/25 after:to-transparent"><img src="assets/google-07.jpg" alt="Bruidspaar snijdt samen de bruidstaart aan" class="w-full aspect-[4/5] object-cover object-[45%_50%]"></figure>
+          <figure class="foto overflow-hidden relative after:absolute after:inset-y-0 after:left-0 after:w-10 after:bg-gradient-to-r after:from-black/25 after:to-transparent"><img src="assets/site-08.jpg" alt="Traditioneel zeilschip met bruidspaar aan boord op het water" class="w-full aspect-[4/5] object-cover object-[58%_50%]"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ervaringen -->
+    <section id="ervaringen" class="bg-white py-16 md:py-28">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
+          <h2 class="font-kop text-[34px] md:text-[52px] leading-[1.05] tracking-[-0.01em] max-w-[16ch]">Wat bruidsparen zeggen</h2>
+          <p class="text-[15px] text-grijs">Google: <strong class="text-inkt font-semibold">5,0</strong> uit 6 reviews</p>
+        </div>
+
+        <figure class="max-w-[60rem] mb-12 md:mb-16">
+          <blockquote class="font-kop text-[26px] md:text-[38px] leading-[1.2] tracking-[-0.005em]">"Maaike heeft oog voor details, stelt je op je gemak en is onzichtbaar aanwezig."</blockquote>
+          <figcaption class="mt-4 text-[15px] text-grijs">Anneloes Dam - van Aefst, via Google</figcaption>
+        </figure>
+
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-5 [&>*]:break-inside-avoid [&>*]:mb-5">
+          <figure class="bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Al meerdere keren hebben wij hele goede ervaringen gehad met Maaike. Wij voelen ons vaak een beetje ongemakkelijk om op de foto te gaan, maar Maaike zorgt voor een ontspannen en fijne sfeer, waardoor we ons snel op ons gemak voelen. Wat we ook ontzettend fijn vinden, is haar geduld met kinderen."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Charlotte Van Aefst</span>, Google</figcaption>
+          </figure>
+          <figure class="bg-blos/60 p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Maaike is een superlieve meid die ook nog eens heel kundig is in wat ze doet! Voor mijn gevoel 'onzichtbaar' aanwezig maar er in de foto's toch 'bovenop' en dat vind ik heel knap! Dankjewel Maaike voor het vastleggen van onze trouwdag!"</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Ralf en Marjolein</span></figcaption>
+          </figure>
+          <figure class="bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"We hebben vandaag al onze foto's gekregen binnen 6 weken. En we zijn er super blij mee! Echt een aanrader! De eerste 20 foto's hadden we meteen al de volgende dag!"</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Danny Van der molen</span>, Google</figcaption>
+          </figure>
+          <figure class="bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Foto's maken met Maaike! Wat een leuke ervaring is dat! Deze fotograaf weet met ontzettend veel geduld en handige tips de juiste plaatjes vast te leggen. Het leuke is als je naar de lens van de camera (moet) mag kijken zie je altijd een grote glimlach van Maaike naast de camera."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Jip de Haan</span>, Google</figcaption>
+          </figure>
+          <figure class="hidden md:block bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Wat wij als bruidspaar belangrijk vonden was dat wij ons op ons gemak voelden bij de fotografe. Dat wij niet zenuwachtig en minder spontaan op de foto zouden komen. Al bij het eerste gesprek voelde dit goed."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Michiel en Ilona</span></figcaption>
+          </figure>
+          <figure class="bg-blos/60 p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Inmiddels hebben we al 3 keer mogen genieten van Maaike's fantastische fotografische talenten! Allereerst verzorgde ze de fotografie op onze bruiloft. Het was erg leuk en gezellig om Maaike bij ons te hebben die dag. Ze is een rustige vrouw, maar straalt enthousiasme uit voor 10."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Sherida Lemsom</span>, Google</figcaption>
+          </figure>
+          <figure class="hidden md:block bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"Maaike heeft van onze huwelijksdag in Italië een zeer uitgebreide en prachtige reportage gemaakt. Zij heeft passie voor haar vak en ook geduld. Ze is onopgemerkt aanwezig."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Angelo en Henriët</span></figcaption>
+          </figure>
+          <figure class="hidden md:block bg-papier p-6 md:p-7 rounded-[4px]">
+            <blockquote class="text-[16px] leading-[1.7]">"In één woord: fantastisch! We hadden op onze bruiloft geen betere en fijnere fotograaf kunnen wensen dan Maaike."</blockquote>
+            <figcaption class="mt-4 text-[14px] text-grijs"><span class="text-inkt font-semibold">Kevin en Sanne</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datum / contact -->
+    <section id="datum" class="max-w-[1320px] mx-auto px-5 md:px-10 py-16 md:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <h2 class="font-kop text-[40px] md:text-[60px] leading-[1.02] tracking-[-0.015em]">Is jullie datum nog vrij?</h2>
+          <p class="mt-6 text-[17px] leading-[1.7] text-grijs max-w-[30rem]">Trouwen jullie in 2026 of 2027? Laat me weten wanneer en waar jullie trouwen. Is mijn agenda nog leeg op jullie dag, dan maken we snel een afspraak voor een vrijblijvend kennismakingsgesprek.</p>
+
+          <dl class="mt-10 space-y-5 text-[17px]">
+            <div>
+              <dt class="text-[14px] text-grijs">Bellen</dt>
+              <dd><a href="tel:+31615323649" class="font-kop text-[28px] hover:text-hart transition-colors">06 15323649</a></dd>
+            </div>
+            <div>
+              <dt class="text-[14px] text-grijs">Mailen</dt>
+              <dd><a href="mailto:info@maaikefotografie.com" class="font-medium underline decoration-lijn decoration-2 underline-offset-[6px] hover:decoration-hart">info@maaikefotografie.com</a></dd>
+            </div>
+            <div>
+              <dt class="text-[14px] text-grijs">Adres</dt>
+              <dd>Binnendijkstraat 14, 8043 HX Zwolle</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form id="datumformulier" action="mailto:info@maaikefotografie.com?subject=Beschikbaarheid%20trouwdatum" method="post" enctype="text/plain" class="lg:col-span-6 lg:col-start-7 bg-white p-6 md:p-10 rounded-[4px] shadow-[0_30px_60px_-40px_rgba(43,38,40,.35)] space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="block">
+              <span class="text-[14px] font-medium">Jullie namen</span>
+              <input name="Namen" required autocomplete="name" class="mt-2 w-full bg-papier border border-lijn rounded-[3px] px-4 py-3 text-[16px] focus:border-hart outline-none">
+            </label>
+            <label class="block">
+              <span class="text-[14px] font-medium">E-mailadres</span>
+              <input name="E-mail" type="email" required autocomplete="email" class="mt-2 w-full bg-papier border border-lijn rounded-[3px] px-4 py-3 text-[16px] focus:border-hart outline-none">
+            </label>
+            <label class="block">
+              <span class="text-[14px] font-medium">Trouwdatum</span>
+              <input name="Trouwdatum" type="date" class="mt-2 w-full bg-papier border border-lijn rounded-[3px] px-4 py-3 text-[16px] focus:border-hart outline-none">
+            </label>
+            <label class="block">
+              <span class="text-[14px] font-medium">Locatie</span>
+              <input name="Locatie" placeholder="Bijvoorbeeld Dalfsen" class="mt-2 w-full bg-papier border border-lijn rounded-[3px] px-4 py-3 text-[16px] focus:border-hart outline-none placeholder:text-grijs/60">
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-[14px] font-medium">Vertel iets over jullie dag</span>
+            <textarea name="Bericht" rows="4" class="mt-2 w-full bg-papier border border-lijn rounded-[3px] px-4 py-3 text-[16px] focus:border-hart outline-none"></textarea>
+          </label>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+            <button type="submit" class="btn-hart bg-hart text-white text-[17px] font-semibold px-7 py-4 rounded-full">Vraag de datum aan</button>
+            <span class="text-[14px] text-grijs">Opent jullie mailprogramma.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-inkt text-papier/70">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-[14px]">
+      <div class="flex items-center gap-3">
+        <span class="font-kop text-[20px] text-papier">Maaike Fotografie</span>
+        <svg class="w-4 h-4 text-hart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.4-4.5-9.9-9.2C.4 8.4 2.4 4 6.4 4c2.3 0 3.9 1.3 5.6 3.4C13.7 5.3 15.3 4 17.6 4c4 0 6 4.4 4.3 7.8C19.4 16.5 12 21 12 21z"/></svg>
+      </div>
+      <p>Maaike ten Brinke, trouwfotograaf in Zwolle. Binnendijkstraat 14, 8043 HX Zwolle.</p>
+      <p><a href="tel:+31615323649" class="hover:text-papier">06 15323649</a> <span class="mx-2 opacity-40">/</span> <a href="mailto:info@maaikefotografie.com" class="hover:text-papier">info@maaikefotografie.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Mobiel: bellen en mailen altijd binnen bereik -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 bg-papier/95 backdrop-blur border-t border-lijn">
+    <a href="tel:+31615323649" class="flex items-center justify-center gap-2 py-4 bg-hart text-white font-semibold text-[16px]">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      Bel Maaike
+    </a>
+    <a href="mailto:info@maaikefotografie.com?subject=Beschikbaarheid%20trouwdatum" class="flex items-center justify-center gap-2 py-4 font-semibold text-[16px]">Mail Maaike</a>
+  </div>
+
+  <script>
+    // Met JS: formulier netjes als e-mail opbouwen in plaats van text/plain-post.
+    document.getElementById('datumformulier').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      if (!f.reportValidity()) return;
+      var d = new FormData(f);
+      var regels = [];
+      d.forEach(function (v, k) { if (v) regels.push(k + ': ' + v); });
+      location.href = 'mailto:info@maaikefotografie.com?subject=' + encodeURIComponent('Beschikbaarheid trouwdatum') + '&body=' + encodeURIComponent(regels.join('\n'));
+    });
+  </script>
+</body>
+</html>
