@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ster Foto Zwolle | Pasfoto's zonder afspraak, naast het Stadskantoor</title>
+<meta name="description" content="Pasfoto's voor paspoort, ID-kaart en rijbewijs, zonder afspraak en direct klaar. Ster Foto, Lübeckplein 1A in Zwolle, naast het Stadskantoor. Doordeweeks open vanaf 08:00.">
+<meta property="og:title" content="Ster Foto Zwolle">
+<meta property="og:description" content="Gewoon binnenlopen. Uw pasfoto is zo klaar.">
+<meta property="og:image" content="assets/google-08.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2317191e'/%3E%3Cpolygon fill='%23ffffff' points='12,3.5 14.6,9.2 20.8,9.8 16.1,13.9 17.5,20 12,16.8 6.5,20 7.9,13.9 3.2,9.8 9.4,9.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#17191e',
+          ink2: '#22252b',
+          paper: '#f6f6f4',
+          stone: '#e7e7e4',
+          mute: '#6b6f76',
+          red: { DEFAULT: '#d42a1f', dark: '#b3221a' },
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          sans: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .star { display: inline-block; width: 1em; height: 1em; flex: none; }
+
+  /* Pasfoto-kader met snijtekens */
+  .print { position: relative; background: #fff; padding: 14px 14px 40px; box-shadow: 0 30px 60px -25px rgba(0,0,0,.55); }
+  .print img { aspect-ratio: 35 / 45; width: 100%; object-fit: cover; display: block; }
+  .crop { position: absolute; width: 26px; height: 26px; border-color: rgba(255,255,255,.55); }
+  .crop.tl { top: -18px; left: -18px; border-right: 1px solid; border-bottom: 1px solid; }
+  .crop.tr { top: -18px; right: -18px; border-left: 1px solid; border-bottom: 1px solid; }
+  .crop.bl { bottom: -18px; left: -18px; border-right: 1px solid; border-top: 1px solid; }
+  .crop.br { bottom: -18px; right: -18px; border-left: 1px solid; border-top: 1px solid; }
+
+  .btn-red { transition: background-color .2s, transform .15s; }
+  .btn-red:hover { background-color: #b3221a; }
+  .btn-red:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #d42a1f; outline-offset: 3px; border-radius: 4px; }
+
+  #belbalk { transition: transform .3s ease; }
+  .js #belbalk:not(.toon) { transform: translateY(110%); }
+
+  /* Eén laadmoment in de hero, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .js .rise-2 { animation-delay: .12s; }
+    .js .rise-3 { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-paper text-ink font-sans">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="ster" viewBox="0 0 24 24"><polygon fill="currentColor" points="12,1.8 14.9,8.5 22.1,9.2 16.6,14 18.3,21.2 12,17.4 5.7,21.2 7.4,14 1.9,9.2 9.1,8.5"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-red text-white text-[13px] text-center px-4 py-2">
+  Demo voor Ster Foto Zwolle, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-2 font-sans font-bold text-[22px] md:text-[26px] tracking-[0.02em] leading-none" aria-label="Ster Foto, naar boven">
+      STER <svg class="star text-white w-[0.95em] h-[0.95em] -mt-[2px]"><use href="#ster"/></svg> FOTO
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] text-white/75">
+      <a href="#pasfoto" class="hover:text-white transition-colors">Pasfoto's</a>
+      <a href="#rijbewijs" class="hover:text-white transition-colors">Rijbewijs</a>
+      <a href="#portret" class="hover:text-white transition-colors">Portret</a>
+      <a href="#eyeshot" class="hover:text-white transition-colors">Eyeshot</a>
+      <a href="#langskomen" class="hover:text-white transition-colors">Langskomen</a>
+    </nav>
+    <a href="tel:+31384608370" class="flex items-center gap-2 text-[15px] font-semibold hover:text-white/80 transition-colors">
+      <svg class="w-4 h-4 text-red"><use href="#tel"/></svg>
+      <span>038 460 8370</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="bg-ink text-white overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-12 gap-14 md:gap-10 items-center">
+    <div class="md:col-span-7 rise">
+      <p class="text-white/60 text-[15px] md:text-base mb-5 flex items-center gap-2">
+        <svg class="star w-3.5 h-3.5 text-red"><use href="#ster"/></svg>
+        Pasfotograaf in Zwolle, naast het Stadskantoor
+      </p>
+      <h1 class="font-display font-extrabold text-[44px] leading-[0.98] sm:text-6xl md:text-[78px] md:leading-[0.95] tracking-[-0.03em]">
+        Gewoon binnenlopen. Uw pasfoto is zo klaar.
+      </h1>
+      <p class="mt-6 md:mt-8 text-[17px] md:text-lg text-white/75 max-w-[30rem] leading-relaxed">
+        Voor uw paspoort, ID-kaart of rijbewijs. Zonder afspraak, doordeweeks al open vanaf 08:00, en u neemt de foto's direct mee.
+      </p>
+      <div class="mt-8 md:mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31384608370" id="hero-cta" class="btn-red inline-flex items-center gap-3 bg-red text-white font-semibold text-lg px-7 py-4 rounded-full">
+          <svg class="w-5 h-5"><use href="#tel"/></svg>
+          Bel 038 460 8370
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ster+Foto+L%C3%BCbeckplein+1A+8017+JZ+Zwolle" target="_blank" rel="noopener" class="text-white/85 font-semibold underline underline-offset-[6px] decoration-white/30 hover:decoration-white transition-colors">
+          Route naar Lübeckplein 1A
+        </a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-white/65">
+        <span class="flex text-red" aria-hidden="true">
+          <svg class="star w-4 h-4"><use href="#ster"/></svg><svg class="star w-4 h-4"><use href="#ster"/></svg><svg class="star w-4 h-4"><use href="#ster"/></svg><svg class="star w-4 h-4"><use href="#ster"/></svg><svg class="star w-4 h-4 opacity-60"><use href="#ster"/></svg>
+        </span>
+        <span><strong class="text-white font-semibold">4,6</strong> uit 485 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-5 rise rise-2">
+      <figure class="print mx-auto w-[78%] sm:w-[60%] md:w-full max-w-[400px] md:rotate-[1.5deg]">
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="assets/google-08.jpg" alt="De gevel van Ster Foto aan het Lübeckplein in Zwolle, met de etalage vol sterretjes" style="object-position: 50% 40%;">
+        <figcaption class="absolute left-0 right-0 bottom-[11px] text-center text-[12px] text-mute tracking-wide">Lübeckplein 1A, Zwolle</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Pasfoto's -->
+<section id="pasfoto" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16">
+    <div class="md:col-span-6">
+      <h2 class="font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Pasfoto's die in één keer worden goedgekeurd.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        Een pasfoto voor een officieel document moet aan strenge eisen voldoen: de achtergrond, het formaat, uw houding en het licht.
+        Wij doen dit al ruim twintig jaar en weten precies waar het op aankomt. Daarom maken wij 100% goedgekeurde pasfoto's, met SNF-goedkeuring.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        Draagt u een bril? Daar zijn we in gespecialiseerd. Ook baby's zijn bij ons in goede handen.
+      </p>
+      <figure class="mt-10 relative">
+        <img src="assets/google-03.jpg" alt="De pasfotostudio van Ster Foto, met camera op statief en het scherm waarop de pasfoto wordt gecontroleerd" class="w-full aspect-[4/3] object-cover rounded-[6px]">
+        <figcaption class="mt-3 text-sm text-mute">De studio: foto maken, controleren en afdrukken op één plek.</figcaption>
+      </figure>
+    </div>
+
+    <div class="md:col-span-6 md:pl-6">
+      <div class="bg-ink text-white rounded-[10px] p-8 md:p-10">
+        <h3 class="font-display font-bold text-2xl">Pasfoto's voor</h3>
+        <ul class="mt-6 space-y-3 text-[19px] md:text-xl font-semibold">
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">Paspoort <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">ID-kaart <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">Rijbewijs <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">Baby's <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">Met bril <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">VISA, voor wel 138 landen <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">OV-chipkaart en sportpas <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+          <li class="flex items-center justify-between gap-4">LinkedIn of sollicitatie <svg class="star w-4 h-4 text-red"><use href="#ster"/></svg></li>
+        </ul>
+      </div>
+      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-8">
+        <div>
+          <dt class="font-display font-bold text-xl">Zonder afspraak</dt>
+          <dd class="mt-1.5 text-ink/70 leading-relaxed">Loop binnen tijdens openingstijden. Meestal staat u zo weer buiten.</dd>
+        </div>
+        <div>
+          <dt class="font-display font-bold text-xl">Vanaf 08:00 open</dt>
+          <dd class="mt-1.5 text-ink/70 leading-relaxed">De enige fotozaak die doordeweeks al om 08:00 de deur opent.</dd>
+        </div>
+        <div>
+          <dt class="font-display font-bold text-xl">Naast het Stadskantoor</dt>
+          <dd class="mt-1.5 text-ink/70 leading-relaxed">Foto halen en meteen door naar de balie van de gemeente.</dd>
+        </div>
+        <div>
+          <dt class="font-display font-bold text-xl">Rolstoelvriendelijk</dt>
+          <dd class="mt-1.5 text-ink/70 leading-relaxed">De winkel en de studio zijn goed toegankelijk.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Rijbewijs -->
+<section id="rijbewijs" class="bg-red text-white py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-5">
+      <p class="font-semibold text-white/80">RDW-erkend fotograaf</p>
+      <h2 class="mt-3 font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Rijbewijs verlengen? Wij regelen het in vijf minuten.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/90 max-w-[30rem]">
+        In Zwolle verlengt u uw rijbewijs online. Wij maken de pasfoto en doen de aanvraag samen met u, in de winkel.
+      </p>
+      <div class="mt-8 bg-white/10 rounded-[8px] p-6 max-w-[30rem]">
+        <p class="font-semibold">Neem mee</p>
+        <ul class="mt-3 space-y-2 text-white/90 leading-relaxed">
+          <li class="flex gap-3"><svg class="star w-4 h-4 mt-1"><use href="#ster"/></svg>Uw huidige rijbewijs</li>
+          <li class="flex gap-3"><svg class="star w-4 h-4 mt-1"><use href="#ster"/></svg>Een telefoon met NFC (iPhone vanaf 7, of Android vanaf versie 6) en de DigiD-app met geslaagde ID-check</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="md:col-span-7 md:pl-8 space-y-0">
+      <li class="grid grid-cols-[3.5rem_1fr] gap-4 py-6 border-b border-white/25">
+        <span class="font-display font-extrabold text-4xl leading-none">1</span>
+        <div><h3 class="font-display font-bold text-2xl">Kom langs</h3><p class="mt-1 text-white/85 leading-relaxed">Met uw rijbewijs en telefoon naar het Lübeckplein 1A. Een afspraak is niet nodig.</p></div>
+      </li>
+      <li class="grid grid-cols-[3.5rem_1fr] gap-4 py-6 border-b border-white/25">
+        <span class="font-display font-extrabold text-4xl leading-none">2</span>
+        <div><h3 class="font-display font-bold text-2xl">Pasfoto direct naar de RDW</h3><p class="mt-1 text-white/85 leading-relaxed">Wij maken de foto en sturen de goedgekeurde foto meteen door.</p></div>
+      </li>
+      <li class="grid grid-cols-[3.5rem_1fr] gap-4 py-6 border-b border-white/25">
+        <span class="font-display font-extrabold text-4xl leading-none">3</span>
+        <div><h3 class="font-display font-bold text-2xl">Bevestiging per e-mail</h3><p class="mt-1 text-white/85 leading-relaxed">U krijgt een link van de RDW en betaalt het rijbewijs daar met iDEAL.</p></div>
+      </li>
+      <li class="grid grid-cols-[3.5rem_1fr] gap-4 py-6">
+        <span class="font-display font-extrabold text-4xl leading-none">4</span>
+        <div><h3 class="font-display font-bold text-2xl">Na twee dagen ophalen</h3><p class="mt-1 text-white/85 leading-relaxed">Bij het Stadskantoor of gemeentehuis. Vragen vooraf? Bel ons gerust op <a href="tel:+31384608370" class="underline underline-offset-2 font-semibold">038 460 8370</a>.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Portret -->
+<section id="portret" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+    <figure class="md:col-span-6 order-2 md:order-1">
+      <img src="assets/google-04.jpg" alt="De fotostudio van Ster Foto met een neon Studio-bord, achtergrondrollen en camera" class="w-full aspect-[5/4] object-cover rounded-[6px]" style="object-position: 50% 30%;">
+    </figure>
+    <div class="md:col-span-6 order-1 md:order-2">
+      <h2 class="font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Een portret dat u meteen mee naar huis neemt.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        We beginnen met een rustig gesprek over uw wensen en geven advies. Daarna gaan we aan de slag, meestal een half uur tot een uur.
+        U kiest zelf de mooiste foto's uit en krijgt ze afgedrukt mee.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        Tip: neem een paar outfits mee waarvan de kleuren bij elkaar passen. Langskomen kan zonder afspraak, een vaste tijd plannen mag natuurlijk ook.
+      </p>
+      <ul class="mt-8 flex flex-wrap gap-2.5 text-[15px] font-semibold">
+        <li class="bg-stone rounded-full px-4 py-2">Baby</li>
+        <li class="bg-stone rounded-full px-4 py-2">Kinderen</li>
+        <li class="bg-stone rounded-full px-4 py-2">Gezin</li>
+        <li class="bg-stone rounded-full px-4 py-2">Zwangerschap</li>
+        <li class="bg-stone rounded-full px-4 py-2">Bruid en bruidegom</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Eyeshot -->
+<section id="eyeshot" class="bg-ink text-white py-20 md:py-28 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+    <div class="md:col-span-5">
+      <p class="font-semibold text-white/60">Eyeshot irisfotografie</p>
+      <h2 class="mt-3 font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Uw eigen oog als kunstwerk aan de muur.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/75 max-w-[32rem]">
+        Geen oog is hetzelfde. Met een macrolens en een camera van 26,2 megapixel leggen we de fijnste details en kleuren van uw iris vast.
+        Ons design-team bewerkt de foto's binnen enkele dagen.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-white/75 max-w-[32rem]">
+        Na uw goedkeuring wordt het kunstwerk gedrukt in ons productiecentrum in Enschede, op het materiaal dat u kiest. Een mooi cadeau, voor uzelf of samen.
+      </p>
+    </div>
+    <div class="md:col-span-7 grid grid-cols-5 gap-4 items-end">
+      <img src="assets/eyeshot-team.jpg" alt="Twee medewerkers met een Eyeshot-irisfoto voor de wand met irisprints in de winkel" class="col-span-3 w-full aspect-[3/4] object-cover rounded-[6px]">
+      <img src="assets/google-07.jpg" alt="De Eyeshot-hoek in de winkel, met irisprints aan een zwarte lamellenwand" class="col-span-2 w-full aspect-[3/5] object-cover rounded-[6px] mb-10">
+    </div>
+  </div>
+</section>
+
+<!-- Op locatie + winkel -->
+<section class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16">
+    <div class="md:col-span-7">
+      <h2 class="font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Kan iemand niet naar ons toe? Dan komen wij.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80 max-w-[36rem]">
+        Voor wie in het ziekenhuis ligt, in een verzorgingstehuis woont of het huis niet uit kan, maken we de pasfoto op locatie.
+        De foto's zijn geldig voor alle officiële documenten. Op de dag van de afspraak gemaakt, de volgende dag persoonlijk bij u bezorgd.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80 max-w-[36rem]">
+        Ook voor grotere groepen, zoals scholen en instellingen. Zo maken wij regelmatig de pasfoto's voor Noodfonds Zwolle.
+        Buiten Zwolle komen we in overleg.
+      </p>
+      <a href="tel:+31384608370" class="mt-8 inline-flex items-center gap-3 border-2 border-ink font-semibold px-6 py-3 rounded-full hover:bg-ink hover:text-white transition-colors">
+        <svg class="w-4 h-4"><use href="#tel"/></svg> Afspraak op locatie maken
+      </a>
+    </div>
+    <aside class="md:col-span-5 md:border-l md:border-ink/15 md:pl-12 space-y-10">
+      <div>
+        <h3 class="font-display font-bold text-2xl">Foto's afdrukken</h3>
+        <p class="mt-2 text-ink/75 leading-relaxed">Kies uit verschillende formaten en papiersoorten. Een uur later neemt u ze mee naar huis.</p>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-2xl">Kopiëren en printen</h3>
+        <p class="mt-2 text-ink/75 leading-relaxed">Voor goede en voordelige copy- en printservice kunt u ook bij ons terecht.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Over -->
+<section class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+    <figure class="md:col-span-6">
+      <img src="assets/google-06.jpg" alt="De fotograaf van Ster Foto aan het werk achter de camera in de studio" class="w-full aspect-[4/3] object-cover rounded-[6px]" style="object-position: 45% 50%;">
+    </figure>
+    <div class="md:col-span-6">
+      <h2 class="font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Fotografie blijft ons vak, en onze passie.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        Onder leiding van Cazim Har is Ster Foto al ruim twintig jaar de pasfotospecialist van Zwolle. Persoonlijke aandacht staat voorop:
+        kom gerust binnen met uw eigen ideeën en vragen, wij denken graag met u mee.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80 max-w-[34rem]">
+        We hanteren een eerlijke prijs-kwaliteitverhouding en willen dat iedereen met een tevreden gevoel de deur uitstapt.
+      </p>
+      <p class="mt-8 flex gap-3 text-ink/80 leading-relaxed max-w-[34rem]">
+        <svg class="star w-4 h-4 mt-1 text-red"><use href="#ster"/></svg>
+        <span><strong class="text-ink font-semibold">Erkend leerbedrijf</strong> door Savantis, PMLF en SBB. Wij leiden zelf nieuwe vakmensen op.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="bg-stone py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-16">
+      <figure class="md:col-span-7">
+        <svg class="w-10 h-10 text-red"><use href="#ster"/></svg>
+        <blockquote class="mt-6 font-display font-bold text-[28px] md:text-[40px] leading-[1.12] tracking-[-0.015em]">“Tien jaar geleden voor het eerst geweest. Paspoort moest vervangen, dus nu tien jaar later weer langs. Service, snelheid en kwaliteit is er alleen maar beter op geworden. Tot over tien jaar!”</blockquote>
+        <figcaption class="mt-6 font-semibold">Jochem Koopman <span class="font-normal text-mute">via Google</span></figcaption>
+        <p class="mt-10 text-mute"><strong class="text-ink">4,6 sterren</strong> uit 485 reviews op Google</p>
+      </figure>
+      <div class="md:col-span-5 space-y-8">
+        <figure class="border-l-2 border-red pl-5">
+          <blockquote class="text-[17px] leading-relaxed">“Met deskundigheid en humor heeft de STERfotograaf goede pasfoto's gemaakt! Terecht trots op zijn werk. Laat het rijbewijs maar komen.”</blockquote>
+          <figcaption class="mt-2 font-semibold text-sm">Pieter&amp;Rita Goedhart</figcaption>
+        </figure>
+        <figure class="border-l-2 border-red pl-5">
+          <blockquote class="text-[17px] leading-relaxed">“Super ! Aardige en grappige fotograaf. Hij gaf tips om mijn haar anders te doen waar door de foto mooier werd. Dit was echt een hele goede tip. Ik ben blij met mn fotos. Zijn heel mooi geworden!”</blockquote>
+          <figcaption class="mt-2 font-semibold text-sm">Nadine van Dijk</figcaption>
+        </figure>
+        <figure class="border-l-2 border-red pl-5">
+          <blockquote class="text-[17px] leading-relaxed">“Ik liep het Stadskantoor Zwolle uit en passeerde een moeder met drie kinderen. Ze sprak tegen haar kinderen: ‘Dat was een échte leuke fotograaf!’”</blockquote>
+          <figcaption class="mt-2 font-semibold text-sm">Marian Scheermeijer</figcaption>
+        </figure>
+        <figure class="border-l-2 border-red pl-5">
+          <blockquote class="text-[17px] leading-relaxed">“Bijzonder vriendelijk geholpen door de eigenaar. Ik kwam voor pasfoto's, maar werd met veel zorg en kunde op de foto gezet. Heel fijn!”</blockquote>
+          <figcaption class="mt-2 font-semibold text-sm">Bert Bré</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Langskomen -->
+<section id="langskomen" class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12 md:gap-16">
+    <div class="md:col-span-6">
+      <h2 class="font-display font-extrabold text-4xl md:text-[54px] leading-[1] tracking-[-0.025em]">Kom gerust langs.</h2>
+      <p class="mt-6 text-lg text-white/75 leading-relaxed max-w-[30rem]">Een afspraak is niet nodig. U vindt ons direct naast het Stadskantoor.</p>
+
+      <address class="not-italic mt-10 text-lg leading-relaxed">
+        <strong class="font-semibold">Ster Foto</strong><br>
+        Lübeckplein 1A<br>
+        8017 JZ Zwolle
+      </address>
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <a href="tel:+31384608370" class="btn-red inline-flex items-center gap-3 bg-red text-white font-semibold text-lg px-7 py-4 rounded-full">
+          <svg class="w-5 h-5"><use href="#tel"/></svg> Bel 038 460 8370
+        </a>
+        <a href="mailto:info@sterfoto.nl" class="font-semibold underline underline-offset-[6px] decoration-white/30 hover:decoration-white transition-colors">info@sterfoto.nl</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ster+Foto+L%C3%BCbeckplein+1A+8017+JZ+Zwolle" target="_blank" rel="noopener" class="font-semibold underline underline-offset-[6px] decoration-white/30 hover:decoration-white transition-colors">Route in Google Maps</a>
+      </div>
+
+      <h3 class="mt-14 font-display font-bold text-2xl">Openingstijden</h3>
+      <table class="mt-4 w-full max-w-[26rem] text-[17px] tabular-nums">
+        <tbody class="divide-y divide-white/10">
+          <tr><td class="py-2.5">Maandag</td><td class="py-2.5 text-right">08:00 – 18:00</td></tr>
+          <tr><td class="py-2.5">Dinsdag</td><td class="py-2.5 text-right">08:00 – 19:00</td></tr>
+          <tr><td class="py-2.5">Woensdag</td><td class="py-2.5 text-right">08:00 – 18:00</td></tr>
+          <tr><td class="py-2.5">Donderdag</td><td class="py-2.5 text-right">08:00 – 19:00</td></tr>
+          <tr><td class="py-2.5">Vrijdag</td><td class="py-2.5 text-right">08:00 – 18:00</td></tr>
+          <tr><td class="py-2.5 align-top">Zaterdag</td><td class="py-2.5 text-right">Op afspraak<br><a href="tel:+31611115702" class="text-white/70 underline underline-offset-2">06 111 157 02</a></td></tr>
+          <tr><td class="py-2.5">Zondag</td><td class="py-2.5 text-right text-white/60">Gesloten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="md:col-span-6">
+      <img src="assets/google-02.jpg" alt="Ster Foto aan het Lübeckplein, met links de ingang van het Stadskantoor Zwolle" class="w-full aspect-[4/5] md:aspect-auto md:h-full object-cover rounded-[6px]" style="object-position: 62% 50%;">
+    </figure>
+  </div>
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-8 pb-28 md:pb-8 flex flex-col md:flex-row gap-3 justify-between text-sm text-white/50">
+      <p class="flex items-center gap-2 font-bold text-white/80 tracking-[0.02em]">STER <svg class="star w-3.5 h-3.5"><use href="#ster"/></svg> FOTO <span class="font-normal text-white/50 tracking-normal">Zwolle</span></p>
+      <p>Lübeckplein 1A, 8017 JZ Zwolle, <a href="tel:+31384608370" class="hover:text-white">038 460 8370</a></p>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-ink/95 backdrop-blur border-t border-white/10">
+  <a href="tel:+31384608370" class="btn-red flex items-center justify-center gap-3 bg-red text-white font-semibold text-lg py-3.5 rounded-full">
+    <svg class="w-5 h-5"><use href="#tel"/></svg> Bel 038 460 8370
+  </a>
+</div>
+
+<script>
+  (function () {
+    var cta = document.getElementById('hero-cta'), bar = document.getElementById('belbalk');
+    if (!cta || !bar || !('IntersectionObserver' in window)) { bar && bar.classList.add('toon'); return; }
+    new IntersectionObserver(function (e) { bar.classList.toggle('toon', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(cta);
+  })();
+</script>
+</body>
+</html>
