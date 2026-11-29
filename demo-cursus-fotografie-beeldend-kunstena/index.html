@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maarten Sipma, beeldmaker | Cursus analoge fotografie en donkere kamer in Zwolle</title>
+<meta name="description" content="Leer analoog fotograferen, uw zwart-witfilm ontwikkelen en afdrukken in de donkere kamer van beeldend kunstenaar Maarten Sipma in Zwolle.">
+<meta property="og:title" content="Maarten Sipma, beeldmaker">
+<meta property="og:image" content="assets/google-05.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        papier: '#E9E8E4',
+        zilver: '#8C8984',
+        inkt: '#1F1C1B',
+        doka: '#1E0907',
+        licht: '#B42318',
+        lichtzacht: '#F0645A',
+      },
+      fontFamily: {
+        kop: ['Gloock', 'Georgia', 'serif'],
+        tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  .balans { text-wrap: balance; }
+  .mooi { text-wrap: pretty; }
+  /* korrel, alsof het op fotopapier staat */
+  .korrel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  /* patrijspoort: rond venster met een dikke rand als een scheepsraam */
+  .poort {
+    border-radius: 9999px; overflow: hidden; aspect-ratio: 1 / 1;
+    box-shadow: 0 0 0 10px #E9E8E4, 0 0 0 11px #8C8984, 0 30px 60px -20px rgba(30, 9, 7, .45);
+  }
+  .knop { transition: transform .2s ease, background-color .2s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px) scale(.98); }
+  :focus-visible { outline: 2px solid #B42318; outline-offset: 3px; }
+  .doka :focus-visible { outline-color: #F0645A; }
+  /* één moment: de afdruk "verschijnt" in de ontwikkelbak, alleen als JS de klasse zet */
+  .js .ontwikkel img { filter: brightness(1.9) contrast(.4) saturate(.2); transition: filter 2.4s ease-out .2s; }
+  .js.klaar .ontwikkel img { filter: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .ontwikkel img { filter: none; transition: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-inkt font-tekst">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-inkt text-papier px-4 py-2">Naar de inhoud</a>
+
+<div class="bg-inkt text-papier/80 text-xs sm:text-[13px] text-center px-4 py-2">
+  Demo voor Cursus fotografie Beeldend kunstenaar Maarten Sipma, gemaakt door
+  <a href="https://hagenweb.nl" class="underline underline-offset-2 text-papier hover:text-lichtzacht">Hagenweb</a>
+</div>
+
+<header class="relative z-20">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-6">
+    <a href="#" class="leading-none">
+      <span class="font-kop text-2xl sm:text-[28px] tracking-tight">Maarten Sipma</span>
+      <span class="block font-kop italic text-[15px] text-zilver mt-1">beeldmaker</span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden md:flex items-center gap-8 text-[15px]">
+      <a href="#cursus" class="hover:text-licht transition-colors">Cursus</a>
+      <a href="#werk" class="hover:text-licht transition-colors">Werk</a>
+      <a href="#over" class="hover:text-licht transition-colors">Over Maarten</a>
+      <a href="#contact" class="hover:text-licht transition-colors">Contact</a>
+      <a href="tel:+31681547853" class="knop border border-inkt px-4 py-2 hover:bg-inkt hover:text-papier">06 815 47 853</a>
+    </nav>
+    <a href="tel:+31681547853" class="md:hidden knop border border-inkt px-3.5 py-2 text-sm font-medium">Bellen</a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section class="relative korrel overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-2 pb-16 md:pt-10 md:pb-28 grid md:grid-cols-12 gap-3 md:gap-6 items-center">
+    <div class="md:col-span-6 lg:col-span-6 relative z-10 order-2 md:order-1">
+      <p class="font-kop italic text-base sm:text-lg text-zilver">Analoge fotografie en doka-cursus in Zwolle</p>
+      <h1 class="font-kop text-[56px] leading-[.92] sm:text-[88px] lg:text-[118px] tracking-[-.02em] mt-3 balans">Ontwikkel het zelf.</h1>
+      <p class="mt-5 md:mt-6 text-[17px] md:text-lg leading-relaxed max-w-[30rem] mooi">
+        Bij beeldend kunstenaar Maarten Sipma leert u analoog fotograferen, uw eigen zwart-witfilm ontwikkelen
+        en afdrukken in zijn zelfgebouwde donkere kamer.
+      </p>
+      <div class="mt-6 md:mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31681547853" class="knop inline-flex items-center gap-3 bg-licht text-white px-7 py-4 text-lg font-medium hover:bg-[#8f1b12] shadow-[0_12px_30px_-12px_rgba(180,35,24,.8)]">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel Maarten: 06 815 47 853
+        </a>
+        <a href="mailto:info@maartensipma.nl?subject=Cursus%20analoge%20fotografie" class="underline underline-offset-4 decoration-zilver hover:decoration-licht">of stuur een mail</a>
+      </div>
+      <p class="mt-8 text-sm text-inkt/70 flex items-center gap-2">
+        <span class="text-licht tracking-[.15em]" aria-hidden="true">★★★★★</span>
+        <span><strong class="font-semibold text-inkt">4,6</strong> uit 8 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-6 order-1 md:order-2 relative">
+      <div class="poort ontwikkel w-[50%] sm:w-[46%] md:w-full max-w-[560px] ml-auto mr-2 mt-3 md:mt-0 md:mr-0">
+        <img src="assets/google-05.jpg" alt="Een zwart-witafdruk van bomen in de mist ligt in een ontwikkelbak onder rood licht" class="w-full h-full object-cover object-[48%_50%] scale-[1.15]">
+      </div>
+      <p class="hidden md:block absolute -bottom-10 right-0 font-kop italic text-zilver text-[15px]">Afdruk in de ontwikkelbak, in de studio aan de Bergkloosterweg</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURSUS: de donkere kamer -->
+<section id="cursus" class="doka relative bg-doka text-[#F3E3DF] overflow-hidden">
+  <div aria-hidden="true" class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(180,35,24,.35),transparent)]"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-8 items-end">
+      <div class="md:col-span-7">
+        <h2 class="font-kop text-5xl sm:text-6xl lg:text-7xl leading-[.95] tracking-[-.015em] balans">Van rolletje tot afdruk, onder rood licht.</h2>
+      </div>
+      <p class="md:col-span-5 text-lg leading-relaxed text-[#F3E3DF]/80 mooi">
+        In de cursus doorloopt u het hele analoge proces, samen met Maarten. Geen theorie op afstand,
+        maar met uw handen in de bakken. Zodat u daarna thuis zelf verder kunt.
+      </p>
+    </div>
+
+    <ol class="mt-16 md:mt-20 grid md:grid-cols-2 gap-x-12 gap-y-12">
+      <li class="grid grid-cols-[auto_1fr] gap-5">
+        <span class="font-kop text-5xl text-lichtzacht leading-none w-9">1</span>
+        <div>
+          <h3 class="font-kop text-2xl">Samen op pad</h3>
+          <p class="mt-2 text-[#F3E3DF]/75 leading-relaxed mooi">U fotografeert op film, met Maarten naast u. Kijken, wachten, en pas de sluiter indrukken als het klopt.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[auto_1fr] gap-5">
+        <span class="font-kop text-5xl text-lichtzacht leading-none w-9">2</span>
+        <div>
+          <h3 class="font-kop text-2xl">Uw film ontwikkelen</h3>
+          <p class="mt-2 text-[#F3E3DF]/75 leading-relaxed mooi">U leert hoe u een zwart-witrolletje zelf ontwikkelt, zodat u negatieven heeft om mee verder te werken.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[auto_1fr] gap-5">
+        <span class="font-kop text-5xl text-lichtzacht leading-none w-9">3</span>
+        <div>
+          <h3 class="font-kop text-2xl">Afdrukken in de doka</h3>
+          <p class="mt-2 text-[#F3E3DF]/75 leading-relaxed mooi">Aan de vergroter in de zelfgebouwde donkere kamer. Het moment dat uw beeld in de bak verschijnt, vergeet u niet.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[auto_1fr] gap-5">
+        <span class="font-kop text-5xl text-lichtzacht leading-none w-9">4</span>
+        <div>
+          <h3 class="font-kop text-2xl">Thuis zelf verder</h3>
+          <p class="mt-2 text-[#F3E3DF]/75 leading-relaxed mooi">U gaat naar huis met de kennis om er zelf mee aan de slag te gaan.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="mt-20 grid grid-cols-12 gap-3 sm:gap-4">
+      <figure class="col-span-12 md:col-span-7 md:row-span-2">
+        <img src="assets/google-06.jpg" alt="Cursist aan de vergroter in de donkere kamer, onder rood licht" class="w-full h-full min-h-[260px] object-cover object-[65%_50%]">
+      </figure>
+      <figure class="col-span-6 md:col-span-5">
+        <img src="assets/google-04.jpg" alt="Een cursist droogt een verse afdruk met een föhn aan de waslijn in de studio" class="w-full aspect-[4/3] object-cover">
+      </figure>
+      <figure class="col-span-6 md:col-span-5">
+        <img src="assets/google-02.jpg" alt="De donkere kamer met vergroters en spoelbakken" class="w-full aspect-[4/3] object-cover">
+      </figure>
+    </div>
+
+    <div class="mt-16 md:mt-20 border-t border-[#F3E3DF]/15 pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <p class="font-kop text-2xl sm:text-3xl max-w-xl balans">Zin om de doka in te gaan? Bel of mail Maarten voor de mogelijkheden.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="tel:+31681547853" class="knop bg-licht text-white px-6 py-3.5 font-medium hover:bg-[#d02b1f]">Bel 06 815 47 853</a>
+        <a href="mailto:info@maartensipma.nl?subject=Cursus%20analoge%20fotografie" class="underline underline-offset-4 decoration-[#F3E3DF]/40 hover:decoration-lichtzacht">info@maartensipma.nl</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section aria-labelledby="reviews-kop" class="relative korrel">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <h2 id="reviews-kop" class="font-kop text-4xl sm:text-5xl tracking-[-.01em] balans">Wat cursisten en klanten zeggen</h2>
+      <p class="text-inkt/70"><span class="text-licht" aria-hidden="true">★★★★★</span> <strong class="text-inkt">4,6</strong> uit 8 reviews op Google</p>
+    </div>
+
+    <div class="mt-12 md:columns-2 lg:columns-3 gap-10 [&>blockquote]:break-inside-avoid">
+      <blockquote class="mb-10 border-l-2 border-licht pl-6">
+        <p class="font-kop text-xl sm:text-2xl leading-snug">“Workshop Analoge fotografie.  Maarten heeft me enorm geholpen om de volgende stap te maken. Samen op pad voor de laatste foto's en vervolgens de ontwikkeling van mijn analoge film. En naar huis met de kennis om het thuis zelf aan de slag te gaan. Super!”</p>
+        <footer class="mt-4 text-sm text-inkt/70">Marc, Google-review</footer>
+      </blockquote>
+      <blockquote class="mb-10 border-l-2 border-zilver/50 pl-6">
+        <p class="text-lg leading-relaxed">“Maarten is al jarenlang gepassioneerd en intensief aan het werk met de analoge fotografie en de zelfgebouwde donkere kamer. De combinatie creativiteit, ambacht en hard werken maakt van Maarten een echte vakman die geen enkel detail over het hoofd ziet.”</p>
+        <footer class="mt-4 text-sm text-inkt/70">Gerrit van de Streek, Google-review</footer>
+      </blockquote>
+      <blockquote class="mb-10 border-l-2 border-zilver/50 pl-6">
+        <p class="text-lg leading-relaxed">“Getalenteerde beeldmaker! Scherp oog voor detail en emotie. Zijn werk weet te raken. Technisch aangelegd met unieke artistieke visie. Zeer authentiek met werk uit de donkere kamer.”</p>
+        <footer class="mt-4 text-sm text-inkt/70">Elise Horning, Google-review</footer>
+      </blockquote>
+      <blockquote class="mb-10 border-l-2 border-zilver/50 pl-6">
+        <p class="text-lg leading-relaxed">“Bij Maarten heb ik een zeer interessante cursus gevolgd over het ontwikkelen van analoge Zwart-witrolletjes en het afdrukken hiervan. Hoewel mijn doel in eerste instantie was om meer te leren van de analoge fotografie omdat veel beroemde fotografen hier mee werkten. Heeft de cursus ook mijn interesse in het blijven uit…”</p>
+        <footer class="mt-4 text-sm text-inkt/70">Eelco, Google-review</footer>
+      </blockquote>
+      <blockquote class="mb-10 border-l-2 border-zilver/50 pl-6">
+        <p class="text-lg leading-relaxed">“Mega fotograaf, gevaletje duizend poot. Zeer creatief en denkt mee. Doet bands en potret, ook heeft hij talent voor huwelijks fotografie. Even anders als het standaard. Daar houden wij van 😊 Wij zijn hem dankbaar dat hij en Mariekke samen onze mooiste dag hebben vast gelegd 😍”</p>
+        <footer class="mt-4 text-sm text-inkt/70">Pascal bluesstep, Google-review</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- WERK -->
+<section id="werk" class="bg-[#DDDCD7] relative">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-8 items-end">
+      <h2 class="md:col-span-7 font-kop text-5xl sm:text-6xl tracking-[-.015em] leading-[.95] balans">Werk uit de donkere kamer.</h2>
+      <p class="md:col-span-5 text-lg leading-relaxed text-inkt/80 mooi">
+        Maarten maakt autonome fotoseries en ruimtelijk werk, vaak op roestig staal en altijd analoog.
+        Hij exposeerde onder meer in Zwolle, Deventer, Arnhem en Enschede.
+      </p>
+    </div>
+
+    <h3 class="mt-16 font-kop italic text-2xl">Fotografie</h3>
+    <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <img src="assets/site-02.jpg" alt="Auto onder een hoes in het donker, zwart-wit" class="w-full aspect-square object-cover col-span-2 row-span-2">
+      <img src="assets/site-06.jpg" alt="Vouwwagen tussen coniferen in een boomgaard, zwart-wit" class="w-full aspect-square object-cover">
+      <img src="assets/site-05.jpg" alt="Cabine van een oude vrachtwagen met beslagen ramen, in blauw licht" class="w-full aspect-square object-cover">
+      <img src="assets/site-10.jpg" alt="Natte kinderkopjes met rode weerspiegeling bij nacht" class="w-full aspect-square object-cover">
+      <img src="assets/site-07.jpg" alt="Iemand van achteren met schaduwen van bladeren op de trui, zwart-wit" class="w-full aspect-square object-cover">
+      <img src="assets/site-11.jpg" alt="Roestbruine rok in hoog groen gras" class="w-full aspect-square object-cover">
+      <img src="assets/google-07.jpg" alt="Bos in tegenlicht met een fietser op het pad, zwart-wit" class="w-full aspect-square object-cover">
+      <img src="assets/site-08.jpg" alt="Gestreepte beugel en autospiegel bij nacht, zwart-wit" class="w-full aspect-square object-cover">
+      <img src="assets/site-12.jpg" alt="Schoorsteenmantel met fotolijstjes onder een raam, zwart-wit" class="w-full aspect-square object-cover">
+    </div>
+    <p class="mt-6 text-inkt/75 leading-relaxed max-w-3xl mooi"><span class="font-kop italic text-inkt">Series:</span> Vijf jaar / Five years, Stil, Tussen ons, Vanuit de auto, Catch &amp; release, Nightwalk, A summer's day, documentaire ‘The Rolling Stone’.</p>
+
+    <h3 class="mt-16 font-kop italic text-2xl">Ruimtelijk</h3>
+    <div class="mt-5 grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4">
+      <img src="assets/site-14.jpg" alt="Zwarte installaties en een kamerscherm met afdrukken op roestig staal in de Grote Kerk" class="col-span-2 md:col-span-8 w-full aspect-[16/9] object-cover">
+      <img src="assets/site-03.jpg" alt="Afdruk op een roestige stalen plaat tegen een witte muur" class="md:col-span-4 w-full h-full aspect-square md:aspect-auto object-cover">
+      <img src="assets/site-09.jpg" alt="Ontwikkelbakken met afdrukken op een houten zoldervloer" class="md:col-span-7 w-full aspect-square md:aspect-[16/8] object-cover">
+      <img src="assets/site-13.webp" alt="Trapvormig zwart object met spiegelende panelen" class="col-span-2 md:col-span-5 w-full aspect-[16/9] md:aspect-auto md:h-full object-cover bg-white">
+    </div>
+    <p class="mt-6 text-inkt/75 leading-relaxed max-w-3xl mooi"><span class="font-kop italic text-inkt">Werken:</span> Foto object I (aankomend in 2025), Observatorium, Ver licht, Drie in het rood, Fixed tree, Maybe there, Spiegel.</p>
+  </div>
+</section>
+
+<!-- OVER -->
+<section id="over" class="relative korrel overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12 md:gap-10">
+    <div class="md:col-span-5">
+      <div class="md:sticky md:top-10">
+        <img src="assets/google-01.jpg" alt="Zwart-wit portret aan het water met een vuurtoren op de achtergrond" class="w-full aspect-[4/5] object-cover object-[38%_50%] rounded-t-full">
+        <blockquote class="mt-8 font-kop text-2xl sm:text-3xl leading-snug balans">‘Zonder een camera op pad kan ik niet, maar ik kan wel terugkomen zonder foto's.’</blockquote>
+      </div>
+    </div>
+    <div class="md:col-span-7 md:pl-6">
+      <h2 class="font-kop text-5xl sm:text-6xl tracking-[-.015em] leading-[.95] balans">Kijken door een patrijspoort.</h2>
+      <div class="mt-8 space-y-5 text-lg leading-relaxed text-inkt/85 max-w-[38rem] mooi">
+        <p>Maarten groeide op op een woonschip. Vanuit zijn slaapkamer zag hij de wereld door een patrijspoort, altijd onderweg naar nieuwe plekken, met zijn huis mee. Op zijn achttiende verhuisde hij naar de wal. De heimwee naar dat onderweg zijn bleef.</p>
+        <p>Door de zoeker van een camera kijken geeft hem hetzelfde gevoel. Het analoge proces laat hem de elementen van toen herbeleven tijdens het afdrukken: stromend water en rood licht.</p>
+        <p>Hij fotografeert altijd wandelend, en is zich bewust van hoe tijdelijk alles om hem heen is. Vergankelijkheid is een terugkerend thema. Hij herkent zich in de Romantiek, waarin het verlangen groter is dan het maken zelf.</p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 gap-10">
+        <div>
+          <h3 class="font-kop italic text-2xl">Opleiding en werk</h3>
+          <dl class="mt-4 text-[15px] leading-snug space-y-3">
+            <div><dt class="text-zilver">2018 tot 2022</dt><dd>Fine art, AKI ArtEZ Enschede</dd></div>
+            <div><dt class="text-zilver">2017 tot 2018</dt><dd>Docent beeldende kunst en vormgeving, ArtEZ Zwolle</dd></div>
+            <div><dt class="text-zilver">2013 tot 2017</dt><dd>AV Specialist fotografie, Deltion College, Zwolle</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="font-kop italic text-2xl">Recente exposities</h3>
+          <ul class="mt-4 text-[15px] leading-snug space-y-3">
+            <li><span class="text-zilver">2025</span> ‘Foto object I’, De ruimte Deventer (solo)</li>
+            <li><span class="text-zilver">2025</span> ‘First contactprint’, Analoog studio Arnhem en De ruimte Deventer</li>
+            <li><span class="text-zilver">2024</span> ‘Observatorium’, Academiehuis, Grote Kerk Zwolle (duo)</li>
+            <li><span class="text-zilver">2024</span> ‘Catch &amp; release’, Galerie Het Langhuis, Zwolle</li>
+            <li><span class="text-zilver">2023</span> ‘Weerlicht’, Kunstenlab, Deventer</li>
+          </ul>
+          <details class="mt-4 text-[15px] group">
+            <summary class="cursor-pointer underline underline-offset-4 decoration-zilver hover:decoration-licht list-none">Alle exposities</summary>
+            <ul class="mt-4 leading-snug space-y-3">
+              <li><span class="text-zilver">2024</span> ‘First contactprint’, Analoog studio Arnhem</li>
+              <li><span class="text-zilver">2022</span> ‘Licht’, Gunstgalerie Pouloeuff, Naarden</li>
+              <li><span class="text-zilver">2022</span> ‘AKI Finals’, ArtEZ, Enschede</li>
+              <li><span class="text-zilver">2021</span> ‘The garden’, Kunstroute Okkenbroek (duo)</li>
+              <li><span class="text-zilver">2020</span> ‘The rolling stone’, Nationale kunstdagen, Wijhe (solo)</li>
+              <li><span class="text-zilver">2019</span> Contrapunt, Gallerie GW4 Ateliers Koewegje, Zwolle (duo)</li>
+              <li><span class="text-zilver">2018</span> ‘My moment’, Rabobank Utrecht (solo)</li>
+              <li><span class="text-zilver">2018</span> ‘There’, BY Weekly, the cee spot, Enschede (duo)</li>
+              <li><span class="text-zilver">2017</span> ‘The rolling stone’, Deltion Finals, Zwolle</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-inkt text-papier relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12 md:gap-10">
+    <div class="md:col-span-6">
+      <h2 class="font-kop text-5xl sm:text-6xl tracking-[-.015em] leading-[.95] balans">Kom langs in de studio.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-papier/75 max-w-md mooi">De studio en donkere kamer staan aan de Bergkloosterweg in Zwolle. Langskomen? Bel of mail even vooraf.</p>
+
+      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 text-[17px]">
+        <div>
+          <dt class="font-kop italic text-papier/60">Telefoon</dt>
+          <dd class="mt-1"><a href="tel:+31681547853" class="hover:text-lichtzacht underline-offset-4 hover:underline">06 815 47 853</a></dd>
+        </div>
+        <div>
+          <dt class="font-kop italic text-papier/60">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@maartensipma.nl" class="hover:text-lichtzacht underline-offset-4 hover:underline">info@maartensipma.nl</a></dd>
+        </div>
+        <div>
+          <dt class="font-kop italic text-papier/60">Studio</dt>
+          <dd class="mt-1 leading-snug">Bergkloosterweg 44<br>8034 PP Zwolle<br><span class="text-papier/60 text-[15px]">Gratis parkeren</span></dd>
+        </div>
+        <div>
+          <dt class="font-kop italic text-papier/60">KvK</dt>
+          <dd class="mt-1">69472823</dd>
+        </div>
+      </dl>
+
+      <a href="tel:+31681547853" class="knop mt-10 inline-flex bg-licht text-white px-7 py-4 text-lg font-medium hover:bg-[#d02b1f]">Bel Maarten</a>
+    </div>
+
+    <div class="md:col-span-6">
+      <img src="assets/site-01.jpg" alt="De studio: een witte wand met ingelijste zwart-witfoto's en afdrukken op staalplaten" class="w-full aspect-[16/10] object-cover">
+      <form action="mailto:info@maartensipma.nl" method="post" enctype="text/plain" class="mt-8 grid gap-4">
+        <p class="font-kop text-2xl">Of laat een bericht achter</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="grid gap-1.5 text-sm text-papier/70">Naam
+            <input name="naam" required autocomplete="name" class="bg-transparent border-b border-papier/30 focus:border-lichtzacht outline-none py-2 text-base text-papier">
+          </label>
+          <label class="grid gap-1.5 text-sm text-papier/70">E-mail of telefoon
+            <input name="contact" required class="bg-transparent border-b border-papier/30 focus:border-lichtzacht outline-none py-2 text-base text-papier">
+          </label>
+        </div>
+        <label class="grid gap-1.5 text-sm text-papier/70">Waar wilt u meer over weten?
+          <textarea name="bericht" rows="3" class="bg-transparent border-b border-papier/30 focus:border-lichtzacht outline-none py-2 text-base text-papier resize-y" placeholder="Bijvoorbeeld de cursus film ontwikkelen en afdrukken"></textarea>
+        </label>
+        <button type="submit" class="knop justify-self-start border border-papier/60 px-6 py-3 hover:bg-papier hover:text-inkt">Bericht versturen</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-inkt text-papier/55 border-t border-papier/10 pb-24 md:pb-0">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+    <p><span class="font-kop text-papier text-base">Maarten Sipma</span>, beeldmaker. Cursus analoge fotografie in Zwolle.</p>
+    <p>KvK 69472823</p>
+  </div>
+</footer>
+
+<!-- Mobiel: belknop altijd binnen bereik -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 p-3 bg-papier/90 backdrop-blur border-t border-inkt/10 grid grid-cols-[1fr_auto] gap-3">
+  <a href="tel:+31681547853" class="knop bg-licht text-white text-center py-3.5 font-medium">Bel Maarten: 06 815 47 853</a>
+  <a href="mailto:info@maartensipma.nl" class="knop border border-inkt px-4 py-3.5 font-medium">Mail</a>
+</div>
+
+<script>
+  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('klaar'), 150));
+</script>
+</body>
+</html>
