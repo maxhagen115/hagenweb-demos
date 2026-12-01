@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeroen Jazet Visual Media | Film, foto en regie uit Zutphen</title>
+<meta name="description" content="Filmmaker en fotograaf Jeroen Jazet maakt bedrijfsvideo's, portretten, eventfotografie, dronebeelden en virtual tours. Van concept tot montage, vanuit Zutphen.">
+<meta property="og:image" content="assets/google-02.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#1e1c1a',
+        set: '#2a2724',
+        line: '#3b3733',
+        paper: '#efe9df',
+        mute: '#a79f93',
+        tung: '#e3b04f',
+      },
+      fontFamily: {
+        display: ['"Big Shoulders Display"', 'sans-serif'],
+        body: ['"Public Sans"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  .grain::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Zoekerkader: hoeken als in een camerazoeker */
+  .viewfinder { position: relative; }
+  .viewfinder .vf {
+    position: absolute; width: 34px; height: 34px; color: #e3b04f; z-index: 2; pointer-events: none;
+  }
+  .vf.tl { top: 14px; left: 14px; border-top: 2px solid; border-left: 2px solid; }
+  .vf.tr { top: 14px; right: 14px; border-top: 2px solid; border-right: 2px solid; }
+  .vf.bl { bottom: 14px; left: 14px; border-bottom: 2px solid; border-left: 2px solid; }
+  .vf.br { bottom: 14px; right: 14px; border-bottom: 2px solid; border-right: 2px solid; }
+  .hero-cut { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 92%); }
+  .hero-cut .vf.bl { bottom: calc(8% + 14px); }
+  .credit a, .credit span.t { transition: color .25s ease; }
+  .credit:hover .t { color: #e3b04f; }
+  .btn-tung { transition: transform .2s ease, background-color .2s ease; }
+  .btn-tung:hover { background-color: #f0c266; }
+  .btn-tung:active { transform: translateY(1px) scale(.99); }
+  .callbar { transition: transform .3s ease; }
+  html.js:not(.scrolled) .callbar { transform: translateY(110%); }
+  :focus-visible { outline: 2px solid #e3b04f; outline-offset: 3px; }
+  /* Eén moment beweging: de hero-foto komt in beeld. Alleen met JS, zonder JS gewoon zichtbaar. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero-img { animation: develop 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes develop { from { filter: brightness(.2) contrast(1.3); transform: scale(1.04); } to { filter: none; transform: none; } }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="grain bg-ink text-paper font-body antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-tung focus:text-ink focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-paper text-ink text-[12px] sm:text-[13px] text-center px-4 py-1.5 leading-snug">
+  Demo voor Jeroen Jazet Visual Media ( Film, foto, regie), gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="relative z-30">
+  <nav class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between" aria-label="Hoofdmenu">
+    <a href="#top" class="leading-none group" aria-label="Jeroen Jazet Visual Media, naar boven">
+      <span class="block font-display font-800 font-extrabold text-[26px] tracking-[.02em] uppercase">Jeroen Jazet</span>
+      <span class="block text-[10px] tracking-[.62em] text-mute mt-0.5 pl-[2px]">visual media</span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 text-[15px] text-paper/80">
+      <li><a class="hover:text-tung transition-colors" href="#werkwijze">Werkwijze</a></li>
+      <li><a class="hover:text-tung transition-colors" href="#projecten">Projecten</a></li>
+      <li><a class="hover:text-tung transition-colors" href="#aanbod">Wat ik maak</a></li>
+      <li><a class="hover:text-tung transition-colors" href="#over">Over Jeroen</a></li>
+      <li><a class="hover:text-tung transition-colors" href="#boeken">Boeken</a></li>
+    </ul>
+    <a href="tel:+31621587410" class="hidden sm:inline-flex items-center gap-2 border border-paper/30 hover:border-tung hover:text-tung transition-colors px-4 py-2 text-[15px] font-medium">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      06 21587410
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="top" class="relative">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-4 sm:pt-8 lg:pt-10 pb-14 lg:pb-24">
+    <div class="lg:col-span-5 order-2 lg:order-1">
+      <p class="text-mute text-[15px] mb-3 lg:mb-4">Filmmaker en fotograaf in Zutphen</p>
+      <h1 class="font-display font-extrabold uppercase leading-[.88] tracking-[-.005em] text-[50px] sm:text-[76px] xl:text-[96px]">
+        Jouw verhaal,<br class="lg:hidden"> in het juiste licht.
+      </h1>
+      <p class="mt-6 text-[17px] sm:text-[18px] leading-relaxed text-paper/80 max-w-[34ch]">
+        Bedrijfsvideo's, portretten en dronebeelden. Van concept tot montage doe ik alles zelf, dus je hebt één aanspreekpunt en de kosten blijven laag.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31621587410" class="btn-tung inline-flex items-center gap-3 bg-tung text-ink font-semibold text-[18px] px-7 py-4">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Bel Jeroen: 06 21587410
+        </a>
+        <a href="mailto:contact@jeroenjazet.nl" class="text-[16px] underline underline-offset-4 decoration-paper/40 hover:decoration-tung hover:text-tung transition-colors">of mail je plannen</a>
+      </div>
+    </div>
+
+    <figure class="lg:col-span-7 order-1 lg:order-2 -mx-5 sm:mx-0 lg:-mr-8 xl:-mr-[calc((100vw-1320px)/2+2rem)]">
+      <div class="viewfinder hero-cut overflow-hidden bg-set aspect-[16/10] lg:aspect-[5/4] xl:aspect-[4/3.3]">
+        <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
+        <img src="assets/google-02.jpg" alt="Boer in blauwe overall gehurkt tussen de enorme modderige wielen van een rode tractor, onder een dreigende lucht" class="hero-img w-full h-full object-cover object-[50%_60%]">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze" class="bg-set border-y border-line">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-display font-extrabold uppercase text-[44px] sm:text-[60px] leading-[.92]">Eén maker, het hele traject.</h2>
+      <p class="mt-6 text-[17px] leading-relaxed text-paper/80 max-w-[46ch]">
+        Voor bedrijven, de overheid en andere instellingen maak ik videoproducties op maat. Van een korte aftermovie van een event tot een complete documentaire, en alles daartussen.
+      </p>
+      <p class="mt-4 text-[17px] leading-relaxed text-paper/80 max-w-[46ch]">
+        Omdat ik als eenpitter werk, blijven de kosten relatief laag. Is er meer nodig, dan huur ik extra cameramensen en andere experts in. Professionele filmverlichting, microfoons en grip heb ik zelf.
+      </p>
+    </div>
+    <ol class="lg:col-span-6 lg:col-start-7 border-t border-line">
+      <li class="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 py-6 border-b border-line">
+        <span class="font-display font-bold text-tung text-[40px] leading-none">1</span>
+        <div><h3 class="font-display font-bold uppercase text-[28px] leading-none">Concept</h3><p class="mt-2 text-mute">Samen bepalen we wat de film of fotoserie moet vertellen, en aan wie.</p></div>
+      </li>
+      <li class="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 py-6 border-b border-line">
+        <span class="font-display font-bold text-tung text-[40px] leading-none">2</span>
+        <div><h3 class="font-display font-bold uppercase text-[28px] leading-none">Script</h3><p class="mt-2 text-mute">Ik schrijf het verhaal uit, zodat je vooraf weet wat er komt.</p></div>
+      </li>
+      <li class="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 py-6 border-b border-line">
+        <span class="font-display font-bold text-tung text-[40px] leading-none">3</span>
+        <div><h3 class="font-display font-bold uppercase text-[28px] leading-none">Regie en opname</h3><p class="mt-2 text-mute">Op locatie, met eigen licht en geluid. Interviews, sfeerbeelden en drone.</p></div>
+      </li>
+      <li class="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 py-6 border-b border-line">
+        <span class="font-display font-bold text-tung text-[40px] leading-none">4</span>
+        <div><h3 class="font-display font-bold uppercase text-[28px] leading-none">Montage</h3><p class="mt-2 text-mute">Ik monteer het tot één afgerond product, klaar om te laten zien.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- AFTITELING / PROJECTEN -->
+<section id="projecten" class="relative">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 pt-20 lg:pt-28 pb-20 lg:pb-28">
+    <div class="grid lg:grid-cols-12 gap-8 items-end mb-12">
+      <h2 class="lg:col-span-7 font-display font-extrabold uppercase text-[44px] sm:text-[60px] leading-[.92]">Gemaakt voor TenneT, Defensiemusea, UWV, Deloitte en Nikon.</h2>
+      <p class="lg:col-span-4 lg:col-start-9 text-mute text-[16px] leading-relaxed">Een greep uit de videoproducties van de afgelopen tijd. Benieuwd naar de films zelf? Bel of mail, dan stuur ik je de voorbeelden die bij jouw vraag passen.</p>
+    </div>
+    <ul class="border-t border-line">
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Corporate film</span>
+        <span class="text-mute text-[15px]">Koninklijke Defensiemusea</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Chinook</span>
+        <span class="text-mute text-[15px]">Interviewserie</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Eddy van Wessel</span>
+        <span class="text-mute text-[15px]">Interviewserie</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Customers Day 2024</span>
+        <span class="text-mute text-[15px]">TenneT</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Video sterrenfotografie</span>
+        <span class="text-mute text-[15px]">Nikon</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Promotiefilm Zoom.nl</span>
+        <span class="text-mute text-[15px]">Nikon</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Corporate video</span>
+        <span class="text-mute text-[15px]">Hooijer Haarden</span>
+      </li>
+      <li class="credit grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5 border-b border-line items-baseline">
+        <span class="t font-display font-bold uppercase text-[30px] sm:text-[44px] leading-none">Promotiefilm</span>
+        <span class="text-mute text-[15px]">Leofoto</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Brede beeldband -->
+<figure class="relative h-[46vh] min-h-[280px] max-h-[560px] overflow-hidden">
+  <img src="assets/google-01.jpg" alt="Besneeuwde bergtoppen waar de wind sneeuw in goudkleurig licht van de graten blaast" class="w-full h-full object-cover object-[40%_40%]" loading="lazy">
+  <figcaption class="absolute left-5 sm:left-8 bottom-5 text-[13px] text-paper/70">Vrij werk</figcaption>
+</figure>
+
+<!-- AANBOD -->
+<section id="aanbod">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <h2 class="font-display font-extrabold uppercase text-[44px] sm:text-[60px] leading-[.92] max-w-[14ch]">Wat ik voor je maak.</h2>
+
+    <!-- Video -->
+    <div class="mt-14 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="viewfinder overflow-hidden aspect-[16/9] bg-set">
+          <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
+          <img src="assets/google-06.jpg" alt="Jonge man kijkt over een opengeslagen boek in de camera, voor een gevel van glas en staal" class="w-full h-full object-cover object-[60%_40%]" loading="lazy">
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <h3 class="font-display font-bold uppercase text-[34px] sm:text-[40px] leading-none">Videoproducties</h3>
+        <p class="mt-4 text-paper/80 leading-relaxed text-[17px]">Bedrijfsvideo's, corporate films, interviewseries, aftermovies en bedrijfsdocumentaires. Ik doe concept, script, regie en montage zelf, dus het blijft één verhaal in één stijl.</p>
+      </div>
+    </div>
+
+    <!-- Fotografie -->
+    <div class="mt-20 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-5 lg:order-1 order-2">
+        <h3 class="font-display font-bold uppercase text-[34px] sm:text-[40px] leading-none">Fotografie</h3>
+        <p class="mt-4 text-paper/80 leading-relaxed text-[17px]">Redactionele portretten, locatiefotografie en eventfotografie. Mensen in hun eigen omgeving, met licht dat ze laat zien zoals ze zijn.</p>
+      </div>
+      <div class="lg:col-span-7 lg:order-2 order-1 grid grid-cols-5 gap-3 sm:gap-4">
+        <img src="assets/google-05.jpg" alt="Portret van een lachende man in zwart shirt tegen een donkere achtergrond" class="col-span-2 w-full h-full aspect-[3/4] object-cover object-[50%_35%]" loading="lazy">
+        <img src="assets/google-04.jpg" alt="Zwart-witfoto van twee vrouwen die in een volle zaal in de camera kijken" class="col-span-3 w-full h-full aspect-[4/3] sm:aspect-auto object-cover object-[45%_40%]" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Drone, virtual tours -->
+    <div class="mt-20 grid md:grid-cols-2 gap-px bg-line border border-line">
+      <div class="bg-ink p-7 sm:p-10">
+        <h3 class="font-display font-bold uppercase text-[34px] sm:text-[40px] leading-none">Drone</h3>
+        <p class="mt-4 text-paper/80 leading-relaxed">Luchtbeelden voor film en foto. Ik ben gecertificeerd dronepiloot voor de open categorie (A1/A3 en A2) en de specifieke categorie, waarvoor de vergunning van de ILT in aanvraag is.</p>
+      </div>
+      <div class="bg-ink p-7 sm:p-10">
+        <h3 class="font-display font-bold uppercase text-[34px] sm:text-[40px] leading-none">Virtual tours</h3>
+        <p class="mt-4 text-paper/80 leading-relaxed">Laat mensen online rondlopen in je gebouw, locatie of evenement. Handig voor bezoekers, nieuwe medewerkers en klanten die nog niet langs kunnen komen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVER JEROEN -->
+<section id="over" class="bg-set border-y border-line overflow-hidden">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-6">
+      <h2 class="font-display font-extrabold uppercase text-[44px] sm:text-[60px] leading-[.92]">Over Jeroen</h2>
+      <p class="mt-6 text-[19px] leading-relaxed text-paper max-w-[48ch]">Ik ben Jeroen Jazet, 53 jaar, filmmaker en fotograaf. Ik werk vanuit het midden van het land en ben landelijk en internationaal inzetbaar.</p>
+      <p class="mt-4 text-[17px] leading-relaxed text-paper/80 max-w-[52ch]">Naast opdrachten begeleid ik fotoreizen, publiceer ik in fotomagazines en schrijf ik boeken over fotografie. Ik heb jarenlange ervaring als docent aan de Fotovakschool.</p>
+      <h3 class="mt-10 font-display font-bold uppercase text-[24px] text-tung">Veilig aan het werk op elke locatie</h3>
+      <ul class="mt-4 space-y-2.5 text-paper/85">
+        <li class="flex gap-3"><span class="mt-[9px] h-px w-4 bg-tung shrink-0"></span>VCA-VOL diploma</li>
+        <li class="flex gap-3"><span class="mt-[9px] h-px w-4 bg-tung shrink-0"></span>Governance Code Veiligheid in de Bouw (GPI)</li>
+        <li class="flex gap-3"><span class="mt-[9px] h-px w-4 bg-tung shrink-0"></span>Gecertificeerd dronepiloot, open categorie (A1/A3 en A2) en specifieke categorie</li>
+        <li class="flex gap-3"><span class="mt-[9px] h-px w-4 bg-tung shrink-0"></span>Eigen persoonlijke beschermingsmiddelen altijd mee</li>
+      </ul>
+    </div>
+    <figure class="lg:col-span-6">
+      <div class="overflow-hidden aspect-[16/10]">
+        <img src="assets/google-03.jpg" alt="Tientallen heteluchtballonnen boven een dorp tussen rotsformaties in zacht ochtendlicht" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <figcaption class="mt-3 text-[13px] text-mute">Vrij werk, gemaakt tijdens een fotoreis</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- BOEKEN -->
+<section id="boeken">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="font-display font-extrabold uppercase text-[44px] sm:text-[56px] leading-[.92]">Boeken en meer</h2>
+      <p class="mt-5 text-paper/80 leading-relaxed">Zelf beter leren fotograferen? Ik schreef boeken, e-books en cheatsheets. Boeken komen binnen enkele werkdagen per post, verzendkosten zitten in de prijs. E-books en cheatsheets download je direct.</p>
+      <a href="https://www.jeroenjazet.nl/home-2/startpagina/" class="mt-6 inline-block underline underline-offset-4 decoration-paper/40 hover:text-tung hover:decoration-tung transition-colors">Naar de webwinkel</a>
+    </div>
+    <div class="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-x-10">
+      <div>
+        <h3 class="text-mute text-[14px] mb-2">Boeken</h3>
+        <ul class="border-t border-line">
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Bijzondere fotolocaties</span><span class="tabular-nums text-tung">€36,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>GPS-locaties bij Bijzondere fotolocaties</span><span class="tabular-nums text-tung">€1,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Smartphone fotografie</span><span class="tabular-nums text-tung">€19,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Speciale fototechnieken</span><span class="tabular-nums text-tung">€19,95</span></li>
+        </ul>
+      </div>
+      <div class="mt-8 sm:mt-0">
+        <h3 class="text-mute text-[14px] mb-2">E-books en cheatsheets</h3>
+        <ul class="border-t border-line">
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>HDR fotografie</span><span class="tabular-nums text-tung">€4,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Lightpainting</span><span class="tabular-nums text-tung">€4,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Speciale filters</span><span class="tabular-nums text-tung">€4,99</span></li>
+          <li class="flex justify-between gap-4 py-3.5 border-b border-line"><span>Cheatsheet belichtingsdriehoek</span><span class="tabular-nums text-tung">€2,99</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-paper text-ink">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6">
+      <h2 class="font-display font-extrabold uppercase text-[52px] sm:text-[80px] leading-[.88]">Zullen we iets moois maken?</h2>
+      <p class="mt-6 text-[18px] leading-relaxed text-ink/75 max-w-[42ch]">Vertel me wat je wilt laten zien. Ik denk mee over de aanpak en maak een voorstel op maat.</p>
+      <a href="tel:+31621587410" class="btn-tung mt-8 inline-flex items-center gap-3 bg-ink text-paper hover:bg-[#3a352f] font-semibold text-[18px] px-7 py-4">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Bel 06 21587410
+      </a>
+      <dl class="mt-10 grid sm:grid-cols-2 gap-6 text-[16px]">
+        <div><dt class="text-ink/55 text-[14px]">E-mail</dt><dd class="mt-1"><a href="mailto:contact@jeroenjazet.nl" class="underline underline-offset-4 decoration-ink/30 hover:decoration-ink">contact@jeroenjazet.nl</a></dd></div>
+        <div><dt class="text-ink/55 text-[14px]">Bereikbaar</dt><dd class="mt-1">Elke dag, ook in het weekend</dd></div>
+        <div><dt class="text-ink/55 text-[14px]">Adres</dt><dd class="mt-1">Laan van de Highlanders 20<br>7207 RH Zutphen</dd></div>
+        <div><dt class="text-ink/55 text-[14px]">Werkgebied</dt><dd class="mt-1">Heel Nederland en internationaal</dd></div>
+      </dl>
+    </div>
+
+    <form class="lg:col-span-5 lg:col-start-8 bg-white/60 border border-ink/10 p-6 sm:p-8 self-start" action="mailto:contact@jeroenjazet.nl" method="post" enctype="text/plain">
+      <h3 class="font-display font-bold uppercase text-[28px] leading-none">Stuur een bericht</h3>
+      <label class="block mt-6 text-[14px] text-ink/70" for="naam">Naam</label>
+      <input id="naam" name="naam" required autocomplete="name" class="mt-1 w-full bg-paper border border-ink/20 px-3 py-3 focus:border-ink outline-none">
+      <label class="block mt-4 text-[14px] text-ink/70" for="email">E-mailadres</label>
+      <input id="email" name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-paper border border-ink/20 px-3 py-3 focus:border-ink outline-none">
+      <label class="block mt-4 text-[14px] text-ink/70" for="soort">Waar gaat het om?</label>
+      <select id="soort" name="soort" class="mt-1 w-full bg-paper border border-ink/20 px-3 py-3 focus:border-ink outline-none">
+        <option>Videoproductie</option>
+        <option>Fotografie</option>
+        <option>Drone</option>
+        <option>Virtual tour</option>
+        <option>Iets anders</option>
+      </select>
+      <label class="block mt-4 text-[14px] text-ink/70" for="bericht">Je vraag of idee</label>
+      <textarea id="bericht" name="bericht" rows="4" required class="mt-1 w-full bg-paper border border-ink/20 px-3 py-3 focus:border-ink outline-none"></textarea>
+      <button type="submit" class="btn-tung mt-6 w-full bg-tung text-ink font-semibold py-4 text-[17px]">Verstuur bericht</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-line pb-24 sm:pb-0">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-end justify-between text-[14px] text-mute">
+    <div>
+      <span class="block font-display font-extrabold text-[22px] uppercase text-paper leading-none">Jeroen Jazet</span>
+      <span class="block text-[10px] tracking-[.62em] mt-1">visual media</span>
+    </div>
+    <p>Film, foto en regie. Zutphen. KvK 08137899</p>
+    <p>Op alle werkzaamheden zijn de <a class="underline underline-offset-2 hover:text-tung" href="https://www.dupho.nl/downloads/DuPho_Algemene_voorwaarden_augustus_2016.pdf">algemene voorwaarden van DuPho</a> van toepassing.</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="callbar sm:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-[1fr_auto] bg-ink/95 backdrop-blur border-t border-line p-3 gap-3">
+  <a href="tel:+31621587410" class="btn-tung flex items-center justify-center gap-2 bg-tung text-ink font-semibold py-3.5">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Bel Jeroen
+  </a>
+  <a href="mailto:contact@jeroenjazet.nl" class="flex items-center justify-center px-5 border border-paper/30 text-paper" aria-label="Mail Jeroen">Mail</a>
+</div>
+
+<script>
+  const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 520);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>

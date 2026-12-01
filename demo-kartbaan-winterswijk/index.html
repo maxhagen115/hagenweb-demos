@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartbaan Winterswijk | Indoor karten, bowlen, lasergame en Prison Island</title>
+<meta name="description" content="Elektrisch indoor karten met live rondetijden in Winterswijk. Daarna bowlen, lasergamen of Prison Island: meer dan 19 activiteiten onder één dak. Bel 0543 533 480.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          asfalt: '#16171d', pit: '#1f2129', lijn: '#2c2f3a',
+          oranje: '#ff6b2c', curb: '#d9343a', krijt: '#f2f1ec', rook: '#a3a5ae'
+        },
+        fontFamily: {
+          kop: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
+          body: ['Archivo', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Archivo, system-ui, sans-serif; background: #16171d; color: #f2f1ec; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .balance { text-wrap: balance; }
+  .pretty { text-wrap: pretty; }
+
+  /* Rood-witte curb */
+  .curb {
+    height: 14px;
+    background: repeating-linear-gradient(90deg, #d9343a 0 56px, #f2f1ec 56px 112px);
+    transform: skewX(-24deg);
+  }
+  /* Finishvlag */
+  .vlag {
+    background-color: #f2f1ec;
+    background-image:
+      linear-gradient(45deg, #16171d 25%, transparent 25%, transparent 75%, #16171d 75%),
+      linear-gradient(45deg, #16171d 25%, transparent 25%, transparent 75%, #16171d 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+  }
+  .vlag-groot {
+    background-color: #f2f1ec;
+    background-image:
+      linear-gradient(45deg, #16171d 25%, transparent 25%, transparent 75%, #16171d 75%),
+      linear-gradient(45deg, #16171d 25%, transparent 25%, transparent 75%, #16171d 75%);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+  }
+
+  /* Hero-foto met racelijn */
+  .hero-snede { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+  @media (min-width: 1024px) {
+    .hero-snede { clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  }
+  .schuin-l { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 768px) {
+    .schuin-l { clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+  }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(255,107,44,.6); }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #ff6b2c; outline-offset: 3px; }
+
+  .bord-rij { transition: background-color .15s ease; }
+  .bord-rij:hover { background-color: #262833; }
+
+  /* Enige animatie: de hero-foto rijdt binnen. Alleen als JS draait. */
+  .js .intro-foto { animation: inrijden .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes inrijden { from { transform: translateX(6%); opacity: .2; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .intro-foto { animation: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-oranje focus:text-asfalt focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-krijt text-asfalt text-[13px] text-center py-2 px-4">
+  Demo voor Kartbaan Winterswijk, gemaakt door <a href="https://hagenweb.nl" class="font-semibold underline underline-offset-2">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-asfalt/90 backdrop-blur border-b border-lijn">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3" aria-label="Kartbaan Winterswijk, naar boven">
+      <span class="vlag w-7 h-5 -skew-x-12 rounded-[2px]" aria-hidden="true"></span>
+      <span class="font-kop font-black uppercase leading-none tracking-wide text-[22px]">
+        Kartbaan <span class="text-oranje">Winterswijk</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-krijt/80" aria-label="Hoofdmenu">
+      <a href="#karten" class="hover:text-oranje transition-colors">Karten</a>
+      <a href="#prijzen" class="hover:text-oranje transition-colors">Prijzen</a>
+      <a href="#meer" class="hover:text-oranje transition-colors">Meer doen</a>
+      <a href="#groepen" class="hover:text-oranje transition-colors">Groepen</a>
+      <a href="#open" class="hover:text-oranje transition-colors">Open</a>
+    </nav>
+    <a href="tel:+31543533480" class="knop hidden sm:inline-flex items-center gap-2 bg-oranje text-asfalt font-semibold px-4 py-2 rounded-md text-[15px]">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      0543 533 480
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="lg:grid lg:grid-cols-12 lg:min-h-[calc(100dvh-100px)] lg:max-h-[820px]">
+    <div class="relative lg:order-2 lg:col-span-6 h-[230px] sm:h-[380px] lg:h-auto">
+      <img src="assets/google-01.jpg" alt="Karts met jonge coureurs in de pitstraat van Kartbaan Winterswijk, in groen en rood neonlicht"
+           class="intro-foto hero-snede absolute inset-0 w-full h-full object-cover object-[35%_60%]">
+    </div>
+    <div class="relative lg:order-1 lg:col-span-6 flex items-center px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-4 pt-2 pb-12 lg:py-16 -mt-6 lg:mt-0">
+      <div class="max-w-xl">
+        <p class="text-oranje font-semibold text-[15px] mb-4">Indoor karten in Winterswijk</p>
+        <h1 class="font-kop font-black uppercase leading-[.86] text-[54px] sm:text-[80px] lg:text-[84px] xl:text-[100px] tracking-tight">
+          Plankgas in<br>de Achterhoek.
+        </h1>
+        <p class="mt-5 sm:mt-6 text-[16px] sm:text-lg text-krijt/80 leading-relaxed max-w-md pretty">
+          Elektrische karts en live rondetijden. Na de finish door naar bowlen, lasergame of Prison Island: meer dan 19 activiteiten onder één dak.
+        </p>
+        <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="tel:+31543533480" class="knop inline-flex items-center gap-3 bg-oranje text-asfalt font-bold text-lg px-7 py-4 rounded-md">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            Bel 0543 533 480
+          </a>
+          <a href="#prijzen" class="font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:text-oranje transition-colors">Bekijk races en prijzen</a>
+        </div>
+        <p class="mt-8 flex items-center gap-2 text-[15px] text-krijt/70">
+          <span class="text-oranje tracking-[2px]" aria-hidden="true">★★★★</span><span class="text-krijt/30 -ml-2" aria-hidden="true">★</span>
+          <span><strong class="text-krijt font-semibold">4,2</strong> uit 1485 Google-reviews</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="overflow-hidden" aria-hidden="true"><div class="curb -mx-8"></div></div>
+
+<!-- De baan -->
+<section id="karten" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold uppercase text-5xl sm:text-6xl leading-[.9] balance">Klaar voor de start?</h2>
+      <div class="mt-6 space-y-4 text-krijt/80 text-[17px] leading-relaxed max-w-[34rem] pretty">
+        <p>Daag je vrienden, familie of collega's uit op onze indoor baan. Je rijdt in elektrische karts, met een extra boost voor net dat beetje meer snelheid.</p>
+        <p>Op het scherm zie je live je rondetijden. Na afloop krijg je een uitdraai met de raceresultaten mee, dan is meteen duidelijk wie de snelste ronde reed.</p>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 border-t border-lijn">
+        <div class="pt-5 pr-3">
+          <dt class="text-rook text-sm">Minimale lengte</dt>
+          <dd class="font-kop font-extrabold text-3xl mt-1 tnum">1,50 m</dd>
+        </div>
+        <div class="pt-5 px-3 border-l border-lijn">
+          <dt class="text-rook text-sm">Heat</dt>
+          <dd class="font-kop font-extrabold text-3xl mt-1 tnum">10 min</dd>
+        </div>
+        <div class="pt-5 pl-3 border-l border-lijn">
+          <dt class="text-rook text-sm">Vanaf</dt>
+          <dd class="font-kop font-extrabold text-3xl mt-1 tnum text-oranje">€18,00</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="lg:col-span-7 relative">
+      <img src="assets/google-06.jpg" alt="Een kart scheurt voorbij over de indoor baan met rood-witte banden en blauwe verlichting"
+           class="schuin-l w-full sm:w-[88%] aspect-[4/3] object-cover object-[50%_40%]">
+      <img src="assets/google-02.jpg" alt="De rij karts in de pitstraat, klaar voor de volgende heat"
+           class="hidden sm:block absolute -bottom-16 right-0 lg:-right-6 w-[44%] aspect-[4/3] object-cover object-[60%_50%] border-[8px] border-asfalt">
+    </div>
+  </div>
+</section>
+
+<!-- Tijdenbord -->
+<section id="prijzen" class="bg-pit py-20 lg:py-28 relative">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <h2 class="lg:col-span-7 font-kop font-extrabold uppercase text-5xl sm:text-6xl leading-[.9]">Kies je race.</h2>
+      <p class="lg:col-span-5 text-krijt/75 text-[17px] leading-relaxed pretty">Een losse heat met vrienden of een complete Grand Prix met tijdrijden, kwalificatie en finale. Alle prijzen zijn per persoon, inclusief uitdraai met raceresultaten.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-10">
+      <!-- Karten -->
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="vlag w-6 h-4 -skew-x-12" aria-hidden="true"></span>
+          <h3 class="font-kop font-extrabold uppercase text-2xl tracking-wide">Karten</h3>
+        </div>
+        <table class="w-full text-left tnum">
+          <caption class="sr-only">Kartarrangementen met racetijd en prijs per persoon</caption>
+          <thead>
+            <tr class="text-rook text-[13px] border-b border-lijn">
+              <th scope="col" class="font-medium py-2 pr-3">Race</th>
+              <th scope="col" class="font-medium py-2 px-3 hidden sm:table-cell">Racetijd</th>
+              <th scope="col" class="font-medium py-2 pl-3 text-right">p.p.</th>
+            </tr>
+          </thead>
+          <tbody class="text-[15px]">
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Solo heat</span><span class="text-rook text-sm">1 × 10 minuten, inclusief huurhelm en helmmuts</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">10 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">18,00</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Kinderkarten</span><span class="text-rook text-sm">Aangepaste snelheid, begeleiding aanwezig</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">10 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">18,00</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">2 × Karten</span><span class="text-rook text-sm">2 heats van 10 minuten</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">20 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">35,00</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Super Actie</span><span class="text-rook text-sm">3 × 10 minuten, dinsdag t/m vrijdag (maandag alleen in vakanties)</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">30 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">40,00</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Weekend karten</span><span class="text-rook text-sm">3 × 10 minuten, zaterdag en zondag</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">30 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">49,50</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Grand Prix Monaco</span><span class="text-rook text-sm">Tijdrijden, kwalificatie en finale, vanaf 8 personen</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">25 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">41,50</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Mini Grand Prix</span><span class="text-rook text-sm">Vanaf 8 personen, de baan is helemaal van jullie</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">30 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl">49,50</td>
+            </tr>
+            <tr class="bord-rij border-b border-lijn">
+              <td class="py-4 pr-3"><span class="font-semibold block">Grote Grand Prix</span><span class="text-rook text-sm">Finale van 20 minuten, vanaf 8 personen, de baan is helemaal van jullie</span></td>
+              <td class="py-4 px-3 hidden sm:table-cell">40 min</td>
+              <td class="py-4 pl-3 text-right font-kop font-extrabold text-2xl text-oranje">56,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Combi's -->
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-6 h-4 -skew-x-12 bg-oranje" aria-hidden="true"></span>
+          <h3 class="font-kop font-extrabold uppercase text-2xl tracking-wide">Karten plus</h3>
+        </div>
+        <ul class="tnum text-[15px] border-t border-lijn">
+          <li class="bord-rij flex items-baseline justify-between gap-4 py-4 border-b border-lijn">
+            <span><span class="font-semibold block">Karten &amp; Lasergame</span><span class="text-rook text-sm">10 min karten, 15 min lasergame</span></span>
+            <span class="font-kop font-extrabold text-2xl">27,00</span>
+          </li>
+          <li class="bord-rij flex items-baseline justify-between gap-4 py-4 border-b border-lijn">
+            <span><span class="font-semibold block">F1 Simulator Combi</span><span class="text-rook text-sm">2 × 10 min karten, 5 min F1 simulator</span></span>
+            <span class="font-kop font-extrabold text-2xl">42,50</span>
+          </li>
+          <li class="bord-rij flex items-baseline justify-between gap-4 py-4 border-b border-lijn">
+            <span><span class="font-semibold block">Karten &amp; Hologate</span><span class="text-rook text-sm">2 × 10 min karten, 1 × Hologate VR</span></span>
+            <span class="font-kop font-extrabold text-2xl">42,50</span>
+          </li>
+          <li class="bord-rij flex items-baseline justify-between gap-4 py-4 border-b border-lijn">
+            <span><span class="font-semibold block">Combi Karten</span><span class="text-rook text-sm">2 × 10 min karten, 15 min lasergame</span></span>
+            <span class="font-kop font-extrabold text-2xl">44,00</span>
+          </li>
+        </ul>
+
+        <div class="mt-8 bg-asfalt border-l-4 border-oranje p-5 text-[15px] leading-relaxed">
+          <p class="font-semibold">Goed om te weten</p>
+          <p class="mt-1 text-krijt/75">Karten kan vanaf 1,50 meter. De persoonlijke registratie-app is verplicht en kost eenmalig €2. Zo staat niemand aan de balie voor een verrassing.</p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="tel:+31543533480" class="knop inline-flex items-center gap-2 bg-oranje text-asfalt font-bold px-6 py-3 rounded-md">Bel om te reserveren</a>
+          <a href="https://kartbaanwinterswijk.nl/karten/" class="font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:text-oranje transition-colors">Online boeken</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meer doen -->
+<section id="meer" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-extrabold uppercase text-5xl sm:text-6xl leading-[.9] balance">Na de finish begint het pas.</h2>
+      <p class="mt-5 text-krijt/75 text-[17px] leading-relaxed pretty">Maak er een compleet dagje uit van. Alles zit onder één dak, dus je combineert makkelijk twee of drie activiteiten tijdens één bezoek.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-4 lg:gap-5">
+      <!-- Bowlen: groot -->
+      <article class="md:col-span-4 relative overflow-hidden rounded-lg min-h-[340px] lg:min-h-[440px] group">
+        <img src="assets/google-03.jpg" alt="LED-bowlingbanen in paars licht met grote schermen boven de banen" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+        <div class="absolute inset-0 bg-gradient-to-t from-asfalt via-asfalt/40 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-6 lg:p-8">
+          <h3 class="font-kop font-extrabold uppercase text-4xl lg:text-5xl">Bowlen</h3>
+          <p class="mt-2 text-krijt/85 max-w-md">LED-bowlen met muziek en een persoonlijke kelner aan je baan. Bumpers voor de jongste spelers.</p>
+          <p class="mt-3 text-sm text-krijt/70 tnum">2–8 personen per baan · 1 uur <strong class="text-oranje font-semibold">€30,00 per baan</strong></p>
+        </div>
+      </article>
+
+      <!-- Prison Island: typografisch -->
+      <article class="md:col-span-2 rounded-lg bg-oranje text-asfalt p-6 lg:p-8 flex flex-col justify-between min-h-[260px]">
+        <div>
+          <p class="font-kop font-black text-[88px] lg:text-[150px] leading-[.8] tnum">24</p>
+          <p class="font-semibold mt-1">cellen vol codes en opdrachten</p>
+        </div>
+        <div>
+          <h3 class="font-kop font-extrabold uppercase text-4xl mt-6">Prison Island</h3>
+          <p class="mt-2 text-asfalt/80">Bundel jullie krachten. Teams vanaf 2 personen, briefing inbegrepen.</p>
+          <p class="mt-3 text-sm font-semibold tnum">1 uur €17,50 p.p.</p>
+        </div>
+      </article>
+
+      <!-- Lasergame: typografisch -->
+      <article class="md:col-span-2 rounded-lg bg-pit border border-lijn p-6 lg:p-8 flex flex-col justify-between min-h-[260px]">
+        <div>
+          <p class="font-kop font-black text-[88px] leading-[.8] tnum">175<span class="text-4xl align-top ml-1">m²</span></p>
+          <p class="font-semibold mt-1 text-krijt/80">LED-arena met licht en rook</p>
+        </div>
+        <div>
+          <h3 class="font-kop font-extrabold uppercase text-4xl mt-6">Lasergame</h3>
+          <p class="mt-2 text-krijt/75">Kies je team, kies je tactiek. Gespeeld met de nieuwe EVO 5 LED-pakken.</p>
+          <p class="mt-3 text-sm tnum text-krijt/70">15 minuten <strong class="text-oranje font-semibold">€9,00 p.p.</strong></p>
+        </div>
+      </article>
+
+      <!-- F1 Simulator -->
+      <article class="md:col-span-2 relative overflow-hidden rounded-lg min-h-[300px] group">
+        <img src="assets/google-05.jpg" alt="De F1 Simulator op beweegbare armen met drie schermen" class="absolute inset-0 w-full h-full object-cover object-[50%_40%] transition-transform duration-500 group-hover:scale-[1.03]">
+        <div class="absolute inset-0 bg-gradient-to-t from-asfalt via-asfalt/30 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-6">
+          <h3 class="font-kop font-extrabold uppercase text-3xl">F1 Simulator</h3>
+          <p class="mt-1 text-krijt/85">Even Max Verstappen zijn.</p>
+        </div>
+      </article>
+
+      <!-- Arcade -->
+      <article class="md:col-span-2 relative overflow-hidden rounded-lg min-h-[300px] group">
+        <img src="assets/google-07.jpg" alt="De arcade speelhal met airhockey en gekleurde speelkasten" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+        <div class="absolute inset-0 bg-gradient-to-t from-asfalt via-asfalt/30 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-6">
+          <h3 class="font-kop font-extrabold uppercase text-3xl">Arcade Speelhal</h3>
+          <p class="mt-1 text-krijt/85">Airhockey en speelkasten vol licht.</p>
+        </div>
+      </article>
+
+      <!-- Speed Soccer -->
+      <article class="md:col-span-3 relative overflow-hidden rounded-lg min-h-[280px] group">
+        <img src="assets/google-04.jpg" alt="Spelers in grote opblaasbare ballen op het kunstgras van de Speed Soccer-arena" class="absolute inset-0 w-full h-full object-cover object-[50%_85%] transition-transform duration-500 group-hover:scale-[1.03]">
+        <div class="absolute inset-0 bg-gradient-to-t from-asfalt via-asfalt/20 to-transparent"></div>
+        <div class="relative h-full flex flex-col justify-end p-6">
+          <h3 class="font-kop font-extrabold uppercase text-3xl">Speed Soccer</h3>
+        </div>
+      </article>
+
+      <!-- Glow Golf + rest -->
+      <article class="md:col-span-3 rounded-lg bg-pit border border-lijn p-6 lg:p-8 flex flex-col justify-between min-h-[280px]">
+        <div>
+          <h3 class="font-kop font-extrabold uppercase text-3xl">Glow Golf</h3>
+          <p class="mt-1 text-krijt/75">Een kleurrijk uitje: speel samen een ronde.</p>
+        </div>
+        <div class="mt-6">
+          <p class="text-rook text-sm">En verder onder hetzelfde dak</p>
+          <ul class="mt-3 flex flex-wrap gap-2 text-[15px]">
+            <li class="border border-lijn rounded px-3 py-1.5">Prison Golf</li>
+            <li class="border border-lijn rounded px-3 py-1.5">Hologate VR</li>
+            <li class="border border-lijn rounded px-3 py-1.5">6D-bioscoop</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Buiten -->
+    <div class="mt-5 grid md:grid-cols-6 gap-4 lg:gap-5 items-stretch">
+      <img src="assets/google-08.jpg" alt="Rijen E-Choppers en fatbikes klaar voor verhuur" class="md:col-span-2 w-full h-full min-h-[200px] max-h-[260px] object-cover rounded-lg">
+      <div class="md:col-span-4 rounded-lg border border-lijn p-6 lg:p-8 flex flex-col justify-center">
+        <h3 class="font-kop font-extrabold uppercase text-3xl">Liever naar buiten?</h3>
+        <p class="mt-2 text-krijt/75 max-w-xl">Huur een E-Chopper of fatbike en verken de Achterhoek. Ook leuk als groepsuitje of combinatie met een race.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Groepen -->
+<section id="groepen" class="relative bg-pit overflow-hidden">
+  <div class="overflow-hidden" aria-hidden="true"><div class="curb -mx-8"></div></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6">
+      <h2 class="font-kop font-extrabold uppercase text-5xl sm:text-6xl leading-[.9] balance">Iets te vieren? Wij regelen het uitje.</h2>
+      <p class="mt-6 text-krijt/80 text-[17px] leading-relaxed max-w-xl pretty">Kom met een groep en stel je eigen programma samen. Eerst een Grand Prix met de baan voor jullie alleen, daarna samen bowlen of Prison Island, en tot slot een buffet of een borrel in de saloon.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="tel:+31543533480" class="knop inline-flex items-center gap-2 bg-oranje text-asfalt font-bold px-6 py-3 rounded-md">Bel voor een programma</a>
+        <a href="mailto:info@kartbaanwinterswijk.nl?subject=Groepsuitje%20aanvragen" class="font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:text-oranje transition-colors">Of mail info@kartbaanwinterswijk.nl</a>
+      </div>
+    </div>
+    <ul class="lg:col-span-6 grid sm:grid-cols-2 gap-px bg-lijn rounded-lg overflow-hidden self-start">
+      <li class="bg-asfalt p-6">
+        <h3 class="font-kop font-extrabold uppercase text-2xl">Kinderfeestje</h3>
+        <p class="mt-2 text-krijt/70 text-[15px]">Kinderkarten met aangepaste snelheid en begeleiding, of lasergamen in de LED-arena.</p>
+      </li>
+      <li class="bg-asfalt p-6">
+        <h3 class="font-kop font-extrabold uppercase text-2xl">Bedrijfsuitje</h3>
+        <p class="mt-2 text-krijt/70 text-[15px]">Strijden tegen collega's op de baan en samenwerken in Prison Island.</p>
+      </li>
+      <li class="bg-asfalt p-6">
+        <h3 class="font-kop font-extrabold uppercase text-2xl">Familiefeest</h3>
+        <p class="mt-2 text-krijt/70 text-[15px]">Voor bijna elke leeftijd iets te doen, van bowlen tot arcade.</p>
+      </li>
+      <li class="bg-asfalt p-6">
+        <h3 class="font-kop font-extrabold uppercase text-2xl">Vrijgezellenfeest</h3>
+        <p class="mt-2 text-krijt/70 text-[15px]">Racen, schieten en afsluiten met een borrel in de saloon.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Review -->
+<section class="py-20 lg:py-24">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-4">
+      <p class="font-kop font-black text-[120px] leading-[.8] text-oranje tnum">4,2</p>
+      <p class="mt-3 text-krijt/70">gemiddeld uit 1485 Google-reviews</p>
+    </div>
+    <figure class="md:col-span-8 border-l-4 border-oranje pl-6 md:pl-10">
+      <blockquote class="font-kop font-bold text-4xl sm:text-5xl leading-[1.05] balance">“Gezellige ambiance, ruim aanbod , voor bijna elke leeftijd en betaalbaar.”</blockquote>
+      <figcaption class="mt-5 text-krijt/70">Frank Bruggink, <span class="text-oranje" aria-label="5 van 5 sterren">★★★★★</span> op Google</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Open & route -->
+<section id="open" class="bg-pit">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold uppercase text-5xl sm:text-6xl leading-[.9]">Wanneer kun je racen?</h2>
+      <table class="mt-8 w-full tnum text-[16px]">
+        <caption class="sr-only">Openingstijden</caption>
+        <tbody>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Maandag</th><td class="text-right py-3 text-rook">Gesloten, behalve in vakantieweken</td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Dinsdag</th><td class="text-right py-3">14:00 – 22:00</td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Woensdag</th><td class="text-right py-3">14:00 – 22:00</td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Donderdag</th><td class="text-right py-3">14:00 – 22:00</td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Vrijdag</th><td class="text-right py-3">14:00 – <span class="text-oranje font-semibold">00:00</span></td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Zaterdag</th><td class="text-right py-3">12:00 – <span class="text-oranje font-semibold">00:00</span></td></tr>
+          <tr class="border-b border-lijn"><th scope="row" class="text-left font-medium py-3">Zondag</th><td class="text-right py-3">12:00 – 22:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 flex flex-col">
+      <div class="hidden lg:block vlag-groot h-24 -skew-x-12 rounded-sm opacity-90" aria-hidden="true"></div>
+      <div class="lg:mt-10 grid sm:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-rook text-sm">Adres</h3>
+          <p class="mt-2 text-lg leading-snug">Tinbergenstraat 3<br>7102 JK Winterswijk</p>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Kartbaan+Winterswijk,+Tinbergenstraat+3,+7102+JK+Winterswijk" class="inline-block mt-3 font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:text-oranje transition-colors">Plan je route</a>
+        </div>
+        <div>
+          <h3 class="text-rook text-sm">Contact</h3>
+          <p class="mt-2 text-lg leading-snug"><a href="tel:+31543533480" class="hover:text-oranje transition-colors">0543 533 480</a><br><a href="mailto:info@kartbaanwinterswijk.nl" class="hover:text-oranje transition-colors break-all">info@kartbaanwinterswijk.nl</a></p>
+        </div>
+      </div>
+      <p class="mt-10 text-krijt/70 leading-relaxed max-w-lg pretty">Midden in de Achterhoek, goed te bereiken vanuit onder meer Aalten, Groenlo, Doetinchem, Enschede, Bocholt en Vreden.</p>
+      <a href="tel:+31543533480" class="knop mt-8 self-start inline-flex items-center gap-3 bg-oranje text-asfalt font-bold text-lg px-7 py-4 rounded-md">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Bel 0543 533 480
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-lijn">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-rook">
+    <div class="flex items-center gap-3">
+      <span class="vlag w-6 h-4 -skew-x-12" aria-hidden="true"></span>
+      <span class="font-kop font-black uppercase text-lg text-krijt tracking-wide">Kartbaan <span class="text-oranje">Winterswijk</span></span>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
+      <a href="https://kartbaanwinterswijk.nl/de/" lang="de" class="hover:text-krijt transition-colors">Auf Deutsch</a>
+      <a href="#prijzen" class="hover:text-krijt transition-colors">Prijzen</a>
+      <a href="#open" class="hover:text-krijt transition-colors">Openingstijden</a>
+      <a href="mailto:info@kartbaanwinterswijk.nl" class="hover:text-krijt transition-colors">Contact</a>
+    </nav>
+    <p>© 2026 Kartbaan Winterswijk B.V.</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-asfalt/95 backdrop-blur border-t border-lijn p-3 flex gap-3">
+  <a href="tel:+31543533480" class="knop flex-1 inline-flex items-center justify-center gap-2 bg-oranje text-asfalt font-bold py-3.5 rounded-md">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel 0543 533 480
+  </a>
+  <a href="#prijzen" class="inline-flex items-center justify-center px-4 border border-lijn rounded-md font-semibold">Prijzen</a>
+</div>
+
+</body>
+</html>
