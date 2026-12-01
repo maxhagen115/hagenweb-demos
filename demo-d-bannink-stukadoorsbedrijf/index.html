@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D. Bannink Stukadoorsbedrijf | Stukadoor in Deventer en Bathmen</title>
+<meta name="description" content="Vader en zoon Bannink: stucwerk, sierpleister, spuitwerk en buitenstucwerk in Deventer, Bathmen en omstreken. Bel 06 22549704.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26L16 29z' fill='%2316214F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kalk: '#ECEDEA',
+          pleister: '#F6F6F3',
+          navy: { DEFAULT: '#16214F', 700: '#222E62', 900: '#0F1838' },
+          oranje: { DEFAULT: '#D2651C', 600: '#B85414' },
+          zilver: '#9DAAC6',
+          leis: '#4A5068',
+        },
+        fontFamily: {
+          kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          tekst: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Public Sans', system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .kop { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-optical-sizing: auto; }
+  :focus-visible { outline: 3px solid #D2651C; outline-offset: 3px; border-radius: 4px; }
+
+  /* Boog in de hero */
+  .boog { border-radius: 999px 999px 28px 28px; }
+
+  /* Lat van 2 meter */
+  .lat {
+    background: linear-gradient(180deg, #f4f6f9 0%, #c9ced8 45%, #a9b0bd 55%, #dfe3ea 100%);
+    box-shadow: 0 10px 24px -8px rgba(22,33,79,.45), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .lat-streep { background-image: repeating-linear-gradient(90deg, rgba(22,33,79,.55) 0 1px, transparent 1px 12px); }
+
+  /* Verrijking: alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .lat-in { animation: latIn 1.1s cubic-bezier(.2,.8,.2,1) .25s both; }
+    .js .licht-in { animation: lichtIn 1.6s ease-out both; }
+  }
+  @keyframes latIn { from { transform: translateX(-18%) rotate(-3deg); opacity: .0; } to { transform: none; opacity: 1; } }
+  @keyframes lichtIn { from { opacity: .35; } to { opacity: 1; } }
+
+  .js #belbalk.weg { transform: translateY(110%); }
+  .staal svg { display: block; width: 100%; height: 100%; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-navy antialiased">
+
+<!-- Gedeelde pleisterfilters -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Vers gestukte wand: heel licht reliëf met strijklicht -->
+    <filter id="f-wand" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="4" seed="7" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="3.2" lighting-color="#F7F7F4" result="l">
+        <feDistantLight azimuth="200" elevation="52"/>
+      </feDiffuseLighting>
+      <feColorMatrix in="l" type="matrix" values="0.98 0 0 0 0.02  0 0.98 0 0 0.02  0 0 0.97 0 0.03  0 0 0 1 0"/>
+    </filter>
+    <!-- Ruwe ondergrond, nog niet gestukt -->
+    <filter id="f-ruw" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="2" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="5" lighting-color="#B9B6AE">
+        <feDistantLight azimuth="200" elevation="45"/>
+      </feDiffuseLighting>
+    </filter>
+    <!-- Glad sausklaar -->
+    <filter id="f-glad" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="3" seed="3" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#E9EAE6">
+        <feDistantLight azimuth="210" elevation="55"/>
+      </feDiffuseLighting>
+    </filter>
+    <!-- Spachtelputz: troffelslagen -->
+    <filter id="f-spachtel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.012 0.03" numOctaves="3" seed="11" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="3.5" lighting-color="#EFE9E1" result="l">
+        <feDistantLight azimuth="235" elevation="50"/>
+      </feDiffuseLighting>
+      <feColorMatrix in="l" type="matrix" values="1 0 0 0 0  0 .97 0 0 0  0 0 .93 0 0  0 0 0 1 0"/>
+    </filter>
+    <!-- Betonlook -->
+    <filter id="f-beton" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="fijn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="9" result="wolk"/>
+      <feComposite in="fijn" in2="wolk" operator="arithmetic" k1="0" k2=".35" k3=".9" k4="-.1" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values=".33 .33 .33 0 .22  .33 .33 .33 0 .23  .33 .33 .33 0 .25  0 0 0 0 1"/>
+    </filter>
+    <!-- Marmerlook -->
+    <filter id="f-marmer" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.011" numOctaves="5" seed="21" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
+      <feComponentTransfer in="g" result="ader">
+        <feFuncR type="table" tableValues="1 .97 .9 .97 1 .96 .55 .96 1 .97 .88 .97 1"/>
+        <feFuncG type="table" tableValues="1 .97 .9 .97 1 .96 .57 .96 1 .97 .88 .97 1"/>
+        <feFuncB type="table" tableValues="1 .97 .92 .97 1 .96 .62 .96 1 .97 .9 .97 1"/>
+      </feComponentTransfer>
+      <feColorMatrix in="ader" type="matrix" values=".92 0 0 0 0  0 .92 0 0 0  0 0 .93 0 0  0 0 0 1 0"/>
+    </filter>
+    <!-- Spack / korrel -->
+    <filter id="f-korrel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="5" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#F1F1EE">
+        <feDistantLight azimuth="220" elevation="48"/>
+      </feDiffuseLighting>
+    </filter>
+    <!-- Buitenstuc: grove korrel, warm grijs -->
+    <filter id="f-gevel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="13" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="4" lighting-color="#D9D6CF" result="l">
+        <feDistantLight azimuth="200" elevation="40"/>
+      </feDiffuseLighting>
+    </filter>
+  </defs>
+</svg>
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-navy-900 text-white/80 text-[13px] leading-snug">
+  <div class="mx-auto max-w-6xl px-5 py-2 text-center">
+    Demo voor D. Bannink Stukadoorsbedrijf, gemaakt door <a href="https://hagenweb.nl" class="font-semibold text-white underline decoration-oranje underline-offset-2 hover:text-oranje">Hagenweb</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-kalk/90 backdrop-blur border-b border-navy/10">
+  <div class="mx-auto max-w-6xl px-5 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 group" aria-label="D. Bannink Stukadoorsbedrijf, naar boven">
+      <svg viewBox="0 0 40 36" class="w-9 h-8 md:w-10 md:h-9 shrink-0" aria-hidden="true">
+        <path d="M1 2h38L20 35z" fill="#16214F"/>
+        <path d="M8 6h24L20 27z" fill="#9DAAC6"/>
+      </svg>
+      <span class="leading-none">
+        <span class="kop block text-[22px] md:text-[25px] font-bold tracking-tight">D. Bannink</span>
+        <span class="block text-[12px] md:text-[13px] text-leis mt-0.5 tracking-wide">Stukadoorsbedrijf</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#afwerkingen" class="hover:text-oranje transition-colors">Afwerkingen</a>
+      <a href="#werkwijze" class="hover:text-oranje transition-colors">Werkwijze</a>
+      <a href="#reviews" class="hover:text-oranje transition-colors">Reviews</a>
+      <a href="#contact" class="hover:text-oranje transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31622549704" class="inline-flex items-center gap-2 rounded-full border-2 border-navy px-4 py-2 text-[15px] font-semibold hover:bg-navy hover:text-white transition-colors">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline">06 22549704</span><span class="sm:hidden">Bel</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 pt-8 pb-14 md:pt-16 md:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center">
+    <div class="max-w-xl">
+      <p class="text-[15px] font-medium text-leis">Stukadoor in Deventer en Bathmen</p>
+      <h1 class="kop mt-3 text-[54px] leading-[.95] sm:text-7xl lg:text-[96px] font-extrabold tracking-[-0.035em]">Vlakker wordt het niet.</h1>
+      <p class="mt-6 text-[18px] md:text-[19px] leading-relaxed text-leis max-w-md">
+        Vader en zoon Bannink stuken uw wanden en plafonds strak, netjes en mooi. Van glad sausklaar werk tot sierpleister en spuitwerk.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a id="hoofdknop" href="tel:+31622549704" class="inline-flex items-center gap-3 rounded-full bg-oranje px-7 py-4 text-[18px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(184,84,20,.7)] hover:bg-oranje-600 active:translate-y-px transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 06 22549704
+        </a>
+        <a href="mailto:info@stukadoorsbedrijfbannink.nl" class="text-[16px] font-semibold underline decoration-2 decoration-zilver underline-offset-[6px] hover:decoration-oranje">Of mail uw vraag</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-leis">
+        <span class="text-oranje tracking-[2px]" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span><strong class="text-navy font-semibold">4,9</strong> uit 16 Google-reviews</span>
+      </p>
+    </div>
+
+    <!-- De wand -->
+    <div class="relative mx-auto w-full max-w-[460px] lg:max-w-none" aria-hidden="true">
+      <div class="boog relative aspect-[5/4] sm:aspect-[4/5] overflow-hidden bg-pleister shadow-[0_40px_80px_-40px_rgba(22,33,79,.55)] ring-1 ring-navy/10 licht-in">
+        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 500 625">
+          <defs><clipPath id="nog-te-doen"><path d="M0 625V330c40 8 70 30 92 62s40 70 78 92 90 30 130 60 50 60 60 81z"/></clipPath></defs>
+          <rect width="500" height="625" filter="url(#f-ruw)" clip-path="url(#nog-te-doen)"/>
+          <rect width="500" height="625" filter="url(#f-wand)" clip-path="url(#gestukt)"/>
+          <clipPath id="gestukt"><path d="M0 0h500v625H360c-10-21-20-51-60-81s-92-38-130-60-56-60-78-92S40 338 0 330z"/></clipPath>
+          <path d="M0 330c40 8 70 30 92 62s40 70 78 92 90 30 130 60 50 60 60 81" fill="none" stroke="rgba(22,33,79,.22)" stroke-width="3"/>
+        </svg>
+        <!-- strijklicht -->
+        <div class="absolute inset-0 bg-[radial-gradient(110%_70%_at_20%_5%,rgba(255,255,255,.5),transparent_60%),linear-gradient(200deg,transparent_50%,rgba(22,33,79,.12))]"></div>
+      </div>
+      <!-- De lat -->
+      <div class="lat-in absolute left-[-6%] right-[-10%] lg:left-[-14%] top-[46%] h-[30px] md:h-[36px] rounded-[3px] lat">
+        <div class="absolute inset-x-3 top-0 h-[9px] lat-streep"></div>
+        <div class="absolute right-[18%] top-1/2 -translate-y-1/2 w-[64px] h-[14px] rounded-full bg-[#d8ecc8] ring-2 ring-navy/40 overflow-hidden">
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[22px] h-[9px] rounded-full bg-white/90"></div>
+          <div class="absolute left-[19px] top-0 bottom-0 w-px bg-navy/60"></div>
+          <div class="absolute right-[19px] top-0 bottom-0 w-px bg-navy/60"></div>
+        </div>
+      </div>
+      <p class="mt-4 text-right text-[13px] text-leis">Wanden en plafonds vlak, gecontroleerd met een lat van 2 meter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Afwerkingen / stalenkaart -->
+<section id="afwerkingen" class="bg-pleister border-y border-navy/10">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <div class="grid md:grid-cols-[1fr_1.1fr] gap-6 md:gap-16 items-end">
+      <h2 class="kop text-4xl md:text-6xl font-bold tracking-[-0.03em] leading-[1]">Welke afwerking past bij uw ruimte?</h2>
+      <p class="text-[17px] leading-relaxed text-leis max-w-lg">Glad en sausklaar, een schuurplafond, of een van de vele sierpleisters in elke gewenste kleur. Binnen en buiten, in woningen en op kantoren.</p>
+    </div>
+
+    <!-- Stalen -->
+    <div class="mt-14 grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4" role="list">
+      <figure class="staal" role="listitem">
+        <div class="aspect-[3/4] rounded-t-[80px] overflow-hidden ring-1 ring-navy/10"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="400" filter="url(#f-glad)"/></svg></div>
+        <figcaption class="mt-3 text-[15px] font-semibold">Glad, sausklaar</figcaption>
+      </figure>
+      <figure class="staal" role="listitem">
+        <div class="aspect-[3/4] rounded-t-[80px] overflow-hidden ring-1 ring-navy/10"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="400" filter="url(#f-spachtel)"/></svg></div>
+        <figcaption class="mt-3 text-[15px] font-semibold">Spachtelputz</figcaption>
+      </figure>
+      <figure class="staal" role="listitem">
+        <div class="aspect-[3/4] rounded-t-[80px] overflow-hidden ring-1 ring-navy/10"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="400" filter="url(#f-beton)"/></svg></div>
+        <figcaption class="mt-3 text-[15px] font-semibold">Betonlook</figcaption>
+      </figure>
+      <figure class="staal" role="listitem">
+        <div class="aspect-[3/4] rounded-t-[80px] overflow-hidden ring-1 ring-navy/10"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="400" filter="url(#f-marmer)"/></svg></div>
+        <figcaption class="mt-3 text-[15px] font-semibold">Marmerlook</figcaption>
+      </figure>
+      <figure class="staal col-span-2 md:col-span-1" role="listitem">
+        <div class="aspect-[3/2] md:aspect-[3/4] rounded-t-[80px] overflow-hidden ring-1 ring-navy/10"><svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="400" filter="url(#f-korrel)"/></svg></div>
+        <figcaption class="mt-3 text-[15px] font-semibold">Spackspuitwerk</figcaption>
+      </figure>
+    </div>
+
+    <!-- Diensten -->
+    <div class="mt-20 grid md:grid-cols-2 gap-x-16 gap-y-12">
+      <article class="border-t-2 border-navy pt-6">
+        <h3 class="kop text-2xl md:text-[28px] font-bold tracking-tight">Plafonds en wanden</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-leis">Strak en glad, of juist schuurwerk. Plafonds kunnen we verfraaien met lijsten en ornamenten. Daarna spuiten we desgewenst saus met latex of muurverf, in elke kleur, voor een egaal en gelijkmatig resultaat.</p>
+      </article>
+      <article class="border-t-2 border-navy pt-6">
+        <h3 class="kop text-2xl md:text-[28px] font-bold tracking-tight">Sierpleister</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-leis">Spachtelputz, micro design, betonlook, marmerlook: vrijwel alle soorten sierpleister zijn mogelijk, in diverse kleuren en uitvoeringen.</p>
+      </article>
+      <article class="border-t-2 border-navy pt-6">
+        <h3 class="kop text-2xl md:text-[28px] font-bold tracking-tight">Spuitwerk</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-leis">Eerst plakken we alles netjes af en vlakken we muren en plafond, zodat gaatjes en oneffenheden verdwijnen. Na een nacht drogen komt de structuurlaag erop. Spackspuiten is voordelig, past op veel ondergronden en is over te schilderen met muurverf.</p>
+      </article>
+      <article class="border-t-2 border-navy pt-6">
+        <h3 class="kop text-2xl md:text-[28px] font-bold tracking-tight">Buitenmuren en gevelplint</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-leis">Gestukte buitenmuren geven uw woning of boerderij een strakke uitstraling. U kiest de afwerking: buitensierpleister, korrel of glad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Werkwijze -->
+<section id="werkwijze" class="bg-navy text-white relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-[.9fr_1.1fr] gap-12 lg:gap-20">
+    <div>
+      <h2 class="kop text-4xl md:text-6xl font-bold tracking-[-0.03em] leading-[1]">Geen wand is hetzelfde.</h2>
+      <p class="mt-6 text-[17px] leading-relaxed text-white/75 max-w-md">Stucwerk is precisiewerk, van planning tot afwerking. U kijkt er jaren tegenaan. Daarom zetten we eerst uw wensen helder op papier, zodat u precies weet wat u kunt verwachten.</p>
+      <p class="mt-6 kop text-xl text-zilver font-semibold">Het zit 'm in de details.</p>
+    </div>
+    <ol class="space-y-0">
+      <li class="grid grid-cols-[56px_1fr] gap-5 py-7 border-t border-white/15">
+        <span class="kop text-4xl font-extrabold text-oranje leading-none">1</span>
+        <div>
+          <h3 class="kop text-2xl font-bold">We komen kijken</h3>
+          <p class="mt-2 text-white/75 leading-relaxed">In een vrijblijvend kennismakingsgesprek bespreken we de mogelijkheden voor uw muren en plafonds, en wat past bij uw wensen en budget.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[56px_1fr] gap-5 py-7 border-t border-white/15">
+        <span class="kop text-4xl font-extrabold text-oranje leading-none">2</span>
+        <div>
+          <h3 class="kop text-2xl font-bold">U krijgt het op papier</h3>
+          <p class="mt-2 text-white/75 leading-relaxed">U ontvangt een schriftelijk adviesrapport. Zo kunt u alles nog eens rustig nalezen voordat u beslist.</p>
+        </div>
+      </li>
+      <li class="grid grid-cols-[56px_1fr] gap-5 py-7 border-t border-b border-white/15">
+        <span class="kop text-4xl font-extrabold text-oranje leading-none">3</span>
+        <div>
+          <h3 class="kop text-2xl font-bold">Wij stuken, zoals afgesproken</h3>
+          <p class="mt-2 text-white/75 leading-relaxed">Met de juiste materialen en technieken voeren we het werk uit volgens de afspraken. Nieuwbouw of een monumentaal pand: we hebben het allemaal al eens gezien.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 class="kop text-4xl md:text-6xl font-bold tracking-[-0.03em] leading-[1] max-w-2xl">Wat klanten zeggen.</h2>
+    <p class="flex items-center gap-3 text-[16px] text-leis">
+      <span class="kop text-5xl font-extrabold text-navy leading-none">4,9</span>
+      <span><span class="text-oranje tracking-[2px]" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>uit 16 Google-reviews</span>
+    </p>
+  </div>
+
+  <div class="mt-14 grid lg:grid-cols-[1.15fr_1fr] gap-6 lg:gap-8">
+    <figure class="bg-white rounded-[28px] p-8 md:p-12 shadow-[0_30px_60px_-40px_rgba(22,33,79,.5)] flex flex-col">
+      <svg viewBox="0 0 48 36" class="w-12 h-9 text-oranje" fill="currentColor" aria-hidden="true"><path d="M0 36V20C0 8 7 1 19 0v7c-6 1-9 5-9 11h9v18zm29 0V20C29 8 36 1 48 0v7c-6 1-9 5-9 11h9v18z"/></svg>
+      <blockquote class="mt-6 kop text-[22px] md:text-[28px] leading-[1.3] font-medium tracking-[-0.01em]">
+        <p>"Vandaag hebben vader en zoon Bannink voor de 3e keer (in 7 jaar tijd) bij mij stucwerk afgeleverd.</p>
+        <p class="mt-4">En wederom is het resultaat gewoonweg geweldig. Strak, netjes en mooi.</p>
+        <p class="mt-4">Daarnaast zijn het hele aardige, zeer betrouwbare heren die hun vak uitstekend verstaan."</p>
+      </blockquote>
+      <figcaption class="mt-auto pt-8 text-[15px]"><strong class="font-semibold">Tom Kroeze</strong><span class="text-leis">, 5 sterren op Google</span></figcaption>
+    </figure>
+
+    <div class="grid gap-6">
+      <figure class="rounded-[22px] border border-navy/15 p-7">
+        <blockquote class="text-[16px] leading-relaxed text-navy">"Vader en zoon die de kneepjes van het vak verstaan! Na een opname kwam al duidelijk naar voren dat ze weten waarover ze het hebben. Ze denken actief mee en komen met pragmatische oplossingen. Wanden en plafond trekken ze ook vlak met een lat van 2 meter, oftewel vlakker wordt het niet!! ..."</blockquote>
+        <figcaption class="mt-4 text-[14px]"><strong class="font-semibold">Vincent Völkers</strong><span class="text-leis">, 5 sterren</span></figcaption>
+      </figure>
+      <figure class="rounded-[22px] border border-navy/15 p-7">
+        <blockquote class="text-[16px] leading-relaxed text-navy">"Een goudeerlijk bedrijf. De heren Bannink doen hun werk met passie en gaan voor het beste resultaat. Wij genieten echt van hun professionaliteit en kwalitatief hoogwaardige stucwerk. De heren zijn prettig in de omgang en ontzettend beleefd. Een echte aanrader om met deze vakmensen in zee te gaan!"</blockquote>
+        <figcaption class="mt-4 text-[14px]"><strong class="font-semibold">Rasim Sinecek</strong><span class="text-leis">, 5 sterren</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="mt-6 lg:mt-8 grid md:grid-cols-2 gap-6 lg:gap-8">
+    <figure class="rounded-[22px] border border-navy/15 p-7">
+      <blockquote class="text-[16px] leading-relaxed text-navy">"Stukadoor Bannink heeft bij ons na een zolderverbouwing alle wanden en het plafond gestukadoord. Al met al een hele klus. Het zijn zeer prettige vakmannen die weten waar ze het over hebben en wat ze doen. Kunnen prima tips en adviezen geven en dit tevens goed onderbouwen ..."</blockquote>
+      <figcaption class="mt-4 text-[14px]"><strong class="font-semibold">Justin Bosman</strong><span class="text-leis">, 4 sterren</span></figcaption>
+    </figure>
+    <figure class="rounded-[22px] border border-navy/15 p-7">
+      <blockquote class="text-[16px] leading-relaxed text-navy">"Goed werk afgeleverd. Ziet er strak uit. Komt nog een kleurtje op, maar voor nu al ben ik blij met het resultaat ..."</blockquote>
+      <figcaption class="mt-4 text-[14px]"><strong class="font-semibold">frank frank</strong><span class="text-leis">, 5 sterren</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Voor wie -->
+<section class="border-y border-navy/10 bg-pleister">
+  <div class="mx-auto max-w-6xl px-5 py-16 md:py-20 grid md:grid-cols-3 gap-10 md:gap-12">
+    <h2 class="kop text-3xl md:text-4xl font-bold tracking-[-0.02em] leading-[1.05]">Voor thuis en voor de zaak.</h2>
+    <p class="text-[16px] leading-relaxed text-leis"><strong class="text-navy font-semibold">Particulieren.</strong> Gaat u verhuizen, verbouwt u de zolder of zijn uw wanden en plafonds toe aan een opknapbeurt? Wij komen graag bij u langs.</p>
+    <p class="text-[16px] leading-relaxed text-leis"><strong class="text-navy font-semibold">Bedrijven.</strong> Een strak gestukt kantoor of een mooi schuurplafond in uw spreekkamer. Ook stucwerk op kantoren verzorgen wij al jaren.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-20">
+  <div>
+    <h2 class="kop text-4xl md:text-6xl font-bold tracking-[-0.03em] leading-[1]">Even bellen is het snelst.</h2>
+    <p class="mt-6 text-[17px] leading-relaxed text-leis max-w-md">Vertel wat u wilt laten stuken. We plannen een vrijblijvend kennismakingsgesprek en kijken samen naar de mogelijkheden.</p>
+
+    <a href="tel:+31622549704" class="mt-10 block kop text-[40px] sm:text-5xl md:text-6xl font-extrabold tracking-[-0.03em] text-navy hover:text-oranje transition-colors">06 22549704</a>
+
+    <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-6 text-[16px]">
+      <div>
+        <dt class="text-[14px] text-leis">Vaste lijn</dt>
+        <dd class="mt-1 font-semibold"><a href="tel:+31570652833" class="hover:text-oranje">0570 65 28 33</a></dd>
+      </div>
+      <div class="sm:col-span-2 sm:order-first">
+        <dt class="text-[14px] text-leis">E-mail</dt>
+        <dd class="mt-1 font-semibold break-words"><a href="mailto:info@stukadoorsbedrijfbannink.nl" class="hover:text-oranje">info@stukadoorsbedrijfbannink.nl</a></dd>
+      </div>
+      <div>
+        <dt class="text-[14px] text-leis">Adres</dt>
+        <dd class="mt-1 font-semibold">Hazelaar 20<br>7421 DA Deventer</dd>
+      </div>
+      <div>
+        <dt class="text-[14px] text-leis">Werkgebied</dt>
+        <dd class="mt-1 font-semibold">Deventer, Bathmen en omstreken</dd>
+      </div>
+    </dl>
+  </div>
+
+  <form id="formulier" action="mailto:info@stukadoorsbedrijfbannink.nl" method="post" enctype="text/plain" class="bg-white rounded-[28px] p-7 md:p-10 shadow-[0_30px_60px_-40px_rgba(22,33,79,.5)] self-start">
+    <h3 class="kop text-2xl font-bold">Liever schrijven?</h3>
+    <p class="mt-2 text-[15px] text-leis">We nemen zo snel mogelijk contact met u op.</p>
+    <div class="mt-7 grid gap-5">
+      <label class="grid gap-1.5 text-[14px] font-medium">Naam
+        <input name="naam" required autocomplete="name" class="rounded-xl border border-navy/20 bg-kalk/40 px-4 py-3 text-[16px] font-normal focus:border-navy focus:outline-none">
+      </label>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <label class="grid gap-1.5 text-[14px] font-medium">E-mail
+          <input name="email" type="email" required autocomplete="email" class="rounded-xl border border-navy/20 bg-kalk/40 px-4 py-3 text-[16px] font-normal focus:border-navy focus:outline-none">
+        </label>
+        <label class="grid gap-1.5 text-[14px] font-medium">Telefoon <span class="sr-only">(optioneel)</span>
+          <input name="telefoon" type="tel" autocomplete="tel" class="rounded-xl border border-navy/20 bg-kalk/40 px-4 py-3 text-[16px] font-normal focus:border-navy focus:outline-none">
+        </label>
+      </div>
+      <label class="grid gap-1.5 text-[14px] font-medium">Wat wilt u laten stuken?
+        <textarea name="bericht" rows="4" required class="rounded-xl border border-navy/20 bg-kalk/40 px-4 py-3 text-[16px] font-normal focus:border-navy focus:outline-none" placeholder="Bijvoorbeeld: plafond woonkamer, glad en sausklaar"></textarea>
+      </label>
+      <button type="submit" class="mt-1 rounded-full bg-navy px-6 py-4 text-[16px] font-semibold text-white hover:bg-navy-700 active:translate-y-px transition">Verstuur bericht</button>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<footer class="bg-navy-900 text-white/70 pb-24 lg:pb-0">
+  <div class="mx-auto max-w-6xl px-5 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 text-[14px]">
+    <div class="flex items-center gap-3">
+      <svg viewBox="0 0 40 36" class="w-8 h-7" aria-hidden="true"><path d="M1 2h38L20 35z" fill="#fff"/><path d="M8 6h24L20 27z" fill="#9DAAC6"/></svg>
+      <span><span class="kop text-white font-bold text-[17px]">D. Bannink</span> Stukadoorsbedrijf</span>
+    </div>
+    <p>Hazelaar 20, 7421 DA Deventer <span class="mx-2 text-white/30">|</span> KVK 66314259</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="lg:hidden fixed inset-x-0 bottom-0 z-40 transition-transform duration-300 p-3 bg-gradient-to-t from-kalk via-kalk/95 to-kalk/0">
+  <a href="tel:+31622549704" class="flex items-center justify-center gap-3 rounded-full bg-oranje py-4 text-[17px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(184,84,20,.8)] active:translate-y-px">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel 06 22549704
+  </a>
+</div>
+
+<script>
+  // Belbalk op mobiel pas tonen als de hoofdknop uit beeld is
+  var balk = document.getElementById('belbalk');
+  balk.classList.add('weg');
+  new IntersectionObserver(function (e) { balk.classList.toggle('weg', e[0].isIntersecting || e[0].boundingClientRect.top > 0); })
+    .observe(document.getElementById('hoofdknop'));
+  // Formulier: open de mailapp met een nette tekst
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.reportValidity()) return;
+    var body = 'Naam: ' + f.naam.value + '\nE-mail: ' + f.email.value + '\nTelefoon: ' + f.telefoon.value + '\n\n' + f.bericht.value;
+    location.href = 'mailto:info@stukadoorsbedrijfbannink.nl?subject=' + encodeURIComponent('Vraag via de website') + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
