@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deventer Dakdekker | Dakdekker in Deventer en Overijssel</title>
+<meta name="description" content="Daklekkage, stormschade, dakpannen, platte daken en dakgoten in Deventer en omgeving. Elke dag bereikbaar van 07:00 tot 22:00. Bel 0570 756 182.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322272b'/%3E%3Cpath d='M5 19 16 9l11 10' fill='none' stroke='%23ec8a2a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lei: { DEFAULT: '#22272b', 800: '#2c3237', 700: '#3a4147' },
+          zink: { DEFAULT: '#eceeed', 50: '#fbfbfa', 200: '#dde1e0' },
+          oranje: { DEFAULT: '#ec8a2a', hover: '#f39a40', donker: '#b35f12' },
+          grijs: '#5b636a',
+        },
+        fontFamily: {
+          kop: ['Archivo', 'system-ui', 'sans-serif'],
+          tekst: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Public Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .kop { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 72%; font-weight: 850; letter-spacing: -0.01em; line-height: .95; }
+  .kop-mid { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 80%; font-weight: 750; letter-spacing: -0.005em; }
+  .balance { text-wrap: balance; }
+  .pretty { text-wrap: pretty; }
+  .gevel { clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); }
+  .dakrand { clip-path: polygon(0 56px, 50% 0, 100% 56px, 100% 100%, 0 100%); }
+  @media (min-width: 768px) { .dakrand { clip-path: polygon(0 110px, 50% 0, 100% 110px, 100% 100%, 0 100%); } }
+  .btn-bel { transition: background-color .2s, transform .15s; }
+  .btn-bel:hover { background-color: #f39a40; }
+  .btn-bel:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #ec8a2a; outline-offset: 3px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Animatie alleen als JS draait: inhoud is altijd zichtbaar zonder JS */
+  .js .hero-in { animation: omhoog .7s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hero-in-2 { animation: omhoog .7s .12s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes omhoog { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .hero-in, .js .hero-in-2 { animation: none; } html { scroll-behavior: auto; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-zink text-lei font-tekst">
+
+<!-- Demobalk -->
+<div class="bg-lei text-zink-50/80 text-[13px] text-center py-2 px-4">
+  Demo voor Deventer Dakdekker, gemaakt door <a href="https://hagenweb.nl" class="text-oranje underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2">Naar de inhoud</a>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-zink/95 backdrop-blur border-b border-lei/10">
+  <div class="max-w-6xl mx-auto px-5 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Deventer Dakdekker, naar boven">
+      <svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true">
+        <path d="M3 17 19 4l16 13" fill="none" stroke="#ec8a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="15" y="15" width="3.4" height="3.4" fill="#22272b"/><rect x="19.6" y="15" width="3.4" height="3.4" fill="#22272b"/>
+        <rect x="15" y="19.6" width="3.4" height="3.4" fill="#22272b"/><rect x="19.6" y="19.6" width="3.4" height="3.4" fill="#22272b"/>
+      </svg>
+      <span class="kop text-[22px] md:text-[26px] leading-none uppercase">Deventer<br><span class="text-oranje-donker">Dakdekker</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-lei/80" aria-label="Hoofdmenu">
+      <a href="#diensten" class="hover:text-lei">Diensten</a>
+      <a href="#werkwijze" class="hover:text-lei">Werkwijze</a>
+      <a href="#reviews" class="hover:text-lei">Reviews</a>
+      <a href="#contact" class="hover:text-lei">Contact</a>
+    </nav>
+    <a href="tel:+31570756182" class="btn-bel inline-flex items-center gap-2 bg-oranje text-lei font-semibold rounded-md px-4 py-2.5 text-[15px]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      <span class="hidden sm:inline tabular">0570 756 182</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 pt-12 pb-14 md:pt-16 md:pb-24 grid md:grid-cols-[1.1fr_.9fr] gap-10 md:gap-14 items-center">
+    <div class="hero-in">
+      <p class="text-[15px] font-semibold text-oranje-donker mb-3 md:mb-4">Dakdekker in Deventer</p>
+      <h1 class="kop uppercase text-[54px] sm:text-[84px] lg:text-[112px] balance">Droog boven je hoofd.</h1>
+      <p class="mt-4 md:mt-6 text-[17px] md:text-xl text-lei/80 max-w-[34ch] pretty leading-relaxed">
+        Lekkage, losse pannen, een goot die overloopt of een dak dat een controle verdient. We komen kijken, leggen eerlijk uit wat er speelt en lossen het netjes op.
+      </p>
+      <div class="mt-6 md:mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a id="hero-bel" href="tel:+31570756182" class="btn-bel inline-flex items-center justify-center gap-3 bg-oranje text-lei font-bold text-lg rounded-md px-7 py-4 shadow-[0_10px_24px_-10px_rgba(179,95,18,.7)]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          <span>Bel <span class="tabular">0570 756 182</span></span>
+        </a>
+        <a href="mailto:klantenservice@deventerdakdekker.com" class="font-semibold text-lei underline decoration-oranje decoration-2 underline-offset-4 hover:decoration-lei self-start sm:self-auto">Liever mailen</a>
+      </div>
+      <a href="#reviews" class="mt-8 inline-flex items-center gap-3 text-[15px] text-lei/80 hover:text-lei">
+        <span class="text-oranje tracking-[2px] text-lg" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-lei">4,9</strong> op Google, uit 13 reviews</span>
+      </a>
+    </div>
+
+    <div class="hero-in-2 order-first md:order-none relative mx-auto w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px]">
+      <svg class="absolute -top-6 md:-top-8 left-[-6%] w-[112%] h-[34%] overflow-visible" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="2,29 50,1 98,29" fill="none" stroke="#ec8a2a" stroke-width="12" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <img src="assets/dakdekker-aan-het-werk.jpg" alt="Dakdekker van Deventer Dakdekker aan het werk op een pannendak" class="gevel relative w-full aspect-[3/2] md:aspect-[411/600] object-cover object-[50%_28%] md:object-top" width="411" height="600">
+    </div>
+  </div>
+</section>
+
+<!-- Diensten -->
+<section id="diensten" class="bg-zink-50 border-y border-lei/10">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+    <div class="md:grid md:grid-cols-[.8fr_1.2fr] md:gap-16">
+      <div class="mb-10 md:mb-0">
+        <h2 class="kop uppercase text-[44px] md:text-[60px] balance">Waar kunnen we mee helpen?</h2>
+        <p class="mt-5 text-lg text-grijs max-w-[36ch] pretty">Van één kapotte pan tot een heel plat dak. Voor woningen en bedrijven in Deventer en de rest van Overijssel.</p>
+        <a href="tel:+31570756182" class="mt-7 hidden md:inline-block font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:decoration-lei">Twijfel je? Bel en vertel wat je ziet.</a>
+      </div>
+      <ul class="divide-y divide-lei/15 border-y border-lei/15">
+        <li class="py-7 grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+          <h3 class="kop-mid text-2xl">Het lekt</h3>
+          <div>
+            <p class="text-lei/85 pretty">Water langs de dakkapel, een vochtplek op het plafond of schade na een storm. We zoeken waar het water vandaan komt en dichten het af, zodat het droog blijft.</p>
+            <p class="mt-3 text-sm text-grijs">Daklekkage, Stormschade, Dakreparatie</p>
+          </div>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+          <h3 class="kop-mid text-2xl">Pannendak</h3>
+          <div>
+            <p class="text-lei/85 pretty">Losse of gebroken pannen, een schoorsteen die aandacht nodig heeft of aansluitingen die niet meer sluiten. Ook rond lastige hoeken netjes afgewerkt.</p>
+            <p class="mt-3 text-sm text-grijs">Dakpannen, Schoorstenen, Dakreparatie</p>
+          </div>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+          <h3 class="kop-mid text-2xl">Plat dak</h3>
+          <div>
+            <p class="text-lei/85 pretty">Nieuwe dakbedekking of herstel van een bestaand plat dak, met bitumen of EPDM. Waterdicht gelegd en goed aangesloten op randen en afvoer.</p>
+            <p class="mt-3 text-sm text-grijs">Platte daken, Bitumen dak, EPDM dakbedekking</p>
+          </div>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+          <h3 class="kop-mid text-2xl">Goten en onderhoud</h3>
+          <div>
+            <p class="text-lei/85 pretty">Verstopte of lekkende goten schoonmaken, repareren of vervangen. En een controle van je dak, zodat een klein probleem niet uitgroeit tot een grote reparatie.</p>
+            <p class="mt-3 text-sm text-grijs">Dakgoten, Dakonderhoud</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Spoed -->
+<section class="bg-zink-50">
+  <div class="dakrand bg-lei text-zink-50">
+    <div class="max-w-6xl mx-auto px-5 pt-24 md:pt-40 pb-16 md:pb-20 text-center">
+      <h2 class="kop uppercase text-[48px] md:text-[80px] balance">Water binnen? Bel meteen.</h2>
+      <p class="mt-5 text-lg text-zink-50/75 max-w-[46ch] mx-auto pretty">Hoe sneller we kijken, hoe kleiner de schade. Je belt ons elke dag van 07:00 tot 22:00, ook in het weekend.</p>
+      <a href="tel:+31570756182" class="btn-bel mt-8 inline-flex items-center gap-3 bg-oranje text-lei font-bold text-lg rounded-md px-7 py-4">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        <span class="tabular">0570 756 182</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Werkwijze -->
+<section id="werkwijze" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <h2 class="kop uppercase text-[44px] md:text-[60px] max-w-[14ch] balance">Zo gaat het in zijn werk</h2>
+  <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+    <li class="border-t-4 border-oranje pt-5">
+      <span class="kop text-5xl text-lei/25">1</span>
+      <h3 class="kop-mid text-xl mt-3">Je belt of mailt</h3>
+      <p class="mt-2 text-lei/80 pretty">Vertel wat je ziet. Een foto helpt ons al een eind op weg.</p>
+    </li>
+    <li class="border-t-4 border-oranje pt-5">
+      <span class="kop text-5xl text-lei/25">2</span>
+      <h3 class="kop-mid text-xl mt-3">We komen kijken</h3>
+      <p class="mt-2 text-lei/80 pretty">We controleren het dak grondig en leggen eerlijk uit wat er aan de hand is.</p>
+    </li>
+    <li class="border-t-4 border-oranje pt-5">
+      <span class="kop text-5xl text-lei/25">3</span>
+      <h3 class="kop-mid text-xl mt-3">Je krijgt een offerte</h3>
+      <p class="mt-2 text-lei/80 pretty">Gratis en duidelijk, zodat je weet waar je aan toe bent voordat we beginnen.</p>
+    </li>
+    <li class="border-t-4 border-oranje pt-5">
+      <span class="kop text-5xl text-lei/25">4</span>
+      <h3 class="kop-mid text-xl mt-3">We maken het af</h3>
+      <p class="mt-2 text-lei/80 pretty">Vakkundig gerepareerd, alles nagekeken en de plek netjes achtergelaten.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-zink-50 border-y border-lei/10">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+      <h2 class="kop uppercase text-[44px] md:text-[60px] balance">Wat klanten zeggen</h2>
+      <p class="text-lg"><span class="text-oranje tracking-[2px]" aria-hidden="true">★★★★★</span> <strong>4,9</strong> <span class="text-grijs">op Google, 13 reviews</span></p>
+    </div>
+
+    <div class="grid md:grid-cols-[.85fr_1.15fr] gap-8 md:gap-12 items-stretch">
+      <figure class="relative">
+        <img src="assets/dakkapel-pannendak.jpg" alt="Dakdekker aan het werk op een pannendak boven een dakkapel" class="w-full h-full min-h-[320px] object-cover rounded-md" width="465" height="552" loading="lazy">
+      </figure>
+      <figure class="bg-lei text-zink-50 rounded-md p-8 md:p-12 flex flex-col justify-between">
+        <div>
+          <p class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</p>
+          <blockquote class="mt-5 kop-mid text-[28px] md:text-[36px] leading-[1.15] pretty">"bij harde regen kwam steeds water langs de dakkapel naar binnen lokale dakdekker heeft de aansluiting opnieuw afgedicht en nu geen druppels meer binnen"</blockquote>
+        </div>
+        <figcaption class="mt-8 text-zink-50/70">Henk Vos, 3 maanden geleden</figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-8 md:mt-12 grid md:grid-cols-2 gap-x-12 gap-y-0 md:columns-2">
+      <figure class="py-7 border-t border-lei/15">
+        <p class="text-oranje tracking-[2px] text-sm" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-3 text-lg leading-relaxed pretty">"Ik was onder de indruk van de professionaliteit van deze dakdekker in Deventer. Vanaf het eerste contact verliep alles prettig, de reparatie werd vakkundig uitgevoerd en met de foto's van voor en na het werk was meteen duidelijk hoe netjes alles was afgewerkt."</blockquote>
+        <figcaption class="mt-3 text-sm text-grijs">Said El Moussaoui, 4 maanden geleden</figcaption>
+      </figure>
+      <figure class="py-7 border-t border-lei/15">
+        <p class="text-oranje tracking-[2px] text-sm" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-3 text-lg leading-relaxed pretty">"Deze dakdekker heeft mijn dak grondig gecontroleerd en eerlijk uitgelegd wat de verwachte levensduur nog was. De vriendelijke aanpak en duidelijke communicatie gaven veel vertrouwen."</blockquote>
+        <figcaption class="mt-3 text-sm text-grijs">Rob DA, 4 maanden geleden</figcaption>
+      </figure>
+      <figure class="py-7 border-t border-lei/15">
+        <p class="text-oranje tracking-[2px] text-sm" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-3 text-lg leading-relaxed pretty">"In Deventer waren we tevreden met hoe zorgvuldig het dakwerk werd uitgevoert. Zelfs rond de moeilijke hoeken bleef de afwerking netjes en alles werd goed nagekeken."</blockquote>
+        <figcaption class="mt-3 text-sm text-grijs">Sander van Dongen, 2 maanden geleden</figcaption>
+      </figure>
+      <figure class="py-7 border-t border-lei/15">
+        <p class="text-sm" aria-label="4 van 5 sterren"><span class="text-oranje tracking-[2px]">★★★★</span><span class="text-lei/20 tracking-[2px]">★</span></p>
+        <blockquote class="mt-3 text-lg leading-relaxed pretty">"top dakdekker in Deventer goed werk geleverd alles netjes achtergelaten aanrader."</blockquote>
+        <figcaption class="mt-3 text-sm text-grijs">Florian van der Mee, 4 maanden geleden</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <div class="grid md:grid-cols-2 gap-12 md:gap-16">
+    <div>
+      <h2 class="kop uppercase text-[44px] md:text-[60px] balance">Even laten kijken?</h2>
+      <p class="mt-5 text-lg text-lei/80 max-w-[38ch] pretty">Bel voor het snelst antwoord. Mailen kan ook, dan reageren we zo snel mogelijk.</p>
+      <a href="tel:+31570756182" class="mt-8 block kop text-[48px] sm:text-[64px] tabular hover:text-oranje-donker">0570 756 182</a>
+      <a href="mailto:klantenservice@deventerdakdekker.com" class="mt-3 inline-block text-lg font-semibold underline decoration-oranje decoration-2 underline-offset-4 hover:decoration-lei break-all">klantenservice@deventerdakdekker.com</a>
+
+      <dl class="mt-10 grid sm:grid-cols-2 gap-8 text-[15px]">
+        <div>
+          <dt class="font-semibold">Adres</dt>
+          <dd class="mt-1 text-lei/80">Keulenstraat 9<br>7418 ET Deventer</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">Bereikbaar</dt>
+          <dd class="mt-1 text-lei/80">Maandag t/m zondag<br><span class="tabular">07:00 tot 22:00</span></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="font-semibold">Werkgebied</dt>
+          <dd class="mt-1 text-lei/80">Deventer en omgeving, in heel Overijssel</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form action="mailto:klantenservice@deventerdakdekker.com" method="post" enctype="text/plain" class="bg-zink-50 border border-lei/10 rounded-md p-6 md:p-9 self-start">
+      <h3 class="kop-mid text-2xl">Vraag een gratis offerte aan</h3>
+      <p class="mt-1 text-grijs text-[15px]">Vertel kort wat er speelt, we nemen contact met je op.</p>
+      <div class="mt-6 grid gap-4">
+        <label class="grid gap-1.5 text-[15px] font-medium">Naam
+          <input name="naam" required autocomplete="name" class="rounded-md border border-lei/20 bg-white px-3.5 py-3 font-normal focus:border-oranje">
+        </label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="grid gap-1.5 text-[15px] font-medium">Telefoon
+            <input name="telefoon" type="tel" required autocomplete="tel" class="rounded-md border border-lei/20 bg-white px-3.5 py-3 font-normal focus:border-oranje">
+          </label>
+          <label class="grid gap-1.5 text-[15px] font-medium">Plaats
+            <input name="plaats" autocomplete="address-level2" class="rounded-md border border-lei/20 bg-white px-3.5 py-3 font-normal focus:border-oranje">
+          </label>
+        </div>
+        <label class="grid gap-1.5 text-[15px] font-medium">Wat is er aan de hand?
+          <textarea name="bericht" rows="4" required class="rounded-md border border-lei/20 bg-white px-3.5 py-3 font-normal focus:border-oranje"></textarea>
+        </label>
+        <button type="submit" class="btn-bel mt-2 bg-lei text-zink-50 font-semibold rounded-md px-6 py-3.5 hover:!bg-lei-700">Verstuur aanvraag</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-lei text-zink-50/70 pb-24 md:pb-0">
+  <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm">
+    <p><span class="text-zink-50 font-semibold">Deventer Dakdekker</span>, Keulenstraat 9, 7418 ET Deventer</p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href="tel:+31570756182" class="hover:text-white tabular">0570 756 182</a>
+      <a href="mailto:klantenservice@deventerdakdekker.com" class="hover:text-white">klantenservice@deventerdakdekker.com</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Vaste belbalk op mobiel -->
+<div id="belbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 transition-transform duration-300 bg-lei/95 backdrop-blur px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex gap-3">
+  <a href="tel:+31570756182" class="btn-bel flex-1 inline-flex items-center justify-center gap-2 bg-oranje text-lei font-bold rounded-md py-3.5">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Bel 0570 756 182
+  </a>
+  <a href="mailto:klantenservice@deventerdakdekker.com" class="inline-flex items-center justify-center rounded-md border border-zink-50/30 text-zink-50 px-4 font-semibold">Mail</a>
+</div>
+
+<script>
+  (function () {
+    var knop = document.getElementById('hero-bel'), balk = document.getElementById('belbalk');
+    if (!knop || !balk || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) {
+      balk.style.transform = e[0].isIntersecting ? 'translateY(110%)' : '';
+    }).observe(knop);
+  })();
+</script>
+</body>
+</html>
