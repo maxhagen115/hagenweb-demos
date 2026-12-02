@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zutphens Persbureau | Fotografie en tekst in Zutphen</title>
+<meta name="description" content="Zutphens Persbureau: fotograaf Patrick van Gemert en journalist Fiona van Gemert-De Heus. Fotografie, teksten, persberichten en een fotostudio aan de Bettinkhorst in Zutphen.">
+<meta property="og:title" content="Zutphens Persbureau, fotografie en tekst">
+<meta property="og:image" content="assets/site-06.jpg">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          papier: '#F4F5F1',
+          grafiet: '#25282B',
+          lime: '#C2D500',
+          olijf: '#5F6A00',
+          steen: '#DADDD4',
+        },
+        fontFamily: {
+          kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          tekst: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Zoekerhoeken: de haken uit het ZP-logo */
+  .finder { position: relative; }
+  .finder::before, .finder::after {
+    content: ""; position: absolute; top: -14px; bottom: -14px; width: 34px;
+    border: 6px solid #C2D500; pointer-events: none; z-index: 2;
+  }
+  .finder::before { left: -14px; border-right: 0; }
+  .finder::after { right: -14px; border-left: 0; }
+  .finder-sm::before, .finder-sm::after { top: -8px; bottom: -8px; width: 18px; border-width: 4px; }
+  .finder-sm::before { left: -8px; }
+  .finder-sm::after { right: -8px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .finder-hero::before, .js .finder-hero::after { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+    .js:not(.ready) .finder-hero::before { transform: translateX(-18px); }
+    .js:not(.ready) .finder-hero::after { transform: translateX(18px); }
+  }
+
+  .btn-bel { transition: transform .2s, background-color .2s, box-shadow .2s; box-shadow: 0 6px 18px -8px rgba(95,106,0,.55); }
+  .btn-bel:hover { background-color: #CFE21A; transform: translateY(-1px); }
+  .btn-bel:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #5F6A00; outline-offset: 3px; border-radius: 4px; }
+
+  .foto { overflow: hidden; background: #DADDD4; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .foto:hover img { transform: scale(1.03); }
+
+  .grain { background-image: radial-gradient(rgba(37,40,43,.05) 1px, transparent 1px); background-size: 4px 4px; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-grafiet font-tekst">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-lime focus:p-3">Direct naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-grafiet text-white/80 text-[13px] text-center py-2 px-4">
+  Demo voor Zutphens Persbureau, gemaakt door <a href="https://hagenweb.nl" class="text-lime underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-papier/95 backdrop-blur border-b border-steen">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 group" aria-label="Zutphens Persbureau, naar boven">
+      <span class="font-kop font-extrabold text-[22px] leading-none tracking-tight flex items-center">
+        <span class="text-lime text-[30px] font-bold -mt-1">[</span><span class="px-0.5">ZP</span><span class="text-lime text-[30px] font-bold -mt-1">]</span>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-kop font-bold text-[17px] tracking-tight">Zutphens Persbureau</span>
+        <span class="block text-[13px] text-grafiet/60">fotografie &amp; tekst</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#vakken" class="hover:text-olijf transition-colors">Fotografie &amp; tekst</a>
+      <a href="#werk" class="hover:text-olijf transition-colors">Werk</a>
+      <a href="#studio" class="hover:text-olijf transition-colors">Fotostudio</a>
+      <a href="#winkel" class="hover:text-olijf transition-colors">Winkel</a>
+      <a href="#contact" class="hover:text-olijf transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31575546311" class="btn-bel hidden sm:inline-flex items-center gap-2 bg-lime text-grafiet font-semibold text-[15px] px-4 py-2.5 rounded-md">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      0575 546 311
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-20 pb-16 md:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-5 relative z-10">
+      <p class="text-[15px] font-medium text-olijf mb-4">Fotografie &amp; tekst in Zutphen</p>
+      <h1 class="font-kop font-extrabold tracking-[-0.03em] leading-[0.98] text-[42px] sm:text-6xl xl:text-[76px]">Goed nieuws verdient een goede foto.</h1>
+      <p class="mt-6 text-[17px] md:text-lg leading-relaxed text-grafiet/75 max-w-[30rem]">
+        Fotograaf Patrick van Gemert en journalist Fiona van Gemert-De Heus leggen vast wat er in Zutphen gebeurt. In beeld en in woorden, voor bedrijven, organisaties en evenementen.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31575546311" class="btn-bel inline-flex items-center gap-3 bg-lime text-grafiet font-semibold text-lg px-7 py-4 rounded-md">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel 0575 546 311
+        </a>
+        <a href="mailto:info@zutphenspersbureau.nl" class="font-semibold underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-olijf transition-colors">of mail ons</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-grafiet/70">
+        <span class="text-olijf tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+        5 sterren uit 4 Google-reviews
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 px-4 md:px-6 lg:pl-8 lg:pr-0">
+      <figure>
+        <div class="finder finder-hero">
+          <div class="foto aspect-[3/2]">
+            <img src="assets/site-06.jpg" alt="Twee mannen op het podium bij de uitreiking van Beste Boek Achterhoek en Liemers 2025, een van hen houdt het winnende boek omhoog" class="object-[50%_40%]">
+          </div>
+        </div>
+        <figcaption class="mt-6 text-[14px] text-grafiet/60">Waeketreffen, maart 2026. Foto: Patrick van Gemert</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Twee vakken -->
+<section id="vakken" class="bg-white border-y border-steen scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <h2 class="font-kop font-bold tracking-tight text-3xl md:text-5xl max-w-3xl leading-[1.05]">Twee vakken onder één dak. U belt één nummer.</h2>
+    <p class="mt-5 max-w-2xl text-lg text-grafiet/70 leading-relaxed">Heeft u een fotograaf nodig, een tekst, of allebei? Patrick maakt de beelden, Fiona schrijft het verhaal erbij. Zo krijgt uw nieuws in één keer de aandacht die het verdient.</p>
+
+    <div class="mt-14 grid md:grid-cols-12 gap-6 md:gap-8">
+      <article class="md:col-span-7 bg-papier rounded-lg overflow-hidden flex flex-col">
+        <div class="foto aspect-[16/8]">
+          <img src="assets/site-09.jpg" alt="Gele vrachtwagen in een straat met monumentale panden, met een fisheye-lens vanaf de straatstenen gefotografeerd" class="object-[50%_55%]">
+        </div>
+        <div class="p-7 md:p-10 flex-1">
+          <p class="text-[15px] text-olijf font-medium">Patrick van Gemert, fotograaf</p>
+          <h3 class="font-kop font-bold text-2xl md:text-[32px] tracking-tight mt-1">Fotografie</h3>
+          <p class="mt-4 text-grafiet/75 leading-relaxed max-w-xl">Van een boekuitreiking tot een nieuw product op tafel: Patrick fotografeert het, op locatie of in de eigen studio aan de Bettinkhorst.</p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-[14px]">
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Nieuwsfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Bedrijfsfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Product- en reclamefotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Sportfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Natuurfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Luchtfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Onderwaterfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Reisfotografie</li>
+            <li class="bg-white border border-steen rounded px-3 py-1.5">Analoge fotografie</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="md:col-span-5 bg-grafiet text-white rounded-lg flex flex-col md:mt-16">
+        <div class="p-7 md:p-10 flex-1 flex flex-col">
+          <p class="text-[15px] text-lime font-medium">Fiona van Gemert-De Heus, journalist en tekstschrijver</p>
+          <h3 class="font-kop font-bold text-2xl md:text-[32px] tracking-tight mt-1">Tekst</h3>
+          <p class="mt-4 text-white/75 leading-relaxed">Tekst nodig? Fiona schrijft helder en zonder omhaal, zoals een journalist dat doet. Ze weet wat een redactie wil lezen en wat uw klant wil weten.</p>
+          <ul class="mt-8 divide-y divide-white/15 border-y border-white/15">
+            <li class="py-4">
+              <span class="font-kop font-bold text-lg">Persberichtenservice</span>
+              <span class="block text-white/65 text-[15px] mt-0.5">Uw nieuws als persbericht, klaar voor de media.</span>
+            </li>
+            <li class="py-4">
+              <span class="font-kop font-bold text-lg">Boek en e-book</span>
+              <span class="block text-white/65 text-[15px] mt-0.5">Schrijven en eindredactie van uw boek.</span>
+            </li>
+            <li class="py-4">
+              <span class="font-kop font-bold text-lg">Online media</span>
+              <span class="block text-white/65 text-[15px] mt-0.5">Teksten voor website en social media.</span>
+            </li>
+          </ul>
+          <a href="mailto:info@zutphenspersbureau.nl?subject=Tekst%20nodig" class="mt-auto pt-8 inline-flex font-semibold text-lime underline underline-offset-[6px] decoration-2 hover:text-white">Mail Fiona over uw tekst</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Uit het werk -->
+<section id="werk" class="scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-6 items-end">
+      <h2 class="md:col-span-7 font-kop font-bold tracking-tight text-3xl md:text-5xl leading-[1.05]">Uit het werk van de afgelopen tijd.</h2>
+      <p class="md:col-span-5 text-grafiet/70 text-lg leading-relaxed">Voor musea, scholen, bedrijven en evenementen in de regio. Altijd met oog voor het moment dat het verhaal vertelt.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-6 gap-3 md:gap-4">
+      <figure class="col-span-2 md:col-span-4 md:row-span-2">
+        <div class="foto h-full min-h-[240px] md:min-h-[520px] rounded-md">
+          <div class="h-full scale-[1.3] origin-[50%_85%]"><img src="assets/google-03.jpg" alt="Onderdoorgang bij nacht in blauw, paars en rood licht, met lichtsporen van passerende auto's"></div>
+        </div>
+      </figure>
+      <figure class="col-span-1 md:col-span-2">
+        <div class="foto aspect-[4/3] rounded-md">
+          <img src="assets/site-11.jpg" alt="Twee mannen bekijken een ingelijst schilderij van een kerktoren in het Stedelijk Museum Zutphen" class="object-[60%_50%]">
+        </div>
+        <figcaption class="mt-2.5 text-[14px] leading-snug"><span class="font-semibold">Nieuwe aanwinsten voor het Stedelijk Museum Zutphen</span></figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-2">
+        <div class="foto aspect-[4/3] rounded-md">
+          <img src="assets/site-12.jpg" alt="Deelnemers aan tafeltjes schrijven het Groot Zutphens Dictee terwijl een vrouw met microfoon voorleest">
+        </div>
+        <figcaption class="mt-2.5 text-[14px] leading-snug"><span class="font-semibold">Groot Zutphens Dictee</span></figcaption>
+      </figure>
+      <figure class="col-span-2 md:col-span-3">
+        <div class="foto aspect-[16/9] rounded-md">
+          <img src="assets/google-02.jpg" alt="Silhouetten van publiek voor een dj, met lichtstralen door de rook">
+        </div>
+        <figcaption class="mt-2.5 text-[14px] text-grafiet/65">Evenementen, ook als het licht lastig is</figcaption>
+      </figure>
+      <figure class="col-span-2 md:col-span-3">
+        <div class="foto aspect-[16/9] rounded-md">
+          <img src="assets/site-05.jpg" alt="Vogelkaarten met een pimpelmees, een roodborst en een baardman">
+        </div>
+        <figcaption class="mt-2.5 text-[14px] text-grafiet/65">Natuurfotografie, ook als <a href="#winkel" class="underline decoration-lime decoration-2 underline-offset-4">kaart en kalender</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Analoog -->
+<section class="bg-steen/50 grain">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="lg:col-span-4">
+      <h2 class="font-kop font-bold tracking-tight text-3xl md:text-[44px] leading-[1.05]">Patrick fotografeert ook op film.</h2>
+      <p class="mt-5 text-grafiet/75 text-lg leading-relaxed">Naast de digitale camera werkt Patrick met analoge camera's, zoals een Afghaanse boxcamera. Langzamer, ambachtelijker, en met een eigen karakter.</p>
+      <div class="foto aspect-[3/2] rounded-md mt-8 max-w-sm">
+        <img src="assets/site-01.jpg" alt="Een blauw geschilderde houten Afghaanse boxcamera met koperen lens op een oosters tapijt" class="object-[60%_40%]">
+      </div>
+      <p class="mt-2.5 text-[14px] text-grafiet/65">Afghan Box Camera</p>
+    </div>
+    <div class="lg:col-span-8 space-y-8">
+      <figure>
+        <img src="assets/site-02.jpg" alt="Zwart-wit panorama van een betonnen bunker in een winters bos met tegenlicht" class="w-full shadow-[0_20px_40px_-20px_rgba(37,40,43,.5)]">
+        <figcaption class="mt-3 text-[14px] text-grafiet/65"><span class="font-semibold text-grafiet">Bunker</span>, analoge fotografie</figcaption>
+      </figure>
+      <figure class="lg:ml-16">
+        <img src="assets/site-03.jpg" alt="Zwart-wit panorama van vrijwilligers die riet maaien tijdens de Natuurwerkdag" class="w-full shadow-[0_20px_40px_-20px_rgba(37,40,43,.5)]">
+        <figcaption class="mt-3 text-[14px] text-grafiet/65"><span class="font-semibold text-grafiet">Natuurwerkdag</span>, analoge fotografie</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Fotostudio -->
+<section id="studio" class="scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-7 order-2 lg:order-1">
+      <div class="foto aspect-[3/2] rounded-md">
+        <img src="assets/google-01.jpg" alt="De fotostudio van Zutphens Persbureau met groene achtergrond, softboxen, flitsers en een rode bank">
+      </div>
+    </div>
+    <div class="lg:col-span-5 order-1 lg:order-2">
+      <h2 class="font-kop font-bold tracking-tight text-3xl md:text-5xl leading-[1.05]">Fotostudio huren in Zutphen?</h2>
+      <p class="mt-5 text-grafiet/75 text-lg leading-relaxed">Aan de Bettinkhorst zit naast ons kantoor een complete fotostudio, met flitsers, softboxen en achtergronden. U kunt de studio huren voor uw eigen shoot, of Patrick laten fotograferen.</p>
+      <p class="mt-4 text-grafiet/75 text-lg leading-relaxed">Zelf beter leren fotograferen? Ook voor workshops kunt u bij ons terecht.</p>
+      <a href="tel:+31575546311" class="mt-8 inline-flex font-semibold underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-olijf">Bel voor beschikbaarheid: 0575 546 311</a>
+    </div>
+  </div>
+</section>
+
+<!-- Winkel -->
+<section id="winkel" class="bg-white border-y border-steen scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-6 items-end">
+      <h2 class="md:col-span-6 font-kop font-bold tracking-tight text-3xl md:text-5xl leading-[1.05]">Uit de winkel.</h2>
+      <p class="md:col-span-6 text-grafiet/70 text-lg leading-relaxed">Vogelfoto's van Patrick op kaart en kalender, en een handig spiekbriefje voor wie zelf fotografeert. Bestellen gaat eenvoudig per mail of telefoon.</p>
+    </div>
+    <ul class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+      <li>
+        <div class="foto aspect-[4/5] rounded-md"><img src="assets/site-05.jpg" alt="Ansichtkaarten met vogels" class="object-[40%_50%]"></div>
+        <h3 class="mt-4 font-kop font-bold text-base md:text-lg leading-snug hyphens-auto break-words">Ansichtkaarten met vogels</h3>
+        <p class="text-olijf font-semibold mt-1">€ 15,00</p>
+      </li>
+      <li>
+        <div class="aspect-[4/5] rounded-md bg-lime flex flex-col justify-between p-5 md:p-6">
+          <span class="font-kop font-extrabold text-grafiet text-[56px] md:text-[80px] leading-none tracking-tighter">2026</span>
+          <span class="font-kop font-bold text-grafiet text-xl md:text-2xl leading-tight">Vogel&shy;kalender</span>
+        </div>
+        <h3 class="mt-4 font-kop font-bold text-base md:text-lg leading-snug hyphens-auto break-words">Vogelkalender 2026</h3>
+        <p class="text-olijf font-semibold mt-1">€ 27,50</p>
+      </li>
+      <li>
+        <div class="foto aspect-[4/5] rounded-md !bg-papier"><img src="assets/site-08.jpg" alt="Verjaardagskalender Vogels in Nederland met foto's van Patrick van Gemert" class="!object-contain p-2"></div>
+        <h3 class="mt-4 font-kop font-bold text-base md:text-lg leading-snug hyphens-auto break-words">Verjaardags&shy;kalender</h3>
+        <p class="text-olijf font-semibold mt-1">€ 27,50</p>
+      </li>
+      <li>
+        <div class="foto aspect-[4/5] rounded-md"><img src="assets/site-04.jpg" alt="Spiekbriefje fotografie met uitleg over belichting, diafragma, sluitertijd en ISO" class="object-top"></div>
+        <h3 class="mt-4 font-kop font-bold text-base md:text-lg leading-snug hyphens-auto break-words">Spiekbriefje fotografie</h3>
+        <p class="text-olijf font-semibold mt-1">€ 3,00</p>
+      </li>
+    </ul>
+    <a href="mailto:info@zutphenspersbureau.nl?subject=Bestelling%20winkel" class="mt-12 inline-flex font-semibold underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-olijf">Bestellen? Mail naar info@zutphenspersbureau.nl</a>
+  </div>
+</section>
+
+<!-- Nieuws -->
+<section id="nieuws" class="scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-bold tracking-tight text-3xl md:text-5xl leading-[1.05]">Recent nieuws.</h2>
+      <div class="mt-8 bg-lime/25 border-l-4 border-lime p-6 rounded-r-md">
+        <p class="font-kop font-bold text-xl">Zilveren haring</p>
+        <p class="mt-2 text-grafiet/75 leading-relaxed">Tijdens de Zutphense Haringparty werd onze fotograaf Patrick van Gemert blij verrast, uit handen van burgemeester Wimar Jaeger.</p>
+        <p class="mt-3 text-[14px] text-grafiet/60">28 juni 2023</p>
+      </div>
+    </div>
+    <ol class="lg:col-span-7 border-t border-grafiet/20">
+      <li class="py-5 border-b border-grafiet/20 grid sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
+        <time class="text-[15px] text-grafiet/60 sm:pt-1" datetime="2026-03-06">6 maart 2026</time>
+        <p class="font-kop font-bold text-xl md:text-2xl tracking-tight">Stuur eens een kaartje</p>
+      </li>
+      <li class="py-5 border-b border-grafiet/20 grid sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
+        <time class="text-[15px] text-grafiet/60 sm:pt-1" datetime="2026-03-03">3 maart 2026</time>
+        <p class="font-kop font-bold text-xl md:text-2xl tracking-tight">Waeketreffen</p>
+      </li>
+      <li class="py-5 border-b border-grafiet/20 grid sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
+        <time class="text-[15px] text-grafiet/60 sm:pt-1" datetime="2025-12-05">5 december 2025</time>
+        <p class="font-kop font-bold text-xl md:text-2xl tracking-tight">Nieuwe aanwinsten voor het Stedelijk Museum Zutphen</p>
+      </li>
+      <li class="py-5 border-b border-grafiet/20 grid sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
+        <time class="text-[15px] text-grafiet/60 sm:pt-1" datetime="2025-11-25">25 november 2025</time>
+        <div>
+          <p class="font-kop font-bold text-xl md:text-2xl tracking-tight">Recordaantal deelnemers bij Groot Zutphens Dictee 2025</p>
+          <p class="mt-1.5 text-grafiet/65">Al daags vóór het evenement in het Eligant Lyceum uitverkocht.</p>
+        </div>
+      </li>
+      <li class="py-5 border-b border-grafiet/20 grid sm:grid-cols-[150px_1fr] gap-1 sm:gap-6">
+        <time class="text-[15px] text-grafiet/60 sm:pt-1" datetime="2025-11-15">15 november 2025</time>
+        <p class="font-kop font-bold text-xl md:text-2xl tracking-tight">Vogelkalender 2026</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-grafiet text-white scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="lg:col-span-6">
+      <h2 class="font-kop font-bold tracking-tight text-4xl md:text-6xl leading-[1.02]">Iets te vertellen? Wij komen kijken.</h2>
+      <p class="mt-6 text-white/70 text-lg leading-relaxed max-w-lg">Bel of mail ons met uw vraag, opdracht of persbericht. Op werkdagen zijn we bereikbaar van 08.30 tot 17.00 uur.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31575546311" class="btn-bel inline-flex items-center gap-3 bg-lime text-grafiet font-semibold text-lg px-7 py-4 rounded-md">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel 0575 546 311
+        </a>
+        <a href="mailto:info@zutphenspersbureau.nl" class="font-semibold underline decoration-lime decoration-[3px] underline-offset-[6px] hover:text-lime break-all">info@zutphenspersbureau.nl</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8 px-4">
+      <div class="finder finder-sm">
+        <div class="bg-white/5 border border-white/10 p-7 md:p-9">
+          <p class="font-kop font-bold text-xl">Kantoor en fotostudio</p>
+          <address class="not-italic mt-3 text-white/75 leading-relaxed">Bettinkhorst 9<br>7207 BP Zutphen</address>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bettinkhorst+9+7207+BP+Zutphen" class="mt-3 inline-flex text-[15px] text-lime underline underline-offset-4 hover:text-white">Route plannen</a>
+          <p class="font-kop font-bold text-xl mt-8">Openingstijden</p>
+          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 md:gap-x-8 gap-y-1.5 text-white/75 tabular-nums">
+            <dt>Ma t/m vr</dt><dd class="whitespace-nowrap">08.30 tot 17.00</dd>
+            <dt>Za en zo</dt><dd>Gesloten</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-[#1D1F22] text-white/55 text-[14px] pb-20 md:pb-0">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+    <div>
+      <p class="font-kop font-bold text-white text-base"><span class="text-lime">[</span>ZP<span class="text-lime">]</span> Zutphens Persbureau</p>
+      <p class="mt-1">Fotograaf Patrick van Gemert, journalist en tekstschrijver Fiona van Gemert-De Heus</p>
+    </div>
+    <div class="leading-relaxed md:text-right">
+      <p>KvK 09086856, btw NL808192188B01</p>
+      <p>Bettinkhorst 9, 7207 BP Zutphen, 0575 546 311</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-papier/95 backdrop-blur border-t border-steen p-3 flex gap-3">
+  <a href="tel:+31575546311" class="btn-bel flex-1 inline-flex items-center justify-center gap-2 bg-lime text-grafiet font-semibold py-3.5 rounded-md">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Bel ons
+  </a>
+  <a href="mailto:info@zutphenspersbureau.nl" class="inline-flex items-center justify-center px-5 border-2 border-grafiet/80 font-semibold rounded-md">Mail</a>
+</div>
+
+<script>
+  requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('ready'); }, 80); });
+</script>
+</body>
+</html>
