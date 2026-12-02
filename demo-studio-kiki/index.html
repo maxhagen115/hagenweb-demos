@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Kiki | Nagelstudio in Ede, op afspraak</title>
+<meta name="description" content="Studio Kiki Nagelatelier aan de Molenstraat 216 in Ede. Mooie, verzorgde nagels met oog voor detail. Alleen op afspraak, bel of app 06 27040864.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          espresso: '#2b1d1b',
+          lak: '#6d1a2a',
+          lakdonker: '#561320',
+          nude: '#f4e6e0',
+          nudediep: '#ead3cb',
+          porselein: '#fcf8f6',
+          taupe: '#8a756e',
+        },
+        fontFamily: {
+          display: ['"Bodoni Moda"', 'Georgia', 'serif'],
+          sans: ['Jost', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, blockquote p { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .font-display { font-optical-sizing: auto; }
+
+  /* De amandel: de vorm van een nagel. Hoge ronde top, zachte onderkant. */
+  .amandel { border-radius: 50% 50% 22% 22% / 34% 34% 9% 9%; overflow: hidden; }
+  .amandel img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Glans op de nagel, zoals licht op gellak */
+  .glans { position: relative; }
+  .glans::after {
+    content: ""; position: absolute; top: 7%; left: 20%; width: 9%; height: 26%;
+    border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+    filter: blur(1px); pointer-events: none;
+  }
+
+  .waaier { scrollbar-width: none; }
+  .waaier::-webkit-scrollbar { display: none; }
+
+  .knop { transition: background-color .2s ease, transform .15s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px) scale(.99); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #6d1a2a; outline-offset: 3px;
+  }
+  .donker a:focus-visible { outline-color: #f4e6e0; }
+
+  /* Eén moment bij binnenkomst: de heldenfoto schuift open als een nagel die gelakt wordt. Alleen met JS. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .lakken { animation: lakken 1.2s cubic-bezier(.2,.7,.1,1) .15s both; }
+    @keyframes lakken { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+
+  .tijden tr.vandaag td { color: #fcf8f6; font-weight: 600; }
+  .tijden tr.vandaag td:first-child::after { content: "  vandaag"; font-weight: 400; font-size: .8em; color: #c9b3ab; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-nude text-espresso font-sans text-[17px] leading-relaxed pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-porselein px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-espresso text-nude/90 text-[13px] text-center px-4 py-2">
+  Demo voor Studio Kiki, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Kop -->
+<header class="relative z-20">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 flex items-center justify-between h-20 md:h-24">
+    <a href="#" class="flex items-center gap-3" aria-label="Studio Kiki, naar boven">
+      <img src="assets/logo.svg" alt="" class="w-10 h-10 md:w-11 md:h-11">
+      <span class="font-display text-[22px] md:text-2xl tracking-tight leading-none">Studio Kiki</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-[15px]">
+      <a href="#werk" class="hover:text-lak transition-colors">Werk</a>
+      <a href="#over" class="hover:text-lak transition-colors">Over de studio</a>
+      <a href="#reviews" class="hover:text-lak transition-colors">Reviews</a>
+      <a href="#afspraak" class="hover:text-lak transition-colors">Afspraak</a>
+      <a href="tel:+31627040864" class="font-medium text-lak border-b border-lak/30 hover:border-lak pb-0.5">06 27040864</a>
+    </nav>
+    <a href="tel:+31627040864" class="md:hidden text-[15px] font-medium text-lak">Bel ons</a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-10 md:gap-8 items-center pt-4 md:pt-6 pb-16 md:pb-24">
+    <div class="md:col-span-6 lg:col-span-6 relative z-10">
+      <p class="text-[15px] text-taupe mb-5 md:mb-7">Nagelstudio in Ede, alleen op afspraak</p>
+      <h1 class="font-display font-medium text-[56px] leading-[0.98] sm:text-7xl lg:text-[104px] lg:leading-[0.95] tracking-[-0.02em]">
+        Oog voor elk detail.
+      </h1>
+      <p class="mt-6 md:mt-8 max-w-[30rem] text-lg md:text-xl leading-relaxed text-espresso/80">
+        Mooie, verzorgde nagels in een rustige studio aan de Molenstraat. Ik denk met je mee en houd de gezondheid van je nagels altijd voorop.
+      </p>
+      <div class="mt-8 md:mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="https://wa.me/31627040864?text=Hoi%20Studio%20Kiki%2C%20ik%20wil%20graag%20een%20afspraak%20maken."
+           class="knop inline-flex items-center justify-center gap-3 bg-lak hover:bg-lakdonker text-porselein text-lg font-medium px-8 py-4 rounded-full shadow-[0_10px_30px_-10px_rgba(109,26,42,.6)]">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+          Plan je afspraak
+        </a>
+        <a href="tel:+31627040864" class="text-[17px] text-espresso/80 hover:text-lak underline underline-offset-4 decoration-espresso/25 hover:decoration-lak">
+          of bel 06 27040864
+        </a>
+      </div>
+      <p class="mt-8 md:mt-10 flex items-center gap-2.5 text-[15px] text-espresso/75">
+        <span class="text-lak tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+        <span><strong class="font-semibold text-espresso">4,9</strong> uit 11 Google-reviews</span>
+      </p>
+    </div>
+
+    <div class="md:col-span-6 lg:col-span-6 relative">
+      <!-- zachte vlek achter de amandel -->
+      <div aria-hidden="true" class="absolute -right-24 top-6 w-[115%] h-[100%] rounded-full bg-nudediep/70 blur-2xl"></div>
+      <div class="relative ml-auto w-[86%] sm:w-[70%] md:w-[88%] lg:w-[82%] aspect-[4/5]">
+        <div class="amandel lakken w-full h-full shadow-[0_40px_80px_-30px_rgba(43,29,27,.55)]">
+          <img src="assets/site-01.webp" alt="De nagelstylist van Studio Kiki aan het werk aan haar tafel, onder de lamp, met een klant tegenover zich" style="object-position: 34% 40%;" fetchpriority="high">
+        </div>
+        <!-- kleine nagel met het eigen werk -->
+        <div class="amandel absolute -left-10 sm:-left-16 bottom-6 w-[34%] aspect-[3/4] ring-[6px] ring-nude shadow-xl">
+          <img src="assets/site-09.webp" alt="Bordeaux nagels met een gestipte accentnagel" style="object-position: 50% 45%;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Werk: de lakkleurenwaaier -->
+<section id="werk" class="donker bg-espresso text-nude py-20 md:py-28 overflow-hidden">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-6 items-end">
+    <h2 class="md:col-span-7 font-display font-medium text-[42px] leading-[1.02] md:text-6xl tracking-[-0.015em]">
+      Van milky nude tot diep bordeaux.
+    </h2>
+    <p class="md:col-span-5 text-nude/75 text-lg max-w-md md:justify-self-end">
+      Strak en natuurlijk of juist met een eigen tekening: je neemt je voorbeeld mee, ik denk mee over wat bij je nagels past.
+    </p>
+  </div>
+
+  <div class="waaier mt-12 md:mt-16 flex items-end gap-4 md:gap-5 overflow-x-auto md:overflow-visible md:justify-between snap-x snap-mandatory px-5 md:px-10 pb-4 max-w-[1440px] mx-auto">
+    <figure class="snap-start shrink-0 w-[58%] sm:w-[34%] md:w-[11.2%]"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/google-01.jpg" alt="Diep bordeaux gelakte amandelnagels" style="object-position:55% 40%"></div></figure>
+    <figure class="snap-start shrink-0 w-[50%] sm:w-[30%] md:w-[11.2%] md:mb-8"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/site-05.webp" alt="Flessengroene nagels met een geblokte accentnagel" style="object-position:45% 45%"></div></figure>
+    <figure class="snap-start shrink-0 w-[54%] sm:w-[32%] md:w-[11.2%] md:mb-14"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/site-10.webp" alt="Korte nagels in parelmoer nude" style="object-position:45% 40%"></div></figure>
+    <figure class="snap-start shrink-0 w-[50%] sm:w-[30%] md:w-[11.2%] md:mb-20"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/google-03.jpg" alt="Nude nagels met kleine blauwe Nijntje-tekeningen en een blauwe French" style="object-position:50% 45%"></div></figure>
+    <figure class="snap-start shrink-0 w-[56%] sm:w-[33%] md:w-[11.2%] md:mb-20"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/site-06.webp" alt="Lila glanzende nagels" style="object-position:40% 45%"></div></figure>
+    <figure class="snap-start shrink-0 w-[50%] sm:w-[30%] md:w-[11.2%] md:mb-14"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/google-06.jpg" alt="Spitse amandelnagels in nude met witte stipjes" style="object-position:55% 50%"></div></figure>
+    <figure class="snap-start shrink-0 w-[54%] sm:w-[32%] md:w-[11.2%] md:mb-8"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/google-07.jpg" alt="Korte chocoladebruine nagels in het daglicht" style="object-position:50% 45%"></div></figure>
+    <figure class="snap-start shrink-0 w-[50%] sm:w-[30%] md:w-[11.2%]"><div class="amandel aspect-[3/4.4]"><img loading="lazy" src="assets/site-04.webp" alt="Ronde nagels in zacht roze" style="object-position:50% 58%"></div></figure>
+  </div>
+  <p class="max-w-[1240px] mx-auto px-5 md:px-10 mt-6 text-[15px] text-taupe md:hidden">Veeg voor meer werk.</p>
+</section>
+
+<!-- Over de studio -->
+<section id="over" class="py-20 md:py-32">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-12 md:gap-10 items-center">
+    <div class="md:col-span-5 relative order-2 md:order-1">
+      <div class="rounded-[28px] overflow-hidden aspect-[4/5] md:w-[85%]">
+        <img loading="lazy" src="assets/site-07.webp" alt="Met zwarte handschoenen wordt een nagel zorgvuldig gevijld" class="w-full h-full object-cover" style="object-position:52% 50%">
+      </div>
+      <div class="amandel absolute -bottom-10 right-0 md:-right-2 w-[44%] aspect-[3/4] ring-[6px] ring-nude shadow-xl">
+        <img loading="lazy" src="assets/site-03.webp" alt="Penseel in een potje roze builder gel" style="object-position:45% 55%">
+      </div>
+    </div>
+    <div class="md:col-span-6 md:col-start-7 order-1 md:order-2">
+      <h2 class="font-display font-medium text-[42px] leading-[1.02] md:text-6xl tracking-[-0.015em]">
+        Een hobby die een beetje uit de hand liep.
+      </h2>
+      <div class="mt-8 space-y-5 text-lg text-espresso/85 max-w-[34rem]">
+        <p>Ik ben Studio Kiki begonnen om de afspraak te maken die ik zelf ook zou willen. Met liefde en aandacht denk ik met je mee, zodat we samen het resultaat krijgen dat je voor ogen hebt.</p>
+        <p>Sindsdien heb ik drie opleidingen afgerond en allerlei technieken ontdekt. Ik blijf zoeken naar wat er nieuw is in het vak, maar de gezondheid van je nagels gaat altijd voor.</p>
+      </div>
+      <a href="#afspraak" class="mt-9 inline-block text-lak font-medium underline underline-offset-[6px] decoration-lak/30 hover:decoration-lak">Maak je eerste afspraak</a>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-porselein py-20 md:py-28">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-8">
+      <div class="md:col-span-4">
+        <h2 class="font-display font-medium text-[42px] leading-[1.02] md:text-[56px] tracking-[-0.015em]">Wat klanten zeggen</h2>
+        <p class="mt-6 flex items-baseline gap-3">
+          <span class="font-display text-6xl text-lak leading-none">4,9</span>
+          <span class="text-espresso/70 text-[15px] leading-snug">gemiddeld uit<br>11 Google-reviews</span>
+        </p>
+      </div>
+
+      <div class="md:col-span-8 columns-1 sm:columns-2 gap-6 [&>figure]:break-inside-avoid [&>figure]:mb-6">
+        <figure class="bg-nude rounded-[22px] p-7 md:p-8">
+          <blockquote><p class="font-display text-[23px] md:text-[26px] leading-snug">“Ik kom nu al een paar jaar bij Studio Kiki en vind het echt heel fijn! Mijn nagels zien er altijd netjes en verzorgd uit en ik ben elke keer weer erg blij met hoe ze eruitzien. Daarnaast is het ook altijd erg gezellig! Kan het alleen maar aan iedereen aanraden!❤️”</p></blockquote>
+          <figcaption class="mt-5 text-[15px] text-espresso/70"><span class="font-semibold text-espresso">Raquel De jager</span>, 5 sterren</figcaption>
+        </figure>
+        <figure class="bg-espresso text-nude rounded-[22px] p-7 md:p-8">
+          <blockquote><p class="font-display text-[23px] md:text-[26px] leading-snug">“Altijd weer mooie nagels als ik ben geweest. Ook de nagelverzorging is top. Jaïra is altijd heel lief en creatief met de mogelijkheden.”</p></blockquote>
+          <figcaption class="mt-5 text-[15px] text-nude/70"><span class="font-semibold text-nude">Estelle</span>, 5 sterren</figcaption>
+        </figure>
+        <figure class="bg-nude rounded-[22px] p-7 md:p-8">
+          <blockquote><p class="font-display text-[23px] md:text-[26px] leading-snug">“Altijd zo blij met mijn nagels! Ze werkt heel zorgvuldig, heeft oog voor detail en maakt er iedere keer weer iets moois van.”</p></blockquote>
+          <figcaption class="mt-5 text-[15px] text-espresso/70"><span class="font-semibold text-espresso">Tara van Munster</span>, 4 sterren</figcaption>
+        </figure>
+        <figure class="bg-nude rounded-[22px] p-7 md:p-8">
+          <blockquote><p class="font-display text-[23px] md:text-[26px] leading-snug">“Altijd geweldige service! Nagels van hoogwaardige kwaliteit en altijd een leuk praatje. Mijn vriendin gaat hier altijd naartoe! 10/10”</p></blockquote>
+          <figcaption class="mt-5 text-[15px] text-espresso/70"><span class="font-semibold text-espresso">henk</span>, 5 sterren</figcaption>
+        </figure>
+        <figure class="bg-lak text-porselein rounded-[22px] p-7 md:p-8">
+          <blockquote><p class="font-display text-[23px] md:text-[26px] leading-snug">“Altijd mega blij met mijn nagels!! Super mooi🤍”</p></blockquote>
+          <figcaption class="mt-5 text-[15px] text-porselein/75"><span class="font-semibold text-porselein">Milla | Mek Interiors</span>, 5 sterren</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Afspraak -->
+<section id="afspraak" class="py-20 md:py-32">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-12 md:gap-10">
+    <div class="md:col-span-5">
+      <h2 class="font-display font-medium text-[42px] leading-[1.02] md:text-6xl tracking-[-0.015em]">Zo maak je een afspraak.</h2>
+      <p class="mt-6 text-lg text-espresso/85 max-w-md">Liever persoonlijk? Stuur een appje of een DM op Instagram, of bel even. Je kunt ook hiernaast een aanvraag sturen: ik bekijk elk verzoek zelf en bevestig je afspraak per e-mail.</p>
+
+      <ul class="mt-9 divide-y divide-espresso/15 border-y border-espresso/15">
+        <li><a href="https://wa.me/31627040864" class="flex justify-between items-center py-4 group"><span>WhatsApp</span><span class="text-lak font-medium group-hover:underline underline-offset-4">06 27040864</span></a></li>
+        <li><a href="tel:+31627040864" class="flex justify-between items-center py-4 group"><span>Bellen</span><span class="text-lak font-medium group-hover:underline underline-offset-4">06 27040864</span></a></li>
+        <li><a href="mailto:info@studio-kiki.nl" class="flex justify-between items-center py-4 group"><span>E-mail</span><span class="text-lak font-medium group-hover:underline underline-offset-4">info@studio-kiki.nl</span></a></li>
+      </ul>
+
+      <div class="mt-10 rounded-[22px] bg-nudediep/60 p-6 md:p-7">
+        <h3 class="font-display text-2xl">Goed om te weten</h3>
+        <ul class="mt-4 space-y-3 text-[16px] text-espresso/85">
+          <li class="flex gap-3"><span class="mt-[9px] w-2 h-3 rounded-full bg-lak shrink-0" aria-hidden="true"></span>Kom alleen langs met een afspraak. Zonder afspraak is er niemand om je te ontvangen.</li>
+          <li class="flex gap-3"><span class="mt-[9px] w-2 h-3 rounded-full bg-lak shrink-0" aria-hidden="true"></span>Annuleren is gratis tot 24 uur van tevoren.</li>
+          <li class="flex gap-3"><span class="mt-[9px] w-2 h-3 rounded-full bg-lak shrink-0" aria-hidden="true"></span>De laatste afspraak is uiterlijk om 20:00 klaar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="md:col-span-6 md:col-start-7">
+      <form id="aanvraag" action="mailto:info@studio-kiki.nl" method="post" enctype="text/plain" class="bg-porselein rounded-[28px] p-6 sm:p-9 md:p-10 shadow-[0_30px_60px_-35px_rgba(43,29,27,.35)]">
+        <h3 class="font-display text-3xl">Afspraak aanvragen</h3>
+        <p class="mt-2 text-[15px] text-espresso/70">Je hoort zo snel mogelijk of het moment past.</p>
+        <div class="mt-7 grid sm:grid-cols-2 gap-5">
+          <label class="block sm:col-span-2"><span class="text-[15px] font-medium">Naam</span>
+            <input required name="Naam" autocomplete="name" class="mt-2 w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 focus:border-lak outline-none"></label>
+          <label class="block"><span class="text-[15px] font-medium">Telefoon</span>
+            <input required name="Telefoon" type="tel" autocomplete="tel" class="mt-2 w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 focus:border-lak outline-none"></label>
+          <label class="block"><span class="text-[15px] font-medium">E-mail</span>
+            <input required name="E-mail" type="email" autocomplete="email" class="mt-2 w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 focus:border-lak outline-none"></label>
+          <label class="block sm:col-span-2"><span class="text-[15px] font-medium">Voorkeursdag</span>
+            <select name="Voorkeursdag" class="mt-2 w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 focus:border-lak outline-none">
+              <option>Maandag</option><option>Woensdag</option><option>Vrijdag</option><option>Zaterdag</option><option>Maakt niet uit</option>
+            </select></label>
+          <label class="block sm:col-span-2"><span class="text-[15px] font-medium">Wat wil je laten doen?</span>
+            <textarea name="Wens" rows="4" placeholder="Bijvoorbeeld: nieuwe set in milky nude, of opvullen" class="mt-2 w-full rounded-xl border border-espresso/20 bg-white px-4 py-3 focus:border-lak outline-none placeholder:text-espresso/40"></textarea></label>
+        </div>
+        <button type="submit" class="knop mt-7 w-full bg-lak hover:bg-lakdonker text-porselein text-lg font-medium px-8 py-4 rounded-full">Aanvraag versturen</button>
+        <p class="mt-4 text-[13px] text-espresso/60">Een allergie of iets over je gezondheid? Bespreek het liever in de studio dan hier.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Adres en tijden -->
+<section id="contact" class="donker bg-espresso text-nude">
+  <div class="max-w-[1240px] mx-auto px-5 md:px-10 py-20 md:py-28 grid md:grid-cols-12 gap-12 md:gap-10">
+    <div class="md:col-span-5">
+      <img src="assets/logo-oud.svg" alt="" class="w-14 h-14 mb-8 opacity-90">
+      <h2 class="font-display font-medium text-[42px] leading-[1.02] md:text-6xl tracking-[-0.015em]">Molenstraat 216, Ede.</h2>
+      <p class="mt-6 text-lg text-nude/75 max-w-sm">Makkelijk te bereiken vanuit Wageningen, Bennekom en Veenendaal.</p>
+      <address class="not-italic mt-8 text-lg leading-relaxed">
+        Studio Kiki Nagelatelier<br>Molenstraat 216<br>6712 CX Ede
+      </address>
+      <div class="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+        <a href="https://www.google.com/maps/search/?api=1&query=Molenstraat+216+6712+CX+Ede" class="underline underline-offset-4 decoration-nude/40 hover:decoration-nude">Route plannen</a>
+        <a href="tel:+31627040864" class="underline underline-offset-4 decoration-nude/40 hover:decoration-nude">06 27040864</a>
+        <a href="mailto:info@studio-kiki.nl" class="underline underline-offset-4 decoration-nude/40 hover:decoration-nude">info@studio-kiki.nl</a>
+      </div>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h3 class="font-display text-3xl">Openingstijden</h3>
+      <p class="mt-2 text-nude/70">Alleen op afspraak.</p>
+      <table class="tijden mt-6 w-full text-lg [font-variant-numeric:tabular-nums]">
+        <tbody class="divide-y divide-nude/15">
+          <tr data-dag="1"><td class="py-3.5">Maandag</td><td class="py-3.5 text-right">09:00 tot 20:00</td></tr>
+          <tr data-dag="2" class="text-nude/50"><td class="py-3.5">Dinsdag</td><td class="py-3.5 text-right">Gesloten</td></tr>
+          <tr data-dag="3"><td class="py-3.5">Woensdag</td><td class="py-3.5 text-right">09:00 tot 20:00</td></tr>
+          <tr data-dag="4" class="text-nude/50"><td class="py-3.5">Donderdag</td><td class="py-3.5 text-right">Gesloten</td></tr>
+          <tr data-dag="5"><td class="py-3.5">Vrijdag</td><td class="py-3.5 text-right">09:00 tot 20:00</td></tr>
+          <tr data-dag="6"><td class="py-3.5">Zaterdag</td><td class="py-3.5 text-right">09:00 tot 20:00</td></tr>
+          <tr data-dag="0" class="text-nude/50"><td class="py-3.5">Zondag</td><td class="py-3.5 text-right">Gesloten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="border-t border-nude/15">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-10 py-7 flex flex-col sm:flex-row justify-between gap-3 text-[14px] text-nude/60">
+      <p>Studio Kiki Nagelatelier, KvK 42205523</p>
+      <a href="https://studio-kiki.nl/privacybeleid/" class="hover:text-nude underline underline-offset-4 decoration-nude/30">Privacybeleid</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Mobiel: altijd binnen bereik -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-porselein/95 backdrop-blur border-t border-espresso/10 px-4 py-3 grid grid-cols-2 gap-3">
+  <a href="tel:+31627040864" class="knop text-center rounded-full border border-espresso/25 py-3 font-medium">Bellen</a>
+  <a href="https://wa.me/31627040864?text=Hoi%20Studio%20Kiki%2C%20ik%20wil%20graag%20een%20afspraak%20maken." class="knop text-center rounded-full bg-lak text-porselein py-3 font-medium">WhatsApp</a>
+</div>
+
+<script>
+  // Markeer vandaag in de openingstijden
+  var r = document.querySelector('.tijden tr[data-dag="' + new Date().getDay() + '"]');
+  if (r) r.classList.add('vandaag');
+  // Formulier: open een nette e-mail
+  document.getElementById('aanvraag').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(this), body = '';
+    f.forEach(function (v, k) { body += k + ': ' + v + '\n'; });
+    location.href = 'mailto:info@studio-kiki.nl?subject=' + encodeURIComponent('Afspraakaanvraag via de website') + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
