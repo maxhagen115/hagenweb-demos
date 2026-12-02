@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaws Media | Fotograaf en videomaker in Zutphen</title>
+<meta name="description" content="Jaws Media: Jan Willem Schouten, fotograaf en videomaker in Zutphen. Bedrijfsreportages, reclame, food, drone, architectuur, zakelijke portretten en bedrijfsvideo's.">
+<meta property="og:title" content="Jaws Media | Fotograaf en videomaker in Zutphen">
+<meta property="og:image" content="assets/site-03.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C2023'/%3E%3Cpath d='M8 14V8h6M24 18v6h-6' stroke='%23D6A12A' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          papier: '#EEEFEC',
+          inkt: '#1C2023',
+          grafiet: '#2A2F33',
+          leisteen: '#5C666D',
+          mosterd: '#D6A12A',
+          'mosterd-donker': '#B8861A',
+          lijn: '#CFD2CE',
+        },
+        fontFamily: {
+          kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+          tekst: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Zoeker: kaderhoeken rond de hero-foto */
+  .zoeker { position: relative; }
+  .zoeker .hoek { position: absolute; width: 44px; height: 44px; border-color: #D6A12A; border-style: solid; border-width: 0; z-index: 2; pointer-events: none; }
+  .zoeker .lb { top: -14px; left: -14px; border-top-width: 4px; border-left-width: 4px; }
+  .zoeker .rb { top: -14px; right: -14px; border-top-width: 4px; border-right-width: 4px; }
+  .zoeker .lo { bottom: -14px; left: -14px; border-bottom-width: 4px; border-left-width: 4px; }
+  .zoeker .ro { bottom: -14px; right: -14px; border-bottom-width: 4px; border-right-width: 4px; }
+  @media (min-width: 768px) { .zoeker .hoek { width: 64px; height: 64px; } }
+  .uitsnede { clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* Eenmalig moment: kaderhoeken scherpstellen bij laden (alleen met JS, respecteert reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .zoeker .hoek { animation: scherp .9s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+    html.js .zoeker .lb { --dx: -18px; --dy: -18px; }
+    html.js .zoeker .rb { --dx: 18px; --dy: -18px; }
+    html.js .zoeker .lo { --dx: -18px; --dy: 18px; }
+    html.js .zoeker .ro { --dx: 18px; --dy: 18px; }
+    @keyframes scherp { from { transform: translate(var(--dx), var(--dy)); opacity: .2; } }
+  }
+
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #D6A12A; outline-offset: 3px; }
+
+  .wand img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .wand figure:hover img { transform: scale(1.03); }
+
+  .korrel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-inkt font-tekst">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-mosterd focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-papier/80 text-[13px] text-center py-2 px-4">
+  Demo voor Jaws Media, gemaakt door <a href="https://hagenweb.nl" class="underline decoration-mosterd underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-papier/90 backdrop-blur border-b border-lijn">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-2.5 font-kop font-extrabold text-xl md:text-2xl tracking-tight">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 9V2h7M20 13v7h-7" stroke="#D6A12A" stroke-width="3" fill="none"/></svg>
+      Jaws Media
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-inkt/80" aria-label="Hoofdmenu">
+      <a href="#werk" class="hover:text-inkt">Werk</a>
+      <a href="#video" class="hover:text-inkt">Video</a>
+      <a href="#over" class="hover:text-inkt">Over mij</a>
+      <a href="#contact" class="hover:text-inkt">Contact</a>
+    </nav>
+    <nav class="flex md:hidden items-center gap-5 text-[15px] font-medium text-inkt/80" aria-label="Menu mobiel">
+      <a href="#werk">Werk</a><a href="#video">Video</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31610140439" class="knop hidden md:inline-flex items-center gap-2 bg-inkt text-papier hover:bg-grafiet rounded-full px-4 md:px-5 py-2.5 text-sm font-semibold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>06 10140439</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-7 md:pt-14 pb-14 md:pb-24 grid md:grid-cols-12 gap-8 md:gap-8 items-center">
+    <div class="md:col-span-6 md:pr-4 order-2 md:order-1">
+      <p class="font-medium text-leisteen text-[15px] md:text-base">Fotograaf en videomaker in Zutphen</p>
+      <h1 class="font-kop font-extrabold tracking-[-0.035em] leading-[0.95] text-[2.6rem] sm:text-6xl lg:text-[5.2rem] mt-2 md:mt-3">Niet registreren,<br class="hidden md:block"> maar creëren.</h1>
+      <p class="mt-4 md:mt-7 text-base md:text-lg leading-relaxed text-inkt/80 max-w-md">Beeld voor bedrijven, gemaakt met enscenering, kunstlicht en beeldbewerking. Van zakelijk portret tot complete bedrijfsvideo, van opname tot eindmontage.</p>
+      <div class="mt-6 md:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31610140439" class="knop inline-flex items-center gap-3 bg-mosterd hover:bg-mosterd-donker text-inkt font-semibold text-lg rounded-full pl-6 pr-7 py-4 shadow-[0_10px_30px_-10px_rgba(184,134,26,.7)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Bel Jan Willem
+        </a>
+        <a href="mailto:info@jawsmedia.nl" class="font-semibold underline decoration-mosterd decoration-2 underline-offset-4 hover:decoration-inkt">of mail info@jawsmedia.nl</a>
+      </div>
+    </div>
+    <div class="md:col-span-6 order-1 md:order-2">
+      <div class="zoeker md:ml-4">
+        <span class="hoek lb"></span><span class="hoek rb"></span><span class="hoek lo"></span><span class="hoek ro"></span>
+        <img src="assets/site-03.jpg" alt="Jonge boerin stapt lachend uit de cabine van een groene trekker" class="uitsnede w-full aspect-[16/10] md:aspect-[5/4] lg:aspect-[6/5] object-cover object-[35%_30%]" width="1500" height="1000">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Werk -->
+<section id="werk" class="border-t border-lijn">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28">
+    <div class="grid md:grid-cols-12 gap-6 md:gap-8">
+      <h2 class="md:col-span-3 font-kop font-semibold text-leisteen text-lg">Voor de zakelijke markt</h2>
+      <p class="md:col-span-9 font-kop font-semibold tracking-[-0.02em] leading-[1.18] text-3xl sm:text-4xl lg:text-[3.4rem]">
+        Bedrijfsreportages<span class="text-mosterd">/</span> reclame<span class="text-mosterd">/</span> food<span class="text-mosterd">/</span> drone<span class="text-mosterd">/</span> architectuur<span class="text-mosterd">/</span> zakelijke portretten.
+      </p>
+    </div>
+
+    <div class="wand mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
+      <figure class="col-span-2 md:col-span-7 md:row-span-2 overflow-hidden relative">
+        <img src="assets/site-01.jpg" alt="Twee mannen bekijken een bouwtekening in een technische ruimte vol leidingen" class="w-full h-full aspect-[3/2] md:aspect-auto object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Bedrijfsreportage</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-5 overflow-hidden relative">
+        <img src="assets/site-05.jpg" alt="Gerecht met vis en schorseneren in schuim op een wit bord" class="w-full aspect-square md:aspect-[3/2] object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Food</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-5 overflow-hidden relative">
+        <img src="assets/site-06.jpg" alt="Lachende bakker in zwart koksbuis houdt een volkorenbrood vast" class="w-full aspect-square md:aspect-[3/2] object-cover object-[40%_center]" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Reclame</figcaption>
+      </figure>
+
+      <figure class="col-span-1 md:col-span-4 overflow-hidden relative">
+        <img src="assets/site-08.jpg" alt="Vrouw leunt tegen het grote wiel van een trekker in een herfstig landschap" class="w-full aspect-[2/3] object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Portret</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-4 overflow-hidden relative">
+        <img src="assets/google-07.jpg" alt="Injectiespuit gefotografeerd op een blok marmer tegen een grijze achtergrond" class="w-full aspect-[2/3] object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Product</figcaption>
+      </figure>
+      <div class="col-span-2 md:col-span-4 grid grid-rows-2 gap-3 md:gap-5">
+        <figure class="overflow-hidden relative">
+          <img src="assets/google-01.jpg" alt="Luxe badkamer met vrijstaand bad en donkere tegels" class="w-full h-full aspect-[16/9] md:aspect-auto object-cover" loading="lazy">
+          <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Architectuur</figcaption>
+        </figure>
+        <figure class="overflow-hidden relative">
+          <img src="assets/site-09.jpg" alt="Gebakken zalm op tagliatelle met asperges en citroen" class="w-full h-full aspect-[16/9] md:aspect-auto object-cover" loading="lazy">
+          <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Food</figcaption>
+        </figure>
+      </div>
+
+      <figure class="col-span-2 md:col-span-5 overflow-hidden relative">
+        <img src="assets/site-07.jpg" alt="Jonge en oude veehouder leunen samen op het hek van de stal" class="w-full aspect-[3/2] md:aspect-[4/3] object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Portret</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-3 overflow-hidden relative">
+        <img src="assets/google-04.jpg" alt="Man met blauwe sjaal staat met de handen in de zij in een weiland" class="w-full aspect-[3/4] md:h-full md:aspect-auto object-cover object-top" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Portret</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-4 overflow-hidden relative">
+        <img src="assets/site-11.jpg" alt="Teler strooit zaad uit een roze bak langs een groen veld" class="w-full aspect-[3/4] md:h-full md:aspect-auto object-cover" loading="lazy">
+        <figcaption class="absolute left-0 bottom-0 bg-papier text-sm font-medium px-3 py-1.5">Reportage</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section id="video" class="bg-inkt text-papier relative korrel overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28 grid md:grid-cols-12 gap-12 md:gap-8">
+    <div class="md:col-span-6">
+      <h2 class="font-kop font-semibold text-mosterd text-lg">Video</h2>
+      <blockquote class="mt-5 font-kop font-extrabold tracking-[-0.03em] leading-[1.02] text-4xl sm:text-5xl lg:text-6xl">“Als je wilt dat iets goed gedaan wordt, moet je het zelf doen.”</blockquote>
+      <p class="mt-7 text-lg leading-relaxed text-papier/75 max-w-lg">Daarom doe ik bij een bedrijfsvideo zo veel mogelijk zelf, in nauwe samenwerking met jou als opdrachtgever. Zo wordt de eindmontage precies wat we samen voor ogen hadden.</p>
+
+      <ol class="mt-10 border-t border-papier/15">
+        <li class="flex items-baseline gap-5 py-3.5 border-b border-papier/15"><span class="font-kop text-mosterd text-sm w-5">1</span><span class="font-kop font-semibold text-xl">Scenario</span></li>
+        <li class="flex items-baseline gap-5 py-3.5 border-b border-papier/15"><span class="font-kop text-mosterd text-sm w-5">2</span><span class="font-kop font-semibold text-xl">Regie</span></li>
+        <li class="flex items-baseline gap-5 py-3.5 border-b border-papier/15"><span class="font-kop text-mosterd text-sm w-5">3</span><span class="font-kop font-semibold text-xl">Opname</span></li>
+        <li class="flex items-baseline gap-5 py-3.5 border-b border-papier/15"><span class="font-kop text-mosterd text-sm w-5">4</span><span class="font-kop font-semibold text-xl">Beeldbewerking</span></li>
+        <li class="flex items-baseline gap-5 py-3.5 border-b border-papier/15"><span class="font-kop text-mosterd text-sm w-5">5</span><span class="font-kop font-semibold text-xl">Eindmontage</span></li>
+      </ol>
+    </div>
+    <div class="md:col-span-6 md:pl-8">
+      <img src="assets/site-04.jpg" alt="Medewerker van een kaasmakerij giet melk in een roestvrijstalen kaasbak" class="w-full aspect-[4/3] object-cover" loading="lazy">
+      <h3 class="mt-10 font-kop font-semibold text-lg">Video's die ik onder andere maakte</h3>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-papier/80">
+        <li class="py-2 border-b border-papier/10">A-SAFE aanrijdbeveiliging</li>
+        <li class="py-2 border-b border-papier/10">Reynaers aluminium</li>
+        <li class="py-2 border-b border-papier/10">Agurotech</li>
+        <li class="py-2 border-b border-papier/10">FORBO flooring systems</li>
+        <li class="py-2 border-b border-papier/10">KUality Schilders</li>
+        <li class="py-2 border-b border-papier/10">Eerlijke kaas</li>
+        <li class="py-2 border-b border-papier/10">Wijzonol</li>
+        <li class="py-2 border-b border-papier/10">Tesa</li>
+        <li class="py-2 border-b border-papier/10">Schilders Challenge</li>
+        <li class="py-2 border-b border-papier/10">Centrum Hout</li>
+        <li class="py-2 border-b border-papier/10">Nationale Schilders Vakprijs</li>
+        <li class="py-2 border-b border-papier/10">Zelfrijdende trekker</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Waarom -->
+<section id="waarom" class="relative">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28 grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+    <div class="md:col-span-7 order-2 md:order-1 relative">
+      <img src="assets/google-06.jpg" alt="Boer tankt een trekker op een erf, dramatisch belicht onder een donkere lucht" class="w-full aspect-[3/2] object-cover" loading="lazy">
+      <img src="assets/google-05.jpg" alt="Twee mannen bekijken de grond op een geploegde akker" class="hidden md:block absolute -bottom-16 -right-10 w-[42%] aspect-[3/2] object-cover border-[6px] border-papier" loading="lazy">
+    </div>
+    <div class="md:col-span-5 order-1 md:order-2 md:pl-10">
+      <h2 class="font-kop font-extrabold tracking-[-0.03em] leading-[1] text-4xl sm:text-5xl">Mijn smartphone&shy;foto's zien er toch prima uit?</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/80">Dat klopt, zolang je de vergelijking niet kunt maken. Met enscenering, kunstlicht en beeldbewerking maak ik iets wat er voorheen niet was. Dat is het verschil tussen een plaatje en een professionele beeldtaal voor jouw bedrijf.</p>
+      <a href="#contact" class="mt-8 inline-block font-semibold underline decoration-mosterd decoration-2 underline-offset-4 hover:decoration-inkt">Vraag wat ik voor jou kan doen</a>
+    </div>
+  </div>
+</section>
+
+<!-- Over mij -->
+<section id="over" class="border-t border-lijn">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28 md:mt-8 grid md:grid-cols-12 gap-8">
+    <h2 class="md:col-span-3 font-kop font-semibold text-leisteen text-lg">Over mij</h2>
+    <div class="md:col-span-9">
+      <p class="font-kop font-extrabold tracking-[-0.035em] leading-[0.95] text-5xl sm:text-7xl lg:text-[6.5rem]" aria-label="Jaws staat voor Jan Willem Schouten">
+        <span class="text-mosterd">Ja</span><span class="text-inkt/35">n</span> <span class="text-mosterd">W</span><span class="text-inkt/35">illem</span><br><span class="text-mosterd">S</span><span class="text-inkt/35">chouten</span>
+      </p>
+      <p class="mt-4 text-leisteen">Jaws is de afkorting van mijn naam.</p>
+      <div class="mt-10 grid sm:grid-cols-2 gap-8 text-lg leading-relaxed text-inkt/80 max-w-4xl">
+        <p>Halverwege mijn opleiding aan de School voor Fotografie in Den Haag greep ik de kans om aan de slag te gaan in een reclame-fotostudio in Rotterdam. Vanuit die reclame-achtergrond benader ik nog steeds elke opdracht.</p>
+        <p>Toen online steeds belangrijker werd en de vraag naar video groeide, ontstond mijn passie voor korte video's. Ik fotografeer en film niet om vast te leggen wat er is, maar om te maken wat er nog niet was.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-grafiet text-papier">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28 grid md:grid-cols-12 gap-12 md:gap-8">
+    <div class="md:col-span-6">
+      <h2 class="font-kop font-extrabold tracking-[-0.03em] leading-[1] text-4xl sm:text-5xl">Zullen we samen iets maken?</h2>
+      <p class="mt-5 text-lg text-papier/75 max-w-md">Vertel waar je beeld voor nodig hebt. Bel of mail gerust, dan denk ik met je mee.</p>
+      <a href="tel:+31610140439" class="mt-10 block font-kop font-extrabold text-mosterd hover:text-white text-4xl sm:text-5xl lg:text-6xl tracking-tight">06 10140439</a>
+      <a href="mailto:info@jawsmedia.nl" class="mt-3 inline-block text-xl underline decoration-mosterd underline-offset-4 hover:text-white">info@jawsmedia.nl</a>
+      <address class="not-italic mt-10 text-papier/70 leading-relaxed">Jaws Media<br>Achterhoven 117<br>7205 AL Zutphen</address>
+    </div>
+    <form class="md:col-span-6 bg-papier/[0.04] border border-papier/10 p-6 md:p-8 grid gap-5" action="mailto:info@jawsmedia.nl" method="post" enctype="text/plain">
+      <label class="grid gap-2 text-sm font-medium">Naam
+        <input name="naam" required class="bg-transparent border-b border-papier/30 focus:border-mosterd outline-none py-2 text-base font-normal">
+      </label>
+      <label class="grid gap-2 text-sm font-medium">Bedrijf
+        <input name="bedrijf" class="bg-transparent border-b border-papier/30 focus:border-mosterd outline-none py-2 text-base font-normal">
+      </label>
+      <label class="grid gap-2 text-sm font-medium">E-mail of telefoon
+        <input name="contact" required class="bg-transparent border-b border-papier/30 focus:border-mosterd outline-none py-2 text-base font-normal">
+      </label>
+      <label class="grid gap-2 text-sm font-medium">Waar heb je beeld voor nodig?
+        <textarea name="bericht" rows="4" class="bg-transparent border-b border-papier/30 focus:border-mosterd outline-none py-2 text-base font-normal resize-none"></textarea>
+      </label>
+      <button type="submit" class="knop justify-self-start bg-mosterd hover:bg-mosterd-donker text-inkt font-semibold rounded-full px-7 py-3.5 mt-2">Verstuur bericht</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-inkt text-papier/60 text-sm pb-24 md:pb-0">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row gap-3 sm:justify-between">
+    <span class="font-kop font-semibold text-papier">Jaws Media</span>
+    <span>Fotograaf en videomaker in Zutphen</span>
+  </div>
+</footer>
+
+<!-- Mobiel: belknop altijd binnen bereik -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-papier/95 backdrop-blur border-t border-lijn flex gap-3">
+  <a href="tel:+31610140439" class="knop flex-1 inline-flex justify-center items-center gap-2 bg-mosterd text-inkt font-semibold rounded-full py-3.5">Bel 06 10140439</a>
+  <a href="mailto:info@jawsmedia.nl" class="knop inline-flex justify-center items-center border border-inkt/30 rounded-full px-5 font-semibold" aria-label="Mail Jaws Media">Mail</a>
+</div>
+
+</body>
+</html>
