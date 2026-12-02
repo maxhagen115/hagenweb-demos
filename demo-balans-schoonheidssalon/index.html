@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balans schoonheidssalon Ede | Sabine Heij, specialist in bindweefselmassage</title>
+<meta name="description" content="Balans schoonheidssalon aan de Amsterdamseweg in Ede. Sabine Heij, gediplomeerd schoonheidsspecialiste, gespecialiseerd in bindweefselmassage. Huidverbetering en ontspanning met persoonlijke aandacht.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        mist: '#EEF1EC',
+        salie: '#A9B5A6',
+        diep: '#4E5D50',
+        inkt: '#1F2420',
+        lila: '#6E5A8A',
+        lilalicht: '#C9BEDA',
+      },
+      fontFamily: {
+        kop: ['"Bodoni Moda"', 'Georgia', 'serif'],
+        body: ['Jost', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Jost, system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .kop { font-family: "Bodoni Moda", Georgia, serif; font-optical-sizing: auto; font-weight: 500; }
+  .tabel th, .tabel td:first-child { padding-left: .25rem; }
+  :focus-visible { outline: 2px solid #6E5A8A; outline-offset: 3px; border-radius: 4px; }
+
+  /* Dubbele cirkel uit het logo */
+  .ring-foto { position: relative; aspect-ratio: 1 / 1; }
+  .ring-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; }
+  .ring-foto::before, .ring-foto::after {
+    content: ""; position: absolute; border-radius: 9999px; pointer-events: none;
+  }
+  .ring-foto::before { inset: -18px -10px -8px -22px; border: 1.5px solid #1F2420; transform: rotate(-8deg); }
+  .ring-foto::after  { inset: -8px -24px -20px -6px; border: 2px solid #8C78A8; transform: rotate(14deg); }
+
+  .boog { border-radius: 999px 999px 18px 18px; }
+
+  .btn { transition: background-color .2s, transform .15s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px) scale(.99); }
+
+  /* Eén rustig binnenkomen van de hero, alleen met JS */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .intro { animation: opkomen .9s cubic-bezier(.2,.7,.2,1) both; }
+    .js .intro-2 { animation-delay: .12s; }
+    .js .intro-3 { animation-delay: .24s; }
+    .js .ring-foto::after { animation: draai 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes opkomen { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes draai { from { transform: rotate(-30deg); } to { transform: rotate(14deg); } }
+
+  .js #belbalk.weg { transform: translateY(110%); }
+  .tabel th, .tabel td { padding: .6rem .3rem; }
+  @media (min-width: 640px) { .tabel th, .tabel td { padding: .7rem .5rem; } }
+  .tabel tbody tr + tr { border-top: 1px solid rgba(78,93,80,.18); }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-mist text-diep antialiased">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white px-3 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-mist/90 text-[13px] text-center px-4 py-2">
+  Demo voor Balans schoonheidssalon, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-mist/90 backdrop-blur border-b border-diep/10">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="shrink-0" aria-label="Balans schoonheidssalon, naar boven">
+      <img src="assets/logo-oud.png" alt="Logo Balans schoonheidssalon" class="h-14 w-14 mix-blend-multiply">
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px]" aria-label="Hoofdmenu">
+      <a href="#behandelingen" class="hover:text-inkt">Behandelingen</a>
+      <a href="#salon" class="hover:text-inkt">De salon</a>
+      <a href="#sabine" class="hover:text-inkt">Over Sabine</a>
+      <a href="#reviews" class="hover:text-inkt">Reviews</a>
+      <a href="#contact" class="hover:text-inkt">Contact</a>
+    </nav>
+    <a href="tel:+31642839001" class="btn inline-flex items-center gap-2 rounded-full border border-lila text-lila hover:bg-lila hover:text-white px-4 py-2 text-[15px] font-medium">
+      <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span class="hidden sm:inline">06 42839001</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 pt-6 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-[1.1fr_1fr] gap-10 md:gap-14 items-center">
+    <div class="order-2 md:order-1">
+      <p class="intro text-[15px] text-diep/80">Schoonheidssalon in Ede</p>
+      <h1 class="intro intro-2 kop text-inkt text-[2.7rem] leading-[1.02] sm:text-6xl lg:text-[4.9rem] font-medium tracking-[-0.02em] mt-3">
+        Jouw huid, <br class="hidden md:inline">weer in <em class="whitespace-nowrap font-normal">balans.</em>
+      </h1>
+      <p class="intro intro-3 mt-4 md:mt-6 text-[17px] md:text-lg leading-relaxed max-w-[30rem]">
+        Bij Sabine Heij krijg je een behandeling met echte aandacht voor jouw huid. Gespecialiseerd in bindweefselmassage, in een rustige salon aan de Amsterdamseweg.
+      </p>
+      <div class="intro intro-3 mt-6 md:mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31642839001" class="btn inline-flex items-center gap-3 rounded-full bg-lila text-white px-7 py-4 text-lg font-medium shadow-[0_10px_24px_-10px_rgba(110,90,138,.7)] hover:bg-[#5d4a78]">
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel voor een afspraak
+        </a>
+        <a href="#behandelingen" class="text-inkt underline decoration-lila/50 underline-offset-[6px] hover:decoration-lila">Bekijk de behandelingen</a>
+      </div>
+      <p class="intro intro-3 mt-8 flex items-center gap-2 text-[15px]">
+        <span class="text-lila tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span>5 sterren uit 4 Google-reviews</span>
+      </p>
+    </div>
+    <div class="order-1 md:order-2 flex justify-center md:justify-end">
+      <div class="ring-foto w-[54%] sm:w-[50%] md:w-full max-w-[470px] mt-3 md:mt-0">
+        <img src="assets/google-06.jpg" alt="Sabine Heij, eigenaresse van Balans schoonheidssalon, staand tegen een bakstenen muur in het groen" style="object-position: 50% 30%;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specialisatie -->
+<section id="behandelingen" class="bg-salie/35">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div class="md:col-span-6 md:order-2">
+      <p class="text-[15px] text-lila font-medium">De specialisatie van Balans</p>
+      <h2 class="kop text-inkt text-4xl md:text-[3.4rem] leading-[1.05] tracking-[-0.015em] mt-3">Bindweefselmassage</h2>
+      <p class="mt-6 text-lg leading-relaxed max-w-[34rem]">
+        Wil je een stevigere huid, minder fijne lijntjes en een mooie uitstraling? Dan is bindweefselmassage iets voor jou. Het is de behandeling waarin Balans zich heeft gespecialiseerd.
+      </p>
+      <a href="tel:+31642839001" class="mt-8 inline-flex items-center gap-2 text-inkt font-medium underline decoration-lila/50 underline-offset-[6px] hover:decoration-lila">Bel en vraag ernaar: 06 42839001</a>
+    </div>
+    <div class="md:col-span-6 md:order-1">
+      <img src="assets/site-03.jpg" alt="Gezichtsmassage met beide handen op een ontspannen klant" class="boog w-full aspect-[4/5] md:aspect-[5/6] object-cover object-[45%_50%]">
+    </div>
+  </div>
+</section>
+
+<!-- Gezichtsbehandelingen -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5 min-w-0">
+      <h2 class="kop text-inkt text-[2.1rem] sm:text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em]">Gezichts&shy;behandelingen</h2>
+      <p class="mt-5 text-lg leading-relaxed max-w-[28rem]">
+        Elke behandeling begint met een huidanalyse. Daarna kies je hoeveel tijd voor jezelf je wilt: van een verzorgende basis tot helemaal wegdromen.
+      </p>
+      <img src="assets/site-04.jpg" alt="Ontspannende gezichtsbehandeling met een gua sha steen" class="hidden md:block mt-10 w-full aspect-[4/3] object-cover rounded-[2rem]">
+    </div>
+
+    <div class="md:col-span-7 min-w-0">
+      <div class="bg-white/70 rounded-[1.75rem] p-4 sm:p-8">
+        <table class="tabel w-full text-left text-[14px] sm:text-[15px]">
+          <caption class="sr-only">Wat er in elke gezichtsbehandeling zit</caption>
+          <thead>
+            <tr class="align-bottom">
+              <th scope="col" class="font-normal text-diep/70">Wat er gebeurt</th>
+              <th scope="col" class="kop text-inkt text-[15px] sm:text-lg font-normal text-center w-[15%]">Basis</th>
+              <th scope="col" class="kop text-inkt text-[15px] sm:text-lg font-normal text-center w-[15%]">Comfort</th>
+              <th scope="col" class="kop text-inkt text-[15px] sm:text-lg font-normal text-center w-[15%] bg-lilalicht/40 rounded-t-xl whitespace-nowrap"><em>de Luxe</em></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Huidanalyse</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Reiniging</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Peeling</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Bijwerken wenkbrauwen</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Ontharen bovenlip of kin*</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Enkele onzuiverheden verwijderen*</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Massage</td><td class="text-center text-diep/30">–</td><td class="text-center text-lila">●</td><td class="text-center text-diep/30 bg-lilalicht/40">–</td></tr>
+            <tr><td>Ontspannende massage gezicht, hals en decolleté</td><td class="text-center text-diep/30">–</td><td class="text-center text-diep/30">–</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Masker</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40">●</td></tr>
+            <tr><td>Serum en crème</td><td class="text-center text-lila">●</td><td class="text-center text-lila">●</td><td class="text-center text-lila bg-lilalicht/40 rounded-b-xl">●</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-5 text-[14px] text-diep/70">* Eventueel, als je huid erom vraagt (zoals meeëters of gerstekorrels).</p>
+        <p class="mt-2 text-[15px] text-diep/80">De ontspannende behandeling de Luxe kan op verzoek ook in volledige stilte plaatsvinden.</p>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-[180px_1fr] gap-6 items-center">
+        <img src="assets/site-05.jpg" alt="Reinigende gezichtsbehandeling met een zachte reinigingsmousse" class="w-full aspect-[4/3] sm:aspect-square object-cover rounded-full sm:rounded-full">
+        <div>
+          <h3 class="kop text-inkt text-2xl md:text-3xl">Reinigende behandeling</h3>
+          <p class="mt-3 leading-relaxed">
+            Volledig gericht op het reinigen van je huid. Onzuiverheden zoals meeëters en gerstekorrels worden verwijderd, en een zuiverend masker mag natuurlijk niet ontbreken. Zo kom je weer stralend voor de dag.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- De salon -->
+<section id="salon" class="bg-diep text-mist">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-end">
+      <div class="md:col-span-5 md:pb-6">
+        <h2 class="kop text-white text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em]">Even nergens aan hoeven denken</h2>
+        <p class="mt-6 text-lg leading-relaxed text-mist/85 max-w-[28rem]">
+          Tijd voor jou alleen. Kies voor een behandeling waarbij je helemaal kunt wegdromen. In de salon aan de Amsterdamseweg draait alles om rust en persoonlijke aandacht, en klanten zeggen het zelf: Sabine geeft je een thuisgevoel.
+        </p>
+      </div>
+      <div class="md:col-span-7 grid grid-cols-5 gap-4">
+        <img src="assets/google-02.jpg" alt="Behandelruimte met salie-groene muur, schappen met producten, een aloë vera plant en de behandelstoel" class="col-span-3 w-full h-[300px] md:h-[460px] object-cover rounded-t-full rounded-b-2xl">
+        <div class="col-span-2 flex flex-col gap-4">
+          <img src="assets/google-03.jpg" alt="Witte kast met rieten manden en een deur met het woord Salon" class="w-full h-[140px] md:h-[220px] object-cover object-[55%_50%] rounded-2xl">
+          <img src="assets/google-01.png" alt="Behandelstoel met Absolution-handdoek, producten en een hartje met Welcome" class="w-full h-[144px] md:h-[224px] object-cover rounded-2xl">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Over Sabine -->
+<section id="sabine" class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+  <div class="grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-7">
+      <p class="kop italic text-lila text-2xl md:text-3xl">Mijn passie is jouw huid.</p>
+      <h2 class="kop text-inkt text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em] mt-4">Ik ben Sabine Heij</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed max-w-[36rem]">
+        <p>Gediplomeerd schoonheidsspecialiste en de trotse eigenaresse van Balans schoonheidssalon.</p>
+        <p>Jarenlang werkte ik als apothekersassistente. Daar ontstond mijn interesse voor producten en ingrediënten: wat zit erin, en wat doet het met je huid? Die nieuwsgierigheid bracht me naar de opleiding tot schoonheidsspecialiste, die ik met veel enthousiasme heb gevolgd. Daarna opende ik Balans.</p>
+        <p>In de salon werk ik met de producten van Absolution.</p>
+      </div>
+    </div>
+    <div class="md:col-span-5">
+      <img src="assets/google-07.jpg" alt="Twee flesjes Absolution L'Essence Botanique tussen groene bladeren" class="boog w-full max-w-[400px] mx-auto aspect-[3/4] object-cover">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-salie/35">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="kop text-inkt text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em]">Wat klanten zeggen</h2>
+      <p class="flex items-center gap-2 text-[15px]"><span class="text-lila tracking-[2px]" aria-hidden="true">★★★★★</span> 5 sterren uit 4 Google-reviews</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-12 gap-x-10 gap-y-12">
+      <figure class="md:col-span-7 md:row-span-2">
+        <blockquote class="kop text-inkt text-[1.7rem] md:text-[2.4rem] leading-[1.2]">
+          “Fantastische behandeling. Optimaal genieten en een perzikzacht huidje! Sabine heeft een warme persoonlijkheid en geeft je een 'thuis gevoel'!”
+        </blockquote>
+        <figcaption class="mt-5 text-[15px]">Lisette</figcaption>
+      </figure>
+      <figure class="md:col-span-5 border-l-2 border-lila/60 pl-5">
+        <blockquote class="text-lg leading-relaxed">“Fijne behandeling met aandacht voor mijn huidproblemen. Altijd weer top.”</blockquote>
+        <figcaption class="mt-3 text-[15px] text-diep/75">Marianne, via Google</figcaption>
+      </figure>
+      <figure class="md:col-span-5 border-l-2 border-lila/60 pl-5">
+        <blockquote class="text-lg leading-relaxed">“Mooie salon en een heerlijke behandeling. Kom graag nog eens terug”</blockquote>
+        <figcaption class="mt-3 text-[15px] text-diep/75">Melanie</figcaption>
+      </figure>
+      <figure class="md:col-start-8 md:col-span-5 border-l-2 border-lila/60 pl-5">
+        <blockquote class="text-lg leading-relaxed">“Fijne en deskundige behandelingen. Aanrader”</blockquote>
+        <figcaption class="mt-3 text-[15px] text-diep/75">Marianne</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+  <div class="grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-6">
+      <h2 class="kop text-inkt text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em]">Maak een afspraak</h2>
+      <p class="mt-5 text-lg leading-relaxed max-w-[30rem]">Bel of mail Sabine, dan zoeken jullie samen een moment dat past. De salon is open van maandag tot en met donderdag.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        <a href="tel:+31642839001" class="btn inline-flex justify-center items-center gap-3 rounded-full bg-lila text-white px-7 py-4 text-lg font-medium hover:bg-[#5d4a78]">
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          06 42839001
+        </a>
+        <a href="mailto:info@salonbalans.nl" class="btn inline-flex justify-center items-center rounded-full border border-diep/40 text-inkt px-7 py-4 text-lg hover:border-lila hover:text-lila">info@salonbalans.nl</a>
+      </div>
+      <div class="mt-8 rounded-2xl bg-lilalicht/35 p-5 max-w-[32rem]">
+        <p class="text-inkt font-medium">Let op: klantenstop</p>
+        <p class="mt-1 leading-relaxed">Vanwege een volle agenda geldt op dit moment een klantenstop. Nieuwe klanten kunnen daardoor helaas even niet terecht.</p>
+      </div>
+    </div>
+    <div class="md:col-span-6 md:pl-8 grid sm:grid-cols-2 md:grid-cols-1 gap-10">
+      <div>
+        <h3 class="kop text-inkt text-2xl">Adres</h3>
+        <address class="not-italic mt-3 text-lg leading-relaxed">Amsterdamseweg 64<br>6712 GK Ede</address>
+      </div>
+      <div>
+        <h3 class="kop text-inkt text-2xl">Openingstijden</h3>
+        <dl class="mt-3 text-lg [font-variant-numeric:tabular-nums] max-w-[20rem]">
+          <div class="flex justify-between py-1.5 border-b border-diep/15"><dt>Maandag</dt><dd>09:30 tot 15:00</dd></div>
+          <div class="flex justify-between py-1.5 border-b border-diep/15"><dt>Dinsdag</dt><dd>09:30 tot 15:00</dd></div>
+          <div class="flex justify-between py-1.5 border-b border-diep/15"><dt>Woensdag</dt><dd>09:30 tot 15:00</dd></div>
+          <div class="flex justify-between py-1.5 border-b border-diep/15"><dt>Donderdag</dt><dd>09:30 tot 15:00</dd></div>
+          <div class="flex justify-between py-1.5 text-diep/60"><dt>Vrijdag tot en met zondag</dt><dd>gesloten</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-diep text-mist/85 pb-24 md:pb-0">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-14 grid md:grid-cols-12 gap-8 items-center">
+    <p class="md:col-span-8 kop italic text-white text-2xl md:text-3xl leading-snug max-w-[40rem]">De schoonheidssalon in Ede waar persoonlijke aandacht zorgt voor balans in huidverbetering en ontspanning.</p>
+    <div class="md:col-span-4 md:text-right text-[15px] leading-relaxed">
+      <p>Balans schoonheidssalon</p>
+      <p>Amsterdamseweg 64, 6712 GK Ede</p>
+      <p><a href="tel:+31642839001" class="hover:text-white underline-offset-2 hover:underline">06 42839001</a> · <a href="mailto:info@salonbalans.nl" class="hover:text-white underline-offset-2 hover:underline">info@salonbalans.nl</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 transition-transform duration-300 bg-mist/95 backdrop-blur border-t border-diep/10">
+  <a href="tel:+31642839001" class="btn flex justify-center items-center gap-3 rounded-full bg-lila text-white py-3.5 text-lg font-medium">
+    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Bel Sabine: 06 42839001
+  </a>
+</div>
+
+<script>
+  (function () {
+    var balk = document.getElementById('belbalk');
+    var hero = document.querySelector('#top a[href^="tel:"]');
+    function check() { balk.classList.toggle('weg', hero.getBoundingClientRect().bottom > 0); }
+    check(); addEventListener('scroll', check, { passive: true });
+  })();
+</script>
+</body>
+</html>
