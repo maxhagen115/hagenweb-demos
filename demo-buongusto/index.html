@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buongusto | Italiaanse eetwinkel &amp; traiteur in Arnhem</title>
+<meta name="description" content="Italiaanse eetwinkel en traiteur in de Jacob Cremerstraat in Arnhem. Verse broodjes, huisgemaakte pasta en pizza, borrelplanken en catering. Bel of app 06 21704877.">
+<meta property="og:title" content="Buongusto, Italiaanse eetwinkel & traiteur in Arnhem">
+<meta property="og:image" content="assets/site-05.jpg">
+<link rel="icon" href="assets/logo-woordmerk.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kalk: '#F4F3EC',
+          salie: '#E3E5D3',
+          olijf: { DEFAULT: '#7A8445', donker: '#5F6936', diep: '#2F3420', licht: '#A9B07C' },
+          pomodoro: { DEFAULT: '#B8371F', donker: '#982B16' },
+          hout: '#D9C7A3',
+        },
+        fontFamily: {
+          kop: ['Gloock', 'Georgia', 'serif'],
+          tekst: ['Karla', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: 'Karla', system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .boog { border-radius: 999px 999px 0 0; }
+  .boog-klein { border-radius: 260px 260px 0 0; }
+  /* menukaart: naam ... prijs */
+  .regel { display: flex; align-items: baseline; gap: .6rem; }
+  .regel .stip { flex: 1; border-bottom: 2px dotted currentColor; opacity: .3; transform: translateY(-.3em); min-width: 1.5rem; }
+  .regel .prijs { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  .korrel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .knop { transition: background-color .2s, transform .15s, box-shadow .2s; }
+  .knop:active { transform: translateY(1px) scale(.99); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #7A8445; outline-offset: 3px; border-radius: 6px; }
+  .vandaag { color: #fff; font-weight: 700; }
+  .vandaag td { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(244,243,236,.45); }
+  /* enige animatie: rustig inkomen van de hero als JS aan staat */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero-in { animation: in .8s cubic-bezier(.2,.7,.2,1) both; }
+    html.js .hero-in-2 { animation: in .8s .12s cubic-bezier(.2,.7,.2,1) both; }
+    html.js .hero-foto { animation: foto 1.1s .05s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes foto { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-olijf-diep antialiased korrel pb-[76px] md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-olijf-diep text-kalk/80 text-[13px] text-center py-2 px-4">
+  Demo voor Buongusto, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-kalk hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-kalk/90 backdrop-blur border-b border-olijf/15">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a href="#top" class="shrink-0" aria-label="Buongusto, naar boven">
+      <img src="assets/logo-woordmerk.png" alt="Buongusto" class="h-8 md:h-10 w-auto">
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#lunch" class="hover:text-olijf transition-colors">Lunch</a>
+      <a href="#maaltijden" class="hover:text-olijf transition-colors">Maaltijden</a>
+      <a href="#borrelplank" class="hover:text-olijf transition-colors">Borrelplank</a>
+      <a href="#catering" class="hover:text-olijf transition-colors">Catering</a>
+      <a href="#winkel" class="hover:text-olijf transition-colors">Winkel</a>
+      <a href="#langskomen" class="hover:text-olijf transition-colors">Openingstijden</a>
+    </nav>
+    <a href="tel:+31621704877" class="knop hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-olijf-diep px-5 py-2 text-[15px] font-semibold hover:bg-olijf-diep hover:text-kalk">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+      06 21704877
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-14 md:pt-16 md:pb-24 grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+    <div class="md:col-span-6 lg:col-span-6 hero-in">
+      <p class="text-olijf font-semibold text-[15px] md:text-base">Italiaanse eetwinkel &amp; traiteur in Arnhem</p>
+      <h1 class="font-kop text-[3.1rem] leading-[0.98] md:text-[5.2rem] lg:text-[6rem] tracking-[-0.02em] mt-3 md:mt-5">
+        Italië, gewoon om de hoek.
+      </h1>
+      <p class="mt-5 md:mt-7 text-lg md:text-xl leading-relaxed max-w-[30rem] text-olijf-diep/80">
+        Vers belegde broodjes, huisgemaakte pasta en borrelplanken vol Italiaanse vleeswaren en kazen. App of bel je bestelling, dan staat het voor je klaar.
+      </p>
+      <div class="mt-7 md:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31621704877" class="knop inline-flex items-center gap-3 rounded-full bg-pomodoro hover:bg-pomodoro-donker text-white px-7 py-4 text-lg font-bold shadow-[0_10px_24px_-10px_rgba(184,55,31,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          Bel 06 21704877
+        </a>
+        <a href="https://wa.me/31621704877" class="font-semibold underline decoration-olijf decoration-2 underline-offset-[6px] hover:text-olijf">App je bestelling</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-[15px] text-olijf-diep/75">
+        <span class="text-[#C9962B] tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-olijf-diep">4,7</strong> uit 79 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-6 lg:col-span-6 relative hero-foto">
+      <div class="relative mx-auto w-[88%] md:w-full max-w-[520px] md:ml-auto md:mr-0">
+        <div class="absolute -inset-3 md:-inset-4 boog border-2 border-olijf/40" aria-hidden="true"></div>
+        <img src="assets/site-05.jpg" alt="Borrelplank van Buongusto met prosciutto, salami, kaas, mozzarella-tomaatspiesjes en pesto" class="relative boog w-full aspect-[4/5] object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Assortiment-regel -->
+<div class="bg-olijf text-kalk">
+  <p class="max-w-7xl mx-auto px-5 md:px-8 py-5 md:py-6 font-kop text-xl md:text-3xl text-center leading-snug">
+    Antipasti, pasta, pizza, olio, balsamico, vino, dolci <span class="whitespace-nowrap">en gelato</span>
+  </p>
+</div>
+
+<!-- Lunch -->
+<section id="lunch" class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+  <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Lunch die op je wacht.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-olijf-diep/80 max-w-md">
+        Vers belegde broodjes met echte Italiaanse vleeswaren en kazen, of een salade. Weinig tijd? Bel of app, dan ligt je broodje klaar als je binnenloopt.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-olijf-diep/80 max-w-md">
+        Neem er een espresso, lungo of cappuccino bij, of een frisdrank van Tomarchio. Vanaf 11.00 uur staat de deur open.
+      </p>
+      <img src="assets/site-07.jpg" alt="Broodje met prosciutto, rucola, paprika en Parmezaan" class="mt-10 w-full max-w-md aspect-[5/4] object-cover rounded-[28px] rounded-tl-[120px]">
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="bg-olijf-diep text-kalk rounded-[28px] p-7 md:p-12">
+        <p class="font-kop text-2xl md:text-3xl">Broodjes</p>
+        <div class="mt-8 grid gap-9">
+          <div>
+            <h3 class="text-olijf-licht font-semibold">Vleeswaren</h3>
+            <ul class="mt-3 space-y-3 text-[16px] md:text-[17px]">
+              <li class="regel"><span>Pastrami, augurk, Italiaanse mayonaise, zoetzure sjalot, sla</span><span class="stip"></span><span class="prijs">€ 8,50</span></li>
+              <li class="regel"><span>Porchetta, Italiaanse mayonaise, zoetzure sjalot</span><span class="stip"></span><span class="prijs">€ 8,50</span></li>
+              <li class="regel"><span>Salame, provolone, zongedroogde tomaat, rucola</span><span class="stip"></span><span class="prijs">€ 8,00</span></li>
+              <li class="regel"><span>Prosciutto cotto, parmigiano, tomaat, Italiaanse mayonaise, sla</span><span class="stip"></span><span class="prijs">€ 8,00</span></li>
+              <li class="regel"><span>Prosciutto crudo, buffelmozzarella, zongedroogde tomaat, pesto, rucola</span><span class="stip"></span><span class="prijs">€ 8,00</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-olijf-licht font-semibold">Kaas en vegetarisch</h3>
+            <ul class="mt-3 space-y-3 text-[16px] md:text-[17px]">
+              <li class="regel"><span>Tomaat, buffelmozzarella, pesto, basilicum, rucola</span><span class="stip"></span><span class="prijs">€ 7,50</span></li>
+              <li class="regel"><span>Taleggio, peperonata, rucola</span><span class="stip"></span><span class="prijs">€ 7,50</span></li>
+              <li class="regel"><span>Gorgonzola, walnoot, druiven, honingdressing, sla</span><span class="stip"></span><span class="prijs">€ 8,50</span></li>
+            </ul>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-9">
+            <div>
+              <h3 class="text-olijf-licht font-semibold">Vegan</h3>
+              <ul class="mt-3 space-y-3 text-[16px] md:text-[17px]">
+                <li class="regel"><span>Gegrilde groenten, peperonata, rucola</span><span class="stip"></span><span class="prijs">€ 7,00</span></li>
+                <li class="regel"><span>Kalamata-tapenade, tomaat, zoetzure sjalot, rucola</span><span class="stip"></span><span class="prijs">€ 7,00</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-olijf-licht font-semibold">Salade</h3>
+              <ul class="mt-3 space-y-3 text-[16px] md:text-[17px]">
+                <li class="regel"><span>In een beker</span><span class="stip"></span><span class="prijs">€ 6,00</span></li>
+                <li class="regel"><span>Als pokebowl</span><span class="stip"></span><span class="prijs">€ 10,00</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="mt-10 pt-6 border-t border-kalk/15 text-kalk/75">
+          Lunch voor op het werk? Mail naar <a href="mailto:info@buongustoarnhem.nl" class="underline underline-offset-4 text-kalk hover:text-white">info@buongustoarnhem.nl</a> of app <a href="https://wa.me/31621704877" class="underline underline-offset-4 text-kalk hover:text-white">06 21704877</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Maaltijden -->
+<section id="maaltijden" class="bg-salie/70">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Vanavond Italiaans, zonder te koken.</h2>
+        <p class="mt-6 text-lg leading-relaxed text-olijf-diep/80 max-w-xl">
+          Onze huisgemaakte maaltijden warm je thuis op in de oven, pan of magnetron. Ze komen met bereidingsinstructie. De eenpersoons pastamaaltijden wisselen elke week: op dinsdag zetten we het menu op <a href="https://www.facebook.com/buongustoarnhem" class="underline decoration-olijf underline-offset-4 hover:text-olijf">Facebook</a>.
+        </p>
+      </div>
+      <div class="lg:col-span-5 order-1 lg:order-2">
+        <div class="w-full max-w-md lg:ml-auto aspect-square overflow-hidden boog-klein"><img src="assets/site-01.jpg" alt="Huisgemaakte pasta met pesto, sperziebonen en gegrild vlees" class="w-full h-full object-cover object-[60%_50%] scale-[1.12]"></div>
+      </div>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 gap-x-16 gap-y-12">
+      <div>
+        <h3 class="font-kop text-2xl md:text-3xl">Ravioli</h3>
+        <p class="mt-1 text-olijf-diep/70">Gevulde pastakussentjes met huisgemaakte tomatensaus en geraspte kaas, in een ovenschaal. 30 minuten in de oven.</p>
+        <ul class="mt-5 space-y-3 text-[17px]">
+          <li class="regel"><span>Spinazie en ricotta <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 10</span></li>
+          <li class="regel"><span>Caprese: tomaat, basilicum, buffelmozzarella <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 10</span></li>
+          <li class="regel"><span>Porcini, eekhoorntjesbrood <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 10</span></li>
+          <li class="regel"><span>Brasato di carne, Piemontees stoofvlees</span><span class="stip"></span><span class="prijs">€ 11</span></li>
+          <li class="regel"><span>Melanzane en scamorza <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 11</span></li>
+          <li class="regel"><span>Truffel en ricotta <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 12</span></li>
+        </ul>
+
+        <h3 class="font-kop text-2xl md:text-3xl mt-12">Lasagna</h3>
+        <ul class="mt-4 space-y-3 text-[17px]">
+          <li class="regel"><span>Verse lasagnabladen, huisgemaakte ragù en bechamel</span><span class="stip"></span><span class="prijs">€ 12</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-kop text-2xl md:text-3xl">Pizza</h3>
+        <p class="mt-1 text-olijf-diep/70">Eenpersoons, met tomatensaus, geraspte kaas en tijm. 6 tot 8 minuten in de oven.</p>
+        <ul class="mt-5 space-y-3 text-[17px]">
+          <li class="regel"><span>Margherita <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 9</span></li>
+          <li class="regel"><span>Funghi, kastanjechampignons <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 10</span></li>
+          <li class="regel"><span>Vega, gegrilde groenten <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 11</span></li>
+          <li class="regel"><span>Prosciutto, gegrilde groenten</span><span class="stip"></span><span class="prijs">€ 11</span></li>
+          <li class="regel"><span>Salami, gegrilde groenten</span><span class="stip"></span><span class="prijs">€ 11</span></li>
+          <li class="regel"><span>Gorgonzola, gegrilde groenten <span class="text-olijf text-sm">(v)</span></span><span class="stip"></span><span class="prijs">€ 12</span></li>
+        </ul>
+
+        <h3 class="font-kop text-2xl md:text-3xl mt-12">Toe</h3>
+        <ul class="mt-4 space-y-3 text-[17px]">
+          <li class="regel"><span>Tiramisu met amaretto en amarettini</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+          <li class="regel"><span>Tartelette al limone met citroencurd en meringue</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-12 text-olijf-diep/70">Loop je liever gewoon binnen? Dat kan altijd, maar op is op.</p>
+  </div>
+</section>
+
+<!-- Zo bestel je -->
+<section id="bestellen" class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <h2 class="lg:col-span-4 font-kop text-4xl md:text-5xl leading-[1.05]">Zo bestel je.</h2>
+    <ol class="lg:col-span-8 grid sm:grid-cols-3 gap-8 sm:gap-6">
+      <li class="border-t-2 border-olijf-diep pt-5">
+        <span class="font-kop text-5xl text-olijf">1</span>
+        <p class="mt-3 font-semibold text-lg">Geef je bestelling door</p>
+        <p class="mt-1 text-olijf-diep/75">App of bel naar <a href="https://wa.me/31621704877" class="underline underline-offset-4 decoration-olijf">06 21704877</a>. Mailen kan ook, naar <a href="mailto:info@buongustoarnhem.nl" class="underline underline-offset-4 decoration-olijf">info@&#8203;buongustoarnhem.nl</a>.</p>
+      </li>
+      <li class="border-t-2 border-olijf-diep pt-5">
+        <span class="font-kop text-5xl text-olijf">2</span>
+        <p class="mt-3 font-semibold text-lg">Betaal</p>
+        <p class="mt-1 text-olijf-diep/75">Via het betaalverzoek dat je van ons krijgt, of gewoon in de winkel.</p>
+      </li>
+      <li class="border-t-2 border-olijf-diep pt-5">
+        <span class="font-kop text-5xl text-olijf">3</span>
+        <p class="mt-3 font-semibold text-lg">Haal het op</p>
+        <p class="mt-1 text-olijf-diep/75">Dinsdag tot en met vrijdag tussen 15.00 en 19.00 uur, zaterdag tot 17.00 uur. Andere tijden in overleg.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Borrelplank -->
+<section id="borrelplank" class="bg-olijf-diep text-kalk overflow-hidden">
+  <div class="grid lg:grid-cols-2">
+    <div class="relative min-h-[360px] lg:min-h-[640px]">
+      <img src="assets/google-03.jpg" alt="Borrelplank met coppa, salami, prosciutto, kaas, olijven en een mand brood" class="absolute inset-0 w-full h-full object-cover">
+    </div>
+    <div class="px-5 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center">
+      <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Borrel? Wij leggen de plank vol.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-kalk/80 max-w-lg">
+        Echte Italiaanse vleeswaren, kazen en andere delicatessen, mooi opgemaakt. Voor de middag, de avond of het hele weekend. Te bestellen vanaf 2 personen. Liever vegetarisch? Zeg het ons, dan maken we dat.
+      </p>
+      <div class="mt-10 grid sm:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-kalk/[0.07] p-6 ring-1 ring-kalk/15">
+          <p class="font-kop text-4xl">€ 12 <span class="font-tekst text-base text-kalk/70">p.p.</span></p>
+          <p class="mt-3 text-kalk/80">3 Italiaanse vleeswaren en 3 kazen, met druiven en olijven.</p>
+        </div>
+        <div class="rounded-2xl bg-kalk/[0.07] p-6 ring-1 ring-kalk/15">
+          <p class="font-kop text-4xl">€ 17 <span class="font-tekst text-base text-kalk/70">p.p.</span></p>
+          <p class="mt-3 text-kalk/80">Nog meer vleeswaren en kazen, met luxe garnituur zoals artisjokken en walnoten.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-kalk/80">Erbij: brood met drie dips (tapenade, aioli of pesto) voor € 3,75 p.p.</p>
+      <div class="mt-9">
+        <a href="https://wa.me/31621704877" class="knop inline-flex items-center gap-2 rounded-full bg-kalk text-olijf-diep px-6 py-3.5 font-bold hover:bg-white">Bestel een borrelplank</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catering -->
+<section id="catering" class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+  <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Jij zit gewoon bij je gasten.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-olijf-diep/80">
+        Wij maken het eten zo dat je het zo op tafel zet. Terwijl jullie aan het voorgerecht zitten, staat het hoofdgerecht in de oven en schenk jij nog een glas wijn in. En zoals het in Italië hoort, sluit je af met caffè e dolci.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-olijf-diep/80">
+        Catering is te bestellen vanaf 4 personen. We werken zoveel mogelijk met verse producten, dus bestel op tijd. De mogelijkheden zijn eindeloos: we stemmen het graag af op jouw wensen en houden rekening met dieetwensen.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-x-7 gap-y-4 items-center">
+        <a href="mailto:info@buongustoarnhem.nl?subject=Catering%20aanvraag" class="knop inline-flex items-center rounded-full bg-olijf-diep text-kalk px-6 py-3.5 font-bold hover:bg-olijf">Mail je wensen</a>
+        <a href="tel:+31621704877" class="font-semibold underline decoration-olijf decoration-2 underline-offset-[6px] hover:text-olijf">Of bel 06 21704877</a>
+      </div>
+      <img src="assets/site-03.jpg" alt="Crostini met tonijnsalade, kappertjes en olijven" class="mt-12 w-full aspect-[4/3] object-cover rounded-[28px] rounded-br-[120px]">
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="rounded-[28px] bg-white/60 ring-1 ring-olijf/15 p-7 md:p-12">
+        <p class="font-kop text-2xl md:text-3xl">Om je een idee te geven</p>
+        <p class="mt-1 text-olijf-diep/65">Prijzen per persoon, tenzij anders vermeld.</p>
+        <div class="mt-8 grid gap-9">
+          <div>
+            <h3 class="text-olijf font-semibold">Borrelhapjes</h3>
+            <ul class="mt-3 space-y-3">
+              <li class="regel"><span>Cipollina, bladerdeeg met gefruite ui, tomatensaus en kaas</span><span class="stip"></span><span class="prijs">€ 3,50</span></li>
+              <li class="regel"><span>Bruschette, 3 toastjes met tomaat, olijfolie en knoflook</span><span class="stip"></span><span class="prijs">€ 3,50</span></li>
+              <li class="regel"><span>Hartige muffins, met vlees of vega</span><span class="stip"></span><span class="prijs">€ 3,75</span></li>
+              <li class="regel"><span>Torta salata, spinazie, ricotta, pijnboompitten (30 cm, 12 punten)</span><span class="stip"></span><span class="prijs">€ 30 per taart</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-olijf font-semibold">Voorgerechten</h3>
+            <ul class="mt-3 space-y-3">
+              <li class="regel"><span>Antipasto all'italiana, vleeswaren, kazen, olijven, artisjok</span><span class="stip"></span><span class="prijs">€ 9,00</span></li>
+              <li class="regel"><span>Salade caprese met buffelmozzarella en balsamico</span><span class="stip"></span><span class="prijs">€ 8,00</span></li>
+              <li class="regel"><span>Rustiek Italiaans brood met tapenades en aioli</span><span class="stip"></span><span class="prijs">€ 3,75</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-olijf font-semibold">Hoofdgerechten</h3>
+            <ul class="mt-3 space-y-3">
+              <li class="regel"><span>Lasagna della chef</span><span class="stip"></span><span class="prijs">€ 12,00</span></li>
+              <li class="regel"><span>Ravioli in diverse smaken, pomodorosaus, Parmigiano Reggiano</span><span class="stip"></span><span class="prijs">vanaf € 10</span></li>
+            </ul>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-9">
+            <div>
+              <h3 class="text-olijf font-semibold">Salades</h3>
+              <ul class="mt-3 space-y-3">
+                <li class="regel"><span>Insalata siciliana</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+                <li class="regel"><span>Insalata greca</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-olijf font-semibold">Desserts</h3>
+              <ul class="mt-3 space-y-3">
+                <li class="regel"><span>Tiramisu</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+                <li class="regel"><span>Tartelette al limone</span><span class="stip"></span><span class="prijs">€ 5</span></li>
+                <li class="regel"><span>Cheesecake</span><span class="stip"></span><span class="prijs">€ 6</span></li>
+                <li class="regel"><span>Torta caprese (glutenvrij)</span><span class="stip"></span><span class="prijs">€ 3,50</span></li>
+                <li class="regel"><span>Dolci baci (glutenvrij)</span><span class="stip"></span><span class="prijs">€ 1,75</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Winkel -->
+<section id="winkel" class="bg-salie/70">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-5">
+        <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Even binnenlopen.</h2>
+        <p class="mt-6 text-lg leading-relaxed text-olijf-diep/80">
+          In de winkel vind je Italiaanse vleeswaren en kazen, olijfolie, balsamico, wijn, dolci en een vitrine met gelato. En voor wie van koken houdt: genoeg mooie cadeaus, ook als relatiegeschenk.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-5">
+        <img src="assets/google-08.jpg" alt="Italiaanse worsten en hammen in de winkel" class="row-span-2 w-full h-full object-cover boog-klein min-h-[320px]">
+        <img src="assets/google-06.jpg" alt="Italiaanse thee in cadeauverpakking in de winkel" class="w-full aspect-square object-cover rounded-[24px]">
+        <img src="assets/google-02.jpg" alt="Vitrine met verschillende smaken gelato" class="w-full aspect-square object-cover object-[50%_30%] rounded-[24px]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Wat klanten zeggen.</h2>
+    <p class="flex items-center gap-2 text-olijf-diep/75"><span class="text-[#C9962B] tracking-[2px]" aria-hidden="true">★★★★★</span><strong class="text-olijf-diep">4,7</strong> uit 79 reviews op Google</p>
+  </div>
+  <div class="mt-12 grid md:grid-cols-2 gap-x-14 gap-y-12">
+    <figure class="md:row-span-2 md:pr-6">
+      <blockquote class="font-kop text-2xl md:text-[2rem] leading-snug">
+        "Altijd vriendelijk medewerkers hier. Zeer behulpzaam en denken graag met je mee zodat je borrel/diner of andere feestje op culinair gebied alleen maar een succes kan zijn. Zoek je een cadeau voor iemand die van koken houdt, dan is dit je place to be."
+      </blockquote>
+      <figcaption class="mt-5 font-semibold">Evita <span class="font-normal text-olijf-diep/60">op Google</span></figcaption>
+    </figure>
+    <figure class="border-t border-olijf/25 pt-6">
+      <blockquote class="text-lg leading-relaxed">"Een tapasbox voor 8 personen besteld onlangs. Super lekkere hapjes en enorm gezellig om op tafel te zetten. De winkel ziet er top uit en ze hebben ook allemaal leuk verpakkingen die je kan gebruiken als relatiegeschenken of cadeau's!"</blockquote>
+      <figcaption class="mt-4 font-semibold">Ryan Helmer <span class="font-normal text-olijf-diep/60">op Google</span></figcaption>
+    </figure>
+    <figure class="border-t border-olijf/25 pt-6">
+      <blockquote class="text-lg leading-relaxed">"Een heerlijke borrelplank met losse hapjes erbij besteld . Perfect geleverd en zooooo lekker . We hebben super genoten ."</blockquote>
+      <figcaption class="mt-4 font-semibold">Jb Pokémon and games <span class="font-normal text-olijf-diep/60">op Google</span></figcaption>
+    </figure>
+    <figure class="border-t border-olijf/25 pt-6 md:col-start-2">
+      <blockquote class="text-lg leading-relaxed">"Heerlijke verse broodjes!! Gek op!! als ik in de buurt ben,neem ik daar meestal een broodje:) en de Italiaanse koekjes..aanrader"</blockquote>
+      <figcaption class="mt-4 font-semibold">Patricia Van Noort <span class="font-normal text-olijf-diep/60">op Google</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Langskomen -->
+<section id="langskomen" class="bg-olijf-donker text-kalk">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 order-2 lg:order-1">
+      <h2 class="font-kop text-4xl md:text-6xl leading-[1.02] tracking-[-0.01em]">Op de hoek van de Jacob Cremerstraat.</h2>
+      <div class="mt-10 grid sm:grid-cols-[1fr_1.35fr] gap-10">
+        <div>
+          <h3 class="font-semibold text-kalk/70">Adres</h3>
+          <p class="mt-2 text-lg leading-relaxed">Jacob Cremerstraat 51<br>6821 DB Arnhem</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Buongusto+Jacob+Cremerstraat+51+Arnhem" class="mt-3 inline-block font-semibold underline underline-offset-4 hover:text-white">Plan je route</a>
+          <h3 class="font-semibold text-kalk/70 mt-8">Contact</h3>
+          <p class="mt-2 text-lg leading-relaxed">
+            <a href="tel:+31621704877" class="hover:underline underline-offset-4">06 21704877</a><br>
+            <a href="mailto:info@buongustoarnhem.nl" class="hover:underline underline-offset-4 break-all">info@buongustoarnhem.nl</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-kalk/70">Openingstijden</h3>
+          <table class="mt-2 w-full text-lg leading-relaxed" id="tijden">
+            <tbody>
+              <tr data-dag="1"><td class="pr-4">Maandag</td><td class="text-right">gesloten</td></tr>
+              <tr data-dag="2"><td class="pr-4">Dinsdag</td><td class="text-right tabular-nums whitespace-nowrap">11.00 - 19.00</td></tr>
+              <tr data-dag="3"><td class="pr-4">Woensdag</td><td class="text-right tabular-nums whitespace-nowrap">11.00 - 19.00</td></tr>
+              <tr data-dag="4"><td class="pr-4">Donderdag</td><td class="text-right tabular-nums whitespace-nowrap">11.00 - 19.00</td></tr>
+              <tr data-dag="5"><td class="pr-4">Vrijdag</td><td class="text-right tabular-nums whitespace-nowrap">11.00 - 19.00</td></tr>
+              <tr data-dag="6"><td class="pr-4">Zaterdag</td><td class="text-right tabular-nums whitespace-nowrap">11.00 - 17.00</td></tr>
+              <tr data-dag="0"><td class="pr-4">Zondag</td><td class="text-right">gesloten</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31621704877" class="knop inline-flex items-center gap-3 rounded-full bg-pomodoro hover:bg-pomodoro-donker text-white px-7 py-4 text-lg font-bold">Bel 06 21704877</a>
+        <a href="https://wa.me/31621704877" class="font-semibold underline decoration-2 underline-offset-[6px] hover:text-white">App je bestelling</a>
+      </div>
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <img src="assets/site-08.jpg" alt="De winkel van Buongusto op de hoek van de Jacob Cremerstraat in Arnhem" class="w-full aspect-[4/3] object-cover rounded-[28px] rounded-tr-[160px]">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-olijf-diep text-kalk/70">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row gap-8 md:items-center justify-between">
+    <img src="assets/logo-woordmerk.png" alt="Buongusto" class="h-9 w-auto self-start invert opacity-90">
+    <p class="text-[15px]">Italiaanse eetwinkel &amp; traiteur, Jacob Cremerstraat 51, Arnhem</p>
+    <div class="flex gap-5 text-[15px]">
+      <a href="https://www.facebook.com/buongustoarnhem" class="hover:text-white underline-offset-4 hover:underline">Facebook</a>
+      <a href="https://wa.me/31621704877" class="hover:text-white underline-offset-4 hover:underline">WhatsApp</a>
+      <a href="mailto:info@buongustoarnhem.nl" class="hover:text-white underline-offset-4 hover:underline">E-mail</a>
+    </div>
+  </div>
+  <p class="max-w-7xl mx-auto px-5 md:px-8 pb-10 text-[13px] text-kalk/45">© Buongusto. Website door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-kalk">Hagenweb</a>.</p>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-kalk/95 backdrop-blur border-t border-olijf/20 px-4 py-3 flex gap-3">
+  <a href="tel:+31621704877" class="knop flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-pomodoro text-white py-3 font-bold">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+    Bellen
+  </a>
+  <a href="https://wa.me/31621704877" class="knop flex-1 inline-flex items-center justify-center rounded-full border-2 border-olijf-diep text-olijf-diep py-3 font-bold">WhatsApp</a>
+</div>
+
+<script>
+  // Markeer de dag van vandaag in de openingstijden
+  var r = document.querySelector('#tijden tr[data-dag="' + new Date().getDay() + '"]');
+  if (r) r.classList.add('vandaag');
+</script>
+</body>
+</html>
