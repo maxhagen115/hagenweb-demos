@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP rijschool Ingrid van Perlo Doetinchem | Autorijles, thuis opgehaald</title>
+<meta name="description" content="Autorijles in Doetinchem, Varsseveld, Gaanderen, Halle en Zelhem. Vaste instructeur, thuis opgehaald en weer afgezet. Plan een gratis proefles.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          vip: '#1667c9',
+          nacht: '#0d2c57',
+          oranje: '#e2531b',
+          mist: '#eef3f9',
+          asfalt: '#2a2f37',
+        },
+        fontFamily: {
+          kop: ['"Barlow Semi Condensed"', 'sans-serif'],
+          sans: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* De zwiep van de lesauto: gebogen fotorand met oranje streep erlangs */
+  .zwiep { position: relative; }
+  .zwiep::before {
+    content: ""; position: absolute; inset: 0;
+    background: #e2531b;
+    border-radius: 0 0 50% 50% / 0 0 18% 18%;
+    transform: translateY(14px);
+  }
+  .zwiep img { position: relative; border-radius: 0 0 50% 50% / 0 0 18% 18%; }
+  @media (min-width: 1024px) {
+    .zwiep::before { border-radius: 60% 0 0 60% / 50% 0 0 50%; transform: translateX(-18px); }
+    .zwiep img { border-radius: 60% 0 0 60% / 50% 0 0 50%; }
+  }
+
+  /* Wegdek: gestreepte middenlijn */
+  .weg {
+    background-image: linear-gradient(to bottom, rgba(255,255,255,.9) 0 55%, transparent 55% 100%);
+    background-size: 4px 34px;
+    background-repeat: repeat-y;
+    background-position: center top;
+  }
+  .weg-h {
+    background-image: linear-gradient(to right, #e2531b 0 55%, transparent 55% 100%);
+    background-size: 40px 4px;
+    background-repeat: repeat-x;
+    background-position: left center;
+  }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #e2531b; outline-offset: 3px; border-radius: 6px; }
+
+  /* Enkel moment van beweging: hero schuift in, alleen als JS de class zet */
+  .js .hero-in { animation: inschuiven .8s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hero-in-2 { animation: inschuiven .8s .12s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes inschuiven { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero-in, .js .hero-in-2 { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white font-sans text-nacht">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-nacht text-white/85 text-[13px] text-center px-4 py-2">
+  Demo voor VIP rijschool Ingrid van Perlo Doetinchem, gemaakt door
+  <a href="https://hagenweb.nl" class="font-semibold text-white underline underline-offset-2 hover:text-orange-200">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-nacht/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
+    <a href="#top" class="shrink-0" aria-label="VIP rijschool Ingrid van Perlo, naar boven">
+      <img src="assets/logo.png" alt="Verkeersschool Ingrid van Perlo" class="h-11 lg:h-14 w-auto">
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#jonny" class="hover:text-vip transition-colors">Je instructeur</a>
+      <a href="#rijles" class="hover:text-vip transition-colors">Zo gaat een les</a>
+      <a href="#tarieven" class="hover:text-vip transition-colors">Tarieven</a>
+      <a href="#regio" class="hover:text-vip transition-colors">Regio</a>
+      <a href="#contact" class="hover:text-vip transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31314725990" class="knop inline-flex items-center gap-2 rounded-full bg-oranje text-white font-semibold px-4 py-2.5 text-sm lg:text-[15px] lg:px-5 hover:bg-[#c94512]">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline">0314 725 990</span><span class="sm:hidden">Bel ons</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden bg-white">
+  <div class="lg:grid lg:grid-cols-12 lg:min-h-[640px] lg:items-center">
+    <div class="zwiep lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-full mb-8 lg:mb-0 hero-in-2">
+      <img src="assets/google-05.jpg" alt="Een leerling rijdt, de instructeur naast haar wijst de weg op een bosweg"
+           class="w-full h-[210px] sm:h-[380px] lg:h-full lg:min-h-[640px] object-cover object-[60%_45%]">
+    </div>
+    <div class="lg:order-1 lg:col-span-6 px-5 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12 pb-12 lg:py-20 hero-in">
+      <p class="font-kop font-semibold text-vip text-lg tracking-wide">Rijschool in Doetinchem en omgeving</p>
+      <h1 class="font-kop font-extrabold italic text-[2.6rem] leading-[.98] sm:text-6xl lg:text-[5.2rem] tracking-tight mt-2">
+        Je rijles begint gewoon bij de voordeur.
+      </h1>
+      <p class="mt-4 lg:mt-5 text-lg leading-relaxed text-nacht/80 max-w-[30rem]">
+        Jonny is je vaste instructeur. Hij haalt je thuis op, zet je na de les weer af en je eerste les is gratis.
+      </p>
+      <div id="hero-cta" class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31314725990" class="knop inline-flex items-center gap-3 rounded-full bg-oranje text-white font-kop font-bold text-xl px-7 py-4 shadow-[0_10px_24px_-10px_rgba(226,83,27,.7)] hover:bg-[#c94512]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          Bel 0314 725 990
+        </a>
+        <a href="#proefles" class="font-semibold text-vip underline decoration-2 underline-offset-4 hover:text-nacht">Plan een gratis proefles</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-sm text-nacht/70">
+        <span class="text-oranje tracking-[2px] text-base" aria-hidden="true">★★★★★</span>
+        <span>5 sterren op Google, uit 3 reviews</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Jonny -->
+<section id="jonny" class="bg-mist py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 relative">
+      <img src="assets/google-01.jpg" alt="Lesauto van Verkeersschool Ingrid van Perlo in de blauw-oranje huisstijl"
+           class="w-full aspect-[4/3] object-cover rounded-[28px] shadow-[0_30px_60px_-30px_rgba(13,44,87,.45)]">
+      <div class="absolute -bottom-6 left-6 right-6 sm:left-auto sm:right-8 sm:w-72 bg-white rounded-2xl p-5 shadow-[0_20px_40px_-20px_rgba(13,44,87,.5)]">
+        <p class="font-kop font-bold text-xl leading-tight">Liever direct Jonny spreken?</p>
+        <p class="text-sm text-nacht/70 mt-1">Bel of app hem op zijn mobiel.</p>
+        <div class="mt-3 flex gap-3 text-sm font-semibold">
+          <a href="tel:+31629245723" class="text-vip underline underline-offset-4 hover:text-nacht">06 29 24 57 23</a>
+          <a href="https://wa.me/31629245723" class="text-vip underline underline-offset-4 hover:text-nacht">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 pt-6 lg:pt-0">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Altijd dezelfde instructeur. Altijd thuis opgehaald.</h2>
+      <div class="mt-6 space-y-4 text-[17px] leading-relaxed text-nacht/80 max-w-[34rem]">
+        <p>Jonny is de vaste instructeur van VIP rijschool in de regio Doetinchem. Hij geeft je proefles en blijft daarna je instructeur: je leraar en je coach tot aan het praktijkexamen.</p>
+        <p>Bij iedere rijles staat hij bij je voor de deur, en na de les zet hij je weer thuis af. Geen gedoe met vervoer, gewoon instappen.</p>
+      </div>
+      <ul class="mt-8 grid sm:grid-cols-3 gap-px bg-nacht/10 rounded-2xl overflow-hidden">
+        <li class="bg-white p-5"><span class="block font-kop font-bold text-lg">Gratis proefles</span><span class="text-sm text-nacht/70">voor de auto, 50 minuten</span></li>
+        <li class="bg-white p-5"><span class="block font-kop font-bold text-lg">In termijnen</span><span class="text-sm text-nacht/70">betalen kan</span></li>
+        <li class="bg-white p-5"><span class="block font-kop font-bold text-lg">Faalangst?</span><span class="text-sm text-nacht/70">daar zijn we in gespecialiseerd</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Zo gaat een rijles -->
+<section id="rijles" class="relative bg-vip text-white py-20 lg:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Rijles moet leuk zijn. Dan leer je het ook sneller.</h2>
+      <p class="mt-6 text-[17px] leading-relaxed text-white/85 max-w-[30rem]">
+        Als je je op je gemak voelt, neem je de lesstof makkelijker op. Daarom laten we je vanaf de eerste les veel zelf doen. Want als je het zelf doet, leer je het meest. Gaat er iets mis, dan grijpt je instructeur op tijd in.
+      </p>
+      <a href="#proefles" class="knop mt-8 inline-flex rounded-full bg-white text-nacht font-kop font-bold text-lg px-6 py-3 hover:bg-mist">Plan je gratis proefles</a>
+    </div>
+    <ol class="lg:col-span-6 lg:col-start-7 relative">
+      <div class="weg absolute left-[27px] top-4 bottom-4 w-1" aria-hidden="true"></div>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-asfalt text-white font-kop font-extrabold text-2xl grid place-items-center ring-4 ring-vip">1</span>
+        <h3 class="font-kop font-bold text-2xl">De proefles</h3>
+        <p class="mt-2 text-white/85 leading-relaxed">Je maakt kennis met Jonny en ziet hoe wij lesgeven. Aan het eind leggen we de lespakketten uit, en die info krijg je ook mee naar huis.</p>
+      </li>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-asfalt text-white font-kop font-extrabold text-2xl grid place-items-center ring-4 ring-vip">2</span>
+        <h3 class="font-kop font-bold text-2xl">De start van elke les</h3>
+        <p class="mt-2 text-white/85 leading-relaxed">We kijken kort of de stof van de vorige keer nog duidelijk is en of je het nog kunt. Daarna volgt de uitleg van de nieuwe les.</p>
+      </li>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-asfalt text-white font-kop font-extrabold text-2xl grid place-items-center ring-4 ring-vip">3</span>
+        <h3 class="font-kop font-bold text-2xl">Veilig, maar zelf doen</h3>
+        <p class="mt-2 text-white/85 leading-relaxed">Autorijden mag nooit eng zijn. Je instructeur zorgt dat alles veilig verloopt en geeft je toch zoveel mogelijk ruimte om het zelf te doen.</p>
+      </li>
+      <li class="relative pl-20">
+        <span class="absolute left-0 top-0 w-14 h-14 rounded-full bg-oranje text-white font-kop font-extrabold text-2xl grid place-items-center ring-4 ring-vip">4</span>
+        <h3 class="font-kop font-bold text-2xl">Samen terugkijken</h3>
+        <p class="mt-2 text-white/85 leading-relaxed">Aan het eind bespreken we de aandachtspunten, maar ook wat goed ging. Je stapt uit met een positief gevoel.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Tarieven -->
+<section id="tarieven" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Wat kost je rijbewijs?</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-nacht/80">Altijd een lespakket dat bij je past. Een rijles duurt 50 minuten en betalen in termijnen is mogelijk.</p>
+      <p class="mt-4 text-sm leading-relaxed text-nacht/60">Tarieven zijn inclusief btw en onder voorbehoud van wijzigingen. Regel je de theorie liever zelf en heb je geen interesse in de online theoriecursus of de klassikale dagcursus? Geef dat aan bij je inschrijving, dan krijg je een eenmalige vaste korting.</p>
+    </div>
+    <div class="lg:col-span-8">
+      <ul class="divide-y divide-nacht/10 border-y border-nacht/10">
+        <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-2 items-baseline">
+          <div>
+            <h3 class="font-kop font-bold text-2xl">VIP Talentpakket</h3>
+            <p class="text-nacht/70 mt-1">25 rijlessen, CBR praktijkexamen, On my way theorie</p>
+          </div>
+          <p class="font-kop font-extrabold text-4xl tabular-nums">€ 1.849</p>
+        </li>
+        <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-2 items-baseline">
+          <div>
+            <h3 class="font-kop font-bold text-2xl">VIP Basispakket</h3>
+            <p class="text-nacht/70 mt-1">30 rijlessen, CBR praktijkexamen, On my way theorie</p>
+          </div>
+          <p class="font-kop font-extrabold text-4xl tabular-nums">€ 2.125</p>
+        </li>
+        <li class="relative py-6 px-4 -mx-2 sm:px-6 sm:-mx-6 bg-mist rounded-2xl grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-2 items-baseline border-l-4 border-oranje">
+          <div>
+            <h3 class="font-kop font-bold text-2xl">VIP Basispakket plus <span class="ml-2 align-middle text-sm font-sans font-semibold text-oranje">Populair</span></h3>
+            <p class="text-nacht/70 mt-1">30 rijlessen, CBR praktijkexamen, On my way theorie, klassikale theoriecursus</p>
+          </div>
+          <p class="font-kop font-extrabold text-4xl tabular-nums text-oranje">€ 2.185</p>
+        </li>
+        <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-2 items-baseline">
+          <div>
+            <h3 class="font-kop font-bold text-2xl">VIP Totaalpakket</h3>
+            <p class="text-nacht/70 mt-1">45 rijlessen, CBR praktijkexamen, On my way theorie, klassikale theoriecursus</p>
+          </div>
+          <p class="font-kop font-extrabold text-4xl tabular-nums">€ 3.089</p>
+        </li>
+      </ul>
+      <p class="mt-6 text-nacht/80">Twijfel je welk pakket bij je past? Dat bespreken we na je <a href="#proefles" class="font-semibold text-vip underline underline-offset-4">gratis proefles</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Regio -->
+<section id="regio" class="bg-mist">
+  <img src="assets/google-08.jpg" alt="Een rij lesauto's van VIP rijschool voor het gebouw, met de aanhanger ernaast"
+       class="w-full h-[200px] sm:h-[320px] lg:h-[420px] object-cover object-center">
+  <div class="h-2 weg-h bg-asfalt" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-24 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Van Doetinchem tot Varsseveld: je wordt opgehaald.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-nacht/80 max-w-[30rem]">Woon je in Varsseveld, Gaanderen, Halle of een van de dorpen eromheen? Je vaste instructeur haalt je gewoon thuis op en zet je na de les weer af. Je examen doe je in Doetinchem, de examenplaats voor deze hele regio.</p>
+    </div>
+    <ul class="lg:col-span-7 font-kop font-extrabold italic leading-[1.05] tracking-tight self-center" aria-label="Plaatsen waar we lesgeven">
+      <li class="text-5xl sm:text-7xl text-nacht">Doetinchem</li>
+      <li class="text-4xl sm:text-6xl text-vip">Varsseveld</li>
+      <li class="text-4xl sm:text-6xl text-vip">Gaanderen</li>
+      <li class="text-3xl sm:text-5xl text-nacht/60">Zelhem <span class="text-nacht/30">/</span> Halle</li>
+      <li class="text-xl sm:text-2xl text-nacht/50 mt-3 not-italic font-semibold">en de dorpen eromheen</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Wat leerlingen en ouders zeggen</h2>
+      <p class="flex items-center gap-2 text-nacht/70"><span class="text-oranje tracking-[2px]" aria-hidden="true">★★★★★</span> 5 sterren op Google, uit 3 reviews</p>
+    </div>
+    <div class="mt-12 grid lg:grid-cols-12 gap-8">
+      <figure class="lg:col-span-7 bg-nacht text-white rounded-[28px] p-8 sm:p-12 relative overflow-hidden">
+        <span class="absolute -top-6 right-6 font-kop font-extrabold text-[10rem] leading-none text-white/10" aria-hidden="true">&ldquo;</span>
+        <blockquote class="relative font-kop font-semibold text-2xl sm:text-[1.85rem] leading-snug">
+          "Hele goeie rijschool. Duidelijke info. Ook ideaal dat er zoveel pakket keuze is. Leuke, gezellige en vooral leerzame instructeur. Beide kinderen les gehad in Doetinchem gingen elke les met plezier na toe. Een aanrader"
+        </blockquote>
+        <figcaption class="mt-8 flex items-center gap-3">
+          <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+          <span class="font-semibold">Cristel Klein Braskamp - Garritsen</span>
+        </figcaption>
+      </figure>
+      <figure class="lg:col-span-5 bg-mist rounded-[28px] p-8 sm:p-12 flex flex-col justify-between">
+        <blockquote class="font-kop font-semibold text-2xl sm:text-[1.85rem] leading-snug">
+          "Goed adres en gemoedelijk in het overleg ben ik zeer tevreden over"
+        </blockquote>
+        <figcaption class="mt-8 flex items-center gap-3">
+          <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+          <span class="font-semibold">Jan Willem Sloetjes</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Over VIP -->
+<section class="bg-mist py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 lg:order-2">
+      <img src="assets/google-02.jpg" alt="Het team van Verkeersschool Ingrid van Perlo bij een lesauto, met de rest van de auto's op de achtergrond"
+           class="w-full aspect-[16/10] object-cover object-[50%_45%] rounded-[28px]">
+    </div>
+    <div class="lg:col-span-5 lg:order-1">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Een rijschool met een gezicht, sinds 1991.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-nacht/80">Verkeersschool Ingrid van Perlo geeft al sinds 1991 rijles, met persoonlijke aandacht en, zoals de naam belooft, een VIP-behandeling. Naast Doetinchem zijn we ook actief in de examenplaatsen Nijmegen en Arnhem.</p>
+      <p class="mt-4 text-[17px] leading-relaxed text-nacht/80">Onze lesmethode werkt ook goed als je last hebt van faalangst. Zo voelt iedereen zich veilig en zelfverzekerd achter het stuur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact en proefles -->
+<section id="contact" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold italic text-4xl sm:text-5xl leading-[1.02] tracking-tight">Stap in voor je gratis proefles.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-nacht/80">We beginnen altijd met een proefles. Bel ons, app Jonny of laat je gegevens achter. Dan nemen we contact met je op om een afspraak te maken.</p>
+
+      <a href="tel:+31314725990" class="knop mt-8 inline-flex items-center gap-3 rounded-full bg-oranje text-white font-kop font-bold text-xl px-7 py-4 hover:bg-[#c94512]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+        Bel 0314 725 990
+      </a>
+
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-[15px]">
+        <div>
+          <dt class="font-kop font-bold text-lg">Jonny, mobiel</dt>
+          <dd class="mt-1"><a href="tel:+31629245723" class="text-vip hover:underline">06 29 24 57 23</a> <span class="text-nacht/50">(bellen of appen)</span></dd>
+        </div>
+        <div>
+          <dt class="font-kop font-bold text-lg">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@vip-rijschool.nl" class="text-vip hover:underline">info@vip-rijschool.nl</a></dd>
+        </div>
+        <div>
+          <dt class="font-kop font-bold text-lg">Adres</dt>
+          <dd class="mt-1 text-nacht/80">Hogeweg 19<br>7055 AJ Heelweg</dd>
+        </div>
+        <div>
+          <dt class="font-kop font-bold text-lg">Openingstijden</dt>
+          <dd class="mt-1 text-nacht/80">
+            <table class="tabular-nums"><tbody>
+              <tr><td class="pr-4">ma t/m vr</td><td>08:00 tot 19:30</td></tr>
+              <tr><td class="pr-4">zaterdag</td><td>08:00 tot 15:00</td></tr>
+              <tr><td class="pr-4">zondag</td><td>gesloten</td></tr>
+            </tbody></table>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-7" id="proefles">
+      <form class="bg-mist rounded-[28px] p-6 sm:p-10" action="#" onsubmit="event.preventDefault(); this.querySelector('[data-bedankt]').hidden=false; this.querySelector('button').disabled=true;">
+        <h3 class="font-kop font-extrabold italic text-3xl">Proefles aanvragen</h3>
+        <p class="mt-1 text-nacht/70">Autorijles, 50 minuten, gratis.</p>
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="text-sm font-semibold">Voornaam</span>
+            <input required name="voornaam" autocomplete="given-name" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block"><span class="text-sm font-semibold">Achternaam</span>
+            <input required name="achternaam" autocomplete="family-name" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block"><span class="text-sm font-semibold">E-mail</span>
+            <input required type="email" name="email" autocomplete="email" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block"><span class="text-sm font-semibold">Telefoonnummer</span>
+            <input required type="tel" name="telefoon" autocomplete="tel" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block"><span class="text-sm font-semibold">Woonplaats</span>
+            <input name="plaats" autocomplete="address-level2" placeholder="Bijvoorbeeld Gaanderen" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 placeholder:text-nacht/35 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block"><span class="text-sm font-semibold">Geboortedatum</span>
+            <input type="date" name="geboortedatum" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></label>
+          <label class="block sm:col-span-2"><span class="text-sm font-semibold">Vraag of opmerking</span>
+            <textarea name="opmerking" rows="3" class="mt-1 w-full rounded-xl border border-nacht/15 bg-white px-4 py-3 focus:border-vip focus:outline-none focus:ring-2 focus:ring-vip/30"></textarea></label>
+        </div>
+        <button type="submit" class="knop mt-6 w-full sm:w-auto rounded-full bg-nacht text-white font-kop font-bold text-lg px-8 py-3.5 hover:bg-vip disabled:opacity-60">Vraag proefles aan</button>
+        <p data-bedankt hidden class="mt-4 font-semibold text-vip">Dank je wel. We nemen zo snel mogelijk contact met je op.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-nacht text-white/75 pb-28 md:pb-10 pt-12">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm">
+    <div>
+      <p class="font-kop font-bold text-white text-xl">VIP rijschool Ingrid van Perlo Doetinchem</p>
+      <p class="mt-1">Hogeweg 19, 7055 AJ Heelweg</p>
+      <p class="mt-1 flex flex-wrap gap-x-5"><a href="tel:+31314725990" class="hover:text-white">0314 725 990</a><a href="mailto:info@vip-rijschool.nl" class="hover:text-white">info@vip-rijschool.nl</a></p>
+    </div>
+    <p>Ook in Nijmegen en Arnhem. Website door <a href="https://hagenweb.nl" class="text-white underline underline-offset-2">Hagenweb</a>.</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 transition-transform duration-300 bg-white/95 backdrop-blur border-t border-nacht/10 grid grid-cols-[1fr_auto] gap-2">
+  <a href="tel:+31314725990" class="rounded-full bg-oranje text-white font-kop font-bold text-lg py-3 text-center">Bel 0314 725 990</a>
+  <a href="https://wa.me/31629245723" class="rounded-full border-2 border-nacht/15 text-nacht font-semibold px-5 py-3 text-center">App Jonny</a>
+</div>
+
+<script>
+  // Belbalk op mobiel pas tonen als de hero-knop uit beeld is (zonder JS blijft hij gewoon staan)
+  (function () {
+    var balk = document.getElementById('belbalk'), cta = document.getElementById('hero-cta');
+    if (!('IntersectionObserver' in window) || !balk || !cta) return;
+    new IntersectionObserver(function (e) {
+      balk.style.transform = e[0].isIntersecting ? 'translateY(110%)' : '';
+    }).observe(cta);
+  })();
+</script>
+</body>
+</html>
