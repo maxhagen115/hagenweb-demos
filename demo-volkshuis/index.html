@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Volkshuis, de huiskamer van Zutphen</title>
+<meta name="description" content="Het Volkshuis aan de Houtmarkt in Zutphen: koffie, huisgemaakte appeltaart en lunch sinds 1898. Geen alcohol, geen consumptieplicht, iedereen welkom. Reserveren: 0575 513 580.">
+<meta property="og:title" content="Het Volkshuis, de huiskamer van Zutphen">
+<meta property="og:image" content="assets/google-07.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E2B25'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23C9A64B'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        pui: '#1E2B25', puilicht: '#2A3a32', kalk: '#F1EBDC', kalkdonker: '#E5DCC7',
+        goud: '#C9A64B', rood: '#B3262B', rooddonker: '#931D22',
+        salie: '#9CC5A1', glasblauw: '#A9C4E4', perzik: '#F2C08E', roze: '#EBC4C0', inkt: '#1B1F1C'
+      },
+      fontFamily: {
+        kop: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
+        tekst: ['Karla', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html:focus-within { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: Karla, system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #C9A64B; outline-offset: 3px; }
+
+  /* Getrapte art-deco boog, zoals de lampen en de pui */
+  .deco-boog {
+    clip-path: polygon(0 100%, 0 22%, 12% 22%, 12% 11%, 26% 11%, 26% 0, 74% 0, 74% 11%, 88% 11%, 88% 22%, 100% 22%, 100% 100%);
+  }
+  /* Glas-in-lood: lood is de achtergrond, glas de vakken */
+  .lood { background: #1E2B25; gap: 6px; padding: 6px; }
+  .glas { position: relative; }
+  .glas::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%, rgba(0,0,0,.05));
+  }
+  .korrel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(1px) scale(.99); }
+  .tijden { font-variant-numeric: tabular-nums; }
+
+  /* Enige animatie: de glasvakken lichten op bij het laden (alleen met JS) */
+  .js .hero-glas > * { opacity: 0; transform: scale(.96); transition: opacity .7s ease, transform .7s ease; }
+  .js.geladen .hero-glas > * { opacity: 1; transform: none; }
+  .js.geladen .hero-glas > *:nth-child(2) { transition-delay: .12s; }
+  .js.geladen .hero-glas > *:nth-child(3) { transition-delay: .24s; }
+  .js.geladen .hero-glas > *:nth-child(4) { transition-delay: .36s; }
+  .js.geladen .hero-glas > *:nth-child(5) { transition-delay: .48s; }
+  @media (prefers-reduced-motion: reduce) { .js .hero-glas > * { opacity: 1; transform: none; transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>document.documentElement.classList.add('geladen'));</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-inkt antialiased pb-[76px] md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-goud focus:text-pui focus:px-4 focus:py-2">Direct naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-kalk/80 text-[13px] text-center px-4 py-2">
+  Demo voor Volkshuis, gemaakt door <a href="https://hagenweb.nl" class="text-goud underline underline-offset-2 hover:text-kalk">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-pui text-kalk border-b border-goud/25 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-baseline gap-2 group" aria-label="Het Volkshuis, naar boven">
+      <span class="font-kop font-black text-goud text-[28px] md:text-[32px] tracking-[0.08em] leading-none">VOLKSHUIS</span>
+      <span class="hidden sm:inline font-kop font-semibold text-kalk/60 text-sm tracking-wide">anno 1898</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#kaart" class="hover:text-goud transition-colors">Menukaart</a>
+      <a href="#wie" class="hover:text-goud transition-colors">Wie zijn wij</a>
+      <a href="#geschiedenis" class="hover:text-goud transition-colors">Geschiedenis</a>
+      <a href="#werken" class="hover:text-goud transition-colors">Werken bij</a>
+      <a href="#bezoek" class="hover:text-goud transition-colors">Bezoek ons</a>
+    </nav>
+    <a href="tel:+31575513580" class="knop hidden md:inline-flex items-center gap-2 bg-rood hover:bg-rooddonker text-white font-bold text-[15px] px-5 py-2.5 rounded-sm">
+      <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      0575 513 580
+    </a>
+    <a href="#kaart" class="lg:hidden text-goud font-bold text-[15px] underline underline-offset-4">Menukaart</a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section class="relative bg-pui text-kalk overflow-hidden korrel">
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-14 md:pt-16 md:pb-24 grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+    <div class="md:col-span-6 lg:col-span-6 order-1">
+      <p class="font-kop font-semibold text-goud text-lg md:text-xl tracking-wide">Koffiehuis en lunchroom aan de Houtmarkt, Zutphen</p>
+      <h1 class="font-kop font-extrabold text-[58px] leading-[0.9] sm:text-7xl md:text-[92px] lg:text-[112px] tracking-[-0.01em] mt-3">De huiskamer van Zutphen.</h1>
+      <p class="mt-5 md:mt-7 text-lg md:text-xl text-kalk/85 max-w-[30rem] leading-relaxed">Sinds 1898 schenken we hier koffie, zonder alcohol en zonder consumptieplicht. Met huisgemaakte appeltaart, een goede lunch en mensen die met trots voor u werken.</p>
+      <div class="mt-7 md:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31575513580" class="knop inline-flex items-center gap-3 bg-rood hover:bg-rooddonker text-white font-bold text-lg md:text-xl px-7 py-4 md:px-8 md:py-5 rounded-sm shadow-[0_10px_30px_-10px_rgba(179,38,43,.7)]">
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel om te reserveren
+        </a>
+        <a href="#kaart" class="text-kalk font-semibold text-lg underline decoration-goud decoration-2 underline-offset-[6px] hover:text-goud transition-colors">Bekijk de menukaart</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-kalk/75 text-[15px]">
+        <span class="text-goud tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-kalk">4,4</strong> uit 544 Google-reviews</span>
+      </p>
+    </div>
+
+    <div class="md:col-span-6 order-2 relative">
+      <div class="relative mx-auto max-w-[520px]">
+        <!-- glasvakken rond de boog -->
+        <div class="hero-glas absolute inset-0" aria-hidden="true">
+          <div class="glas absolute -left-6 md:-left-14 top-[30%] w-16 md:w-28 h-28 md:h-40 bg-salie border-[5px] border-inkt"></div>
+          <div class="glas absolute -right-4 md:-right-14 top-[14%] w-14 md:w-24 h-20 md:h-28 bg-perzik border-[5px] border-inkt"></div>
+          <div class="glas absolute -right-4 md:-right-14 top-[calc(14%+5.5rem)] md:top-[calc(14%+7.6rem)] w-14 md:w-24 h-24 md:h-32 bg-glasblauw border-[5px] border-inkt"></div>
+          <div class="glas absolute -left-6 md:-left-14 top-[calc(30%+7.4rem)] md:top-[calc(30%+10.4rem)] w-16 md:w-28 h-14 md:h-20 bg-roze border-[5px] border-inkt"></div>
+          <div class="absolute -inset-[10px] deco-boog bg-goud"></div>
+        </div>
+        <div class="relative deco-boog aspect-[4/5] overflow-hidden">
+          <img src="assets/google-07.jpg" alt="De zaal van het Volkshuis met de glas-in-lood lampen en gasten aan tafel" class="w-full h-full object-cover object-[50%_30%]">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEER DAN ALLEEN KOFFIE -->
+<section class="relative py-20 md:py-28" aria-labelledby="welkom-kop">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-5">
+      <h2 id="welkom-kop" class="font-kop font-extrabold text-5xl md:text-6xl leading-[0.95] text-pui">Meer dan alleen koffie</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-inkt/85 max-w-[34rem]">
+        <p>Het Volkshuis is het oudste Volkshuis van Nederland en een plek waar iedereen welkom is. Voor een kopje koffie met onze huisgemaakte taart, voor een uitgebreide lunch, of gewoon om even een praatje te maken.</p>
+        <p>Even zitten zonder dat u iets hoeft te bestellen? Dat mag. Elke dag liggen er kranten voor u klaar, en naast de koffie met onze beroemde appeltaart serveren onze medewerkers met plezier een goede lunch.</p>
+      </div>
+      <figure class="mt-10 hidden lg:block">
+        <img src="assets/google-06.jpg" alt="Espresso met een stukje brownie en een glas water, met de krant ernaast" class="w-[78%] aspect-[4/3] object-cover object-[50%_45%] rounded-sm shadow-[0_20px_40px_-20px_rgba(30,43,37,.5)]" loading="lazy">
+      </figure>
+    </div>
+
+    <!-- Glas-in-lood mozaïek met de huisregels -->
+    <div class="lg:col-span-7">
+      <div class="lood grid grid-cols-2 md:grid-cols-6 auto-rows-[minmax(120px,auto)] rounded-sm shadow-[0_30px_60px_-30px_rgba(30,43,37,.6)]">
+        <div class="glas bg-salie md:col-span-4 p-6 md:p-8 flex flex-col justify-end col-span-2">
+          <p class="font-kop font-extrabold text-4xl md:text-5xl leading-none text-pui">Iedereen welkom</p>
+          <p class="mt-2 text-pui/80 text-[15px] max-w-sm">Jong of oud, vaste gast of op doorreis: wie u ook bent.</p>
+        </div>
+        <div class="glas bg-perzik md:col-span-2 md:row-span-2 p-5 md:p-6 flex flex-col justify-end">
+          <p class="font-kop font-extrabold text-3xl leading-[0.95] text-pui">Geen alcohol</p>
+          <p class="mt-2 text-pui/80 text-[15px]">Al sinds de oprichting in 1898.</p>
+        </div>
+        <div class="glas bg-glasblauw md:col-span-2 p-5 md:p-6 flex flex-col justify-end">
+          <p class="font-kop font-extrabold text-[26px] md:text-3xl leading-[0.95] text-pui">Geen consumptie&shy;plicht</p>
+        </div>
+        <div class="glas bg-kalk md:col-span-2 p-5 md:p-6 flex flex-col justify-end">
+          <p class="font-kop font-extrabold text-3xl leading-[0.95] text-pui">De kranten liggen klaar</p>
+        </div>
+        <div class="glas bg-roze md:col-span-3 p-5 md:p-6 flex flex-col justify-end">
+          <p class="font-kop font-extrabold text-3xl leading-[0.95] text-pui">Kinderen mogen spelen</p>
+          <p class="mt-2 text-pui/80 text-[15px]">Ook voor de kleinsten staat er iets op de kaart.</p>
+        </div>
+        <div class="glas bg-goud col-span-2 md:col-span-3 p-5 md:p-6 flex flex-col justify-end">
+          <p class="font-kop font-extrabold text-3xl leading-[0.95] text-pui">Reserveren gaat telefonisch</p>
+          <a href="tel:+31575513580" class="mt-2 font-bold text-pui underline underline-offset-4 hover:text-rood">0575 513 580</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OP DE KAART -->
+<section id="kaart" class="relative bg-kalkdonker py-20 md:py-28 scroll-mt-20" aria-labelledby="kaart-kop">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <figure class="lg:col-span-6 relative order-2 lg:order-1">
+      <img src="assets/site-11.jpg" alt="Een punt huisgemaakte appeltaart met slagroom en een kop koffie in het Volkshuis" class="w-full aspect-[5/4] object-cover rounded-sm" loading="lazy">
+      <figcaption class="absolute -bottom-6 right-4 md:-right-6 bg-pui text-kalk px-6 py-4 max-w-[17rem] shadow-xl">
+        <span class="font-kop font-bold text-2xl text-goud leading-none block">De beroemde appeltaart</span>
+        <span class="text-[14px] text-kalk/80 block mt-1">Huisgemaakt, met een flinke toef slagroom.</span>
+      </figcaption>
+    </figure>
+
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <h2 id="kaart-kop" class="font-kop font-extrabold text-5xl md:text-6xl leading-[0.95] text-pui">Van ontbijt tot high tea</h2>
+      <p class="mt-5 text-lg leading-relaxed text-inkt/85 max-w-[34rem]">De keuken is open van 9:00 tot 16:30. Er staat een ruime, eerlijke kaart klaar, en voor alle smaken is er iets.</p>
+
+      <dl class="mt-8 grid sm:grid-cols-2 gap-x-10 border-t-2 border-pui">
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Koffie en thee</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Van espresso en cappuccino tot verse muntthee en warme chocolademelk.</dd>
+        </div>
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Huisgemaakte taarten</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Appeltaart, monchoutaart, seizoenstaart (altijd glutenvrij) en gebak van de dag.</dd>
+        </div>
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Ontbijt</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Een complete ontbijtplank of gewoon een croissant bij de krant.</dd>
+        </div>
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Lunch</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Uitsmijters, pannenkoeken, tosti's, luxe broodjes en huisgemaakte soepen.</dd>
+        </div>
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Voor de kinderen</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Kinderpannenkoeken en een eigen kindermenuutje.</dd>
+        </div>
+        <div class="py-4 border-b border-pui/20">
+          <dt class="font-kop font-bold text-2xl text-pui">Met een groep?</dt>
+          <dd class="text-inkt/75 text-[15px] mt-1">Bel ons en vraag naar de mogelijkheden. Allergieën? Vraag het gerust.</dd>
+        </div>
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-x-7 gap-y-3 items-center">
+        <a href="assets/site-08.png" target="_blank" rel="noopener" class="knop inline-flex items-center bg-pui hover:bg-puilicht text-kalk font-bold px-6 py-3.5 rounded-sm">Menukaart: eten</a>
+        <a href="assets/site-07.png" target="_blank" rel="noopener" class="font-semibold text-pui underline decoration-goud decoration-2 underline-offset-[6px] hover:text-rood">Menukaart: dranken</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WIE ZIJN WIJ -->
+<section id="wie" class="relative bg-pui text-kalk scroll-mt-20" aria-labelledby="wie-kop">
+  <div class="grid lg:grid-cols-2">
+    <div class="relative min-h-[320px] lg:min-h-full">
+      <img src="assets/google-03.jpg" alt="De ruime zaal van het Volkshuis met houten tafels, zwarte stoelen en glas-in-lood boven de lambrisering" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="px-5 md:px-12 lg:px-16 py-16 md:py-24 max-w-2xl">
+      <h2 id="wie-kop" class="font-kop font-extrabold text-5xl md:text-6xl leading-[0.95]">Hier staat de mens centraal</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-kalk/85">
+        <p>Het Volkshuis is een horecazaak midden in het centrum van Zutphen, waar we werken met mensen met een afstand tot de arbeidsmarkt.</p>
+        <p>Samen met onze werkvloerbegeleiders kijken we wat bij iedere medewerker past en waar de mogelijkheden liggen om te groeien. Zo bieden we een veilige, geborgen werkplek midden in de samenleving.</p>
+        <p>Wie bij ons koffie drinkt, steunt dat dus meteen.</p>
+      </div>
+
+      <div id="werken" class="mt-12 pt-10 border-t border-goud/30 scroll-mt-24">
+        <h3 class="font-kop font-bold text-3xl md:text-4xl text-goud">Werken en leren in het Volkshuis</h3>
+        <p class="mt-4 text-kalk/85 leading-relaxed">Bij ons doe je ervaring op in de horeca, in de keuken en in het restaurant. We zijn een leerbedrijf met stages en leerlingplekken voor elk niveau: VSO- en MBO-studenten zijn van harte welkom.</p>
+        <p class="mt-3 text-kalk/85 leading-relaxed">Arbeidsmatige dagbesteding is mogelijk met een indicatie dagbesteding. Arbeidsintegratie of een competentietraject wordt meestal toegewezen door de gemeente, die ook de duur van het traject bepaalt.</p>
+        <div class="mt-6 flex flex-wrap gap-x-7 gap-y-3 items-center">
+          <a href="mailto:info@volkshuis.nl?subject=Werken%20of%20leren%20bij%20het%20Volkshuis" class="knop inline-flex items-center border-2 border-goud text-goud hover:bg-goud hover:text-pui font-bold px-6 py-3 rounded-sm">Mail ons over werken of leren</a>
+          <a href="tel:+31575513580" class="font-semibold underline decoration-goud underline-offset-[6px] hover:text-goud">of bel 0575 513 580</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GESCHIEDENIS -->
+<section id="geschiedenis" class="relative py-20 md:py-28 scroll-mt-20" aria-labelledby="geschiedenis-kop">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+      <div class="lg:col-span-5">
+        <h2 id="geschiedenis-kop" class="font-kop font-extrabold text-5xl md:text-6xl leading-[0.95] text-pui">Het laatste echte Volkshuis van Nederland</h2>
+        <p class="mt-5 text-lg leading-relaxed text-inkt/85 max-w-[32rem]">Dat hier nog altijd geen alcohol wordt geschonken, is geen toeval. Het is precies waarvoor dit huis ooit werd geopend.</p>
+      </div>
+      <figure class="lg:col-span-7">
+        <img src="assets/site-02.jpg" alt="Historische zwart-witfoto van een straat in Zutphen met de Wijnhuistoren" class="w-full aspect-[16/9] object-cover grayscale rounded-sm" loading="lazy">
+        <figcaption class="mt-2 text-sm text-inkt/60">Zutphen, rond de tijd dat het Volkshuis openging.</figcaption>
+      </figure>
+    </div>
+
+    <ol class="mt-14 grid md:grid-cols-3 gap-0 border-t-2 border-pui">
+      <li class="pt-6 pb-8 md:pr-10 border-b md:border-b-0 md:border-r border-pui/20">
+        <span class="font-kop font-black text-6xl md:text-7xl text-goud leading-none">1875</span>
+        <p class="mt-3 leading-relaxed text-inkt/85">De Volksbond tegen drankmisbruik wordt opgericht. Er wordt in die tijd veel gedronken, vooral sterke drank.</p>
+      </li>
+      <li class="pt-6 pb-8 md:px-10 border-b md:border-b-0 md:border-r border-pui/20">
+        <span class="font-kop font-black text-6xl md:text-7xl text-goud leading-none">1898</span>
+        <p class="mt-3 leading-relaxed text-inkt/85">Half december opent de Volksbond het Volkshuis aan de markt in Zutphen, om ook hier het drankmisbruik tegen te gaan.</p>
+      </li>
+      <li class="pt-6 pb-8 md:pl-10">
+        <span class="font-kop font-black text-6xl md:text-7xl text-rood leading-none">2017</span>
+        <p class="mt-3 leading-relaxed text-inkt/85">Sindsdien is het Volkshuis in Zutphen het laatste echte Volkshuis in Nederland. Nog steeds zonder alcohol.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="relative bg-kalkdonker py-20 md:py-28" aria-labelledby="reviews-kop">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="reviews-kop" class="font-kop font-extrabold text-5xl md:text-6xl leading-[0.95] text-pui max-w-xl">Wat gasten over ons zeggen</h2>
+      <p class="text-inkt/75"><span class="font-kop font-black text-4xl text-pui align-middle">4,4</span> <span class="text-goud" aria-hidden="true">★★★★★</span> uit 544 reviews op Google</p>
+    </div>
+
+    <div class="mt-12 columns-1 md:columns-2 lg:columns-3 gap-6 [&>*]:break-inside-avoid [&>*]:mb-6">
+      <figure class="bg-pui text-kalk p-7 md:p-8">
+        <blockquote class="font-kop font-bold text-[28px] leading-[1.1]">"Voelt als de huiskamer van Zutphen. Mooi pand met mooie mensen. Mooi historisch verhaal.Prima plek voor terras,koffie of lunch.<br>En je steunt ook nog een mooi maatschappelijk doel."</blockquote>
+        <figcaption class="mt-5 text-[15px] text-kalk/70"><span class="text-goud" aria-label="5 van 5 sterren">★★★★★</span> Gerard Van Den Bos</figcaption>
+      </figure>
+      <figure class="bg-kalk p-7">
+        <blockquote class="text-[17px] leading-relaxed text-inkt/90">"Wat hebben we genoten van deze prachtig verzorgde hightea vol lekkers. Alles was vers bereid en dat proef je echt – van de rijk belegde sandwiches tot de huisgemaakte taartjes en natuurlijk zelfgemaakte scones.<br><br>De bediening maakte onze ervaring extra bijzonder: medewerkers kwamen vol trots en betrokkenheid (veelvuldig…"</blockquote>
+        <figcaption class="mt-4 text-[15px] text-inkt/65"><span class="text-goud" aria-label="5 van 5 sterren">★★★★★</span> Jo</figcaption>
+      </figure>
+      <figure class="bg-salie p-7">
+        <blockquote class="text-[17px] leading-relaxed text-pui">"Overal kan je lunchen in Zutphen en overal zal het goed zijn. Maar het Volkshuis gun ik het gewoon. Iedereen is er welkom en er werken veel mensen met afstand tot de arbeidsmarkt. En de lunch was gewoon goed"</blockquote>
+        <figcaption class="mt-4 text-[15px] text-pui/75"><span class="text-pui" aria-label="5 van 5 sterren">★★★★★</span> Diana</figcaption>
+      </figure>
+      <figure class="bg-perzik p-7">
+        <blockquote class="text-[17px] leading-relaxed text-pui">"Na een tochtje met de Fluisterboot even pauze in het Volkshuis.<br><br>Mooi plekje op het terras.<br><br>Vriendelijke bediening en heerlijk gebak!"</blockquote>
+        <figcaption class="mt-4 text-[15px] text-pui/75"><span class="text-pui" aria-label="5 van 5 sterren">★★★★★</span> Doubleyou MC</figcaption>
+      </figure>
+      <figure class="bg-kalk p-7">
+        <blockquote class="text-[17px] leading-relaxed text-inkt/90">"15/8 hier geluncht een restaurant waar mensen met een afstand tot de arbeidsmarkt werken. Hele mooie oude zaak en zeer vriendelijke bediening. Goede kaart en heel lekker eten. We vonden het wel rumoerig met kinderen maar op de kaart stond o.a. kinderen hier mochten spelen en rennen. Ben je in Zutphen stap hier gerust n…"</blockquote>
+        <figcaption class="mt-4 text-[15px] text-inkt/65"><span class="text-goud" aria-label="4 van 5 sterren">★★★★<span class="text-inkt/20">★</span></span> Meijertje54</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BEZOEK ONS -->
+<section id="bezoek" class="relative bg-pui text-kalk overflow-hidden korrel scroll-mt-20" aria-labelledby="bezoek-kop">
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 id="bezoek-kop" class="font-kop font-extrabold text-5xl md:text-7xl leading-[0.92]">Kom gerust binnen</h2>
+      <p class="mt-5 text-lg text-kalk/85 max-w-[30rem] leading-relaxed">U vindt ons aan de Houtmarkt, onder het gouden opschrift. Met een groep, of wilt u zeker zijn van een tafel? Reserveren kan alleen telefonisch.</p>
+
+      <div class="mt-10 grid sm:grid-cols-2 gap-10">
+        <div>
+          <h3 class="font-kop font-bold text-2xl text-goud">Openingstijden</h3>
+          <table class="tijden mt-3 w-full text-[16px]">
+            <tbody class="[&>tr>td]:py-1.5 [&>tr]:border-b [&>tr]:border-kalk/10">
+              <tr class="text-kalk/55"><td>Maandag</td><td class="text-right">Gesloten</td></tr>
+              <tr><td>Dinsdag</td><td class="text-right">09:00 tot 16:30</td></tr>
+              <tr><td>Woensdag</td><td class="text-right">09:00 tot 16:30</td></tr>
+              <tr><td>Donderdag</td><td class="text-right">09:00 tot 16:30</td></tr>
+              <tr><td>Vrijdag</td><td class="text-right">09:00 tot 16:30</td></tr>
+              <tr><td>Zaterdag</td><td class="text-right">09:00 tot 16:30</td></tr>
+              <tr><td>Zondag</td><td class="text-right">09:00 tot 16:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="font-kop font-bold text-2xl text-goud">Adres en contact</h3>
+          <address class="not-italic mt-3 leading-relaxed text-kalk/90">
+            Het Volkshuis<br>Houtmarkt 62<br>7201 KM Zutphen
+          </address>
+          <a href="https://www.google.com/maps/search/?api=1&query=Volkshuis+Houtmarkt+62+Zutphen" target="_blank" rel="noopener" class="inline-block mt-2 text-[15px] underline decoration-goud underline-offset-4 hover:text-goud">Route plannen</a>
+          <p class="mt-5"><a href="tel:+31575513580" class="font-kop font-bold text-3xl hover:text-goud">0575 513 580</a></p>
+          <p class="mt-1"><a href="mailto:info@volkshuis.nl" class="underline decoration-goud underline-offset-4 hover:text-goud">info@volkshuis.nl</a></p>
+        </div>
+      </div>
+
+      <a href="tel:+31575513580" class="knop mt-10 inline-flex items-center gap-3 bg-rood hover:bg-rooddonker text-white font-bold text-lg px-7 py-4 rounded-sm">
+        <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Bel om te reserveren
+      </a>
+    </div>
+
+    <div class="lg:col-span-6 grid grid-cols-5 gap-4 content-start">
+      <img src="assets/google-04.jpg" alt="De gevel van het Volkshuis aan de Houtmarkt met het terras en het gouden opschrift Koffiehuis" class="col-span-3 w-full aspect-[3/4] object-cover object-[50%_60%] rounded-sm">
+      <div class="col-span-2 flex flex-col gap-4">
+        <img src="assets/google-01.jpg" alt="Het gouden art-deco opschrift Koffiehuis boven de pui" class="w-full aspect-square object-cover object-[50%_60%] rounded-sm">
+        <img src="assets/site-10.jpg" alt="Antieke koffiekannen met koperen kraantjes tegen een gele tegelwand" class="w-full aspect-square object-cover rounded-sm">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-inkt text-kalk/60 text-[14px]">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-center justify-between">
+    <div>
+      <span class="font-kop font-black text-goud text-2xl tracking-[0.08em]">VOLKSHUIS</span>
+      <p class="mt-1">Houtmarkt 62, 7201 KM Zutphen. Maandag gesloten, dinsdag t/m zondag 09:00 tot 16:30.</p>
+    </div>
+    <p>KvK 41040339</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-pui/95 backdrop-blur border-t border-goud/30 px-4 py-3 flex items-center gap-3">
+  <a href="tel:+31575513580" class="flex-1 inline-flex items-center justify-center gap-2 bg-rood active:bg-rooddonker text-white font-bold text-[17px] py-3.5 rounded-sm">
+    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel 0575 513 580
+  </a>
+  <a href="#bezoek" class="text-kalk font-semibold text-[15px] px-2 underline decoration-goud underline-offset-4">Route</a>
+</div>
+
+</body>
+</html>
