@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leckerick versspecialist Utrecht | Borrelplanken, broodjes en maaltijden</title>
+<meta name="description" content="Leckerick aan de Händelstraat in Utrecht: borrelplanken, belegde broodjes en weekmaaltijden uit eigen keuken. Bezorgd binnen 15 km. Bel 030 293 1033.">
+<meta property="og:title" content="Leckerick versspecialist, Utrecht">
+<meta property="og:image" content="assets/site-01.jpg">
+<link rel="icon" href="assets/site-09.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bordeaux: '#8C2B30',
+          'bordeaux-donker': '#6E1F24',
+          ink: '#2B1517',
+          papier: '#FAF1EC',
+          'papier-diep': '#F3E3DA',
+          kaas: '#F1B640',
+        },
+        fontFamily: {
+          kop: ['Calistoga', 'Georgia', 'serif'],
+          tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Geschulpte rand, als een winkelluifel */
+  .schulp {
+    --r: 22px;
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--r)) no-repeat,
+      radial-gradient(circle var(--r) at 50% 0, #000 97%, #0000 100%) bottom / calc(2 * var(--r)) var(--r) repeat-x;
+            mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--r)) no-repeat,
+      radial-gradient(circle var(--r) at 50% 0, #000 97%, #0000 100%) bottom / calc(2 * var(--r)) var(--r) repeat-x;
+  }
+  .schulp-band { height: 18px; background:
+      radial-gradient(circle 9px at 50% 0, var(--c) 97%, transparent 100%) top / 18px 18px repeat-x; }
+
+  /* Prijsbord: stippellijn tussen product en prijs */
+  .prijsregel { display: flex; align-items: baseline; gap: .6rem; }
+  .prijsregel .stip { flex: 1; border-bottom: 2px dotted rgba(250,241,236,.35); transform: translateY(-.3em); min-width: .75rem; }
+  .prijs { font-variant-numeric: tabular-nums; }
+
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px) scale(.99); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #F1B640; outline-offset: 3px; border-radius: 6px; }
+
+  /* Eén laadmoment in de hero, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero-in { animation: in .8s cubic-bezier(.2,.7,.2,1) both; }
+    html.js .hero-in.d1 { animation-delay: .08s; }
+    html.js .hero-in.d2 { animation-delay: .16s; }
+    html.js .hero-in.d3 { animation-delay: .24s; }
+    html.js .hero-foto { animation: foto 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes foto { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-ink antialiased pb-20 md:pb-0">
+
+<!-- Demo-balk -->
+<div class="bg-ink text-papier/80 text-[13px] text-center py-2 px-4">
+  Demo voor Leckerick, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-papier hover:text-kaas">Hagenweb</a>
+</div>
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-12 focus:left-4 bg-kaas text-ink px-4 py-2 rounded z-50">Naar de inhoud</a>
+
+<!-- Header -->
+<header class="relative z-40 bg-papier border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[76px] flex items-center justify-between gap-6">
+    <a href="#" aria-label="Leckerick, naar boven" class="shrink-0">
+      <img src="assets/site-09.png" alt="Leckerick versspecialist" class="h-10 md:h-12 w-auto">
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#borrel" class="hover:text-bordeaux">Borrel</a>
+      <a href="#broodjes" class="hover:text-bordeaux">Broodjes</a>
+      <a href="#maaltijden" class="hover:text-bordeaux">Maaltijden</a>
+      <a href="#winkel" class="hover:text-bordeaux">De winkel</a>
+      <a href="#contact" class="hover:text-bordeaux">Contact</a>
+    </nav>
+    <a href="tel:+31302931033" class="knop inline-flex items-center gap-2 rounded-full bg-bordeaux text-white px-4 md:px-5 py-2.5 text-[15px] font-semibold hover:bg-bordeaux-donker">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline">030 293 1033</span><span class="sm:hidden">Bel</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-0 md:pt-12 lg:pt-12 pb-12 lg:pb-20">
+    <div class="lg:col-span-5 order-2 lg:order-1">
+      <p class="hero-in text-bordeaux font-semibold text-[15px] md:text-base">Versspecialist en catering in Utrecht</p>
+      <h1 class="hero-in d1 font-kop text-[42px] leading-[1.02] sm:text-6xl lg:text-[76px] lg:leading-[0.98] tracking-[-0.01em] mt-3">Genieten op zijn Leckerst.</h1>
+      <p class="hero-in d2 mt-4 md:mt-6 text-[17px] md:text-lg leading-relaxed text-ink/80 max-w-[30rem]">Borrelplanken, belegde broodjes en weekmaaltijden, vers gemaakt in onze eigen keuken. Haal het op aan de Händelstraat of laat het bezorgen, thuis of op kantoor.</p>
+      <div class="hero-in d3 mt-6 md:mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31302931033" class="knop inline-flex items-center gap-3 rounded-full bg-bordeaux text-white pl-5 pr-7 py-4 text-lg font-semibold shadow-[0_10px_24px_-10px_rgba(140,43,48,.7)] hover:bg-bordeaux-donker">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 030 293 1033
+        </a>
+        <a href="#borrel" class="font-semibold underline decoration-2 decoration-bordeaux/40 underline-offset-4 hover:decoration-bordeaux">Bekijk de borrelplanken</a>
+      </div>
+      <p class="hero-in d3 mt-7 flex items-center gap-2 text-[15px] text-ink/75">
+        <span class="text-kaas text-lg tracking-tight" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-ink">4,7</strong> uit 41 Google-reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-7 order-1 lg:order-2 -mx-5 md:mx-0">
+      <div class="hero-foto schulp md:rounded-t-[2rem] overflow-hidden aspect-[16/11] md:aspect-[4/3] lg:aspect-[5/4]">
+        <img src="assets/site-01.jpg" alt="In de keuken van Leckerick worden borrelplanken opgemaakt met vleeswaren, kaas en witlof" class="w-full h-full object-cover object-[30%_50%]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Zo bestel je -->
+<section class="bg-ink text-papier" aria-label="Zo bestel je">
+  <div class="schulp-band" style="--c:#FAF1EC"></div>
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-12 grid md:grid-cols-3 gap-8 md:gap-12">
+    <div>
+      <h2 class="font-kop text-2xl text-kaas">Bestellen zoals jij wilt</h2>
+      <p class="mt-2 text-papier/80 leading-relaxed">Online, telefonisch of gewoon in de winkel. Wij denken graag mee als je iets op maat zoekt.</p>
+    </div>
+    <div>
+      <h2 class="font-kop text-2xl text-kaas">Voor 10:00 besteld</h2>
+      <p class="mt-2 text-papier/80 leading-relaxed">Bestel je op een werkdag voor 10:00 uur, dan bezorgen we de volgende dag, thuis of op kantoor.</p>
+    </div>
+    <div>
+      <h2 class="font-kop text-2xl text-kaas">Binnen 15 km</h2>
+      <p class="mt-2 text-papier/80 leading-relaxed">We bezorgen in een straal van 15 kilometer rond de winkel. Weekend of grote groep? Bel even, dan kijken we samen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Borrel -->
+<section id="borrel" class="scroll-mt-20 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-5">
+        <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Een borrel die mensen onthouden.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-xl">Van vrijdagmiddagborrel tot verjaardag, receptie of bruiloft. Onze planken liggen vol zorgvuldig gekozen kazen, ambachtelijke vleeswaren, tapas, dips en knapperig vers brood. Liever iets warms? Dan komt het in een partypan, makkelijk op te warmen. Ook vegetarisch kan.</p>
+        <figure class="mt-10 relative">
+          <img src="assets/google-07.jpg" alt="Een volle borrelplank van Leckerick met kaasblokjes, vleeswaren, olijven en dip" class="w-full max-w-md aspect-[4/5] object-cover rounded-[1.75rem] rotate-[-1.5deg] shadow-[0_24px_40px_-24px_rgba(43,21,23,.55)]">
+          <figcaption class="sr-only">Borrelplank, foto van een klant</figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-7 lg:pt-4">
+        <!-- Prijsbord -->
+        <div class="bg-ink text-papier rounded-[1.75rem] p-7 md:p-10 shadow-[0_30px_60px_-30px_rgba(43,21,23,.6)]">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-papier/15 pb-5">
+            <h3 class="font-kop text-3xl md:text-4xl text-kaas">Op het bord</h3>
+            <span class="text-sm text-papier/60">prijzen uit de webshop</span>
+          </div>
+
+          <p class="mt-7 text-sm font-semibold text-papier/60">Per persoon</p>
+          <ul class="mt-3 space-y-3 text-[17px] md:text-lg">
+            <li class="prijsregel"><span>Borrelplank Hollandse borrel</span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 10,00</span></li>
+            <li class="prijsregel"><span>Borrelplank Leckerick party</span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 12,50</span></li>
+            <li class="prijsregel"><span>Nicolas borrel</span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 15,00</span></li>
+          </ul>
+
+          <p class="mt-8 text-sm font-semibold text-papier/60">Voor een groep</p>
+          <ul class="mt-3 space-y-3 text-[17px] md:text-lg">
+            <li class="prijsregel"><span>Het plateau klein <span class="text-papier/60">12 tot 18 personen</span></span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 75,00</span></li>
+            <li class="prijsregel"><span>Het plateau middel <span class="text-papier/60">18 tot 24 personen</span></span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 100,00</span></li>
+            <li class="prijsregel"><span>Het plateau groot <span class="text-papier/60">24 tot 30 personen</span></span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 125,00</span></li>
+            <li class="prijsregel"><span>Partypan <span class="text-papier/60">10 personen</span></span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 50,00</span></li>
+          </ul>
+
+          <p class="mt-8 text-sm font-semibold text-papier/60">Erbij</p>
+          <ul class="mt-3 space-y-3 text-[17px] md:text-lg">
+            <li class="prijsregel"><span>Utrechtse kaasvlinders</span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 6,95</span></li>
+            <li class="prijsregel"><span>Franse droge worst</span><span class="stip"></span><span class="prijs font-semibold whitespace-nowrap">€ 6,95</span></li>
+          </ul>
+
+          <div class="mt-10 pt-7 border-t border-papier/15 flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+            <p class="text-papier/80 max-w-xs">Liever maatwerk? Vertel wat je zoekt, we denken graag met je mee.</p>
+            <a href="mailto:info@leckerick.nl?subject=Offerte%20borrel" class="knop inline-flex justify-center rounded-full bg-kaas text-ink px-6 py-3 font-semibold hover:bg-[#f5c562]">Vraag een offerte aan</a>
+          </div>
+        </div>
+
+        <blockquote class="mt-12 md:pl-10 max-w-2xl">
+          <p class="font-kop text-xl md:text-2xl leading-snug text-ink">"Onlangs een luxe borrelplank besteld voor een zakelijke borrel. Vanwege tips hierbij voor Leckerick gekozen ondanks dat wij zelf uit Den Haag komen. Dit was meer dan de moeite waard, het eten was ontzettend lekker en vers."</p>
+          <footer class="mt-4 text-[15px] text-ink/70"><span class="text-kaas" aria-label="5 van 5 sterren">★★★★★</span> Dominique, via Google</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Broodjes -->
+<section id="broodjes" class="scroll-mt-20 bg-papier-diep py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="relative">
+      <img src="assets/site-04.jpg" alt="Een half broodje met ham, ei en komkommer wordt belegd op de werkbank" class="w-full aspect-[4/3] lg:aspect-[4/5] object-cover rounded-t-[10rem] lg:rounded-t-[999px] rounded-b-[1.75rem]">
+      <div class="absolute -bottom-6 right-4 md:-right-6 bg-bordeaux text-white rounded-2xl px-5 py-4 shadow-[0_18px_30px_-18px_rgba(110,31,36,.8)] max-w-[15rem]">
+        <p class="font-kop text-xl leading-tight">Morgen tussen 11:00 en 12:00</p>
+        <p class="text-sm text-white/80 mt-1">op kantoor, als je vandaag voor 10:00 bestelt</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Een broodje waar je de middag op verheugt.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-xl">Bij ons begint een goed broodje bij het bakken van de pistolets. Daarna komt het beleg, vaak uit eigen keuken: grillworst, rosbief, porchetta en salades die we zelf maken. Elke dag vers.</p>
+      <ul class="mt-8 divide-y divide-ink/10 border-y border-ink/10 max-w-xl">
+        <li class="flex justify-between gap-4 py-3"><span>Half broodje grillworst <span class="text-ink/55">eigen keuken</span></span><span class="prijs font-semibold whitespace-nowrap">€ 5,50</span></li>
+        <li class="flex justify-between gap-4 py-3"><span>Half broodje ei-truffelsalade <span class="text-ink/55">eigen keuken</span></span><span class="prijs font-semibold whitespace-nowrap">€ 5,95</span></li>
+        <li class="flex justify-between gap-4 py-3"><span>Half broodje porchetta <span class="text-ink/55">eigen keuken</span></span><span class="prijs font-semibold whitespace-nowrap">€ 6,75</span></li>
+        <li class="flex justify-between gap-4 py-3"><span>Half broodje rosbief <span class="text-ink/55">eigen keuken</span></span><span class="prijs font-semibold whitespace-nowrap">€ 6,75</span></li>
+        <li class="flex justify-between gap-4 py-3"><span>Half broodje babaganoush speciaal</span><span class="prijs font-semibold whitespace-nowrap">€ 6,95</span></li>
+      </ul>
+      <p class="mt-4 text-[15px] text-ink/65">En nog veel meer: kies uit 48 broodjes in de <a href="https://www.leckerick.nl/complete/tags/broodjes" class="underline underline-offset-2 hover:text-bordeaux">webshop</a>.</p>
+      <blockquote class="mt-10 border-l-4 border-kaas pl-5 max-w-xl">
+        <p class="text-lg leading-relaxed">"Top tent voor grillworst en salades. Voor mijn verjaardag doet Sander altijd de catering. Heerlijk eten voor een zeer scherpe prijs"</p>
+        <footer class="mt-2 text-[15px] text-ink/65">Frank, via Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Maaltijden -->
+<section id="maaltijden" class="scroll-mt-20 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 lg:order-2">
+      <div class="schulp overflow-hidden rounded-t-[1.75rem]">
+        <img src="assets/site-03.jpg" alt="Huisgemaakte noedels worden met een tang opgeschept in de keuken" class="w-full aspect-[4/3] object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:order-1">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Elke week vers op tafel, zonder zelf te koken.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink/80 max-w-xl">Onze warme maaltijden maken we dagelijks vers in onze professionele keuken, met pure ingrediënten. Het menu wisselt: er is een kaart voor de even en een voor de oneven weken. Je haalt ze op in de winkel of we bezorgen ze bij je thuis.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="tel:+31302931033" class="knop inline-flex rounded-full bg-bordeaux text-white px-6 py-3 font-semibold hover:bg-bordeaux-donker">Bel voor het weekmenu</a>
+        <a href="https://www.leckerick.nl/" class="knop inline-flex rounded-full border-2 border-ink/20 px-6 py-3 font-semibold hover:border-bordeaux hover:text-bordeaux">Bestel online</a>
+      </div>
+      <blockquote class="mt-12 bg-white rounded-2xl p-6 md:p-7 max-w-xl shadow-[0_18px_40px_-28px_rgba(43,21,23,.5)]">
+        <p class="leading-relaxed">"Ik bestel ( nicht uit Groningen) voor Tante  . Fijn voor haar en tav kopen en koken, moet ze veel stappen doen. Dus de Leckerick met voldoende keuze is een prachtig oplossing/cadeau voor Tante van 84 jaar. En het wordt ook nog bezorgd. Bedankt lieve mensen voor de goede zorg en uitstekende maaltijden."</p>
+        <footer class="mt-3 text-[15px] text-ink/65"><span class="text-kaas" aria-label="5 van 5 sterren">★★★★★</span> Zee Sterre n, via Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- De winkel -->
+<section id="winkel" class="scroll-mt-20 bg-ink text-papier py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <h2 class="lg:col-span-7 font-kop text-4xl md:text-6xl leading-[1.02]">Waar je ook kijkt, overal iets lekkers.</h2>
+      <p class="lg:col-span-5 text-lg leading-relaxed text-papier/80">In de winkel aan de Händelstraat staan Hollandse en buitenlandse kazen, vleeswaren, salades en paté. Achter de toonbank zie je onze open keuken. Geen standaard hap, maar net even anders.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4">
+      <img src="assets/google-03.jpg" alt="Kaaswand met grote Goudse kazen en de toonbank van Leckerick" class="col-span-2 md:col-span-7 md:row-span-2 w-full h-full min-h-[260px] object-cover rounded-[1.5rem]">
+      <img src="assets/google-08.jpg" alt="Vleeswarenvitrine met snijmachine" class="md:col-span-5 w-full aspect-[4/3] object-cover rounded-[1.5rem]">
+      <img src="assets/site-02.png" alt="Medewerkers vullen de vitrine met vleeswaren" class="md:col-span-5 w-full aspect-[4/3] object-cover rounded-[1.5rem]">
+      <img src="assets/google-06.jpg" alt="Koelvitrine vol buitenlandse kazen, salades en paté" class="col-span-2 md:col-span-12 w-full aspect-[16/9] md:aspect-[21/7] object-cover object-[50%_45%] rounded-[1.5rem]">
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-2 gap-10 md:gap-16">
+      <blockquote>
+        <p class="font-kop text-xl md:text-2xl leading-snug">"De Leckerick is al jarenlang een begrip. Tijdens mijn studententijd woonde ik tegenover de winkel en genoot ik in het weekend van een heerlijk vers ontbijt. Ook nu blijven we er graag komen voor lekkere producten die je niet zo snel ergens anders vindt."</p>
+        <footer class="mt-4 text-[15px] text-papier/65"><span class="text-kaas" aria-label="5 van 5 sterren">★★★★★</span> TH H, via Google</footer>
+      </blockquote>
+      <blockquote>
+        <p class="font-kop text-xl md:text-2xl leading-snug">"Wat een leuke winkel. Alle lekkers is hier verkrijgbaar. Van mooie braadworst met Venkel. Tot de befaamde Utrechtse botersprits. Waar je ook kijkt, overal zie je lekkere dingen."</p>
+        <footer class="mt-4 text-[15px] text-papier/65"><span class="text-kaas" aria-label="5 van 5 sterren">★★★★★</span> Rob Tweehuijzen, via Google</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Contact en langskomen -->
+<section id="contact" class="scroll-mt-20 py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <img src="assets/google-01.jpg" alt="De winkel van Leckerick aan de Händelstraat met de bakfiets voor de deur" class="w-full aspect-[4/3] object-cover rounded-[1.75rem]">
+    </div>
+    <div class="lg:col-span-6">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Kom proeven aan de Händelstraat.</h2>
+      <div class="mt-8 grid sm:grid-cols-2 gap-8">
+        <div>
+          <h3 class="font-semibold text-bordeaux">Adres</h3>
+          <address class="not-italic mt-2 leading-relaxed">Händelstraat 108<br>3533 GM Utrecht</address>
+          <h3 class="font-semibold text-bordeaux mt-6">Contact</h3>
+          <p class="mt-2 leading-relaxed"><a href="tel:+31302931033" class="underline underline-offset-2 hover:text-bordeaux">030 293 1033</a><br><a href="mailto:info@leckerick.nl" class="underline underline-offset-2 hover:text-bordeaux">info@leckerick.nl</a></p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-bordeaux">Openingstijden</h3>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 prijs">
+            <dt>Ma t/m vr</dt><dd>09:00 tot 17:00</dd>
+            <dt>Zaterdag</dt><dd>09:00 tot 16:00</dd>
+            <dt>Zondag</dt><dd>gesloten</dd>
+          </dl>
+          <p class="mt-3 text-[15px] text-ink/65">Online bestellen kan altijd.</p>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31302931033" class="knop inline-flex items-center gap-3 rounded-full bg-bordeaux text-white px-7 py-4 text-lg font-semibold hover:bg-bordeaux-donker">Bel 030 293 1033</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=H%C3%A4ndelstraat+108+3533+GM+Utrecht" class="font-semibold underline decoration-2 decoration-bordeaux/40 underline-offset-4 hover:decoration-bordeaux">Route plannen</a>
+      </div>
+
+      <div class="mt-14 rounded-2xl border-2 border-dashed border-bordeaux/30 p-6 md:p-7">
+        <h3 class="font-kop text-2xl">Wij zoeken jou</h3>
+        <p class="mt-2 leading-relaxed text-ink/80">We zoeken een verkoopmedewerker voor 3 dagen per week, dagen in overleg. Hou je van gezond en lekker eten en help je graag mensen kiezen? <a href="mailto:info@leckerick.nl?subject=Sollicitatie%20verkoopmedewerker" class="font-semibold text-bordeaux underline underline-offset-2">Stuur ons een berichtje</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-ink text-papier/70">
+  <div class="schulp-band" style="--c:#FAF1EC"></div>
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-[15px]">
+    <p class="font-kop text-2xl text-papier">Leckerick <span class="text-kaas">versspecialist</span></p>
+    <p class="flex flex-wrap gap-x-6 gap-y-1"><span>Händelstraat 108, 3533 GM Utrecht</span><span>KVK 30072867</span><span>BTW 801652807B01</span></p>
+  </div>
+</footer>
+
+<!-- Belbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-papier/95 backdrop-blur border-t border-ink/10 p-3 flex gap-3">
+  <a href="tel:+31302931033" class="knop flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-bordeaux text-white py-3.5 font-semibold">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel ons
+  </a>
+  <a href="mailto:info@leckerick.nl" class="knop inline-flex items-center justify-center rounded-full border-2 border-ink/20 px-5 font-semibold">Mail</a>
+</div>
+
+</body>
+</html>
