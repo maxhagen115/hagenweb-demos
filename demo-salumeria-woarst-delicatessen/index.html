@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salumeria Woarst Delicatessen | Italiaanse delicatessen in Arnhem</title>
+<meta name="description" content="Italiaanse delicatessenzaak in de Bentinckstraat, Arnhem. Vers belegde focaccia, worsten uit Piëmont, kaas, olijven, wijn en borrelplanken om af te halen. Bel 026 213 3013.">
+<meta property="og:title" content="Salumeria Woarst Delicatessen, Arnhem">
+<meta property="og:image" content="assets/google-07.jpg">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          tegel: '#F6F7F3',
+          kast: '#2E5E52',
+          kastdonker: '#234A40',
+          mint: '#B9DCCB',
+          inkt: '#1D2A26',
+          salami: '#B4231B',
+          hout: '#E3CFA8',
+        },
+        fontFamily: {
+          kop: ['"Young Serif"', 'Georgia', 'serif'],
+          tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Wit metrotegelwerk met een groene bies, zoals achter de toonbank */
+  .tegelbies {
+    height: 66px;
+    background-color: #dfe5e0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='66'%3E%3Cg stroke='%23d3dbd6' stroke-width='2'%3E%3Crect x='1' y='1' width='42' height='20' rx='2' fill='%23fbfcfa'/%3E%3Crect x='45' y='1' width='42' height='20' rx='2' fill='%23fbfcfa'/%3E%3C/g%3E%3Cg stroke='%23234A40' stroke-width='2'%3E%3Crect x='-21' y='23' width='42' height='20' rx='2' fill='%233f7a6b'/%3E%3Crect x='23' y='23' width='42' height='20' rx='2' fill='%233f7a6b'/%3E%3Crect x='67' y='23' width='42' height='20' rx='2' fill='%233f7a6b'/%3E%3C/g%3E%3Cg stroke='%23d3dbd6' stroke-width='2'%3E%3Crect x='1' y='45' width='42' height='20' rx='2' fill='%23fbfcfa'/%3E%3Crect x='45' y='45' width='42' height='20' rx='2' fill='%23fbfcfa'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 88px 66px;
+  }
+
+  /* Krijtbord: groen met een fijne korrel */
+  .krijtbord {
+    background-color: #234A40;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .boog { border-radius: 999px 999px 0 0; }
+
+  /* Prijsbordje zoals op de kratten in de winkel */
+  .bordje {
+    position: relative;
+    background: #151c1a;
+    color: #fff;
+    font-family: "Young Serif", Georgia, serif;
+    padding: .2rem .6rem .25rem;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .regel:nth-child(odd) .bordje { transform: rotate(-3deg); }
+  .regel:nth-child(even) .bordje { transform: rotate(2deg); }
+
+  .stippel { flex: 1; border-bottom: 1px dotted rgba(185,220,203,.35); transform: translateY(-.35em); min-width: 1rem; }
+
+  a, button { transition: background-color .2s, color .2s, transform .15s, border-color .2s; }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #B4231B; outline-offset: 3px; }
+
+  /* Eén entree bij laden, alleen als JS aan staat */
+  .js .intro > * { animation: op .7s cubic-bezier(.2,.7,.2,1) both; }
+  .js .intro > *:nth-child(2) { animation-delay: .06s; }
+  .js .intro > *:nth-child(3) { animation-delay: .12s; }
+  .js .intro > *:nth-child(4) { animation-delay: .18s; }
+  .js .intro > *:nth-child(5) { animation-delay: .24s; }
+  @keyframes op { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .intro > * { animation: none; }
+  }
+
+  .vandaag td { font-weight: 700; color: #fff; }
+  .vandaag td:first-child::after { content: " (vandaag)"; font-weight: 500; color: #B9DCCB; }
+  .tegelbies { position: relative; z-index: 2; }
+  .js .belbalk.verborgen { transform: translateY(110%); }
+  .belbalk { transition: transform .3s ease; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-tegel text-inkt antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-white/80 text-[13px] text-center px-4 py-2">
+  Demo voor Salumeria Woarst Delicatessen, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-white hover:text-mint">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="relative z-40 bg-tegel border-b border-inkt/10">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-2.5" aria-label="Woarst, naar boven">
+      <span class="grid place-items-center w-9 h-9 rounded-full border-2 border-salami text-salami font-kop text-lg leading-none pt-0.5">W</span>
+      <span class="leading-none">
+        <span class="block font-kop text-[22px]">Woarst</span>
+        <span class="block text-[11px] text-inkt/60 mt-0.5">Salumeria Delicatessen</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#broodjes" class="hover:text-kast">Broodjes</a>
+      <a href="#winkel" class="hover:text-kast">De winkel</a>
+      <a href="#borrel" class="hover:text-kast">Borrelplank</a>
+      <a href="#langskomen" class="hover:text-kast">Langskomen</a>
+    </nav>
+    <a href="tel:0262133013" class="knop hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-kast text-kast px-4 py-2 text-sm font-semibold hover:bg-kast hover:text-white">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      026 213 3013
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-8 pt-10 md:pt-14">
+    <div class="intro md:col-span-6 md:pt-10 pb-2 md:pb-16">
+      <p class="text-kast font-semibold">Salumeria in de Bentinckstraat, Arnhem</p>
+      <h1 class="font-kop text-[44px] leading-[1.02] sm:text-6xl lg:text-[76px] mt-4 tracking-[-0.01em]">Italië, gewoon om de hoek.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/75 max-w-md">Vers belegde focaccia, worsten uit Piëmont, kaas, olijven en wijn. Kom proeven aan de toonbank, of bestel uw broodjes en borrelplank vooraf.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a id="hoofdknop" href="tel:0262133013" class="knop inline-flex items-center gap-3 rounded-full bg-salami text-white px-7 py-4 text-lg font-semibold shadow-[0_10px_24px_-10px_rgba(180,35,27,.7)] hover:bg-[#981d16]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 026 213 3013
+        </a>
+        <a href="#broodjes" class="font-semibold text-kast underline decoration-2 underline-offset-[6px] decoration-mint hover:decoration-kast">Bekijk de broodjes</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-inkt/70">
+        <span class="text-salami tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-inkt">4,5</strong> uit 179 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-6 relative">
+      <div class="relative mx-auto md:mr-0 w-[88%] md:w-full max-w-[520px]">
+        <div class="absolute -inset-3 md:-inset-4 boog border-2 border-kast/25" aria-hidden="true"></div>
+        <img src="assets/google-07.jpg" alt="De toonbank van Woarst met hangende worsten en houten kratten vol salami" class="boog relative w-full aspect-[4/5] md:aspect-[5/6] object-cover object-[50%_35%]" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+  <div class="tegelbies" aria-hidden="true"></div>
+</section>
+
+<!-- Broodjes -->
+<section id="broodjes" class="krijtbord text-white scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4">
+        <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">De broodjes&shy;kaart</h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed">Alle broodjes maken we op focaccia met rozemarijn, met rucola, melanzane en goed beleg. Vraag ook naar de panino del giorno.</p>
+        <img src="assets/site-13.jpg" alt="Focaccia belegd met bresaola en tuinkers op een houten plank" class="mt-8 w-full aspect-[4/3] object-cover rounded-[28px_28px_28px_4px]">
+        <div class="mt-8 border-l-4 border-mint pl-5">
+          <p class="font-kop text-xl">Op is op.</p>
+          <p class="mt-2 text-white/75 leading-relaxed">Op drukke dagen zijn de broodjes rond een uur of twee uitverkocht. Bel even of bestel vooraf, dan liggen ze voor u klaar.</p>
+          <a href="tel:0262133013" class="inline-block mt-3 font-semibold text-mint underline underline-offset-4 hover:text-white">Bestel via 026 213 3013</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 lg:pl-8 grid sm:grid-cols-2 gap-x-10 gap-y-12">
+        <div>
+          <h3 class="font-kop text-2xl text-mint">Klassiek</h3>
+          <ul class="mt-5 space-y-5">
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Coppa</span><span class="stippel"></span><span class="bordje">8,25</span></div><p class="text-sm text-white/60 mt-1">truffelmayo, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Parma ham 24 mnd.</span><span class="stippel"></span><span class="bordje">8,25</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">San Daniele ham 24 mnd.</span><span class="stippel"></span><span class="bordje">8,25</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Mortadella</span><span class="stippel"></span><span class="bordje">7,50</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Italiaanse venkelsalami</span><span class="stippel"></span><span class="bordje">7,50</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Pollo</span><span class="stippel"></span><span class="bordje">8,25</span></div><p class="text-sm text-white/60 mt-1">gebraden kipfilet, pesto, rucola, melanzane, tomaat</p></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-kop text-2xl text-mint">Vegetarisch</h3>
+          <ul class="mt-5 space-y-5">
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Pecorino</span><span class="stippel"></span><span class="bordje">8,25</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Buffelmozzarella</span><span class="stippel"></span><span class="bordje">7,50</span></div><p class="text-sm text-white/60 mt-1">balsamico, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Gorgonzola</span><span class="stippel"></span><span class="bordje">8,50</span></div><p class="text-sm text-white/60 mt-1">pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Taleggio</span><span class="stippel"></span><span class="bordje">8,50</span></div><p class="text-sm text-white/60 mt-1">mostarda di pere, walnoot, rucola, melanzane</p></li>
+          </ul>
+
+          <h3 class="font-kop text-2xl text-mint mt-12">Speciaal</h3>
+          <ul class="mt-5 space-y-5">
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Paradiso</span><span class="stippel"></span><span class="bordje">8,95</span></div><p class="text-sm text-white/60 mt-1">Parma ham 24 mnd., mozzarella, balsamicocrème, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Spianata piccante</span><span class="stippel"></span><span class="bordje">8,50</span></div><p class="text-sm text-white/60 mt-1">taleggio, pesto, rucola, melanzane, tomaat</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Calabra</span><span class="stippel"></span><span class="bordje">8,50</span></div><p class="text-sm text-white/60 mt-1">spianata piccante, 'nduja, rode-uienmarmelade, rucola, melanzane, tomaat</p></li>
+          </ul>
+        </div>
+
+        <div class="sm:col-span-2 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-6 md:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-kop text-2xl text-mint">Huisgemaakt</h3>
+            <p class="text-sm text-white/60">Niet altijd op voorraad</p>
+          </div>
+          <ul class="mt-5 grid md:grid-cols-3 gap-6">
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Porchetta</span><span class="stippel"></span><span class="bordje">8,95</span></div><p class="text-sm text-white/60 mt-1">dragonmayo, melanzane, rode-uienmarmelade</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Pastrami</span><span class="stippel"></span><span class="bordje">8,95</span></div><p class="text-sm text-white/60 mt-1">fijne mosterd, kappertjes, rucola, melanzane</p></li>
+            <li class="regel"><div class="flex items-end gap-3"><span class="font-semibold text-[17px]">Vitello tonnato</span><span class="stippel"></span><span class="bordje">8,95</span></div><p class="text-sm text-white/60 mt-1">kalfsmuis, tonijnsaus, kappertjes, rucola</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- De winkel -->
+<section id="winkel" class="scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <div class="md:col-span-5">
+        <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">De lekkerste winkel van Arnhem</h2>
+        <p class="mt-6 text-lg leading-relaxed text-inkt/75">Zo noemen we het zelf, en we doen er elke dag ons best voor. Wanden vol Italiaanse producten, een toonbank met worst en kaas, en altijd koffie. Proef gerust, we vertellen er graag over.</p>
+
+        <h3 class="mt-10 font-semibold text-kast">In de schappen</h3>
+        <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-[16px]">
+          <li>Vlees, kaas en antipasti</li>
+          <li>Balsamico en olijfolie</li>
+          <li>Pasta</li>
+          <li>Koffie</li>
+          <li>Dolci en zoetwaren</li>
+          <li>Voorraadkast</li>
+          <li>Verse producten</li>
+          <li>Cadeaus</li>
+          <li>Wijnen</li>
+          <li>Panettone</li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-7 grid grid-cols-6 gap-4 md:gap-5">
+        <img src="assets/google-06.jpg" alt="Groene wandkasten vol olijfolie, pesto, grissini en Italiaanse voorraad" class="col-span-6 sm:col-span-4 w-full aspect-[3/4] object-cover rounded-[140px_140px_10px_10px]">
+        <div class="col-span-6 sm:col-span-2 flex sm:flex-col gap-4 md:gap-5">
+          <img src="assets/site-06.jpg" alt="Balsamico van Giuseppe Giusti en olijfolie" class="w-1/2 sm:w-full aspect-square object-cover rounded-xl">
+          <img src="assets/site-10.png" alt="Koffiebonen van Manetti en Il Magistrale" class="w-1/2 sm:w-full aspect-square object-cover rounded-xl">
+        </div>
+        <figure class="col-span-6 grid sm:grid-cols-5 gap-5 items-center bg-hout/45 rounded-2xl p-4 md:p-5">
+          <img src="assets/google-04.jpg" alt="Houten kratten met salami van Cascina Stella en Chiapella, met krijtbordjes" class="sm:col-span-2 w-full aspect-[4/3] sm:aspect-[4/5] object-cover rounded-lg">
+          <figcaption class="sm:col-span-3">
+            <p class="font-kop text-2xl leading-tight">Worsten uit Piëmont</p>
+            <p class="mt-2 text-inkt/75 leading-relaxed">Van Cascina Stella, per 100 gram: met truffel, wildzwijn, Barolo, Barbera, Fassone-rund of venkel.</p>
+            <p class="mt-3 text-inkt/75 leading-relaxed">Aan de toonbank snijden we ook Parma en San Daniele van 24 maanden, coppa, mortadella met pistache, bresaola en lardo.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Borrelplank -->
+<section id="borrel" class="bg-mint/45 scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-6 md:order-2">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Borrel? Wij leggen de plank vol.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/75">Een mix van Italiaanse vleeswaren met onder andere Parma ham, coppa, salami en kaas. U bestelt per persoon en haalt hem op in de winkel.</p>
+      <dl class="mt-8 divide-y divide-inkt/15 border-y border-inkt/15">
+        <div class="flex items-baseline justify-between gap-4 py-4">
+          <dt class="font-semibold">Borrelplank, per persoon</dt>
+          <dd class="font-kop text-2xl tabular-nums">€ 13,90</dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-4 py-4">
+          <dt><span class="font-semibold">Vanaf 5 personen</span><span class="block text-inkt/65 text-[15px] mt-0.5">Op een houten plank, in bruikleen</span></dt>
+          <dd class="font-kop text-2xl tabular-nums">€ 25</dd>
+        </div>
+      </dl>
+      <p class="mt-5 text-inkt/70">Liever zelf samenstellen? Alle vleeswaren, kazen, olijven en crackers zijn ook per 100 gram te bestellen.</p>
+      <div class="mt-8 flex flex-wrap gap-x-7 gap-y-3 items-center">
+        <a href="#bestellen" class="knop inline-flex rounded-full bg-kast text-white px-6 py-3.5 font-semibold hover:bg-kastdonker">Plank bestellen</a>
+        <a href="tel:0262133013" class="font-semibold text-kast underline underline-offset-4 decoration-2 decoration-kast/30 hover:decoration-kast">of bel 026 213 3013</a>
+      </div>
+    </div>
+    <div class="md:col-span-6 md:order-1">
+      <img src="assets/google-05.jpg" alt="Kratten met salami en bakjes noten op een borreltafel" class="w-full aspect-[4/3] object-cover object-bottom rounded-[10px_10px_160px_10px]">
+    </div>
+  </div>
+</section>
+
+<!-- Feestdagen -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-24">
+  <div class="grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Panettone en cadeaus voor de feestdagen</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/75 max-w-xl">Rond kerst staat de winkel vol panettone in mooie blikken, adventskalenders en Italiaanse lekkernijen. Kom zelf kiezen of laat ons een cadeau samenstellen met balsamico, olijfolie, pasta en iets zoets.</p>
+      <a href="tel:0262133013" class="mt-7 inline-block font-semibold text-kast underline underline-offset-4 decoration-2 decoration-mint hover:decoration-kast">Bel ons voor een cadeau op maat</a>
+    </div>
+    <div class="md:col-span-5">
+      <img src="assets/google-08.jpg" alt="Panettone in feestelijk papier en Siciliaanse blikken op de toonbank" class="w-full aspect-[4/5] object-cover boog">
+    </div>
+  </div>
+</section>
+
+<div class="tegelbies" aria-hidden="true"></div>
+
+<!-- Reviews -->
+<section class="bg-white">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Wat klanten zeggen</h2>
+      <p class="text-inkt/70"><span class="text-salami tracking-[2px]" aria-hidden="true">★★★★★</span> <strong class="text-inkt">4,5</strong> uit 179 reviews op Google</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-12 gap-6 md:gap-8">
+      <figure class="md:col-span-7 md:row-span-2 bg-kast text-white rounded-3xl p-8 md:p-12 flex flex-col justify-between">
+        <blockquote class="font-kop text-2xl md:text-[32px] leading-snug">“Heer-lijk-e broodjes! Dit waren een van de beste broodjes die ik gegeten heb in een lange tijd! De ingrediënten zijn super vers en authentiek en dat proef je! Dit is zeker een aanrader en een verborgen parel!”</blockquote>
+        <figcaption class="mt-8 text-mint font-semibold">jessie krasenberg</figcaption>
+      </figure>
+      <figure class="md:col-span-5 bg-tegel rounded-3xl p-7 md:p-8">
+        <blockquote class="leading-relaxed text-inkt/85">“Een ontzettend leuk italiaans zaakje in de 7 straatjes! Ze hebben hier verschillende etenswaren, wijnen, vers belegde broodjes en koffie. Ik heb hier een broodje mozzarella gehaald en hij was ontzettend smaakvol! Elk broodje kost rond de 7 euro, maar je betaalt echt voor kwaliteit!”</blockquote>
+        <figcaption class="mt-5 font-semibold text-kast">Suna Akilli</figcaption>
+      </figure>
+      <figure class="md:col-span-5 bg-tegel rounded-3xl p-7 md:p-8">
+        <blockquote class="leading-relaxed text-inkt/85">“Wij hebben hier broodjes gehaald rond lunch tijd, het was erg druk en we moesten ook even wachten. Wij vonden het wachten zelf niet erg, omdat je kan kijken hoe hard hun aan het werk zijn. Het personeel is erg vriendelijk en doen hard hun best om de beste broodjes voor ons te maken. De broodjes zelf zijn echt heerlijk!”</blockquote>
+        <figcaption class="mt-5 font-semibold text-kast">Lieke Van Leeuwen</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Langskomen -->
+<section id="langskomen" class="krijtbord text-white scroll-mt-16">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop text-4xl md:text-5xl leading-[1.05]">Kom langs in de 7 straatjes</h2>
+      <address class="not-italic mt-8 text-lg leading-relaxed">
+        Salumeria Woarst Delicatessen<br>
+        Bentinckstraat 55<br>
+        6811 EE Arnhem
+      </address>
+      <div class="mt-6 flex flex-col gap-2 text-lg">
+        <a href="tel:0262133013" class="font-semibold hover:text-mint">026 213 3013</a>
+        <a href="mailto:info@woarst.nu" class="hover:text-mint">info@woarst.nu</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bentinckstraat+55+6811+EE+Arnhem" class="text-mint underline underline-offset-4 hover:text-white mt-1">Route plannen</a>
+      </div>
+
+      <table class="mt-10 w-full max-w-sm text-[16px]" id="uren">
+        <caption class="text-left font-kop text-2xl mb-3 text-mint">Openingstijden</caption>
+        <tbody class="text-white/75 tabular-nums">
+          <tr data-dag="1"><td class="py-1.5">Maandag</td><td class="text-right">gesloten</td></tr>
+          <tr data-dag="2"><td class="py-1.5">Dinsdag</td><td class="text-right">10:00–17:30</td></tr>
+          <tr data-dag="3"><td class="py-1.5">Woensdag</td><td class="text-right">10:00–17:30</td></tr>
+          <tr data-dag="4"><td class="py-1.5">Donderdag</td><td class="text-right">10:00–17:30</td></tr>
+          <tr data-dag="5"><td class="py-1.5">Vrijdag</td><td class="text-right">10:00–17:30</td></tr>
+          <tr data-dag="6"><td class="py-1.5">Zaterdag</td><td class="text-right">09:30–17:00</td></tr>
+          <tr data-dag="0"><td class="py-1.5">Zondag</td><td class="text-right">12:00–17:00</td></tr>
+        </tbody>
+      </table>
+
+      <p class="mt-10 text-white/70 leading-relaxed">Ook in Ede vindt u Woarst: Grotestraat 1, 6711 AH Ede, telefoon <a href="tel:0318745036" class="underline underline-offset-4 hover:text-mint">0318 745 036</a>.</p>
+    </div>
+
+    <div id="bestellen" class="lg:col-span-7 scroll-mt-24">
+      <div class="bg-tegel text-inkt rounded-3xl p-7 md:p-10">
+        <h3 class="font-kop text-3xl">Vooraf bestellen</h3>
+        <p class="mt-3 text-inkt/70 leading-relaxed">Broodjes, een borrelplank of vleeswaren per 100 gram. Laat weten wat u wilt en wanneer u het ophaalt, dan bevestigen wij uw bestelling.</p>
+        <form class="mt-7 grid sm:grid-cols-2 gap-5" action="mailto:info@woarst.nu?subject=Bestelling%20afhalen" method="post" enctype="text/plain">
+          <label class="block">
+            <span class="text-sm font-semibold">Naam</span>
+            <input required name="Naam" autocomplete="name" class="mt-1.5 w-full rounded-xl border border-inkt/20 bg-white px-4 py-3 focus:border-kast focus:outline-none focus:ring-2 focus:ring-kast/30">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Telefoon</span>
+            <input required name="Telefoon" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-inkt/20 bg-white px-4 py-3 focus:border-kast focus:outline-none focus:ring-2 focus:ring-kast/30">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Ophaaldag</span>
+            <input required name="Ophaaldag" type="date" class="mt-1.5 w-full rounded-xl border border-inkt/20 bg-white px-4 py-3 focus:border-kast focus:outline-none focus:ring-2 focus:ring-kast/30">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Tijd</span>
+            <input name="Tijd" type="time" class="mt-1.5 w-full rounded-xl border border-inkt/20 bg-white px-4 py-3 focus:border-kast focus:outline-none focus:ring-2 focus:ring-kast/30">
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-sm font-semibold">Uw bestelling</span>
+            <textarea required name="Bestelling" rows="4" placeholder="Bijvoorbeeld: 2x Paradiso, 1x Buffelmozzarella, borrelplank voor 6 personen" class="mt-1.5 w-full rounded-xl border border-inkt/20 bg-white px-4 py-3 focus:border-kast focus:outline-none focus:ring-2 focus:ring-kast/30"></textarea>
+          </label>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" class="knop rounded-full bg-kast text-white px-7 py-3.5 font-semibold hover:bg-kastdonker">Bestelling versturen</button>
+            <span class="text-sm text-inkt/60">Haast? Bel <a href="tel:0262133013" class="underline underline-offset-2 hover:text-kast">026 213 3013</a></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-tegel">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-10 flex flex-wrap items-center justify-between gap-4 text-sm text-inkt/60">
+    <p class="flex items-center gap-2"><span class="grid place-items-center w-7 h-7 rounded-full border-2 border-salami text-salami font-kop text-sm leading-none pt-0.5">W</span> Salumeria Woarst Delicatessen, Bentinckstraat 55, Arnhem</p>
+    <p>Buon appetito.</p>
+  </div>
+</footer>
+
+<!-- Belknop mobiel -->
+<div class="belbalk md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-tegel/95 backdrop-blur border-t border-inkt/10">
+  <a href="tel:0262133013" class="knop flex items-center justify-center gap-2.5 rounded-full bg-salami text-white py-3.5 font-semibold">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel Woarst: 026 213 3013
+  </a>
+</div>
+
+<script>
+  // Markeer de dag van vandaag in de openingstijden
+  var rij = document.querySelector('#uren tr[data-dag="' + new Date().getDay() + '"]');
+  if (rij) rij.classList.add('vandaag');
+
+  // Mobiele belbalk pas tonen als de belknop in de hero uit beeld is
+  var balk = document.querySelector('.belbalk'), knop = document.getElementById('hoofdknop');
+  if (balk && knop && 'IntersectionObserver' in window) {
+    balk.classList.add('verborgen');
+    new IntersectionObserver(function (e) {
+      balk.classList.toggle('verborgen', e[0].isIntersecting || e[0].boundingClientRect.top > 0);
+    }).observe(knop);
+  }
+</script>
+</body>
+</html>

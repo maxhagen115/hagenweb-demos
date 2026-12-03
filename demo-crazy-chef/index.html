@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crazy Chef | Catering en privé-chef uit Houten</title>
+  <meta name="description" content="Crazy Chef verzorgt catering op maat, privé diners en barbecues op locatie voor particulieren en bedrijven in en rond Utrecht. Bel 06 49334584.">
+  <meta property="og:title" content="Crazy Chef | Catering en privé-chef uit Houten">
+  <meta property="og:description" content="Catering op maat, privé diners en BBQ op locatie. Wij koken, jij bent te gast.">
+  <meta property="og:image" content="assets/google-08.jpg">
+  <link rel="icon" href="assets/logo-oud.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.documentElement.classList.add('js');
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fles: '#1E3A2F',
+            bos: '#142821',
+            goud: '#B48C55',
+            goudlicht: '#D2AF7C',
+            linnen: '#F6F4EF',
+            inkt: '#1C211E',
+            salie: '#C9D3CB',
+          },
+          fontFamily: {
+            kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Instrument Sans', system-ui, sans-serif; }
+    h1, h2, h3, .kop { font-family: 'Bricolage Grotesque', system-ui, sans-serif; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    .logo { mix-blend-mode: screen; }
+    .boog { border-radius: 999px 999px 28px 28px; }
+    .korrel::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+    .knop:hover { transform: translateY(-2px); }
+    .knop:active { transform: translateY(1px); }
+    :focus-visible { outline: 3px solid #D2AF7C; outline-offset: 3px; }
+    /* Eén laadmoment in de hero, alleen als JS aan staat */
+    .js .hero-in { animation: in .9s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero-in.d2 { animation-delay: .12s; }
+    .js .hero-in.d3 { animation-delay: .24s; }
+    .js .hero-foto { animation: foto 1.2s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes foto { from { opacity: 0; transform: scale(1.04); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .hero-in, .js .hero-foto { animation: none; }
+    }
+  </style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-linnen text-inkt antialiased pb-20 md:pb-0">
+
+  <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Naar de inhoud</a>
+
+  <!-- Demo-balk -->
+  <div class="bg-bos text-salie text-[13px] text-center py-2 px-4">
+    Demo voor Crazy Chef, gemaakt door <a href="https://hagenweb.nl" class="text-goudlicht underline underline-offset-2 hover:text-white">Hagenweb</a>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-fles text-white">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 md:h-24 flex items-center justify-between gap-6">
+      <a href="#" aria-label="Crazy Chef, naar boven" class="shrink-0">
+        <img src="assets/logo-oud.png" alt="Crazy Chef Catering" class="logo h-16 w-16 md:h-20 md:w-20">
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-[15px] text-salie">
+        <a href="#koken" class="hover:text-white transition-colors">Catering</a>
+        <a href="#koken" class="hover:text-white transition-colors">Privé chef</a>
+        <a href="#bbq" class="hover:text-white transition-colors">BBQ en buiten</a>
+        <a href="#team" class="hover:text-white transition-colors">Team</a>
+        <a href="#locaties" class="hover:text-white transition-colors">Locaties</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+      <a href="tel:+31649334584" class="knop inline-flex items-center gap-2 rounded-full border border-goud/70 px-4 py-2.5 text-[15px] font-medium text-white hover:bg-goud hover:text-bos">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span class="hidden sm:inline">06 49334584</span><span class="sm:hidden">Bellen</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="inhoud">
+
+    <!-- Hero -->
+    <section class="relative bg-fles text-white overflow-hidden korrel">
+      <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-14 md:pt-12 md:pb-24 grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+        <div class="md:col-span-7 lg:col-span-7 md:pr-6">
+          <p class="hero-in text-goudlicht text-[15px] md:text-base font-medium mb-5">Catering en privé-chef uit Houten</p>
+          <h1 class="hero-in d2 font-kop font-extrabold text-[2.9rem] leading-[0.98] sm:text-6xl lg:text-[5.6rem] tracking-[-0.03em]">Gewoon te gast op je eigen feest.</h1>
+          <p class="hero-in d3 mt-6 md:mt-8 text-lg md:text-xl leading-relaxed text-salie max-w-[30rem]">
+            Diner aan huis, buffet op de zaak of barbecue in de tuin: wij koken vers, volledig op jouw wensen, en ruimen alles weer op.
+          </p>
+          <div class="hero-in d3 mt-8 md:mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="tel:+31649334584" class="knop inline-flex items-center gap-3 rounded-full bg-goud px-7 py-4 text-lg font-semibold text-bos shadow-[0_12px_30px_-10px_rgba(180,140,85,.6)] hover:bg-goudlicht">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              Bel 06 49334584
+            </a>
+            <a href="mailto:info@crazychef.nl?subject=Mijn%20feest%20of%20diner" class="text-white underline decoration-goud decoration-2 underline-offset-[6px] hover:text-goudlicht">of mail je wensen</a>
+          </div>
+          <p class="hero-in d3 mt-8 flex items-center gap-3 text-[15px] text-salie">
+            <span class="flex text-goudlicht" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+            </span>
+            <span><strong class="text-white font-semibold">4,9</strong> uit 49 Google-reviews</span>
+          </p>
+        </div>
+        <div class="md:col-span-5 lg:col-span-5 relative">
+          <div class="relative mx-auto w-full max-w-[520px] md:ml-auto md:mr-2">
+            <div class="absolute -inset-3 md:-inset-4 boog border border-goud/40" aria-hidden="true"></div>
+            <img src="assets/google-08.jpg" alt="Rijen bordjes met dun gesneden beef, crème en eetbare bloemen, klaar om uit te serveren" class="hero-foto relative boog w-full aspect-[4/5] md:aspect-[3/4] object-cover shadow-[0_30px_60px_-20px_rgba(10,25,18,.8)]">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waar mogen we voor koken -->
+    <section id="koken" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="max-w-2xl">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Waar mogen we voor koken?</h2>
+          <p class="mt-5 text-lg leading-relaxed text-inkt/75">Recepties, productpresentaties, (bedrijfs)feesten, privé diners, barbecues en bruiloften. Voor particulieren en bedrijven, altijd op locatie en altijd op maat.</p>
+        </div>
+
+        <!-- Catering -->
+        <article class="mt-16 md:mt-24 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div class="md:col-span-7">
+            <img src="assets/google-07.jpg" alt="Keukeneiland vol opgemaakte bordjes naast een lange gedekte tafel" class="w-full aspect-[4/3] object-cover rounded-[28px]">
+          </div>
+          <div class="md:col-span-5">
+            <h3 class="font-kop font-bold text-3xl md:text-4xl tracking-[-0.02em]">Catering voor je event</h3>
+            <p class="mt-4 text-lg leading-relaxed text-inkt/80">Een borrel, een bedrijfsfeest, een zakelijke lunch of een buffet. Je kiest uit onze suggesties of geeft je eigen wensen door. Alles wordt met verse ingrediënten in onze eigen keuken bereid, van de lekkerste broodjes tot een compleet diner.</p>
+            <a href="mailto:info@crazychef.nl?subject=Catering%20voor%20ons%20event" class="mt-6 inline-block font-medium text-fles underline decoration-goud decoration-2 underline-offset-[6px] hover:text-goud">Vraag naar de mogelijkheden</a>
+          </div>
+        </article>
+
+        <!-- Privé chef -->
+        <article class="mt-20 md:mt-28 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div class="md:col-span-5 md:order-2 md:col-start-8">
+            <img src="assets/google-05.jpg" alt="Chef-kok in schort vertelt aan tafel over de wijn bij het gerecht" class="w-full aspect-[4/5] object-cover object-[50%_40%] rounded-[28px]" loading="lazy">
+          </div>
+          <div class="md:col-span-6 md:order-1">
+            <h3 class="font-kop font-bold text-3xl md:text-4xl tracking-[-0.02em]">Privé chef-kok aan huis</h3>
+            <p class="mt-4 text-lg leading-relaxed text-inkt/80">We brengen het restaurant naar je toe. Een verfijnd meergangendiner, een menu rond een thema of gerechten met een persoonlijke touch, voor een bijzondere gelegenheid, een zakelijk diner of een avond met vrienden en familie.</p>
+            <ul class="mt-6 grid gap-3 text-[17px]">
+              <li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-goud"></span>Seizoensgebonden en verse ingrediënten</li>
+              <li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-goud"></span>Alles zelf bereid, rekening houdend met dieetwensen</li>
+              <li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-goud"></span>En wij doen de afwas</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BBQ -->
+    <section id="bbq" class="relative bg-fles text-white overflow-hidden korrel">
+      <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+        <div class="md:col-span-5">
+          <img src="assets/bbq-vuur.jpg" alt="Een rack lamsvlees met rozemarijn wordt op een grote houtskool-plancha naast open vuur gelegd" class="w-full aspect-[2/3] max-h-[640px] object-cover rounded-t-[999px] rounded-b-[28px]" loading="lazy">
+        </div>
+        <div class="md:col-span-7">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Vuur, rook en pure smaak.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-salie max-w-xl">Een tuinfeest, een zakelijk event of een privé diner op een bijzondere buitenlocatie. We bereiden alles ter plekke en laten alles weer schoon achter. Kies een van onze concepten:</p>
+          <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+            <div class="border-t border-goud/50 pt-5">
+              <dt class="font-kop font-bold text-2xl">Extreme Sticks BBQ</dt>
+              <dd class="mt-2 text-salie leading-relaxed">Alles op een stokje. Geen bestek nodig, alleen genieten.</dd>
+            </div>
+            <div class="border-t border-goud/50 pt-5">
+              <dt class="font-kop font-bold text-2xl">Old Fashion BBQ</dt>
+              <dd class="mt-2 text-salie leading-relaxed">Topkwaliteit vlees, vis en groenten, à la minute gegrild.</dd>
+            </div>
+            <div class="border-t border-goud/50 pt-5">
+              <dt class="font-kop font-bold text-2xl">Fine Dining</dt>
+              <dd class="mt-2 text-salie leading-relaxed">Meerdere gangen, live voor je gasten gekookt.</dd>
+            </div>
+            <div class="border-t border-goud/50 pt-5">
+              <dt class="font-kop font-bold text-2xl">BBQ deluxe</dt>
+              <dd class="mt-2 text-salie leading-relaxed">Een diner op sterrenniveau vanaf de houtskoolbarbecue.</dd>
+            </div>
+          </dl>
+          <p class="mt-10 text-salie">Zelf leren grillen? Bob geeft ook BBQ-workshops, van rookhout tot temperatuurbeheersing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fotostrook -->
+    <section aria-label="Gerechten van Crazy Chef" class="py-5 md:py-6 bg-linnen">
+      <div class="flex gap-4 md:gap-5 overflow-x-auto px-5 md:px-8 snap-x md:grid md:grid-cols-12 md:overflow-visible max-w-[1600px] mx-auto">
+        <img src="assets/site-01.jpg" alt="Gebakken vis met kruidenpuree, asperge en krokante groentelinten op een donkerblauw bord" class="snap-start shrink-0 w-[80%] md:w-full md:col-span-5 h-64 md:h-80 object-cover rounded-[20px]" loading="lazy">
+        <img src="assets/google-02.jpg" alt="Amuses op lepels: eendenborst om ananas, gebonden met een sprietje" class="snap-start shrink-0 w-[70%] md:w-full md:col-span-3 h-64 md:h-80 object-cover rounded-[20px]" loading="lazy">
+        <img src="assets/google-04.jpg" alt="Salade met langoustine, paddenstoelen en viooltjes op een houten tafel" class="snap-start shrink-0 w-[70%] md:w-full md:col-span-2 h-64 md:h-80 object-cover rounded-[20px]" loading="lazy">
+        <img src="assets/google-03.jpg" alt="Twee hapjes op een blauwgrijs bord" class="snap-start shrink-0 w-[60%] md:w-full md:col-span-2 h-64 md:h-80 object-cover rounded-[20px]" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Zo werken wij -->
+    <section class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16 items-start">
+        <div class="md:col-span-5 md:sticky md:top-10">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Jij geniet, wij regelen het.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-inkt/75">Crazy Chef is een duizendpoot in de culinaire wereld, met tientallen jaren ervaring in de horeca. Ieder feest bereiden we volledig in overleg met je voor.</p>
+          <img src="assets/google-06.jpg" alt="Lange gedekte tafel onder een overkapping in de tuin, met lampionnen en ballonnen" class="mt-10 w-full aspect-[4/3] object-cover rounded-[28px]">
+        </div>
+        <ol class="md:col-span-7 md:pt-4">
+          <li class="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-inkt/15 py-8">
+            <span class="font-kop font-bold text-3xl text-goud">1</span>
+            <div>
+              <h3 class="font-kop font-bold text-2xl md:text-3xl">We bespreken je wensen</h3>
+              <p class="mt-3 text-lg leading-relaxed text-inkt/75">Je belt of mailt, we denken mee. Kies uit onze suggesties of geef je eigen ideeën door. Dieetwensen nemen we vanzelf mee.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-inkt/15 py-8">
+            <span class="font-kop font-bold text-3xl text-goud">2</span>
+            <div>
+              <h3 class="font-kop font-bold text-2xl md:text-3xl">We koken vers</h3>
+              <p class="mt-3 text-lg leading-relaxed text-inkt/75">Alleen verse, eerlijke producten van het seizoen. Bereid in onze eigen keuken of ter plekke, bij jou thuis, op de zaak of op locatie.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-inkt/15 py-8">
+            <span class="font-kop font-bold text-3xl text-goud">3</span>
+            <div>
+              <h3 class="font-kop font-bold text-2xl md:text-3xl">Jij bent te gast</h3>
+              <p class="mt-3 text-lg leading-relaxed text-inkt/75">Wij serveren en zorgen dat je gasten culinair niets tekortkomen. Na afloop laten we alles schoon achter, de afwas inbegrepen.</p>
+            </div>
+          </li>
+          <li class="border-t border-b border-inkt/15 py-8">
+            <p class="text-lg leading-relaxed text-inkt/75">Meer nodig dan eten? Vraag het gerust. Voor een van onze gasten regelden we naast de catering ook de tent, tafels, stoelen, aankleding, toiletten, geluid en een artiest.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="bg-[#EDE9E1] py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02] max-w-xl">Wat gasten erover zeggen</h2>
+          <p class="text-lg"><span class="font-kop font-extrabold text-5xl text-fles align-middle">4,9</span> <span class="text-inkt/70 align-middle ml-2">uit 49 Google-reviews</span></p>
+        </div>
+        <div class="mt-14 columns-1 md:columns-2 lg:columns-3 gap-6 [&>figure]:mb-6">
+          <figure class="break-inside-avoid rounded-[24px] bg-fles text-white p-8 md:p-10">
+            <blockquote class="font-kop font-medium text-2xl md:text-[1.7rem] leading-snug">"Wat een fantastische BBQ heb jij van begin tot einde voor ons georganiseerd! Niet normaal zo lekker als alles was en wij waren zelf te gast op onze eigen BBQ - wat een feest! Wij gaan je aan iedereen aanraden die het horen wil. Van ons krijg je echt een 10 met een gouden randje :-)."</blockquote>
+            <figcaption class="mt-6 text-goudlicht font-medium">judith huisman</figcaption>
+          </figure>
+          <figure class="break-inside-avoid rounded-[24px] bg-white p-8">
+            <blockquote class="text-lg leading-relaxed">"Ik heb een geweldige avond gehad met vrienden, mede dankzij de uitstekende service van Crazy Chef! Alles was tot in de puntjes verzorgd, van het prachtige tafellinnen tot de hoogwaardige gerechten. Niels, nogmaals hartelijk dank!"</blockquote>
+            <figcaption class="mt-5 font-semibold">Jasper Verkuil</figcaption>
+          </figure>
+          <figure class="break-inside-avoid rounded-[24px] bg-white p-8">
+            <blockquote class="text-lg leading-relaxed">"Niels heeft voor ons al een aantal keren een diner verzorgd, maar op 4 september heeft hij laten zien nog veel meer te kunnen! Hij heeft alles geregeld voor ons feest en behalve de catering, ook de tent, tafels, stoelen, aankleding, toiletten, geluid, artiest etc. verzorgd. Het was top allemaal!"</blockquote>
+            <figcaption class="mt-5 font-semibold">Marga van Beurden</figcaption>
+          </figure>
+          <figure class="break-inside-avoid rounded-[24px] bg-white p-8">
+            <blockquote class="text-lg leading-relaxed">"We hebben een vis kookworkshop gedaan. Naast het maken van gerechten ook geleerd hoe verschillende gefileerd dienen te worden. Zeer geslaagd! Niels en Niek deden het erg leuk en begeleiden ons goed. Dit doen we zeker nog een keer over"</blockquote>
+            <figcaption class="mt-5 font-semibold">Ray Hogen Dorp</figcaption>
+          </figure>
+          <figure class="break-inside-avoid rounded-[24px] bg-goud/25 p-8">
+            <blockquote class="text-lg leading-relaxed">"De 'Crazy Chef' heeft mijn 40ste verjaardag verzorgt. We hebben genoten van het eten! Niels en zijn team zijn zeker aan te raden voor het verzorgen van een bijzonder gelegenheid met fantastisch eten."</blockquote>
+            <figcaption class="mt-5 font-semibold">Ulrike de Jong</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="grid md:grid-cols-12 gap-10 items-end">
+          <div class="md:col-span-6">
+            <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Drie koks, elk met een eigen vuur.</h2>
+            <p class="mt-5 text-lg leading-relaxed text-inkt/75">Samen vormen ze het team dat voor elke cateringwens een oplossing heeft.</p>
+          </div>
+          <figure class="md:col-span-5 md:col-start-8 border-l-2 border-goud pl-6">
+            <blockquote class="font-kop font-medium text-xl md:text-2xl leading-snug text-fles">"Een van de leukste dingen in het leven is dat we regelmatig kunnen stoppen met waar we mee bezig zijn en onze aandacht kunnen richten op eten."</blockquote>
+            <figcaption class="mt-3 text-[15px] text-inkt/60">Zo kijken wij ernaar</figcaption>
+          </figure>
+        </div>
+        <div class="mt-14 md:mt-20 grid md:grid-cols-3 gap-12 md:gap-10">
+          <article>
+            <h3 class="font-kop font-extrabold text-6xl md:text-7xl tracking-[-0.03em] text-fles">Bas</h3>
+            <p class="mt-2 font-medium text-goud">Catering op maat</p>
+            <p class="mt-5 leading-relaxed text-inkt/80">Begon in 2002 als chef-kok en werkte jarenlang als zelfstandig kok bij restaurants en cateringbedrijven. Stap voor stap bouwde hij zijn eigen cateringbedrijf op. Van broodjes en buffetten tot diners: Bas denkt persoonlijk met je mee en vertaalt je wensen naar de beste catering.</p>
+          </article>
+          <article class="md:pt-16">
+            <h3 class="font-kop font-extrabold text-6xl md:text-7xl tracking-[-0.03em] text-fles">Marco</h3>
+            <p class="mt-2 font-medium text-goud">Fine dining en privé diners</p>
+            <p class="mt-5 leading-relaxed text-inkt/80">Bijna twintig jaar chef-kok en manager in de horeca. Marco werkt het liefst met de meest exclusieve ingrediënten en zijn gerechten zien eruit als kunstwerkjes. Sinds 2020 ook met 'green fine dining': plantaardige menu's op sterrenniveau.</p>
+          </article>
+          <article class="md:pt-32">
+            <h3 class="font-kop font-extrabold text-6xl md:text-7xl tracking-[-0.03em] text-fles">Bob</h3>
+            <p class="mt-2 font-medium text-goud">Grill master</p>
+            <p class="mt-5 leading-relaxed text-inkt/80">Had zijn eigen restaurant, 't Rubenshuis in Wijk bij Duurstede, en koos daarna voor barbecue. Voor Bob draait het om de perfecte steak: hoog vuur, mooie korst, sappig vanbinnen. Hij verzorgt live BBQ-catering en de leukste BBQ-workshops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locaties -->
+    <section id="locaties" class="relative bg-fles text-white overflow-hidden korrel">
+      <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+        <div class="md:col-span-6">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Geen plek? Wij weten er twee.</h2>
+          <div class="mt-10 space-y-8">
+            <div class="border-t border-goud/50 pt-6">
+              <h3 class="font-kop font-bold text-2xl md:text-3xl">Wijngaard Zonnestraal, Loosdrecht</h3>
+              <p class="mt-3 text-salie leading-relaxed">Hier wordt niet alleen wijn gemaakt. Het is een prachtige buitenlocatie voor diners, feesten, borrels en bruiloften. We werken al jaren met de wijngaard samen en verzorgen graag de catering en organisatie van jouw feest.</p>
+            </div>
+            <div class="border-t border-goud/50 pt-6">
+              <h3 class="font-kop font-bold text-2xl md:text-3xl">Het Midden, Kockengen</h3>
+              <p class="mt-3 text-salie leading-relaxed">Een plek met historisch karakter in het hart van Kockengen, centraal tussen Amsterdam, Utrecht, Den Haag en Rotterdam. Voor vergaderingen, trainingen, privé diners en andere evenementen, ingericht zoals jij het wilt.</p>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-6">
+          <img src="assets/google-01.jpg" alt="Sfeervol gedekte zaal met witte tafelkleden, kaarsjes en houten balken" class="w-full aspect-[4/5] md:aspect-[5/6] object-cover rounded-[28px]">
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 md:py-32">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14">
+        <div class="lg:col-span-6">
+          <h2 class="font-kop font-bold text-4xl md:text-6xl tracking-[-0.025em] leading-[1.02]">Vertel ons wat je viert.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-inkt/75 max-w-lg">Bel of mail vrijblijvend. We denken met je mee en maken een voorstel op maat.</p>
+          <a href="tel:+31649334584" class="mt-10 block font-kop font-extrabold text-5xl sm:text-6xl md:text-7xl tracking-[-0.03em] text-fles hover:text-goud transition-colors">06 49334584</a>
+          <dl class="mt-10 grid sm:grid-cols-2 gap-8 text-lg">
+            <div>
+              <dt class="text-inkt/60 text-[15px]">E-mail</dt>
+              <dd class="mt-1"><a href="mailto:info@crazychef.nl" class="font-medium underline decoration-goud decoration-2 underline-offset-[5px] hover:text-goud">info@crazychef.nl</a></dd>
+            </div>
+            <div>
+              <dt class="text-inkt/60 text-[15px]">Adres</dt>
+              <dd class="mt-1 font-medium">Peppelkade 4<br>3992 AK Houten</dd>
+            </div>
+          </dl>
+          <a href="mailto:info@crazychef.nl?subject=Graag%20de%20kerstbrochure%202026" class="mt-10 flex items-center gap-4 rounded-[20px] bg-fles text-white px-6 py-5 max-w-md knop hover:bg-bos">
+            <svg class="w-8 h-8 shrink-0 text-goudlicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.5 4.5H9.5zM12 6.5l3.5 5h-7zM12 11.5l4.5 6h-9zM12 17.5V22"/></svg>
+            <span><span class="block font-kop font-bold text-xl">Kerstbrochure 2026</span><span class="text-salie text-[15px]">Mail ons en we sturen hem je toe</span></span>
+          </a>
+        </div>
+        <form action="mailto:info@crazychef.nl" method="post" enctype="text/plain" class="lg:col-span-6 rounded-[28px] bg-white p-7 md:p-10 grid gap-5 self-start">
+          <h3 class="font-kop font-bold text-2xl">Of laat je gegevens achter</h3>
+          <label class="grid gap-2 text-[15px] font-medium">Naam
+            <input required name="naam" autocomplete="name" class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none">
+          </label>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="grid gap-2 text-[15px] font-medium">Telefoon
+              <input name="telefoon" type="tel" autocomplete="tel" class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none">
+            </label>
+            <label class="grid gap-2 text-[15px] font-medium">E-mail
+              <input required name="email" type="email" autocomplete="email" class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none">
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="grid gap-2 text-[15px] font-medium">Soort gelegenheid
+              <select name="gelegenheid" class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none">
+                <option>Feest of verjaardag</option>
+                <option>Privé diner</option>
+                <option>BBQ</option>
+                <option>Bedrijfsevent</option>
+                <option>Bruiloft</option>
+                <option>Workshop</option>
+                <option>Anders</option>
+              </select>
+            </label>
+            <label class="grid gap-2 text-[15px] font-medium">Datum
+              <input name="datum" type="date" class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none">
+            </label>
+          </div>
+          <label class="grid gap-2 text-[15px] font-medium">Je wensen
+            <textarea name="wensen" rows="4" placeholder="Aantal gasten, locatie, dieetwensen..." class="rounded-xl border border-inkt/20 bg-linnen px-4 py-3 text-base font-normal focus:border-goud focus:outline-none"></textarea>
+          </label>
+          <button type="submit" class="knop justify-self-start rounded-full bg-goud px-7 py-3.5 font-semibold text-bos hover:bg-goudlicht">Verstuur aanvraag</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-bos text-salie">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div class="flex items-center gap-5">
+        <img src="assets/logo-oud.png" alt="Crazy Chef Catering" class="logo h-16 w-16">
+        <p class="text-[15px] leading-relaxed">Peppelkade 4, 3992 AK Houten<br><a href="tel:+31649334584" class="hover:text-white">06 49334584</a> | <a href="mailto:info@crazychef.nl" class="hover:text-white">info@crazychef.nl</a></p>
+      </div>
+      <p class="text-[14px]">Demo-website door <a href="https://hagenweb.nl" class="text-goudlicht hover:text-white underline underline-offset-2">Hagenweb</a></p>
+    </div>
+  </footer>
+
+  <!-- Mobiele belbalk -->
+  <div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-bos/95 backdrop-blur px-4 py-3 flex gap-3 border-t border-white/10">
+    <a href="tel:+31649334584" class="knop flex-1 flex items-center justify-center gap-2 rounded-full bg-goud py-3.5 font-semibold text-bos">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Bel Crazy Chef
+    </a>
+    <a href="mailto:info@crazychef.nl" class="knop flex items-center justify-center rounded-full border border-goud/60 px-5 text-white font-medium">Mail</a>
+  </div>
+</body>
+</html>

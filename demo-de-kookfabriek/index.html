@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Kookfabriek | Kookworkshops en diners in Utrecht</title>
+<meta name="description" content="Koken met een chef en daarna samen aan tafel, in een industriële hal aan de 2e Daalsedijk in Utrecht. Voor teams, families en vrienden. Bel 030 760 0042.">
+<meta property="og:title" content="De Kookfabriek, Utrecht">
+<meta property="og:description" content="Samen aan het fornuis, samen aan tafel.">
+<meta property="og:image" content="assets/site-01.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M30 9A15 15 0 1 0 30 31' fill='none' stroke='%23B4B12C' stroke-width='8'/%3E%3Cpath d='M28 14A9 9 0 0 1 28 26' fill='none' stroke='%235A3828' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          beton: '#ECEDE6',
+          salie: '#D9DFCF',
+          choco: '#2E1F17',
+          bruin: '#5A3828',
+          olijf: '#B4B12C',
+          olijfdonker: '#8F8C1C',
+          staal: '#8E9493',
+        },
+        fontFamily: {
+          kop: ['Archivo', 'sans-serif'],
+          tekst: ['Figtree', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Figtree', sans-serif; }
+  .kop { font-family: 'Archivo', sans-serif; font-stretch: 118%; font-weight: 850; letter-spacing: -0.02em; line-height: 0.98; text-wrap: balance; }
+  .kop-smal { font-family: 'Archivo', sans-serif; font-stretch: 100%; font-weight: 750; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+
+  /* Zaagtanddak van de hal als bovenrand van de hero-foto */
+  .zaagtand {
+    clip-path: polygon(
+      0% 10%, 4% 0%, 7% 0%, 20% 10%,
+      24% 0%, 27% 0%, 40% 10%,
+      44% 0%, 47% 0%, 60% 10%,
+      64% 0%, 67% 0%, 80% 10%,
+      84% 0%, 87% 0%, 100% 10%,
+      100% 100%, 0% 100%
+    );
+  }
+  .zaagtand-rand {
+    clip-path: polygon(
+      0% 100%, 4% 0%, 7% 0%, 20% 100%,
+      24% 0%, 27% 0%, 40% 100%,
+      44% 0%, 47% 0%, 60% 100%,
+      64% 0%, 67% 0%, 80% 100%,
+      84% 0%, 87% 0%, 100% 100%
+    );
+  }
+
+  /* Stalen kap met kookeiland-nummer */
+  .kap {
+    background: linear-gradient(180deg, #F4F5F2 0%, #C9CDCB 100%);
+    border: 2px solid #8E9493;
+    box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(46,31,23,.45);
+  }
+  .kap span {
+    font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900;
+    color: #fff; -webkit-text-stroke: 3px #2E1F17; paint-order: stroke fill;
+    line-height: 1;
+  }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #B4B12C; outline-offset: 3px;
+  }
+
+  /* Eén moment bij binnenkomst, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .intro-foto { animation: omhoog .9s cubic-bezier(.2,.8,.2,1) both; }
+    .js .intro-tekst > * { animation: omhoog .7s cubic-bezier(.2,.8,.2,1) both; }
+    .js .intro-tekst > *:nth-child(2) { animation-delay: .06s; }
+    .js .intro-tekst > *:nth-child(3) { animation-delay: .12s; }
+    .js .intro-tekst > *:nth-child(4) { animation-delay: .18s; }
+    @keyframes omhoog { from { transform: translateY(18px); opacity: .001; } to { transform: none; opacity: 1; } }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-beton text-choco antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-olijf focus:text-choco focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-choco text-beton/80 text-xs sm:text-sm text-center py-2 px-4">
+  Demo voor De Kookfabriek, gemaakt door <a href="https://hagenweb.nl" class="text-olijf underline underline-offset-2 hover:text-beton">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="sticky top-0 z-40 bg-beton/90 backdrop-blur border-b border-choco/10">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-6" aria-label="Hoofdmenu">
+    <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="De Kookfabriek, naar boven">
+      <svg viewBox="0 0 40 40" class="w-9 h-9 md:w-10 md:h-10" aria-hidden="true">
+        <path d="M30 9A15 15 0 1 0 30 31" fill="none" stroke="#B4B12C" stroke-width="8"/>
+        <path d="M28 14A9 9 0 0 1 28 26" fill="none" stroke="#5A3828" stroke-width="6"/>
+      </svg>
+      <span class="leading-none">
+        <span class="block text-[11px] md:text-xs font-semibold text-bruin/80 tracking-wide">De</span>
+        <span class="block kop text-lg md:text-xl" style="line-height:1">Kookfabriek</span>
+      </span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 text-[15px] font-medium">
+      <li><a href="#voor-wie" class="hover:text-bruin hover:underline underline-offset-4">Voor wie</a></li>
+      <li><a href="#avond" class="hover:text-bruin hover:underline underline-offset-4">Zo gaat het</a></li>
+      <li><a href="#reviews" class="hover:text-bruin hover:underline underline-offset-4">Reviews</a></li>
+      <li><a href="#cadeau" class="hover:text-bruin hover:underline underline-offset-4">Cadeaubon</a></li>
+      <li><a href="#contact" class="hover:text-bruin hover:underline underline-offset-4">Bezoek &amp; contact</a></li>
+    </ul>
+    <a href="tel:+31307600042" class="knop inline-flex items-center gap-2 rounded-full bg-choco text-beton px-4 md:px-5 py-2.5 text-sm font-semibold hover:bg-bruin">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline">030 760 0042</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 md:pt-16 lg:pt-20 pb-0 lg:pb-24 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <div class="intro-tekst lg:col-span-5 relative z-10">
+      <p class="text-[15px] font-semibold text-bruin">Kookworkshops in Utrecht</p>
+      <h1 class="kop text-[2.35rem] sm:text-6xl lg:text-[4.4rem] mt-3">Samen aan het fornuis, samen aan tafel.</h1>
+      <p class="mt-4 md:mt-5 text-lg md:text-xl leading-relaxed text-choco/80 max-w-md">Met uw team, familie of vrienden koken onder begeleiding van een chef. Daarna schuift iedereen aan in onze hal aan de 2e Daalsedijk.</p>
+      <div class="mt-6 md:mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31307600042" class="knop inline-flex items-center gap-3 rounded-full bg-olijf text-choco pl-5 pr-7 py-4 text-lg font-bold shadow-[0_14px_30px_-12px_rgba(143,140,28,.8)] hover:bg-[#c3c03a]">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel 030 760 0042
+        </a>
+        <a href="mailto:info@kookfabriek.nl" class="font-semibold underline underline-offset-4 decoration-2 decoration-olijf hover:text-bruin">Of mail uw aanvraag</a>
+      </div>
+      <p class="mt-5 md:mt-7 flex items-center gap-2 text-sm text-choco/75">
+        <span class="text-olijfdonker tracking-tight" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-choco">4,5</strong> uit 86 Google-reviews</span>
+      </p>
+    </div>
+    <div class="intro-foto lg:col-span-7 relative -mx-5 sm:-mx-8 lg:mx-0 lg:-mr-24 xl:-mr-40">
+      <img src="assets/site-01.png" alt="Feest in de keuken: een gast tilt een deksel op bij een andere gast terwijl de chef een beker omhoog houdt" class="zaagtand w-full aspect-[4/3] lg:aspect-[5/4] object-cover object-[45%_center]" width="1200" height="800">
+    </div>
+  </div>
+</section>
+
+<!-- Voor wie -->
+<section id="voor-wie" class="bg-salie relative">
+  <div class="zaagtand-rand absolute -top-5 md:-top-8 left-0 right-0 h-5 md:h-8 bg-salie" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-28">
+      <h2 class="kop text-4xl md:text-5xl">Een avond waar u over blijft praten.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-choco/80 max-w-md">U staat zelf aan het kookeiland, met een chef die meekijkt en bijspringt. Uitdagend genoeg om iets te leren, ontspannen genoeg voor iedereen.</p>
+      <img src="assets/google-05.jpg" alt="Een gast in een Kookfabriek-schort maakt borden op met gepocheerd ei aan kookeiland 8" class="mt-10 w-full aspect-[4/3] object-cover rounded-[2rem] rounded-tr-none">
+    </div>
+    <ul class="lg:col-span-7 divide-y divide-choco/15 border-y border-choco/15">
+      <li class="py-8 md:py-10 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
+        <h3 class="kop-smal text-2xl">Met uw team</h3>
+        <div>
+          <p class="text-lg leading-relaxed text-choco/85">Een teamuitje of een avond met de personeelsvereniging. Iedereen doet mee, ook de collega die thuis nooit kookt, en u eet samen wat u gemaakt heeft.</p>
+          <img src="assets/site-04.png" alt="Gasten in gestreepte schorten kijken geconcentreerd naar hun gerecht" class="mt-6 w-full aspect-[16/5] object-cover rounded-xl">
+        </div>
+      </li>
+      <li class="py-8 md:py-10 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
+        <h3 class="kop-smal text-2xl">Met familie of vrienden</h3>
+        <p class="text-lg leading-relaxed text-choco/85">Een verjaardag, een jubileum of gewoon een keer iets anders dan uit eten. Gezellig met elkaar aan de slag en daarna lang tafelen.</p>
+      </li>
+      <li class="py-8 md:py-10 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
+        <h3 class="kop-smal text-2xl">Vegetarisch koken</h3>
+        <p class="text-lg leading-relaxed text-choco/85">Koken zonder vlees, met smaak die ook de sceptici overtuigt. Lees het maar terug in de reviews hieronder.</p>
+      </li>
+      <li class="py-8 md:py-10 grid sm:grid-cols-[11rem_1fr] gap-3 sm:gap-8">
+        <h3 class="kop-smal text-2xl">Masterclass en kook&shy;restaurant</h3>
+        <p class="text-lg leading-relaxed text-choco/85">Dieper de techniek in tijdens een masterclass, of samen koken en eten in ons kookrestaurant. Ook catering hoort erbij. Bel ons gerust voor de mogelijkheden.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Zo verloopt een avond -->
+<section id="avond" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <h2 class="kop text-4xl md:text-5xl max-w-2xl">Zo verloopt een avond in de hal.</h2>
+    <ol class="mt-14 md:mt-16 grid md:grid-cols-3 gap-12 md:gap-8 lg:gap-12">
+      <li>
+        <div class="relative">
+          <img src="assets/google-07.jpg" alt="Een chef bespreekt het menu met een groep in witte jassen en gestreepte schorten" class="w-full aspect-[4/3] md:aspect-[4/5] object-cover object-top rounded-t-[2rem]">
+          <div class="kap absolute -bottom-7 left-6 w-16 h-16 grid place-items-center rounded-md"><span class="text-4xl">1</span></div>
+        </div>
+        <h3 class="kop-smal text-2xl mt-12">Schort om, chef vertelt</h3>
+        <p class="mt-3 text-lg leading-relaxed text-choco/80">U wordt ontvangen, krijgt een schort en de chef neemt het menu met u door. Daarna verdeelt de groep zich over de kookeilanden.</p>
+      </li>
+      <li class="md:mt-16">
+        <div class="relative">
+          <img src="assets/google-01.jpg" alt="De genummerde stalen kookeilanden in de industriële hal" class="w-full aspect-[4/3] md:aspect-[4/5] object-cover object-[30%_center] rounded-t-[2rem]">
+          <div class="kap absolute -bottom-7 left-6 w-16 h-16 grid place-items-center rounded-md"><span class="text-4xl">2</span></div>
+        </div>
+        <h3 class="kop-smal text-2xl mt-12">Koken aan uw eigen eiland</h3>
+        <p class="mt-3 text-lg leading-relaxed text-choco/80">Ieder groepje heeft een eigen kookeiland met alles wat nodig is. De chef loopt rond, helpt en haalt u uit de brand als iets misgaat.</p>
+      </li>
+      <li class="md:mt-32">
+        <div class="relative">
+          <img src="assets/google-02.jpg" alt="Lange gedekte tafels met witte kleden en houten stoelen in de hal, met de keukens op de achtergrond" class="w-full aspect-[4/3] md:aspect-[4/5] object-cover object-[35%_center] rounded-t-[2rem]">
+          <div class="kap absolute -bottom-7 left-6 w-16 h-16 grid place-items-center rounded-md"><span class="text-4xl">3</span></div>
+        </div>
+        <h3 class="kop-smal text-2xl mt-12">Samen aan lange tafels</h3>
+        <p class="mt-3 text-lg leading-relaxed text-choco/80">Wat u gekookt heeft, eet u samen op aan de gedekte tafels, midden in de hal.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Op tafel -->
+<section aria-labelledby="op-tafel" class="pb-20 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="op-tafel" class="kop text-4xl md:text-5xl">Wat u zelf op het bord zet.</h2>
+      <p class="text-choco/70 max-w-sm">Gemaakt door gasten, aan onze kookeilanden.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4">
+      <img src="assets/google-04.jpg" alt="Zalm met crème en bieslook op een klein pannenkoekje" class="col-span-2 md:col-span-6 w-full h-64 md:h-[26rem] object-cover rounded-2xl">
+      <img src="assets/google-03.jpg" alt="Rosé gegaarde eendenborst op voorjaarsgroenten met mosterdsaus" class="md:col-span-3 w-full h-52 md:h-[26rem] object-cover rounded-2xl">
+      <img src="assets/google-06.jpg" alt="Glaasjes chocolademousse met lemon curd en krokante koekjes" class="md:col-span-3 w-full h-52 md:h-[26rem] object-cover object-[center_60%] rounded-2xl">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-salie py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <h2 class="kop text-4xl md:text-5xl">Wat gasten zeggen.</h2>
+        <p class="mt-6 flex items-baseline gap-3">
+          <span class="kop text-6xl">4,5</span>
+          <span class="text-choco/75 leading-snug">gemiddeld op Google<br>uit 86 reviews</span>
+        </p>
+      </div>
+      <div class="lg:col-span-8 columns-1 md:columns-2 gap-6 [&>figure]:mb-6">
+        <figure class="break-inside-avoid bg-beton rounded-2xl p-7">
+          <div class="text-olijfdonker" aria-label="4 van 5 sterren">★★★★<span class="text-choco/20">★</span></div>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Wij hebben gisteravond met onze PV echt een heerlijke avond gehad. Aanvankelijk stonden een paar collega's nog sceptisch tegenover het idee dat er geen vlees in het menu voorkwam, maar achteraf moesten ze bekennen dat ze toch smaakvol hadden gegeten. We zijn goed begeleid, en daar waar het misging zijn we goed uit de b..."</blockquote>
+          <figcaption class="mt-4 font-semibold">Natascha Houthuijzen</figcaption>
+        </figure>
+        <figure class="break-inside-avoid bg-beton rounded-2xl p-7">
+          <div class="text-olijfdonker" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Hele leuke ervaring om vegetarisch te koken met sterrenkwaliteit! Mooie gezellige groep en avond waar je serieus iets leert. Top"</blockquote>
+          <figcaption class="mt-4 font-semibold">Sjaak van der Vlies</figcaption>
+        </figure>
+        <figure class="break-inside-avoid bg-choco text-beton rounded-2xl p-7">
+          <div class="text-olijf" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Hele leuke activiteit. Kan zowel voor zakelijk, maar ook tof met familie. Valerie is een sprankelende persoonlijkheid, die een vrolijke sfeer brengt in de groep. Eten was heerlijk. Ook de ambiance en sfeer van de locatie zijn top."</blockquote>
+          <figcaption class="mt-4 font-semibold">Eline Zekveld</figcaption>
+        </figure>
+        <figure class="break-inside-avoid bg-beton rounded-2xl p-7">
+          <div class="text-olijfdonker" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Uitdagende kookworkshop maar zeker ook toegankelijk en uitstekend begeleid door de aanwezige kok. Heerlijke gerechten gekookt in een ontspannen sfeertje."</blockquote>
+          <figcaption class="mt-4 font-semibold">Mirjam van Gelder</figcaption>
+        </figure>
+        <figure class="break-inside-avoid bg-beton rounded-2xl p-7">
+          <div class="text-olijfdonker" aria-label="5 van 5 sterren">★★★★★</div>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Met ons team een hele leuke avond bij de kookfabriek gehad. De sfeer, de begeleiding en de gerechten waren allemaal erg goed! Heel erg veel dank aan chef Youri voor een leuke avond!"</blockquote>
+          <figcaption class="mt-4 font-semibold">Annely Boersma</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cadeaubon -->
+<section id="cadeau" class="relative bg-bruin text-beton overflow-hidden">
+  <img src="assets/site-02.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 md:opacity-100 md:left-1/2 md:w-1/2" aria-hidden="true">
+  <div class="absolute inset-0 bg-gradient-to-r from-bruin via-bruin/90 to-bruin/10 hidden md:block" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="max-w-xl">
+      <h2 class="kop text-4xl md:text-5xl">Het smakelijkste cadeau voor kookliefhebbers.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-beton/85">Geef een cadeaubon voor een masterclass of het kookrestaurant. Zo geeft u een avond samen koken en samen eten.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="mailto:info@kookfabriek.nl?subject=Cadeaubon%20De%20Kookfabriek" class="knop inline-flex items-center rounded-full bg-olijf text-choco px-6 py-3.5 font-bold hover:bg-[#c3c03a]">Cadeaubon bestellen</a>
+        <a href="tel:+31307600042" class="font-semibold underline underline-offset-4 decoration-olijf decoration-2 hover:text-olijf">Of bel 030 760 0042</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bezoek en contact -->
+<section id="contact" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="kop text-4xl md:text-5xl">Achter de groene deuren.</h2>
+      <img src="assets/google-08.jpg" alt="De gevel van De Kookfabriek: bakstenen hal met zaagtanddak en grote groene deuren" class="zaagtand mt-10 w-full aspect-[3/2] object-cover object-bottom">
+      <dl class="mt-8 grid sm:grid-cols-2 gap-8 text-lg">
+        <div>
+          <dt class="text-sm font-semibold text-bruin">Adres</dt>
+          <dd class="mt-1 leading-relaxed">2e Daalsedijk 4a<br>3551 EJ Utrecht<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=2e+Daalsedijk+4a+3551+EJ+Utrecht" class="inline-block mt-2 text-base font-semibold underline underline-offset-4 decoration-olijf decoration-2 hover:text-bruin">Route plannen</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-bruin">Openingstijden</dt>
+          <dd class="mt-1 leading-relaxed">Maandag tot en met zondag<br><span class="tabular-nums">09:00 tot 20:00</span></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-bruin">Telefoon</dt>
+          <dd class="mt-1"><a href="tel:+31307600042" class="font-semibold hover:text-bruin hover:underline underline-offset-4">030 760 0042</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-bruin">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@kookfabriek.nl" class="font-semibold hover:text-bruin hover:underline underline-offset-4">info@kookfabriek.nl</a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="lg:col-span-6">
+      <div class="bg-salie rounded-[2rem] p-7 md:p-10 lg:mt-[4.5rem]">
+        <h3 class="kop-smal text-3xl">Vraag een datum aan</h3>
+        <p class="mt-3 text-choco/80 leading-relaxed">Vertel ons wie er komt en wanneer. We nemen contact met u op met de mogelijkheden. Liever direct schakelen? Bel <a href="tel:+31307600042" class="font-semibold underline underline-offset-2">030 760 0042</a>.</p>
+        <form action="mailto:info@kookfabriek.nl" method="post" enctype="text/plain" class="mt-8 grid gap-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="grid gap-1.5 text-sm font-semibold">Naam
+              <input name="naam" required autocomplete="name" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco">
+            </label>
+            <label class="grid gap-1.5 text-sm font-semibold">Telefoon
+              <input name="telefoon" type="tel" autocomplete="tel" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco">
+            </label>
+          </div>
+          <label class="grid gap-1.5 text-sm font-semibold">E-mail
+            <input name="email" type="email" required autocomplete="email" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco">
+          </label>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="grid gap-1.5 text-sm font-semibold">Aantal personen
+              <input name="personen" inputmode="numeric" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco">
+            </label>
+            <label class="grid gap-1.5 text-sm font-semibold">Gewenste datum
+              <input name="datum" type="date" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco">
+            </label>
+          </div>
+          <label class="grid gap-1.5 text-sm font-semibold">Waar denkt u aan?
+            <textarea name="bericht" rows="4" placeholder="Bijvoorbeeld een teamuitje, een verjaardag of vegetarisch koken" class="rounded-xl bg-beton border border-choco/15 px-4 py-3 text-base font-normal focus:border-choco"></textarea>
+          </label>
+          <button type="submit" class="knop justify-self-start rounded-full bg-choco text-beton px-7 py-3.5 font-bold hover:bg-bruin">Aanvraag versturen</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-choco text-beton/75">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm">
+    <div class="flex items-center gap-3">
+      <svg viewBox="0 0 40 40" class="w-8 h-8" aria-hidden="true">
+        <path d="M30 9A15 15 0 1 0 30 31" fill="none" stroke="#B4B12C" stroke-width="8"/>
+        <path d="M28 14A9 9 0 0 1 28 26" fill="none" stroke="#ECEDE6" stroke-width="6"/>
+      </svg>
+      <span><strong class="text-beton">De Kookfabriek</strong>, 2e Daalsedijk 4a, 3551 EJ Utrecht</span>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href="tel:+31307600042" class="hover:text-olijf">030 760 0042</a>
+      <a href="mailto:info@kookfabriek.nl" class="hover:text-olijf">info@kookfabriek.nl</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-beton/95 backdrop-blur border-t border-choco/10 grid grid-cols-[1fr_auto] gap-2">
+  <a href="tel:+31307600042" class="flex items-center justify-center gap-2 rounded-full bg-olijf text-choco py-3.5 font-bold">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel 030 760 0042
+  </a>
+  <a href="mailto:info@kookfabriek.nl" class="flex items-center justify-center rounded-full border-2 border-choco/80 px-5 font-semibold">Mail</a>
+</div>
+
+</body>
+</html>
