@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorijschool Driversseat | Rijles in Doetinchem en de Achterhoek</title>
+<meta name="description" content="Rijles in Doetinchem en omgeving bij één vaste instructeur. Rustig, gezellig en kritisch waar het moet. Bel 06 12661116 voor een proefles.">
+<meta property="og:title" content="Autorijschool Driversseat, Doetinchem">
+<meta property="og:image" content="assets/google-05.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231D5FD0'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-size='22' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        asfalt: { DEFAULT: '#0E1A2B', 2: '#1A2A40', 3: '#2B3D57' },
+        geel: { DEFAULT: '#F6C817', donker: '#D9AE00' },
+        beton: '#EDEFF2',
+        lbord: '#1D5FD0',
+      },
+      fontFamily: {
+        kop: ['Archivo', 'sans-serif'],
+        sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  .kop { font-family: 'Archivo', sans-serif; font-stretch: 72%; font-weight: 850; letter-spacing: -0.01em; line-height: .92; text-wrap: balance; }
+  .kop-m { font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 800; line-height: 1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Kenteken-knop: het ene opvallende element */
+  .kenteken { display: inline-flex; align-items: stretch; background: #F6C817; color: #0E1A2B; border: 3px solid #0E1A2B;
+    border-radius: 8px; box-shadow: 0 0 0 2px #F6C817, 0 14px 30px -12px rgba(246,200,23,.55); overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease; }
+  .kenteken:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #F6C817, 0 20px 36px -12px rgba(246,200,23,.7); }
+  .kenteken:active { transform: translateY(1px); }
+  .kenteken:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .kenteken .nl { background: #1D5FD0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 6px 8px 5px; font: 700 12px/1 'Public Sans', sans-serif; letter-spacing: .02em; }
+  .kenteken .nl::before { content: ''; width: 14px; height: 14px; border-radius: 50%; margin-bottom: 6px;
+    background: radial-gradient(circle, transparent 3.5px, #F6C817 4px, #F6C817 5px, transparent 5.5px); }
+  .kenteken .nr { padding: 10px 18px 9px; display: flex; flex-direction: column; justify-content: center; }
+  .kenteken .nr small { font: 600 12px/1 'Public Sans', sans-serif; letter-spacing: .01em; opacity: .8; margin-bottom: 4px; }
+  .kenteken .nr strong { font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 900; font-size: 26px; line-height: 1; letter-spacing: .04em; }
+
+  /* Wegmarkering */
+  .middenlijn { background-image: linear-gradient(to bottom, #F6C817 0 60%, transparent 60% 100%); background-size: 4px 34px; background-repeat: repeat-y; }
+  .middenlijn-h { background-image: linear-gradient(to right, #F6C817 0 60%, transparent 60% 100%); background-size: 34px 4px; background-repeat: repeat-x; }
+
+  .schuin { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  @media (max-width: 767px) { .schuin { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 88%); } }
+
+  .lbordje { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; background: #1D5FD0; color: #fff; border-radius: 3px;
+    font-family: 'Archivo', sans-serif; font-weight: 900; font-size: .8em; line-height: 1; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #1D5FD0; outline-offset: 3px; }
+
+  /* Enkele rustige intro, alleen als JS draait */
+  .js .intro { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .js.klaar .intro { opacity: 1; transform: none; }
+  .js.klaar .intro:nth-child(2) { transition-delay: .08s; } .js.klaar .intro:nth-child(3) { transition-delay: .16s; }
+  .js.klaar .intro:nth-child(4) { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) { .js .intro { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>document.documentElement.classList.add('klaar')));</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-asfalt text-asfalt font-sans text-[17px] leading-relaxed pb-20 md:pb-0">
+
+<!-- Demo-balk -->
+<div class="bg-geel text-asfalt text-[12px] sm:text-[13px] text-center px-3 py-1.5 leading-snug">
+  Demo voor Autorijschool Driversseat, gemaakt door <a href="https://hagenweb.nl" class="font-semibold underline underline-offset-2">Hagenweb</a>
+</div>
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-10 focus:left-4 bg-white px-3 py-2 z-50">Naar de inhoud</a>
+
+<!-- HERO -->
+<header class="relative bg-asfalt text-white overflow-hidden">
+  <nav class="relative z-20 max-w-[1320px] mx-auto px-5 md:px-10 h-[72px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 text-[26px] font-kop font-extrabold tracking-tight" style="font-stretch:85%" aria-label="Driversseat, naar boven">
+      <span class="lbordje">L</span><span>drivers<span class="text-geel">seat</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-[15px] font-medium text-white/80">
+      <a href="#geslaagd" class="hover:text-white transition-colors">Geslaagd</a>
+      <a href="#lessen" class="hover:text-white transition-colors">Zo werkt het</a>
+      <a href="#tarieven" class="hover:text-white transition-colors">Tarieven</a>
+      <a href="#theorie" class="hover:text-white transition-colors">Theorie</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="tel:+31612661116" class="text-geel font-semibold hover:text-white transition-colors">06 12661116</a>
+    </div>
+    <a href="tel:+31612661116" class="md:hidden text-[15px] font-semibold text-geel">06 12661116</a>
+  </nav>
+
+  <div class="md:absolute md:inset-y-0 md:right-0 md:w-[54%] relative h-[190px] sm:h-[340px] md:h-auto">
+    <img src="assets/google-05.png" alt="De zwarte Golf lesauto van Driversseat met L-bord op een landweggetje in de Achterhoek"
+         class="schuin w-full h-full object-cover object-[60%_62%]">
+    <div class="hidden md:block absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-asfalt/70 to-transparent pointer-events-none" aria-hidden="true"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1320px] mx-auto px-5 md:px-10 pt-6 pb-14 md:pt-20 md:pb-28">
+    <div class="md:max-w-[560px]">
+      <p class="intro text-geel font-semibold text-[15px] mb-3 md:mb-4">Rijschool in Doetinchem en de Achterhoek</p>
+      <h1 class="intro kop text-[54px] sm:text-[84px] lg:text-[112px]">Jij aan het stuur. Wij ernaast.</h1>
+      <p class="intro mt-4 md:mt-6 text-[17px] md:text-[19px] text-white/80 max-w-[440px]">
+        Rijles bij één vaste, rustige instructeur. Gezellig in de auto, kritisch waar het moet. Zo stap je met vertrouwen in voor je examen.
+      </p>
+      <div class="intro mt-6 md:mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31612661116" class="kenteken" aria-label="Bel 06 12661116 voor een proefles">
+          <span class="nl" aria-hidden="true">NL</span>
+          <span class="nr"><small>Bel voor een proefles</small><strong>06-12661116</strong></span>
+        </a>
+        <a href="#tarieven" class="text-white font-semibold underline decoration-geel decoration-2 underline-offset-[6px] hover:text-geel transition-colors">Bekijk de tarieven</a>
+      </div>
+      <p class="intro mt-6 md:mt-8 flex items-center gap-2 text-[15px] text-white/75">
+        <span class="text-geel tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-white">4,8</strong> uit 30 Google-reviews</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- GESLAAGD -->
+<section id="geslaagd" class="bg-beton py-20 md:py-28">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
+      <h2 class="kop text-[52px] md:text-[80px] md:col-span-7">Zij gingen je voor.</h2>
+      <p class="md:col-span-5 text-[18px] text-asfalt/75 max-w-[460px]">
+        Echte leerlingen, echte reviews. Wat ze allemaal noemen: plezier in de les, veel geduld, en een instructeur die eerlijk zegt wat beter kan.
+      </p>
+    </div>
+
+    <div class="columns-1 sm:columns-2 lg:columns-3 gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      <figure class="bg-asfalt text-white p-7 rounded-md">
+        <div class="text-geel tracking-[2px] text-[15px]" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote class="mt-4 kop-m text-[28px] md:text-[32px]">“Vandaag in 1 keer geslaagd voor mijn rijexamen!”</blockquote>
+        <p class="mt-4 text-white/80 text-[16px]">“Heb super fijne lessen gehad bij Frank en enorm genoten. Hij heeft heel veel geduld en zorgt ervoor dat je je comfortabel voelt achter het stuur. Frank is aan iedereen aan te raden, dankjewel! 🥳”</p>
+        <figcaption class="mt-5 text-[15px] font-semibold">Anne Simmelink <span class="font-normal text-white/60">via Google</span></figcaption>
+      </figure>
+
+      <img src="assets/google-02.jpg" alt="Geslaagde leerling met armen over elkaar naast de lesauto" class="w-full aspect-square object-cover rounded-md" loading="lazy">
+
+      <figure class="bg-white p-7 rounded-md">
+        <div class="text-geel-donker tracking-[2px] text-[15px]" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote class="mt-4 text-[17px]">“Bedankt voor de leuke en leerzame lessen Frank! Ik heb met veel plezier rijlessen gevolgd! Het is een hele fijne rijinstructeur die rustig, geduldig en duidelijk uitleg geeft. Hij neemt de tijd voor je, stelt je op je gemak en zorgt ervoor dat je met vertrouwen achter het stuur zit. Ook is er altijd ruimte om vragen te…”</blockquote>
+        <figcaption class="mt-5 text-[15px] font-semibold">Diede Te Veluwe <span class="font-normal text-asfalt/55">via Google</span></figcaption>
+      </figure>
+
+      <img src="assets/google-04.jpg" alt="Geslaagde leerling met duimen omhoog bij de lesauto" class="w-full aspect-[4/5] object-cover object-[60%_50%] rounded-md" loading="lazy">
+
+      <figure class="bg-geel p-7 rounded-md">
+        <div class="tracking-[2px] text-[15px]" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote class="mt-4 kop-m text-[26px] md:text-[28px]">“Super fijne rijschool! De lessen waren altijd gezellig en leerzaam.”</blockquote>
+        <p class="mt-4 text-asfalt/80 text-[16px]">“Frank is een fijne instructeur die soms kritisch was, maar juist daardoor heb ik veel geleerd en mezelf kunnen verbeteren. Zeker een aanrader!”</p>
+        <figcaption class="mt-5 text-[15px] font-semibold">Jet Deckers <span class="font-normal text-asfalt/60">via Google</span></figcaption>
+      </figure>
+
+      <img src="assets/google-06.jpg" alt="Lachende geslaagde leerling in winterjas naast de lesauto" class="w-full aspect-square object-cover object-[60%_50%] rounded-md" loading="lazy">
+
+      <figure class="bg-white p-7 rounded-md">
+        <div class="text-geel-donker tracking-[2px] text-[15px]" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote class="mt-4 text-[17px]">“Altijd leuke rijlessen! Gezellig. Wel altijd kritisch waar je goed van leert. Hierdoor wel 1x geslaagd! Veel succes met de verbouwing nog!”</blockquote>
+        <figcaption class="mt-5 text-[15px] font-semibold">Roxy Lankveld <span class="font-normal text-asfalt/55">via Google</span></figcaption>
+      </figure>
+
+      <div class="overflow-hidden rounded-md aspect-[4/5]"><img src="assets/google-01.jpg" alt="Geslaagde leerling in gestreept shirt naast de lesauto" class="w-full h-full object-cover scale-[1.9] origin-[70%_84%]" loading="lazy"></div>
+
+      <figure class="bg-white p-7 rounded-md">
+        <div class="text-geel-donker tracking-[2px] text-[15px]" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote class="mt-4 text-[17px]">“Ik vond het hele gezellige lessen altijd leuk kletsen met frank!! Ik hoop dat hij een mooi huis met de verbouwing!! Hij was kritisch en dat maakte ook dat jezelf wel beter gaat presteren wat maalte dat ik ook was geslaagd. Bedankt frank!!”</blockquote>
+        <figcaption class="mt-5 text-[15px] font-semibold">maurits Uittenbroek <span class="font-normal text-asfalt/55">via Google</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="mt-8 text-[15px] text-asfalt/70">Gemiddeld <strong class="text-asfalt">4,8 van de 5 sterren</strong> uit 30 reviews op Google.</p>
+  </div>
+</section>
+
+<!-- ZO WERKT HET -->
+<section id="lessen" class="bg-asfalt text-white py-20 md:py-28 relative overflow-hidden">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="kop text-[52px] md:text-[80px]">Stap voor stap de weg op.</h2>
+      <p class="mt-6 text-[18px] text-white/75 max-w-[460px]">
+        Je leert rijden in een tempo dat bij jou past, van de eerste keer schakelen tot je examenrit. Niet alleen in het examengebied, maar ook daarbuiten, zodat je na je rijbewijs overal veilig de weg op kunt.
+      </p>
+      <p class="mt-5 text-[18px] text-white/75 max-w-[460px]">
+        Je krijgt les van één vaste instructeur met 20 jaar ervaring. Tijdens elke les krijg je tips die je verkeersinzicht opbouwen.
+      </p>
+      <p class="mt-8 text-[15px] text-white/60">Ophalen in Doetinchem, Wehl, Gaanderen en omgeving.</p>
+    </div>
+
+    <ol class="lg:col-span-6 lg:col-start-7 relative pl-14 md:pl-20">
+      <span class="middenlijn absolute left-[18px] md:left-[26px] top-2 bottom-2 w-1" aria-hidden="true"></span>
+      <li class="relative pb-10">
+        <span class="absolute -left-14 md:-left-20 top-0 w-10 h-10 md:w-14 md:h-14 grid place-items-center bg-geel text-asfalt rounded-full kop-m text-[18px] md:text-[22px]">1</span>
+        <h3 class="kop-m text-[28px] md:text-[34px] text-geel">Proefles</h3>
+        <p class="mt-2 text-white/75 max-w-[480px]">Bel of mail voor een proefles. Dan kijken we samen waar je staat en hoe snel jij zelfverzekerd de weg op kunt.</p>
+      </li>
+      <li class="relative pb-10">
+        <span class="absolute -left-14 md:-left-20 top-0 w-10 h-10 md:w-14 md:h-14 grid place-items-center bg-asfalt-2 border-2 border-geel text-white rounded-full kop-m text-[18px] md:text-[22px]">2</span>
+        <h3 class="kop-m text-[28px] md:text-[34px]">Eerlijk lesadvies</h3>
+        <p class="mt-2 text-white/75 max-w-[480px]">Na een aantal lesuren hoor je eerlijk hoeveel lessen je nodig hebt en welk pakket bij je past.</p>
+      </li>
+      <li class="relative pb-10">
+        <span class="absolute -left-14 md:-left-20 top-0 w-10 h-10 md:w-14 md:h-14 grid place-items-center bg-asfalt-2 border-2 border-geel text-white rounded-full kop-m text-[18px] md:text-[22px]">3</span>
+        <h3 class="kop-m text-[28px] md:text-[34px]">Leren in vier fasen</h3>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-3 max-w-[520px]">
+          <li class="bg-asfalt-2 rounded px-4 py-3"><span class="text-geel font-semibold text-[14px]">Fase 1</span><br>Bediening en mechanisme</li>
+          <li class="bg-asfalt-2 rounded px-4 py-3"><span class="text-geel font-semibold text-[14px]">Fase 2</span><br>Voertuigbeheersing, kijktechniek en bijzondere verrichtingen</li>
+          <li class="bg-asfalt-2 rounded px-4 py-3"><span class="text-geel font-semibold text-[14px]">Fase 3</span><br>Verkeersgedrag in verschillende situaties</li>
+          <li class="bg-asfalt-2 rounded px-4 py-3"><span class="text-geel font-semibold text-[14px]">Fase 4</span><br>Veiligheid</li>
+        </ul>
+      </li>
+      <li class="relative pb-10">
+        <span class="absolute -left-14 md:-left-20 top-0 w-10 h-10 md:w-14 md:h-14 grid place-items-center bg-asfalt-2 border-2 border-geel text-white rounded-full kop-m text-[18px] md:text-[22px]">4</span>
+        <h3 class="kop-m text-[28px] md:text-[34px]">Tussentijdse toets</h3>
+        <p class="mt-2 text-white/75 max-w-[480px]">Een generale repetitie bij het CBR. De uren tijdens de toets tellen als lestijd.</p>
+      </li>
+      <li class="relative">
+        <span class="absolute -left-14 md:-left-20 top-0 w-10 h-10 md:w-14 md:h-14 grid place-items-center bg-geel text-asfalt rounded-full kop-m text-[18px] md:text-[22px]">5</span>
+        <h3 class="kop-m text-[28px] md:text-[34px] text-geel">Praktijkexamen</h3>
+        <p class="mt-2 text-white/75 max-w-[480px]">Je rijdt af met vertrouwen. En daarna zelfstandig, veilig en zelfverzekerd verder.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- LESAUTO -->
+<section class="bg-white py-20 md:py-28 overflow-hidden">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7 md:order-2 relative">
+      <img src="assets/site-01.jpg" alt="De zwarte Volkswagen Golf 8 lesauto met driversseat.nl dakbord" class="relative w-full max-w-[680px] mx-auto -my-[8%] mix-blend-multiply" loading="lazy">
+      <div class="relative h-[14px] bg-asfalt rounded-sm overflow-hidden mt-2" aria-hidden="true"><div class="middenlijn-h absolute inset-x-0 top-[5px] h-1"></div></div>
+    </div>
+    <div class="md:col-span-5 md:order-1">
+      <h2 class="kop text-[52px] md:text-[72px]">Je lest in een Golf 8.</h2>
+      <p class="mt-6 text-[18px] text-asfalt/75 max-w-[460px]">
+        Een auto die prettig stuurt en eenvoudig te bedienen is. Comfortabele stoelen, goed zicht rondom, en uitgerust met climate control, cruise control en de nodige veiligheidsvoorzieningen.
+      </p>
+      <p class="mt-5 text-[18px] text-asfalt/75 max-w-[460px]">Je herkent hem aan het dakbord. Je ziet hem vast al rijden in Doetinchem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TARIEVEN -->
+<section id="tarieven" class="bg-beton py-20 md:py-28">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+    <div class="grid md:grid-cols-12 gap-8 items-end mb-12">
+      <h2 class="kop text-[52px] md:text-[80px] md:col-span-7">Gewoon duidelijk wat het kost.</h2>
+      <p class="md:col-span-5 text-[18px] text-asfalt/75 max-w-[460px]">
+        Na je proefles en lesadvies kies je een pakket. Of je rijdt losse lessen. Een les duurt 50 minuten.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 grid grid-cols-2 gap-3 sm:gap-5">
+        <div class="bg-white rounded-md p-5 sm:p-7 flex flex-col">
+          <h3 class="kop-m text-[20px] sm:text-[24px]">Pakket 1</h3>
+          <p class="mt-1 text-asfalt/65">25 praktijklessen</p>
+          <p class="mt-4 sm:mt-6 kop text-[38px] sm:text-[56px]">€ 1.875</p>
+          <p class="mt-3 sm:mt-4 text-[14px] sm:text-[15px] text-asfalt/70 leading-snug">Incl. tussentijdse toets en praktijkexamen</p>
+        </div>
+        <div class="bg-white rounded-md p-5 sm:p-7 flex flex-col">
+          <h3 class="kop-m text-[20px] sm:text-[24px]">Pakket 2</h3>
+          <p class="mt-1 text-asfalt/65">30 praktijklessen</p>
+          <p class="mt-4 sm:mt-6 kop text-[38px] sm:text-[56px]">€ 2.192</p>
+          <p class="mt-3 sm:mt-4 text-[14px] sm:text-[15px] text-asfalt/70 leading-snug">Incl. tussentijdse toets en praktijkexamen</p>
+        </div>
+        <div class="bg-white rounded-md p-5 sm:p-7 flex flex-col">
+          <h3 class="kop-m text-[20px] sm:text-[24px]">Pakket 3</h3>
+          <p class="mt-1 text-asfalt/65">35 praktijklessen</p>
+          <p class="mt-4 sm:mt-6 kop text-[38px] sm:text-[56px]">€ 2.510</p>
+          <p class="mt-3 sm:mt-4 text-[14px] sm:text-[15px] text-asfalt/70 leading-snug">Incl. tussentijdse toets en praktijkexamen</p>
+        </div>
+        <div class="bg-white rounded-md p-5 sm:p-7 flex flex-col">
+          <h3 class="kop-m text-[20px] sm:text-[24px]">Pakket 4</h3>
+          <p class="mt-1 text-asfalt/65">40 praktijklessen</p>
+          <p class="mt-4 sm:mt-6 kop text-[38px] sm:text-[56px]">€ 2.827</p>
+          <p class="mt-3 sm:mt-4 text-[14px] sm:text-[15px] text-asfalt/70 leading-snug">Incl. tussentijdse toets en praktijkexamen</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-asfalt text-white rounded-md p-7 md:p-8">
+        <h3 class="kop-m text-[28px]">Losse onderdelen</h3>
+        <dl class="mt-6 divide-y divide-white/10 text-[16px] [font-variant-numeric:tabular-nums]">
+          <div class="flex justify-between gap-4 py-3"><dt>Losse les (50 min)</dt><dd class="font-semibold text-geel">€ 66,00</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Tussentijdse toets CBR</dt><dd class="font-semibold">€ 143,50</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Praktijkexamen</dt><dd class="font-semibold">€ 143,50</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Praktijk herexamen</dt><dd class="font-semibold">€ 143,50</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Theorie-examen</dt><dd class="font-semibold">€ 50,50</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Gezondheidsverklaring CBR</dt><dd class="font-semibold">€ 46,90</dd></div>
+        </dl>
+        <p class="mt-6 text-[14px] text-white/60">De uren tijdens de tussentijdse toets en het praktijkexamen worden als lestijd berekend. Tarieven worden jaarlijks per 1 december aangepast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPFRIS + THEORIE -->
+<section class="bg-white py-20 md:py-28">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-14 lg:gap-20">
+    <div>
+      <h2 class="kop text-[48px] md:text-[64px]">Rijbewijs, maar de weg kwijt?</h2>
+      <p class="mt-6 text-[18px] text-asfalt/75 max-w-[520px]">
+        Misschien heb je na je examen nauwelijks gereden. Of zit er een nare ervaring of een verandering in je leven tussen. Het drukke verkeer van nu kan dan flink spannend voelen, zeker met iemand naast je.
+      </p>
+      <p class="mt-5 text-[18px] text-asfalt/75 max-w-[520px]">
+        Met opfrislessen pak je het rustig weer op. Losse lessen, in jouw tempo, tot je weer ontspannen achter het stuur zit.
+      </p>
+      <a href="tel:+31612661116" class="mt-8 inline-block font-semibold underline decoration-geel decoration-[3px] underline-offset-[6px] hover:text-lbord transition-colors">Bel voor een opfrisles: 06 12661116</a>
+    </div>
+
+    <div id="theorie" class="lg:border-l-4 lg:border-geel lg:pl-14">
+      <h2 class="kop text-[48px] md:text-[64px]">Theorie in het kort.</h2>
+      <p class="mt-6 text-[18px] text-asfalt/75 max-w-[520px]">Een goede voorbereiding maakt je niet alleen sneller geslaagd, maar ook een veiligere verkeersdeelnemer.</p>
+      <dl class="mt-8 space-y-6 max-w-[520px]">
+        <div>
+          <dt class="kop-m text-[22px]">Hoe lang duurt het?</dt>
+          <dd class="mt-1 text-asfalt/75">30 minuten. Met extra tijd of individuele begeleiding 45 minuten (de extra tijd geldt niet voor gevaarherkenning).</dd>
+        </div>
+        <div>
+          <dt class="kop-m text-[22px]">Hoeveel moet je goed hebben?</dt>
+          <dd class="mt-1 text-asfalt/75">Gevaarherkenning: 13 van de 25. Verkeerskennis: 10 van de 12. Verkeersinzicht: 25 van de 28.</dd>
+        </div>
+        <div>
+          <dt class="kop-m text-[22px]">Wat neem je mee?</dt>
+          <dd class="mt-1 text-asfalt/75">Een geldig identiteitsbewijs en je reserveringsnummer. Aanvragen, je eigen verklaring en de rijschool machtigen doe je via Mijn CBR op <a href="https://www.cbr.nl" class="underline underline-offset-2 hover:text-lbord" rel="noopener">cbr.nl</a> (met DigiD).</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-asfalt text-white py-20 md:py-28 relative overflow-hidden">
+  <div class="middenlijn-h absolute left-0 right-0 top-0 h-1 opacity-70" aria-hidden="true"></div>
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-6">
+      <h2 class="kop text-[56px] md:text-[96px]">Klaar om in te stappen?</h2>
+      <p class="mt-6 text-[18px] text-white/75 max-w-[460px]">Bel of app voor een proefles. Lukt bellen niet, stuur dan een mailtje of vul het formulier in.</p>
+      <div class="mt-9">
+        <a href="tel:+31612661116" class="kenteken" aria-label="Bel 06 12661116">
+          <span class="nl" aria-hidden="true">NL</span>
+          <span class="nr"><small>Bel Driversseat</small><strong>06-12661116</strong></span>
+        </a>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 gap-8 text-[16px]">
+        <div>
+          <h3 class="text-white/55 text-[14px] mb-2">Contact</h3>
+          <p><a href="tel:+31612661116" class="hover:text-geel">06 12661116</a><br><a href="mailto:driversseat@live.nl" class="hover:text-geel">driversseat@live.nl</a></p>
+          <h3 class="text-white/55 text-[14px] mt-6 mb-2">Adres</h3>
+          <p>Vondelstraat 94<br>7002 AT Doetinchem</p>
+          <h3 class="text-white/55 text-[14px] mt-6 mb-2">Werkgebied</h3>
+          <p class="text-white/85">Doetinchem, Wehl, Gaanderen, Oost Gelre, Aalten en Oude IJsselstreek</p>
+        </div>
+        <div>
+          <h3 class="text-white/55 text-[14px] mb-2">Bereikbaar</h3>
+          <dl class="[font-variant-numeric:tabular-nums] space-y-1">
+            <div class="flex justify-between gap-4"><dt>ma t/m vr</dt><dd>07:15 tot 21:30</dd></div>
+            <div class="flex justify-between gap-4"><dt>zaterdag</dt><dd>07:15 tot 12:30</dd></div>
+            <div class="flex justify-between gap-4 text-white/55"><dt>zondag</dt><dd>gesloten</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <form class="lg:col-span-5 lg:col-start-8 bg-white text-asfalt rounded-md p-7 md:p-9 self-start" action="mailto:driversseat@live.nl" method="post" enctype="text/plain">
+      <h3 class="kop-m text-[30px]">Proefles aanvragen</h3>
+      <p class="mt-2 text-[15px] text-asfalt/65">Je hoort zo snel mogelijk van ons.</p>
+      <label class="block mt-6 text-[14px] font-semibold" for="naam">Naam</label>
+      <input id="naam" name="naam" required autocomplete="name" class="mt-1 w-full border-2 border-asfalt/15 rounded px-3 py-2.5 focus:border-asfalt outline-none">
+      <label class="block mt-4 text-[14px] font-semibold" for="tel">Telefoonnummer</label>
+      <input id="tel" name="telefoon" type="tel" required autocomplete="tel" class="mt-1 w-full border-2 border-asfalt/15 rounded px-3 py-2.5 focus:border-asfalt outline-none">
+      <label class="block mt-4 text-[14px] font-semibold" for="plaats">Woonplaats</label>
+      <input id="plaats" name="woonplaats" autocomplete="address-level2" class="mt-1 w-full border-2 border-asfalt/15 rounded px-3 py-2.5 focus:border-asfalt outline-none">
+      <label class="block mt-4 text-[14px] font-semibold" for="bericht">Bericht <span class="font-normal text-asfalt/55">(optioneel)</span></label>
+      <textarea id="bericht" name="bericht" rows="3" class="mt-1 w-full border-2 border-asfalt/15 rounded px-3 py-2.5 focus:border-asfalt outline-none" placeholder="Bijvoorbeeld: ik wil graag opfrislessen"></textarea>
+      <button type="submit" class="mt-6 w-full bg-asfalt text-white font-semibold rounded py-3.5 hover:bg-asfalt-3 active:translate-y-px transition">Verstuur aanvraag</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-asfalt border-t border-white/10 text-white/55 text-[14px]">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 py-8 flex flex-col sm:flex-row justify-between gap-3">
+    <p><span class="text-white font-semibold">Autorijschool Driversseat</span>, rijles categorie B in Doetinchem en de Achterhoek</p>
+    <p>Vondelstraat 94, 7002 AT Doetinchem</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-asfalt/95 backdrop-blur border-t border-white/10 px-4 py-3 flex gap-3">
+  <a href="tel:+31612661116" class="flex-1 bg-geel text-asfalt font-bold rounded py-3 text-center">Bel 06 12661116</a>
+  <a href="mailto:driversseat@live.nl" class="px-4 border-2 border-white/30 text-white font-semibold rounded py-3 text-center">Mail</a>
+</div>
+
+</body>
+</html>

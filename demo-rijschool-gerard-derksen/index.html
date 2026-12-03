@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Gerard Derksen | Autorijles in Doetinchem en de Achterhoek</title>
+<meta name="description" content="Autorijles in Doetinchem, Gaanderen, Terborg en Varsseveld. Op je eigen tempo, ophalen waar je wilt en beginnen met een gratis proefles. Bel 06 20142688.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230E4F96'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        asfalt: '#16203B',
+        asfalt2: '#1E2A4A',
+        bord: '#0E4F96',
+        oranje: '#F28A2B',
+        oranjedonker: '#D9721A',
+        wegwit: '#F4F6F9',
+        steen: '#5A6478',
+        lijn: '#DCE1EA',
+      },
+      fontFamily: {
+        kop: ['Overpass', 'system-ui', 'sans-serif'],
+        tekst: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+
+  /* Hero-foto: grote ronde hoek linksboven, schuine onderrand */
+  .hero-foto { clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); border-top-left-radius: 9rem; }
+  @media (max-width: 767px) { .hero-foto { border-top-left-radius: 6rem; } }
+
+  /* L-bord */
+  .lbord { background: #0E4F96; border: 5px solid #fff; box-shadow: 0 14px 30px -12px rgba(14,47,96,.55); }
+
+  /* De weg: asfalt met onderbroken middenstreep */
+  .weg { background: #16203B; }
+  .weg::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%);
+    background: repeating-linear-gradient(to bottom, #fff 0 22px, transparent 22px 44px);
+    opacity: .9;
+  }
+  .weg-h { background: #16203B; }
+  .weg-h::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%);
+    background: repeating-linear-gradient(to right, #fff 0 26px, transparent 26px 52px);
+    opacity: .9;
+  }
+
+  /* Plaatsnaambord */
+  .plaatsbord { background: #0E4F96; border-radius: .6rem; box-shadow: inset 0 0 0 4px #0E4F96, inset 0 0 0 6px #fff; }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px) scale(.99); }
+  :focus-visible { outline: 3px solid #F28A2B; outline-offset: 3px; border-radius: 4px; }
+
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .plus { transform: rotate(45deg); }
+  .plus { transition: transform .2s ease; }
+
+  /* Rustige binnenkomst van de hero, alleen als JS draait */
+  html.js .intro-in { animation: inkomen .7s cubic-bezier(.2,.7,.2,1) both; }
+  html.js .intro-in.d2 { animation-delay: .12s; }
+  html.js .intro-in.d3 { animation-delay: .24s; }
+  #belbalk { transition: transform .3s ease; }
+  html.js #belbalk.weg-uit { transform: translateY(110%); }
+  @keyframes inkomen { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html.js .intro-in { animation: none; } html { scroll-behavior: auto; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-wegwit text-asfalt font-tekst">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-12 focus:left-4 focus:z-50 bg-white px-4 py-2 font-semibold">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-asfalt text-white/80 text-[13px] text-center py-2 px-4">
+  Demo voor Rijschool Gerard Derksen, gemaakt door <a href="https://hagenweb.nl" class="text-white font-semibold underline underline-offset-2 hover:text-oranje">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white/95 backdrop-blur border-b border-lijn sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-5 h-16 md:h-[72px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3" aria-label="Rijschool Gerard Derksen, naar boven">
+      <span class="grid place-items-center w-9 h-9 rounded-md bg-bord text-white font-kop font-black text-xl leading-none pt-1">L</span>
+      <span class="leading-none">
+        <span class="block font-kop font-extrabold text-[17px] tracking-tight">Gerard Derksen</span>
+        <span class="block text-[13px] text-steen mt-0.5">rijschool in Doetinchem</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-asfalt/80" aria-label="Hoofdmenu">
+      <a href="#zo-werkt-het" class="hover:text-bord">Zo werkt het</a>
+      <a href="#pakketten" class="hover:text-bord">Pakketten</a>
+      <a href="#werkgebied" class="hover:text-bord">Werkgebied</a>
+      <a href="#contact" class="hover:text-bord">Contact</a>
+    </nav>
+    <a href="tel:0620142688" class="knop inline-flex items-center gap-2 rounded-full bg-asfalt text-white px-4 py-2.5 text-[15px] font-semibold hover:bg-bord">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="hidden sm:inline tabnum">06 20142688</span><span class="sm:hidden">Bel</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden bg-white">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1.05fr_1fr] gap-10 md:gap-12 items-center pt-10 md:pt-16 pb-14 md:pb-20">
+    <div class="intro-in">
+      <p class="text-[15px] font-semibold text-bord">Rijschool in Doetinchem en de Achterhoek</p>
+      <h1 class="font-kop font-black text-[46px] leading-[1.02] sm:text-6xl md:text-[76px] md:leading-[.98] tracking-[-0.03em] mt-4">
+        Straks rij je gewoon zelf.
+      </h1>
+      <p class="text-lg md:text-xl text-steen leading-relaxed mt-6 max-w-[34ch] md:max-w-[40ch]">
+        Rijles op jouw tempo, met een instructeur die de examenroutes kent. We halen je op waar je wilt. Je begint met een gratis proefles.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a id="hero-bel" href="tel:0620142688" class="knop inline-flex items-center justify-center gap-3 rounded-full bg-oranje text-asfalt px-7 py-4 text-lg font-bold shadow-[0_12px_28px_-12px_rgba(217,114,26,.8)] hover:bg-oranjedonker">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel voor een gratis proefles
+        </a>
+        <a href="#pakketten" class="font-semibold text-asfalt underline decoration-2 decoration-oranje underline-offset-[6px] hover:text-bord self-start sm:self-auto">Bekijk de pakketten</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-steen">
+        <span class="text-oranje tracking-[2px]" aria-hidden="true">★★★★<span class="text-lijn">★</span></span>
+        <span><strong class="text-asfalt">4,2</strong> op Google, uit 5 reviews</span>
+      </p>
+    </div>
+
+    <div class="relative intro-in d2">
+      <div class="hero-foto overflow-hidden aspect-[4/5] md:aspect-[5/6] bg-lijn">
+        <img src="assets/site-01.jpg" alt="Rijinstructeur met klembord vol verkeersborden bij het open raam van een lesauto" class="w-full h-full object-cover" style="object-position: 14% 0%;">
+      </div>
+      <div class="lbord absolute -left-3 md:-left-8 bottom-16 md:bottom-24 w-20 h-20 md:w-28 md:h-28 rounded-xl grid place-items-center">
+        <span class="font-kop font-black text-white text-5xl md:text-7xl leading-none pt-2 md:pt-3">L</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Zo werkt het: de weg -->
+<section id="zo-werkt-het" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-black text-4xl md:text-5xl tracking-[-0.02em] leading-[1.05]">Van proefles tot rijbewijs</h2>
+      <p class="text-lg text-steen mt-4 leading-relaxed">Of je snel je rijbewijs wilt halen of wat meer tijd nodig hebt: de lessen passen zich aan jou aan. Zo ziet de route eruit.</p>
+    </div>
+
+    <!-- Mobiel: verticale weg -->
+    <ol class="md:hidden mt-12 relative">
+      <div class="weg absolute left-0 top-0 bottom-0 w-12 rounded-full" aria-hidden="true"></div>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-12 h-12 rounded-full bg-oranje text-asfalt font-kop font-black text-xl grid place-items-center pt-1 ring-4 ring-wegwit">1</span>
+        <h3 class="font-kop font-extrabold text-xl pt-2">Gratis proefles</h3>
+        <p class="text-steen mt-2 leading-relaxed">Bel of mail, en je rijdt meteen een keer mee. Daarna weet je hoe het voelt en wat je ongeveer nodig hebt.</p>
+      </li>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-12 h-12 rounded-full bg-white text-asfalt font-kop font-black text-xl grid place-items-center pt-1 ring-4 ring-wegwit">2</span>
+        <h3 class="font-kop font-extrabold text-xl pt-2">Een lesplan op maat</h3>
+        <p class="text-steen mt-2 leading-relaxed">Geen vast rooster voor iedereen. Je krijgt een persoonlijk lesplan dat past bij jouw tempo en manier van leren.</p>
+      </li>
+      <li class="relative pl-20 pb-10">
+        <span class="absolute left-0 top-0 w-12 h-12 rounded-full bg-white text-asfalt font-kop font-black text-xl grid place-items-center pt-1 ring-4 ring-wegwit">3</span>
+        <h3 class="font-kop font-extrabold text-xl pt-2">Les wanneer het jou past</h3>
+        <p class="text-steen mt-2 leading-relaxed">Flexibele lestijden, ook 's avonds. Je wordt opgehaald en afgezet waar je wilt in Doetinchem, thuis, op school of bij je werk.</p>
+      </li>
+      <li class="relative pl-20">
+        <span class="absolute left-0 top-0 w-12 h-12 rounded-full bg-white text-asfalt font-kop font-black text-xl grid place-items-center pt-1 ring-4 ring-wegwit">4</span>
+        <h3 class="font-kop font-extrabold text-xl pt-2">Op naar het examen</h3>
+        <p class="text-steen mt-2 leading-relaxed">Je oefent op de routes die je op het examen tegenkomt. In het Spoed- en Compleetpakket zit het praktijkexamen er al bij.</p>
+      </li>
+    </ol>
+
+    <!-- Desktop: horizontale weg -->
+    <div class="hidden md:block mt-16">
+      <div class="weg-h relative h-14 rounded-full" aria-hidden="true">
+        <div class="absolute inset-0 grid grid-cols-4 gap-8 pl-0">
+          <span class="flex items-center pl-0"><span class="relative z-10 -ml-1 w-14 h-14 rounded-full bg-oranje text-asfalt font-kop font-black text-2xl grid place-items-center pt-1 ring-[6px] ring-wegwit">1</span></span>
+          <span class="flex items-center"><span class="relative z-10 w-14 h-14 rounded-full bg-white text-asfalt font-kop font-black text-2xl grid place-items-center pt-1 ring-[6px] ring-wegwit">2</span></span>
+          <span class="flex items-center"><span class="relative z-10 w-14 h-14 rounded-full bg-white text-asfalt font-kop font-black text-2xl grid place-items-center pt-1 ring-[6px] ring-wegwit">3</span></span>
+          <span class="flex items-center"><span class="relative z-10 w-14 h-14 rounded-full bg-white text-asfalt font-kop font-black text-2xl grid place-items-center pt-1 ring-[6px] ring-wegwit">4</span></span>
+        </div>
+      </div>
+      <ol class="grid grid-cols-4 gap-8 mt-9">
+        <li class="pr-4">
+          <h3 class="font-kop font-extrabold text-xl">Gratis proefles</h3>
+          <p class="text-steen mt-2 leading-relaxed">Bel of mail, en je rijdt meteen een keer mee. Daarna weet je hoe het voelt en wat je ongeveer nodig hebt.</p>
+        </li>
+        <li class="pr-4">
+          <h3 class="font-kop font-extrabold text-xl">Een lesplan op maat</h3>
+          <p class="text-steen mt-2 leading-relaxed">Geen vast rooster voor iedereen. Je krijgt een persoonlijk lesplan dat past bij jouw tempo en manier van leren.</p>
+        </li>
+        <li class="pr-4">
+          <h3 class="font-kop font-extrabold text-xl">Les wanneer het jou past</h3>
+          <p class="text-steen mt-2 leading-relaxed">Flexibele lestijden, ook 's avonds. Je wordt opgehaald en afgezet waar je wilt in Doetinchem.</p>
+        </li>
+        <li class="pr-4">
+          <h3 class="font-kop font-extrabold text-xl">Op naar het examen</h3>
+          <p class="text-steen mt-2 leading-relaxed">Je oefent op de routes die je op het examen tegenkomt. In het Spoed- en Compleetpakket zit het praktijkexamen er al bij.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="bg-bord text-white relative overflow-hidden">
+  <div class="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-[3rem] border-[28px] border-white/[.06] rotate-12" aria-hidden="true"></div>
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-[1.4fr_1fr] gap-12 md:gap-16 items-end relative">
+    <figure>
+      <span class="block font-kop font-black text-[110px] leading-[.6] text-oranje h-12" aria-hidden="true">“</span>
+      <blockquote class="font-kop font-extrabold text-3xl md:text-[44px] leading-[1.12] tracking-[-0.02em] mt-2">
+        Aardig, behulpzaam en bekwaam. Na 30 lessen in één keer geslaagd. Zeker de moeite waard om hier te beginnen.
+      </blockquote>
+      <figcaption class="mt-7 flex items-center gap-3 text-white/80">
+        <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+        <span><strong class="text-white">Bram Burgers</strong>, Google-review</span>
+      </figcaption>
+    </figure>
+    <figure class="border-l-4 border-oranje pl-6 md:mb-2">
+      <blockquote class="text-lg leading-relaxed text-white/90">
+        "Heb zeer goede ervaringen met Gerard Derksen, zowel theoretisch? Als praktisch, en als persoon in het communiceren van div. dingen, en vragen, weet bijna wel een antwoord op."
+      </blockquote>
+      <figcaption class="mt-4 flex items-center gap-3 text-white/80">
+        <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+        <span><strong class="text-white">Huib Ekeris</strong>, Google-review</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Pakketten -->
+<section id="pakketten" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="md:flex md:items-end md:justify-between gap-10">
+      <div class="max-w-2xl">
+        <h2 class="font-kop font-black text-4xl md:text-5xl tracking-[-0.02em] leading-[1.05]">Kies je pakket</h2>
+        <p class="text-lg text-steen mt-4 leading-relaxed">Een pakket is voordeliger dan losse lessen. Twijfel je wat bij je past? Bel even, dan denken we met je mee.</p>
+      </div>
+      <p class="text-steen mt-4 md:mt-0 md:text-right shrink-0">Bij elk pakket:<br class="hidden md:block"> <span class="text-asfalt font-semibold">gratis proefles en de online app</span></p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5 md:gap-6 items-stretch">
+      <!-- Starter -->
+      <article class="bg-white rounded-2xl p-7 md:p-8 flex flex-col border border-lijn">
+        <h3 class="font-kop font-extrabold text-2xl">Starter</h3>
+        <p class="text-steen mt-1">Om rustig te beginnen</p>
+        <p class="mt-6 font-kop font-black text-5xl tracking-tight tabnum">€ 1.800</p>
+        <p class="mt-1 text-[15px] font-semibold text-bord">15 rijlessen van 60 minuten</p>
+        <ul class="mt-6 pt-6 border-t border-lijn space-y-3 text-[16px] flex-1">
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Gratis proefles</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Toegang tot de online app</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Ervaren rijinstructeur</li>
+        </ul>
+        <a href="tel:0620142688" class="knop mt-8 inline-flex justify-center rounded-full border-2 border-asfalt px-5 py-3 font-semibold hover:bg-asfalt hover:text-white">Bel voor dit pakket</a>
+      </article>
+
+      <!-- Spoed -->
+      <article class="bg-white rounded-2xl p-7 md:p-8 flex flex-col border border-lijn">
+        <h3 class="font-kop font-extrabold text-2xl">Spoed</h3>
+        <p class="text-steen mt-1">Snel door, examen inbegrepen</p>
+        <p class="mt-6 font-kop font-black text-5xl tracking-tight tabnum">€ 2.000</p>
+        <p class="mt-1 text-[15px] font-semibold text-bord">25 rijlessen van 60 minuten</p>
+        <ul class="mt-6 pt-6 border-t border-lijn space-y-3 text-[16px] flex-1">
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Gratis proefles</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Toegang tot de online app</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Ervaren rijinstructeur</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Praktijk lesboek</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Praktijkexamen</li>
+        </ul>
+        <a href="tel:0620142688" class="knop mt-8 inline-flex justify-center rounded-full border-2 border-asfalt px-5 py-3 font-semibold hover:bg-asfalt hover:text-white">Bel voor dit pakket</a>
+      </article>
+
+      <!-- Compleet -->
+      <article class="bg-asfalt text-white rounded-2xl p-7 md:p-8 flex flex-col relative md:-my-4 md:py-12 shadow-[0_30px_60px_-30px_rgba(22,32,59,.7)]">
+        <p class="absolute top-0 right-7 -translate-y-1/2 bg-oranje text-asfalt font-kop font-extrabold text-sm px-3 py-1.5 rounded-md">Meest gekozen</p>
+        <h3 class="font-kop font-extrabold text-2xl">Compleet</h3>
+        <p class="text-white/70 mt-1">Alle tijd om het goed te leren</p>
+        <p class="mt-6 font-kop font-black text-5xl tracking-tight tabnum">€ 2.700</p>
+        <p class="mt-1 text-[15px] font-semibold text-oranje">35 rijlessen van 60 minuten</p>
+        <ul class="mt-6 pt-6 border-t border-white/15 space-y-3 text-[16px] flex-1">
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Gratis proefles</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Toegang tot de online app</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Ervaren rijinstructeur</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Praktijk lesboek</li>
+          <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-sm bg-oranje shrink-0"></span>Praktijkexamen</li>
+        </ul>
+        <a href="tel:0620142688" class="knop mt-8 inline-flex justify-center rounded-full bg-oranje text-asfalt px-5 py-3 font-bold hover:bg-oranjedonker">Bel voor dit pakket</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Waarom hier -->
+<section class="bg-white py-20 md:py-28 border-y border-lijn">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1fr_1.35fr] gap-12 md:gap-20">
+    <div>
+      <h2 class="font-kop font-black text-4xl md:text-5xl tracking-[-0.02em] leading-[1.05]">Veilig en zelfverzekerd de weg op</h2>
+      <p class="text-lg text-steen mt-5 leading-relaxed max-w-[42ch]">Daar draait het om. Niet zo veel mogelijk lessen verkopen, maar zorgen dat je straks met een gerust gevoel alleen rijdt.</p>
+      <a href="tel:0620142688" class="inline-block mt-8 font-semibold underline decoration-2 decoration-oranje underline-offset-[6px] hover:text-bord">Stel je vraag: 06 20142688</a>
+    </div>
+    <dl class="divide-y divide-lijn">
+      <div class="py-6 first:pt-0 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+        <dt class="font-kop font-extrabold text-lg">Kent de examenroutes</dt>
+        <dd class="text-steen leading-relaxed">Lokale kennis van Doetinchem en omgeving. Je oefent op de wegen waar je examen rijdt.</dd>
+      </div>
+      <div class="py-6 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+        <dt class="font-kop font-extrabold text-lg">Moderne lesauto's</dt>
+        <dd class="text-steen leading-relaxed">Je leert in een comfortabele, volledig uitgeruste nieuwe auto.</dd>
+      </div>
+      <div class="py-6 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+        <dt class="font-kop font-extrabold text-lg">Persoonlijke aandacht</dt>
+        <dd class="text-steen leading-relaxed">De lessen passen zich aan jouw tempo en leerstijl aan. Gediplomeerde instructeurs met jarenlange ervaring.</dd>
+      </div>
+      <div class="py-6 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+        <dt class="font-kop font-extrabold text-lg">Hulp bij rijangst</dt>
+        <dd class="text-steen leading-relaxed">Zie je er tegenop om achter het stuur te zitten? Ook dan begeleiden we je, stap voor stap.</dd>
+      </div>
+      <div class="py-6 last:pb-0 grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8">
+        <dt class="font-kop font-extrabold text-lg">Vanaf 16,5 jaar</dt>
+        <dd class="text-steen leading-relaxed">Je kunt al vanaf 16,5 jaar beginnen met autorijles.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Werkgebied -->
+<section id="werkgebied" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-black text-4xl md:text-5xl tracking-[-0.02em] leading-[1.05]">Rijles in de Achterhoek</h2>
+      <p class="text-lg text-steen mt-4 leading-relaxed">We geven les in Doetinchem en de dorpen eromheen, en halen je op waar het jou uitkomt.</p>
+    </div>
+    <ul class="mt-12 flex flex-wrap gap-4 md:gap-5">
+      <li class="plaatsbord text-white font-kop font-bold text-2xl md:text-[32px] px-6 md:px-7 pt-4 pb-3 md:pt-5 md:pb-4">Doetinchem</li>
+      <li class="plaatsbord text-white font-kop font-bold text-2xl md:text-[32px] px-6 md:px-7 pt-4 pb-3 md:pt-5 md:pb-4">Gaanderen</li>
+      <li class="plaatsbord text-white font-kop font-bold text-2xl md:text-[32px] px-6 md:px-7 pt-4 pb-3 md:pt-5 md:pb-4">Terborg</li>
+      <li class="plaatsbord text-white font-kop font-bold text-2xl md:text-[32px] px-6 md:px-7 pt-4 pb-3 md:pt-5 md:pb-4">Varsseveld</li>
+      <li class="plaatsbord text-white font-kop font-bold text-2xl md:text-[32px] px-6 md:px-7 pt-3 pb-2 md:pt-4 md:pb-3 leading-none">
+        Didam
+        <span class="block font-tekst font-semibold text-[13px] md:text-sm text-white/80 mt-1">Geulecampweg 6</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Vragen -->
+<section class="bg-white border-y border-lijn py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-20">
+    <div>
+      <h2 class="font-kop font-black text-4xl md:text-5xl tracking-[-0.02em] leading-[1.05]">Goed om te weten</h2>
+      <p class="text-lg text-steen mt-4 leading-relaxed">Staat je vraag er niet tussen? Bel of mail gerust.</p>
+    </div>
+    <div class="divide-y divide-lijn border-y border-lijn">
+      <details class="group py-5" open>
+        <summary class="flex items-start justify-between gap-6 font-kop font-extrabold text-lg md:text-xl">
+          Wat kost een rijbewijs?
+          <span class="plus mt-1 w-7 h-7 rounded-full bg-wegwit grid place-items-center text-bord shrink-0 text-xl leading-none" aria-hidden="true">+</span>
+        </summary>
+        <p class="text-steen leading-relaxed mt-3 max-w-[60ch]">Dat verschilt per persoon. Gemiddeld kost een volledig rijbewijs tussen de €2.000 en €3.000, afhankelijk van hoeveel lessen je nodig hebt en welk pakket je kiest. Een pakket is voordeliger dan losse lessen.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-start justify-between gap-6 font-kop font-extrabold text-lg md:text-xl">
+          Vanaf welke leeftijd mag ik beginnen?
+          <span class="plus mt-1 w-7 h-7 rounded-full bg-wegwit grid place-items-center text-bord shrink-0 text-xl leading-none" aria-hidden="true">+</span>
+        </summary>
+        <p class="text-steen leading-relaxed mt-3 max-w-[60ch]">Je kunt vanaf 16,5 jaar beginnen met autorijles.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-start justify-between gap-6 font-kop font-extrabold text-lg md:text-xl">
+          Hoe meld ik me aan?
+          <span class="plus mt-1 w-7 h-7 rounded-full bg-wegwit grid place-items-center text-bord shrink-0 text-xl leading-none" aria-hidden="true">+</span>
+        </summary>
+        <p class="text-steen leading-relaxed mt-3 max-w-[60ch]">Bel <a href="tel:0620142688" class="text-bord font-semibold underline underline-offset-2">06 20142688</a> of mail naar <a href="mailto:info@autorijlesdoetinchem.nl" class="text-bord font-semibold underline underline-offset-2">info@autorijlesdoetinchem.nl</a>. We plannen eerst een gratis proefles, daarna kies je pas een pakket.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-start justify-between gap-6 font-kop font-extrabold text-lg md:text-xl">
+          Kan ik ook 's avonds les krijgen?
+          <span class="plus mt-1 w-7 h-7 rounded-full bg-wegwit grid place-items-center text-bord shrink-0 text-xl leading-none" aria-hidden="true">+</span>
+        </summary>
+        <p class="text-steen leading-relaxed mt-3 max-w-[60ch]">Ja, de lestijden zijn flexibel, ook in de avond. Handig naast school of werk.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-asfalt text-white py-20 md:py-28 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-14 md:gap-20 relative">
+    <div>
+      <h2 class="font-kop font-black text-4xl md:text-6xl tracking-[-0.03em] leading-[1.02]">Zin om te beginnen?</h2>
+      <p class="text-lg text-white/75 mt-5 leading-relaxed max-w-[40ch]">Bel voor je gratis proefles. Krijg je geen gehoor, stuur dan even een berichtje of mail.</p>
+      <a href="tel:0620142688" class="knop mt-9 inline-flex items-center gap-3 rounded-full bg-oranje text-asfalt px-7 py-4 text-xl font-bold hover:bg-oranjedonker tabnum">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        06 20142688
+      </a>
+      <dl class="mt-12 grid sm:grid-cols-2 gap-x-10 gap-y-7 text-[16px]">
+        <div>
+          <dt class="text-white/60 text-sm">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@autorijlesdoetinchem.nl" class="font-semibold hover:text-oranje underline underline-offset-4 decoration-white/30 break-all">info@autorijlesdoetinchem.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-white/60 text-sm">Adres</dt>
+          <dd class="mt-1 font-semibold">Geulecampweg 6<br>6942 PB Didam</dd>
+        </div>
+        <div>
+          <dt class="text-white/60 text-sm">Bereikbaar</dt>
+          <dd class="mt-1 font-semibold tabnum">ma t/m vr 09:00 tot 20:00<br>za 10:00 tot 16:00</dd>
+        </div>
+        <div>
+          <dt class="text-white/60 text-sm">Werkgebied</dt>
+          <dd class="mt-1 font-semibold">Doetinchem, Gaanderen, Terborg, Varsseveld</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form action="mailto:info@autorijlesdoetinchem.nl" method="post" enctype="text/plain" class="bg-white text-asfalt rounded-2xl p-6 md:p-9 self-start">
+      <h3 class="font-kop font-extrabold text-2xl">Liever een bericht sturen?</h3>
+      <p class="text-steen mt-1">We nemen zo snel mogelijk contact met je op.</p>
+      <div class="mt-6 grid gap-4">
+        <label class="block">
+          <span class="text-sm font-semibold">Naam</span>
+          <input name="naam" required autocomplete="name" class="mt-1.5 w-full rounded-lg border border-lijn bg-wegwit px-4 py-3 focus:outline-none focus:border-bord focus:bg-white">
+        </label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm font-semibold">Telefoon</span>
+            <input name="telefoon" type="tel" required autocomplete="tel" class="mt-1.5 w-full rounded-lg border border-lijn bg-wegwit px-4 py-3 focus:outline-none focus:border-bord focus:bg-white">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Woonplaats</span>
+            <input name="woonplaats" autocomplete="address-level2" placeholder="Bijvoorbeeld Doetinchem" class="mt-1.5 w-full rounded-lg border border-lijn bg-wegwit px-4 py-3 placeholder:text-steen/60 focus:outline-none focus:border-bord focus:bg-white">
+          </label>
+        </div>
+        <label class="block">
+          <span class="text-sm font-semibold">Pakket</span>
+          <select name="pakket" class="mt-1.5 w-full rounded-lg border border-lijn bg-wegwit px-4 py-3 focus:outline-none focus:border-bord focus:bg-white">
+            <option>Eerst een gratis proefles</option>
+            <option>Starter, 15 lessen</option>
+            <option>Spoed, 25 lessen</option>
+            <option>Compleet, 35 lessen</option>
+            <option>Weet ik nog niet</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Bericht</span>
+          <textarea name="bericht" rows="3" class="mt-1.5 w-full rounded-lg border border-lijn bg-wegwit px-4 py-3 focus:outline-none focus:border-bord focus:bg-white"></textarea>
+        </label>
+        <button type="submit" class="knop mt-2 rounded-full bg-asfalt text-white px-6 py-3.5 font-semibold hover:bg-bord">Verstuur bericht</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-asfalt text-white/60 border-t border-white/10 pb-24 md:pb-0">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-sm">
+    <p><span class="text-white font-semibold">Rijschool Gerard Derksen</span>, Geulecampweg 6, 6942 PB Didam</p>
+    <p><a href="tel:0620142688" class="hover:text-white">06 20142688</a> <span class="mx-2 text-white/25">|</span> <a href="mailto:info@autorijlesdoetinchem.nl" class="hover:text-white">info@autorijlesdoetinchem.nl</a></p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div id="belbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur border-t border-lijn">
+  <a href="tel:0620142688" class="knop flex items-center justify-center gap-3 rounded-full bg-oranje text-asfalt py-3.5 text-[17px] font-bold">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel voor een gratis proefles
+  </a>
+</div>
+
+<script>
+  (function () {
+    var bar = document.getElementById('belbalk'), knop = document.getElementById('hero-bel');
+    if (!('IntersectionObserver' in window) || !bar || !knop) return;
+    bar.classList.add('weg-uit');
+    new IntersectionObserver(function (e) { bar.classList.toggle('weg-uit', e[0].isIntersecting); }).observe(knop);
+  })();
+</script>
+</body>
+</html>

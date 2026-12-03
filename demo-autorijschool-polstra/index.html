@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorijschool Polstra | Rijles in Doetinchem</title>
+<meta name="description" content="Rustige, persoonlijke rijlessen in Doetinchem bij Autorijschool Polstra. 60 volle minuten per les, ook bij rijangst of om op te frissen. Bel Atse: 06 34096424.">
+<meta property="og:title" content="Autorijschool Polstra | Rijles in Doetinchem">
+<meta property="og:image" content="assets/google-01.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231F5FBF'/%3E%3Cpath d='M11 7v18h11v-4h-7V7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        asfalt: '#0A1830',
+        nacht: '#061024',
+        oranje: '#FFA42B',
+        wegwit: '#F4F6F9',
+        lijn: '#D5DBE4',
+        lblauw: '#1F5FBF',
+      },
+      fontFamily: {
+        kop: ['Overpass', 'system-ui', 'sans-serif'],
+        body: ['Figtree', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Figtree', system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .kop { font-family: 'Overpass', system-ui, sans-serif; }
+
+  /* Witte middenstreep zoals op de weg */
+  .streep-h { background: repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 58px); height: 4px; }
+  .streep-v { background: repeating-linear-gradient(180deg, #fff 0 34px, transparent 34px 58px); width: 4px; }
+
+  /* Hero-foto met schuine kant, als een bocht in de weg */
+  @media (min-width: 1024px) {
+    .hero-foto { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+  }
+  @media (max-width: 1023px) {
+    .hero-foto-m { clip-path: polygon(0 0, 100% 9%, 100% 100%, 0 100%); }
+  }
+
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #FFA42B; outline-offset: 3px;
+  }
+
+  /* Eén moment beweging: de route tekent zich bij binnenkomst (alleen als JS draait) */
+  .js .route-stap { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .route-stap.zichtbaar { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .route-stap { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-wegwit text-asfalt antialiased pb-20 lg:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-oranje text-asfalt px-4 py-2 font-semibold rounded">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-nacht text-white/70 text-[13px] text-center px-4 py-2">
+  Demo voor Autorijschool Polstra, gemaakt door <a href="https://hagenweb.nl" class="text-oranje font-semibold underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-asfalt text-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-0 shrink-0" aria-label="Autorijschool Polstra, naar boven">
+      <span class="kop font-black tracking-[0.22em] text-[19px] leading-none bg-nacht border border-white/25 px-3 pt-[9px] pb-[7px] rounded-l-[4px]">POLSTRA</span>
+      <span class="kop font-black text-[19px] leading-none bg-lblauw px-[9px] pt-[9px] pb-[7px] rounded-r-[4px] border border-lblauw">L</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-white/80" aria-label="Hoofdmenu">
+      <a href="#route" class="hover:text-oranje transition-colors">Zo werkt het</a>
+      <a href="#lessen" class="hover:text-oranje transition-colors">Rijlessen</a>
+      <a href="#ervaringen" class="hover:text-oranje transition-colors">Ervaringen</a>
+      <a href="#contact" class="hover:text-oranje transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31634096424" class="knop hidden sm:inline-flex items-center gap-2 border-2 border-oranje text-oranje hover:bg-oranje hover:text-asfalt font-semibold px-4 py-2 rounded-md">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      06 34096424
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="bg-asfalt text-white relative overflow-hidden">
+  <div class="lg:grid lg:grid-cols-12 lg:min-h-[640px]">
+    <div class="lg:col-span-6 xl:col-span-5 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pt-9 pb-10 lg:py-24 flex flex-col justify-center relative z-10">
+      <p class="text-oranje font-semibold text-[15px] mb-5">Autorijschool in Doetinchem</p>
+      <h1 class="kop font-black text-[46px] sm:text-6xl xl:text-[76px] leading-[0.98] tracking-[-0.02em]">Jij stuurt.<br>Atse zit ernaast.</h1>
+      <p class="mt-6 text-lg text-white/75 max-w-md leading-relaxed">Persoonlijke rijlessen van 60 volle minuten, rustig en met eerlijke feedback. Begin met een proefles en ervaar zelf of het klikt.</p>
+      <div class="mt-7 lg:mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31634096424" class="knop inline-flex items-center gap-3 bg-oranje hover:bg-[#ffb550] text-asfalt font-bold text-lg px-7 py-4 rounded-md shadow-[0_10px_30px_-10px_rgba(255,164,43,0.6)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel voor een proefles
+        </a>
+        <a href="https://wa.me/31634096424" class="font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-oranje">Of stuur een WhatsApp</a>
+      </div>
+      <a href="#ervaringen" class="mt-8 lg:mt-10 inline-flex items-center gap-3 text-[15px] text-white/70 hover:text-white w-fit">
+        <span class="text-oranje tracking-[2px] text-lg" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-white font-semibold">5,0</strong> op Google, uit 3 reviews</span>
+      </a>
+    </div>
+    <div class="lg:col-span-6 xl:col-span-7 relative">
+      <img src="assets/google-01.png" alt="De zwarte lesauto van Autorijschool Polstra met POLSTRA-daklicht op een bomenlaan" class="hero-foto hero-foto-m lg:absolute lg:inset-0 w-full h-[420px] sm:h-[520px] lg:h-full object-cover object-[50%_62%]" width="1200" height="1600">
+    </div>
+  </div>
+</section>
+
+<!-- Route -->
+<section id="route" class="bg-[#122441] text-white relative">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-24">
+    <div class="max-w-2xl">
+      <h2 class="kop font-extrabold text-4xl sm:text-5xl tracking-[-0.015em]">Zo kom je bij je rijbewijs</h2>
+      <p class="mt-4 text-white/70 text-lg leading-relaxed">Vier stappen, in jouw tempo. Atse rijdt naast je, van de eerste meter tot het examen.</p>
+    </div>
+
+    <!-- Weg -->
+    <ol class="mt-14 relative grid lg:grid-cols-4 gap-0">
+      <!-- desktop wegdek -->
+      <div class="hidden lg:block absolute left-0 right-0 top-[26px] h-[56px] bg-[#2A3954] rounded-sm" aria-hidden="true">
+        <div class="streep-h absolute left-6 right-6 top-1/2 -translate-y-1/2 opacity-80"></div>
+      </div>
+      <!-- mobiel wegdek -->
+      <div class="lg:hidden absolute left-0 top-0 bottom-0 w-[56px] bg-[#2A3954] rounded-sm" aria-hidden="true">
+        <div class="streep-v absolute top-6 bottom-6 left-1/2 -translate-x-1/2 opacity-80"></div>
+      </div>
+
+      <li class="route-stap relative pl-20 lg:pl-0 pb-10 lg:pb-0 lg:pr-8">
+        <span class="kop absolute left-[6px] top-0 lg:relative lg:left-0 w-11 h-11 lg:w-14 lg:h-14 lg:mt-[26px] lg:ml-4 grid place-items-center bg-oranje text-asfalt font-black text-xl lg:text-2xl rounded-md z-10 pt-1">1</span>
+        <h3 class="kop font-extrabold text-2xl lg:mt-8">Kennismaken</h3>
+        <p class="mt-2 text-white/70 leading-relaxed">In een proefles leer je de manier van lesgeven, de auto en Atse kennen. Je merkt of het klikt en krijgt meteen eerlijk advies over je opleiding. Geen verplichtingen, wel duidelijkheid.</p>
+      </li>
+      <li class="route-stap relative pl-20 lg:pl-0 pb-10 lg:pb-0 lg:pr-8">
+        <span class="kop absolute left-[6px] top-0 lg:relative lg:left-0 w-11 h-11 lg:w-14 lg:h-14 lg:mt-[26px] lg:ml-4 grid place-items-center bg-white text-asfalt font-black text-xl lg:text-2xl rounded-md z-10 pt-1">2</span>
+        <h3 class="kop font-extrabold text-2xl lg:mt-8">Rijden</h3>
+        <p class="mt-2 text-white/70 leading-relaxed">Lessen van 60 volle minuten, zonder afleiding of pauze. Serieus aangepakt, met ruimte voor een grapje, en altijd duidelijk opgebouwd.</p>
+      </li>
+      <li class="route-stap relative pl-20 lg:pl-0 pb-10 lg:pb-0 lg:pr-8">
+        <span class="kop absolute left-[6px] top-0 lg:relative lg:left-0 w-11 h-11 lg:w-14 lg:h-14 lg:mt-[26px] lg:ml-4 grid place-items-center bg-white text-asfalt font-black text-xl lg:text-2xl rounded-md z-10 pt-1">3</span>
+        <h3 class="kop font-extrabold text-2xl lg:mt-8">Theorie</h3>
+        <p class="mt-2 text-white/70 leading-relaxed">Naast de praktijk haal je je theorie-examen. Wat je op de weg leert, maakt de theorie een stuk logischer.</p>
+      </li>
+      <li class="route-stap relative pl-20 lg:pl-0 lg:pr-4">
+        <span class="kop absolute left-[6px] top-0 lg:relative lg:left-0 w-11 h-11 lg:w-14 lg:h-14 lg:mt-[26px] lg:ml-4 grid place-items-center bg-white text-asfalt font-black text-xl lg:text-2xl rounded-md z-10 pt-1">4</span>
+        <h3 class="kop font-extrabold text-2xl lg:mt-8">Examen</h3>
+        <p class="mt-2 text-white/70 leading-relaxed">Goed voorbereid op je praktijkexamen, zodat je met vertrouwen instapt. En daarna rij je zelf.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Soorten rijles -->
+<section id="lessen" class="bg-wegwit">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4">
+      <h2 class="kop font-extrabold text-4xl sm:text-5xl tracking-[-0.015em] lg:sticky lg:top-10">Welke les past bij jou?</h2>
+      <p class="mt-5 text-asfalt/70 text-lg leading-relaxed max-w-sm">Eerste rijbewijs, spanning achter het stuur of al even niet gereden: je kunt bij Polstra terecht. Vraag Atse gerust naar de tarieven.</p>
+    </div>
+    <div class="lg:col-span-8 border-t-2 border-asfalt">
+      <article class="grid sm:grid-cols-[1fr_1.2fr] gap-3 sm:gap-10 py-9 border-b border-lijn">
+        <h3 class="kop font-black text-4xl sm:text-5xl tracking-[-0.02em]">Standaard</h3>
+        <p class="text-lg leading-relaxed text-asfalt/80 sm:pt-2">60 volle minuten rijles, zonder afleiding of pauze. Duidelijke opbouw en eerlijke feedback, zodat elke les je verder brengt.</p>
+      </article>
+      <article class="grid sm:grid-cols-[1fr_1.2fr] gap-3 sm:gap-10 py-9 border-b border-lijn">
+        <h3 class="kop font-black text-4xl sm:text-5xl tracking-[-0.02em]">Rijangst</h3>
+        <p class="text-lg leading-relaxed text-asfalt/80 sm:pt-2">Zekerder worden, zonder druk of stress. Atse blijft rustig, ook als iets lastig is, en neemt de tijd om het nog eens uit te leggen.</p>
+      </article>
+      <article class="grid sm:grid-cols-[1fr_1.2fr] gap-3 sm:gap-10 py-9 border-b border-lijn">
+        <h3 class="kop font-black text-4xl sm:text-5xl tracking-[-0.02em]">Opfrissen</h3>
+        <p class="text-lg leading-relaxed text-asfalt/80 sm:pt-2">Al een rijbewijs, maar een tijd niet gereden? Weer zelfverzekerd en veilig de weg op.</p>
+      </article>
+      <a href="tel:+31634096424" class="mt-9 inline-flex items-center gap-2 font-semibold text-asfalt underline decoration-oranje decoration-[3px] underline-offset-[6px] hover:text-lblauw">Twijfel je welke les past? Bel 06 34096424</a>
+    </div>
+  </div>
+</section>
+
+<!-- Over Atse -->
+<section class="bg-white border-y border-lijn">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-5 order-2 lg:order-1">
+      <div class="bg-asfalt text-white rounded-lg p-9 sm:p-12 relative overflow-hidden">
+        <div class="streep-h absolute left-0 right-0 bottom-7 opacity-20" aria-hidden="true"></div>
+        <p class="kop font-black text-[88px] sm:text-[112px] leading-none text-oranje tracking-[-0.03em]">40+</p>
+        <p class="mt-3 text-xl font-semibold">leerlingen gingen je voor</p>
+        <p class="mt-1 text-white/60 pb-8">bij Autorijschool Polstra</p>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 order-1 lg:order-2">
+      <h2 class="kop font-extrabold text-4xl sm:text-5xl tracking-[-0.015em]">Les van Atse</h2>
+      <div class="mt-6 space-y-5 text-lg leading-relaxed text-asfalt/80 max-w-xl">
+        <p>Bij Polstra krijg je les van Atse. Leerlingen noemen hem geduldig en rustig, ook op de momenten dat het even niet lukt. Hij legt goed uit, geeft eerlijke feedback en zorgt voor een ontspannen sfeer in de auto.</p>
+        <p>Dat helpt tegen de zenuwen, en het werkt: zijn leerlingen gaan met vertrouwen de weg op.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ervaringen -->
+<section id="ervaringen" class="bg-wegwit">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="kop font-extrabold text-4xl sm:text-5xl tracking-[-0.015em]">Wat leerlingen zeggen</h2>
+      <p class="flex items-center gap-3 text-asfalt/70"><span class="text-oranje tracking-[2px] text-xl" aria-hidden="true">★★★★★</span><span><strong class="text-asfalt">5,0</strong> op Google, uit 3 reviews</span></p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-6">
+      <figure class="bg-asfalt text-white rounded-lg p-8 sm:p-10 flex flex-col">
+        <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+        <blockquote class="kop font-bold text-2xl sm:text-[28px] leading-snug mt-5 flex-1">"heel fijne rijschool, examen in een keer gehaald. een aanrader"</blockquote>
+        <figcaption class="mt-8 text-white/60"><span class="text-white font-semibold">Peijie Yuan</span>, via Google</figcaption>
+      </figure>
+      <figure class="bg-asfalt text-white rounded-lg p-8 sm:p-10 flex flex-col">
+        <span class="text-oranje tracking-[2px]" aria-label="5 van 5 sterren">★★★★★</span>
+        <blockquote class="kop font-bold text-2xl sm:text-[28px] leading-snug mt-5 flex-1">"Hele fijne lessen gehad bij Atse<br>In een keer geslaag<br>Super fijne instructeur"</blockquote>
+        <figcaption class="mt-8 text-white/60"><span class="text-white font-semibold">Belinda Sweeren</span>, via Google</figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-6 columns-1 md:columns-2 lg:columns-4 gap-6 [&>figure]:mb-6">
+      <figure class="break-inside-avoid bg-white border border-lijn rounded-lg p-7">
+        <blockquote class="leading-relaxed text-asfalt/80">"Ik vond het erg fijn dat Atse rustig bleef, ook als ik iets lastig vond. De lessen waren serieus, maar er was ook ruimte voor een grapje. Goede voorbereiding op het praktijkexamen."</blockquote>
+        <figcaption class="mt-5 font-semibold">Iris</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white border border-lijn rounded-lg p-7">
+        <blockquote class="leading-relaxed text-asfalt/80">"Topervaring! Alles werd rustig uitgelegd en ik kreeg altijd eerlijke feedback. De opbouw van de lessen was duidelijk en gestructureerd. In één keer geslaagd dankzij de goede voorbereiding."</blockquote>
+        <figcaption class="mt-5 font-semibold">Rick</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white border border-lijn rounded-lg p-7">
+        <blockquote class="leading-relaxed text-asfalt/80">"Rijschool Polstra is zeker een aanrader. Atse legt alles goed uit en zorgt ervoor dat je met vertrouwen de weg op gaat. De lessen waren effectief en nooit saai."</blockquote>
+        <figcaption class="mt-5 font-semibold">Tom</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white border border-lijn rounded-lg p-7">
+        <blockquote class="leading-relaxed text-asfalt/80">"Atse weet wat hij doet en bereidt je goed voor op het examen. De sfeer in de auto is ontspannen, wat erg helpt als je nerveus bent. Fijne rijschool met persoonlijke begeleiding."</blockquote>
+        <figcaption class="mt-5 font-semibold">Anouk</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-asfalt text-white relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-6">
+      <h2 class="kop font-black text-5xl sm:text-6xl leading-[1] tracking-[-0.02em]">Klaar om in te stappen?</h2>
+      <p class="mt-5 text-lg text-white/70 max-w-md leading-relaxed">Bel of app Atse voor een proefles. Dan hoor je meteen hoe het verder gaat en wat het kost.</p>
+      <a href="tel:+31634096424" class="kop mt-10 block font-black text-4xl sm:text-5xl text-oranje hover:text-white transition-colors tracking-[-0.01em] w-fit">06 34096424</a>
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-6 text-[15px]">
+        <div>
+          <dt class="text-white/50">WhatsApp</dt>
+          <dd class="mt-1"><a href="https://wa.me/31634096424" class="font-semibold hover:text-oranje underline decoration-white/30 underline-offset-4">Stuur een bericht</a></dd>
+        </div>
+        <div>
+          <dt class="text-white/50">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@rijschoolpolstra.nl" class="font-semibold hover:text-oranje underline decoration-white/30 underline-offset-4">info@rijschoolpolstra.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-white/50">Adres</dt>
+          <dd class="mt-1 font-semibold">Schubertlaan 66<br>7002 MD Doetinchem</dd>
+        </div>
+        <div>
+          <dt class="text-white/50">Rijschoolnummer</dt>
+          <dd class="mt-1 font-semibold">8579Z5</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="lg:col-span-5 lg:col-start-8 bg-white text-asfalt rounded-lg p-7 sm:p-9 self-start" action="mailto:info@rijschoolpolstra.nl" method="post" enctype="text/plain">
+      <h3 class="kop font-extrabold text-2xl">Liever een bericht?</h3>
+      <p class="mt-1 text-asfalt/60">Atse neemt contact met je op.</p>
+      <label class="block mt-6 text-sm font-semibold" for="naam">Naam</label>
+      <input id="naam" name="naam" required autocomplete="name" class="mt-1.5 w-full rounded-md border border-lijn bg-wegwit px-4 py-3 focus:border-asfalt focus:outline-none">
+      <label class="block mt-4 text-sm font-semibold" for="tel">Telefoonnummer</label>
+      <input id="tel" name="telefoon" type="tel" required autocomplete="tel" class="mt-1.5 w-full rounded-md border border-lijn bg-wegwit px-4 py-3 focus:border-asfalt focus:outline-none">
+      <label class="block mt-4 text-sm font-semibold" for="bericht">Waar kan Atse je mee helpen?</label>
+      <textarea id="bericht" name="bericht" rows="3" class="mt-1.5 w-full rounded-md border border-lijn bg-wegwit px-4 py-3 focus:border-asfalt focus:outline-none" placeholder="Bijvoorbeeld: ik wil een proefles plannen"></textarea>
+      <button type="submit" class="knop mt-6 w-full bg-asfalt hover:bg-nacht text-white font-bold py-4 rounded-md">Verstuur bericht</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-nacht text-white/60 text-sm">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
+    <div class="flex items-center">
+      <span class="kop font-black tracking-[0.22em] text-[15px] leading-none text-white border border-white/25 px-2.5 pt-[7px] pb-[5px] rounded-l-[4px]">POLSTRA</span>
+      <span class="kop font-black text-[15px] leading-none text-white bg-lblauw px-[7px] pt-[7px] pb-[5px] rounded-r-[4px] border border-lblauw">L</span>
+    </div>
+    <p>Autorijschool Polstra, Schubertlaan 66, Doetinchem. Rijschoolnummer 8579Z5.</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-asfalt/95 backdrop-blur border-t border-white/10 px-4 py-3 flex gap-3">
+  <a href="tel:+31634096424" class="knop flex-1 inline-flex items-center justify-center gap-2 bg-oranje text-asfalt font-bold py-3.5 rounded-md">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel Atse
+  </a>
+  <a href="https://wa.me/31634096424" class="knop inline-flex items-center justify-center border-2 border-white/30 text-white font-semibold px-5 rounded-md">WhatsApp</a>
+</div>
+
+<script>
+  (function () {
+    var stappen = document.querySelectorAll('.route-stap');
+    if (!('IntersectionObserver' in window)) { stappen.forEach(function (s) { s.classList.add('zichtbaar'); }); return; }
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (item) {
+        if (item.isIntersecting) {
+          var i = Array.prototype.indexOf.call(stappen, item.target);
+          setTimeout(function () { item.target.classList.add('zichtbaar'); }, (window.innerWidth >= 1024 ? i : 0) * 140);
+          io.unobserve(item.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    stappen.forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>
