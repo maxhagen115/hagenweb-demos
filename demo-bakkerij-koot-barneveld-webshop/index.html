@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakkerij Koot | Warme bakker in Barneveld sinds 1869</title>
+<meta name="description" content="Bakkerij Koot aan de Langstraat in Barneveld. Elke dag vers brood en banket, Haantje Pik, Barneveldse sprits, taarten en Sint- en kerstpakketten. Sinds 1869.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          meel: '#FAF9F4',
+          blad: '#1C2B13',
+          koot: { DEFAULT: '#4C7A23', donker: '#3D6519', licht: '#8FB35E' },
+          salie: '#E6ECD9',
+          korst: '#8A5A2B',
+        },
+        fontFamily: {
+          kop: ['"EB Garamond"', 'Georgia', 'serif'],
+          sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: "kern"; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Het rijtje blokjes uit het logo en de luifel */
+  .blokjes {
+    height: 10px;
+    background-image: linear-gradient(90deg, currentColor 10px, transparent 10px);
+    background-size: 19px 10px;
+    background-repeat: repeat-x;
+  }
+  .blokjes-sm {
+    height: 6px;
+    background-image: linear-gradient(90deg, currentColor 6px, transparent 6px);
+    background-size: 11px 6px;
+    background-repeat: repeat-x;
+  }
+
+  .schuin { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  @media (max-width: 767px) { .schuin { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%); } }
+  .boog { border-radius: 9999px 9999px 0 0; }
+
+  .knop { transition: background-color .2s ease, transform .15s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #8FB35E; outline-offset: 3px; border-radius: 6px; }
+
+  /* Eén moment beweging bij laden, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .intro > * { animation: op .7s cubic-bezier(.2,.7,.2,1) both; }
+    .js .intro > *:nth-child(2) { animation-delay: .08s; }
+    .js .intro > *:nth-child(3) { animation-delay: .16s; }
+    .js .intro > *:nth-child(4) { animation-delay: .24s; }
+    .js .intro > *:nth-child(5) { animation-delay: .32s; }
+    .js .hero-foto { animation: foto 1s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes op { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes foto { from { opacity: 0; transform: scale(1.03); } }
+
+  .vandaag td { color: #1C2B13; font-weight: 600; }
+  .vandaag td:first-child::after { content: " (vandaag)"; font-weight: 400; color: #4C7A23; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-meel text-blad font-sans">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-blad text-white/80 text-[13px] leading-snug text-center px-4 py-2">
+  Demo voor Bakkerij Koot - Barneveld &amp; Webshop, gemaakt door
+  <a href="https://hagenweb.nl" class="underline underline-offset-2 text-white hover:text-koot-licht">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="relative z-20">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between py-4 md:py-5">
+    <a href="#top" class="group inline-flex flex-col items-start text-koot" aria-label="Bakkerij Koot, naar boven">
+      <span class="font-sans font-semibold tracking-[0.28em] text-[22px] leading-none pl-[0.1em]">KOOT</span>
+      <span class="blokjes-sm w-[74px] my-[5px]" aria-hidden="true"></span>
+      <span class="font-kop text-[15px] leading-none text-blad">brood en banket</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#seizoen" class="hover:text-koot transition-colors">Sint &amp; kerst</a>
+      <a href="#schatkamer" class="hover:text-koot transition-colors">Specialiteiten</a>
+      <a href="#assortiment" class="hover:text-koot transition-colors">Assortiment</a>
+      <a href="#verhaal" class="hover:text-koot transition-colors">Sinds 1869</a>
+      <a href="#winkel" class="hover:text-koot transition-colors">Winkel &amp; tijden</a>
+    </nav>
+    <a href="tel:0342412525" class="knop inline-flex items-center gap-2 rounded-full border-2 border-koot text-koot px-4 py-2 text-[15px] font-semibold hover:bg-koot hover:text-white">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      <span class="hidden sm:inline">0342 412 525</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative">
+  <div class="mx-auto max-w-7xl md:grid md:grid-cols-12 md:items-stretch md:min-h-[600px] lg:min-h-[640px]">
+    <div class="intro md:col-span-6 px-5 md:px-8 pt-6 pb-8 md:py-16 lg:py-20 flex flex-col justify-center">
+      <p class="text-koot font-medium text-[15px] mb-4">Warme bakker aan de Langstraat, Barneveld</p>
+      <h1 class="font-kop font-medium text-[44px] leading-[1.02] sm:text-6xl lg:text-[72px] lg:leading-[1] tracking-[-0.02em]">Elke ochtend vers,<br> al sinds 1869.</h1>
+      <p class="mt-5 md:mt-7 text-[17px] md:text-lg leading-relaxed text-blad/75 max-w-[30rem]">Brood, banket en echte Barneveldse specialiteiten, elke dag vers gebakken in onze eigen bakkerij. Kom langs, of bestel vóór 12:00 en we bezorgen morgen.</p>
+      <div class="mt-7 md:mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="tel:0342412525" class="knop inline-flex items-center gap-3 rounded-full bg-koot hover:bg-koot-donker text-white pl-5 pr-7 py-4 text-[17px] font-semibold shadow-[0_10px_24px_-10px_rgba(61,101,25,.7)]">
+          <span class="grid place-items-center w-8 h-8 rounded-full bg-white/15"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+          Bel 0342 412 525
+        </a>
+        <a href="#winkel" class="font-semibold underline decoration-koot/40 decoration-2 underline-offset-[6px] hover:decoration-koot">Openingstijden en route</a>
+      </div>
+      <p class="mt-7 md:mt-10 flex items-center gap-3 text-[15px] text-blad/70">
+        <span class="text-korst tracking-[0.1em]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-blad font-semibold">4,6</strong> op Google, uit 160 reviews</span>
+      </p>
+    </div>
+    <div class="relative min-h-[340px] sm:min-h-[440px] md:min-h-0 md:absolute md:inset-y-0 md:right-0 md:w-[48%]">
+      <img src="assets/site-04.jpg" alt="Twee bakkers van Koot dragen lachend bakplaten met Haantje Pik door de bakkerij" class="hero-foto schuin absolute inset-0 w-full h-full object-cover object-[38%_30%] md:object-[30%_center]">
+    </div>
+  </div>
+</section>
+
+<!-- Luifelband -->
+<section aria-label="Bestellen en bezorgen" class="bg-koot text-white">
+  <div class="text-white/90 blokjes" aria-hidden="true" style="background-position: 4px 0"></div>
+  <div class="mx-auto max-w-7xl px-5 md:px-8 py-6 md:py-7 grid gap-4 sm:grid-cols-3 sm:gap-8">
+    <p><span class="font-kop italic text-2xl leading-tight block">vóór 12:00 besteld</span><span class="text-white/80 text-[15px]">morgen vers in huis</span></p>
+    <p><span class="font-kop italic text-2xl leading-tight block">bezorgen vanaf €3,99</span><span class="text-white/80 text-[15px]">in Barneveld en omstreken</span></p>
+    <p><span class="font-kop italic text-2xl leading-tight block">afhalen in de winkel</span><span class="text-white/80 text-[15px]">Langstraat 113, Barneveld</span></p>
+  </div>
+</section>
+
+<!-- Seizoen -->
+<section id="seizoen" class="py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-kop font-medium text-4xl md:text-[54px] leading-[1.05] tracking-[-0.015em]">Sint, kerst en oud &amp; nieuw bij de bakker</h2>
+      <p class="mt-4 text-lg text-blad/75 leading-relaxed">De gezelligste tijd van het jaar begint in onze winkel. Bestel op tijd, dan ligt alles vers voor je klaar.</p>
+    </div>
+
+    <div class="mt-12 md:mt-16 grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <article class="lg:col-span-7 grid sm:grid-cols-2 bg-salie rounded-[28px] overflow-hidden">
+        <img src="assets/site-16.jpg" alt="Een bakker van Koot houdt een hand vol pepernoten en chocoladekruidnoten boven een jute zak" class="w-full h-72 sm:h-full object-cover object-[50%_60%]">
+        <div class="p-7 md:p-9 flex flex-col">
+          <p class="text-koot font-semibold text-[15px]">Te bestellen tot 5 december</p>
+          <h3 class="font-kop font-medium text-[34px] leading-tight mt-2">Sinterklaas</h3>
+          <p class="mt-3 text-blad/75 leading-relaxed">Sintpakketten, met de hand ingepakt in onze bakkerij en gevuld met pepernoten, speculaas en een chocoladeletter.</p>
+          <p class="mt-6 font-kop text-[22px]">vanaf <span class="font-semibold">€17,95</span></p>
+          <a href="tel:0342412525" class="knop mt-auto pt-6 self-start inline-flex items-center gap-2 font-semibold text-koot hover:text-koot-donker">
+            <span class="underline decoration-2 underline-offset-[6px]">Sintpakket bestellen: 0342 412 525</span>
+          </a>
+        </div>
+      </article>
+
+      <div class="lg:col-span-5 flex flex-col divide-y divide-blad/15 border-y border-blad/15">
+        <article class="py-8">
+          <p class="text-koot font-semibold text-[15px]">Ook op maat</p>
+          <h3 class="font-kop font-medium text-3xl mt-1">Kerstpakketten</h3>
+          <p class="mt-3 text-blad/75 leading-relaxed">Voor personeel, klanten of familie. Kant-en-klaar of helemaal op maat samengesteld met ambachtelijke lekkernijen.</p>
+          <a href="mailto:info@bakkerijkoot.nl?subject=Kerstpakketten%20aanvraag" class="mt-4 inline-block font-semibold underline decoration-koot/40 decoration-2 underline-offset-[6px] hover:decoration-koot">Vraag een kerstpakket aan</a>
+        </article>
+        <article class="py-8">
+          <p class="text-koot font-semibold text-[15px]">Oud en nieuw</p>
+          <h3 class="font-kop font-medium text-3xl mt-1">Oliebollen</h3>
+          <p class="mt-3 text-blad/75 leading-relaxed">Vers gebakken voor oud en nieuw. Bestel op tijd, want op is op.</p>
+          <a href="#winkel" class="mt-4 inline-block font-semibold underline decoration-koot/40 decoration-2 underline-offset-[6px] hover:decoration-koot">Vraag ernaar in de winkel</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Verhaal -->
+<section id="verhaal" class="pb-20 md:pb-32">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 grid gap-12 md:grid-cols-12 md:gap-10 items-center">
+    <div class="md:col-span-6 lg:col-span-6 relative pb-16 sm:pb-20 pr-10 sm:pr-24">
+      <img src="assets/site-03.jpg" alt="Oude foto van de bakkerij van W. Koot, met twee vrouwen in schort en een kind in de deuropening" class="boog w-full aspect-[4/5] object-cover object-[60%_center] grayscale-[30%]">
+      <figure class="absolute right-0 bottom-0 w-[52%] sm:w-[46%]">
+        <img src="assets/google-02.jpg" alt="De winkel van Bakkerij Koot aan de Langstraat vandaag, met groene luifel" class="w-full aspect-square object-cover object-[55%_center] rounded-2xl ring-[6px] ring-meel shadow-[0_20px_40px_-20px_rgba(28,43,19,.5)]">
+        <figcaption class="mt-3 text-[13px] text-blad/60">De winkel aan de Langstraat, nu</figcaption>
+      </figure>
+    </div>
+    <div class="md:col-span-6 lg:col-span-5 lg:col-start-8">
+      <div class="text-koot blokjes w-40" aria-hidden="true"></div>
+      <h2 class="mt-6 font-kop font-medium text-4xl md:text-[54px] leading-[1.05] tracking-[-0.015em]">Sinds 1869 aan de Langstraat</h2>
+      <p class="mt-6 text-lg leading-relaxed text-blad/80">Denk je aan een bakker in Barneveld, dan denk je aan Koot. Al sinds 1869 bakken we hier elke dag vers brood en banket, volgens vertrouwde, unieke recepten.</p>
+      <p class="mt-4 text-lg leading-relaxed text-blad/80">Van de enige echte Haantje Pik tot de originele Barneveldse sprits. Boven de deur stond toen nog W. Koot. De naam is gebleven, net als de liefde voor het vak.</p>
+      <p class="mt-8 font-kop italic text-2xl text-koot">de Barneveldse kracht, achter het ambacht</p>
+    </div>
+  </div>
+</section>
+
+<!-- Schatkamer -->
+<section id="schatkamer" class="bg-blad text-meel py-20 md:py-28 relative overflow-hidden">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="font-kop font-medium text-4xl md:text-[54px] leading-[1.05] tracking-[-0.015em]">De Schatkamer van Koot</h2>
+        <p class="mt-5 text-lg text-meel/75 leading-relaxed max-w-md">Hierin schuilen de geheime recepten van onze lekkerste specialiteiten. Dagelijks vers, volgens eigen recept.</p>
+        <ul class="mt-10 border-t border-meel/15">
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Haantje Pik</span><span class="text-[15px] text-meel/65 sm:text-right">het geheime recept uit 1923</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Barneveldse sprits</span><span class="text-[15px] text-meel/65 sm:text-right">brosse koek, recept uit 1878</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Roomkootje</span><span class="text-[15px] text-meel/65 sm:text-right">gevuld met Zwitserse room</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Schaffelaartje</span><span class="text-[15px] text-meel/65 sm:text-right">slagroom en advocaat</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Gouden Ei</span><span class="text-[15px] text-meel/65 sm:text-right">brood met amandelspijs</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Opa’s Koek</span><span class="text-[15px] text-meel/65 sm:text-right">met knapperige kaneelgranules</span></li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6 py-4 border-b border-meel/15"><span class="font-kop text-2xl">Old Barnevelder <span class="font-sans text-[12px] font-semibold align-middle ml-1 px-2 py-0.5 rounded bg-koot text-white">nieuw</span></span><span class="text-[15px] text-meel/65 sm:text-right">hartig desembrood</span></li>
+        </ul>
+      </div>
+
+      <article class="lg:col-span-7">
+        <div class="relative">
+          <img src="assets/site-07.jpg" alt="Een bakker van Koot vormt Haantje Pik met kaneelsuiker op een bakplaat" class="w-full aspect-[4/3] object-cover rounded-[28px]">
+          <div class="absolute left-0 right-0 bottom-0 text-koot-licht blokjes mx-7 mb-6 opacity-90" aria-hidden="true"></div>
+        </div>
+        <div class="mt-8 md:grid md:grid-cols-[1fr_1.3fr] md:gap-10">
+          <h3 class="font-kop font-medium text-[40px] leading-none">Haantje Pik</h3>
+          <div class="mt-4 md:mt-0">
+            <p class="text-meel/80 leading-relaxed">Een superzacht broodje met precies genoeg kaneelsuiker en een krokant randje. Bakker Jan Koot bedacht het recept in 1923. Tot vandaag kennen alleen onze bakkers de exacte verhoudingen.</p>
+            <p class="mt-4 text-meel leading-relaxed"><strong class="font-semibold">Alleen verkrijgbaar</strong> rond Pasen, op de zes donderdagen van de Oud Veluwse markt en tijdens CandleLight.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Assortiment -->
+<section id="assortiment" class="py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="md:flex md:items-end md:justify-between gap-10">
+      <h2 class="font-kop font-medium text-4xl md:text-[54px] leading-[1.05] tracking-[-0.015em] max-w-xl">Brood, taart en koek, uit eigen bakkerij</h2>
+      <p class="mt-4 md:mt-0 text-lg text-blad/75 leading-relaxed max-w-md">Van je dagelijkse brood tot een taart voor een feest. Alles maken we zelf, aan de Langstraat.</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-12 md:grid-rows-[auto_auto]">
+      <figure class="md:col-span-7 md:row-span-2 relative rounded-[28px] overflow-hidden min-h-[380px] md:min-h-[620px] group">
+        <img src="assets/site-06.jpg" alt="Een bakker van Koot haalt een deegbol uit een rijsmand, met rekken vol brood op de achtergrond" class="absolute inset-0 w-full h-full object-cover object-[35%_center]">
+        <div class="absolute inset-0 bg-gradient-to-t from-blad/85 via-blad/20 to-transparent"></div>
+        <figcaption class="absolute left-0 bottom-0 p-7 md:p-10 text-white max-w-md">
+          <h3 class="font-kop font-medium text-4xl md:text-5xl">Brood</h3>
+          <p class="mt-2 text-white/85 text-lg leading-relaxed">Van meergranen en Barnevelds donker tot spelt en desem. Elke ochtend vers.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="md:col-span-5 grid grid-cols-[42%_1fr] bg-salie rounded-[28px] overflow-hidden">
+        <img src="assets/site-05.jpg" alt="Een aangesneden slagroomtaart met aardbei, kiwi en een chocolaatje met KOOT sinds 1869" class="w-full h-full min-h-[220px] object-cover object-[40%_40%]">
+        <figcaption class="p-6 md:p-8 self-center">
+          <h3 class="font-kop font-medium text-3xl">Taarten en gebak</h3>
+          <p class="mt-2 text-blad/75 leading-relaxed">Voor elk feest, elke verjaardag of gewoon bij de koffie. Ook voor een bruiloft.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="md:col-span-5 grid grid-cols-[42%_1fr] bg-salie rounded-[28px] overflow-hidden">
+        <img src="assets/site-08.jpg" alt="Een grote ambachtelijke koek op een groen bord, naast een kopje koffie en kaneelstokjes" class="w-full h-full min-h-[220px] object-cover object-[28%_center]">
+        <figcaption class="p-6 md:p-8 self-center">
+          <h3 class="font-kop font-medium text-3xl">Koek en cake</h3>
+          <p class="mt-2 text-blad/75 leading-relaxed">Van Barneveldse sprits tot Opa’s Koek, volgens vertrouwde recepten.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-12 items-center bg-white rounded-[28px] p-7 md:p-10 ring-1 ring-blad/10">
+      <div class="md:col-span-8">
+        <h3 class="font-kop font-medium text-3xl">Allergie of dieetwens? Vraag het de bakker.</h3>
+        <p class="mt-2 text-blad/75 leading-relaxed max-w-2xl">Heb je een allergie of glutenintolerantie, of zoek je iets voor een bijzondere gelegenheid? Bel of kom langs, dan kijken we samen wat er mogelijk is.</p>
+      </div>
+      <div class="md:col-span-4 md:justify-self-end flex flex-wrap gap-3">
+        <a href="tel:0342412525" class="knop inline-flex items-center rounded-full bg-koot hover:bg-koot-donker text-white px-6 py-3 font-semibold">Bel de bakkerij</a>
+        <a href="https://wa.me/31686117643" class="knop inline-flex items-center rounded-full border-2 border-blad/20 hover:border-koot px-6 py-3 font-semibold">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-salie py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <p class="flex items-center gap-3 text-[15px]">
+        <span class="text-korst text-lg tracking-[0.1em]" aria-hidden="true">★★★★★</span>
+        <span><strong class="font-semibold">4,6</strong> op Google, uit 160 reviews</span>
+      </p>
+      <blockquote class="mt-8">
+        <p class="font-kop font-medium text-[30px] leading-[1.2] md:text-[44px] md:leading-[1.15] tracking-[-0.01em]">“Heerlijk vers brood, vriendelijk personeel en een leuke winkelsfeer passend bij het seizoen. Het assortiment wisselt met de seizoenen/tijd mee. Dus altijd iets lekkers om mee te kunnen nemen 🤗”</p>
+        <footer class="mt-6 text-[15px]"><strong class="font-semibold">Marjolein Top</strong><span class="text-blad/60">, 5 sterren op Google</span></footer>
+      </blockquote>
+    </div>
+    <div class="lg:col-span-5 flex flex-col gap-4 lg:pt-14">
+      <blockquote class="bg-meel rounded-2xl p-6">
+        <p class="text-[17px] leading-relaxed">“Wij gaan vanuit Voorthuizen hier regelmatig brood halen vanwege de kwaliteit.”</p>
+        <footer class="mt-3 text-[14px] text-blad/65"><strong class="text-blad font-semibold">John van Delen</strong>, 5 sterren</footer>
+      </blockquote>
+      <blockquote class="bg-meel rounded-2xl p-6">
+        <p class="text-[17px] leading-relaxed">“Geweldige bruidstaart! Zeer geslaagd :)”</p>
+        <footer class="mt-3 text-[14px] text-blad/65"><strong class="text-blad font-semibold">Thijs Cui</strong>, 5 sterren</footer>
+      </blockquote>
+      <blockquote class="bg-meel rounded-2xl p-6">
+        <p class="text-[17px] leading-relaxed">“Gezellige winkel met veel lekkers!”</p>
+        <footer class="mt-3 text-[14px] text-blad/65"><strong class="text-blad font-semibold">W. Pater</strong>, 4 sterren</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Winkel -->
+<section id="winkel" class="py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="font-kop font-medium text-4xl md:text-[54px] leading-[1.05] tracking-[-0.015em]">Bellen, appen of gewoon langskomen</h2>
+      <p class="mt-5 text-lg text-blad/75 leading-relaxed max-w-lg">Een vraag over je bestelling, een allergie of een taart voor een bijzondere gelegenheid? Bij ons krijg je gewoon de bakkerij aan de lijn.</p>
+
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-7">
+        <div>
+          <dt class="text-[14px] text-blad/60">Bellen</dt>
+          <dd><a href="tel:0342412525" class="font-kop text-[28px] hover:text-koot">0342 412 525</a></dd>
+        </div>
+        <div>
+          <dt class="text-[14px] text-blad/60">WhatsApp</dt>
+          <dd><a href="https://wa.me/31686117643" class="font-kop text-[28px] hover:text-koot">06 86 11 76 43</a></dd>
+        </div>
+        <div>
+          <dt class="text-[14px] text-blad/60">Mailen</dt>
+          <dd><a href="mailto:info@bakkerijkoot.nl" class="text-lg font-medium hover:text-koot underline decoration-koot/40 underline-offset-4">info@bakkerijkoot.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-[14px] text-blad/60">Langskomen</dt>
+          <dd class="text-lg font-medium">Langstraat 113<br>3771 BD Barneveld</dd>
+        </div>
+      </dl>
+
+      <p class="mt-8 text-blad/75 leading-relaxed max-w-lg"><strong class="text-blad font-semibold">Parkeren:</strong> parkeerplaats Meuleneind / Langstraat. In de buurt zijn nog meer kleine parkeerplaatsen.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bakkerij+Koot+Langstraat+113+3771+BD+Barneveld" target="_blank" rel="noopener" class="mt-4 inline-block font-semibold underline decoration-koot/40 decoration-2 underline-offset-[6px] hover:decoration-koot">Plan je route</a>
+    </div>
+
+    <div class="lg:col-span-6">
+      <img src="assets/site-13.jpg" alt="Hoek van de winkel met koekjes, stroopwafels en bonbondoosjes voor een tegelwand" class="w-full aspect-[16/10] object-cover rounded-[28px]">
+      <div class="mt-8">
+        <h3 class="font-kop font-medium text-3xl">Openingstijden</h3>
+        <table class="mt-4 w-full text-[16px]">
+          <tbody class="divide-y divide-blad/10 text-blad/75">
+            <tr data-dag="1"><td class="py-2.5">Maandag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 17:30</td></tr>
+            <tr data-dag="2"><td class="py-2.5">Dinsdag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 17:30</td></tr>
+            <tr data-dag="3"><td class="py-2.5">Woensdag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 17:30</td></tr>
+            <tr data-dag="4"><td class="py-2.5">Donderdag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 17:30</td></tr>
+            <tr data-dag="5"><td class="py-2.5">Vrijdag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 18:00</td></tr>
+            <tr data-dag="6"><td class="py-2.5">Zaterdag</td><td class="py-2.5 text-right tabular-nums">08:00 tot 16:00</td></tr>
+            <tr data-dag="0"><td class="py-2.5">Zondag</td><td class="py-2.5 text-right">Gesloten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Werken bij -->
+<section id="werken" class="px-5 md:px-8 pb-20 md:pb-28">
+  <div class="mx-auto max-w-7xl bg-koot text-white rounded-[28px] overflow-hidden">
+    <div class="text-white/85 blokjes" aria-hidden="true"></div>
+    <div class="p-8 md:p-12 md:flex md:items-center md:justify-between gap-10">
+      <div class="max-w-2xl">
+        <p class="font-kop italic text-2xl text-white/90">werken bij Koot</p>
+        <h2 class="mt-2 font-kop font-medium text-3xl md:text-[44px] leading-[1.08]">Word jij ons nieuwe gezicht achter de toonbank?</h2>
+        <p class="mt-4 text-white/85 text-lg leading-relaxed">We zoeken een winkelmedewerker voor de woensdag. Maak je graag een praatje en help je klanten met plezier aan hun brood en banket? We horen graag van je.</p>
+      </div>
+      <a href="mailto:info@bakkerijkoot.nl?subject=Vacature%20winkelmedewerker%20woensdag" class="knop mt-8 md:mt-0 shrink-0 inline-flex items-center rounded-full bg-white text-blad hover:bg-salie px-7 py-4 font-semibold">Reageer op de vacature</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-blad text-meel/75">
+  <div class="mx-auto max-w-7xl px-5 md:px-8 py-14 grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <div class="inline-flex flex-col items-start text-koot-licht">
+        <span class="font-sans font-semibold tracking-[0.28em] text-[26px] leading-none text-meel">KOOT</span>
+        <span class="blokjes-sm w-[88px] my-[6px]" aria-hidden="true"></span>
+        <span class="font-kop text-[17px] leading-none text-meel">brood en banket</span>
+      </div>
+      <p class="mt-6 max-w-sm leading-relaxed">De Barneveldse kracht achter het ambacht. Sinds 1869 aan de Langstraat.</p>
+    </div>
+    <div class="md:col-span-3">
+      <p class="text-meel font-semibold">Contact</p>
+      <p class="mt-3 leading-loose">
+        <a href="tel:0342412525" class="hover:text-white">0342 412 525</a><br>
+        <a href="https://wa.me/31686117643" class="hover:text-white">WhatsApp 06 86 11 76 43</a><br>
+        <a href="mailto:info@bakkerijkoot.nl" class="hover:text-white">info@bakkerijkoot.nl</a>
+      </p>
+    </div>
+    <div class="md:col-span-4">
+      <p class="text-meel font-semibold">Winkel</p>
+      <p class="mt-3 leading-loose">Langstraat 113, 3771 BD Barneveld<br>ma t/m do 08:00 tot 17:30<br>vr 08:00 tot 18:00, za 08:00 tot 16:00</p>
+    </div>
+  </div>
+  <div class="border-t border-meel/10">
+    <p class="mx-auto max-w-7xl px-5 md:px-8 pt-5 pb-[96px] md:pb-5 text-[13px] text-meel/50">© Bakkerij Koot V.O.F., Barneveld</p>
+  </div>
+</footer>
+
+<!-- Mobiel: belknop altijd binnen bereik -->
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-meel/95 backdrop-blur border-t border-blad/10 px-4 py-3 flex gap-3">
+  <a href="tel:0342412525" class="flex-1 inline-flex justify-center items-center gap-2 rounded-full bg-koot text-white py-3.5 font-semibold">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Bel de bakkerij
+  </a>
+  <a href="https://wa.me/31686117643" class="inline-flex justify-center items-center rounded-full border-2 border-blad/15 px-5 py-3.5 font-semibold">WhatsApp</a>
+</div>
+
+<script>
+  (function () {
+    var rij = document.querySelector('tr[data-dag="' + new Date().getDay() + '"]');
+    if (rij) rij.classList.add('vandaag');
+  })();
+</script>
+</body>
+</html>
