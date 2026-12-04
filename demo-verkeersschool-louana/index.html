@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkeersschool Louana | Rijles in Zevenaar, schakel, automaat en motor</title>
+<meta name="description" content="Rijles in Zevenaar en omstreken bij Verkeersschool Louana. Schakel, automaat en motor. Gespecialiseerd in faalangst, ADD, ADHD en autisme. Bel 0316 528 454.">
+<link rel="icon" href="assets/site-01.webp">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1B1F3B',
+          inkdeep: '#141730',
+          rood: '#D2311F',
+          roodhover: '#B8281A',
+          geel: '#F5C217',
+          papier: '#F3F4F7',
+        },
+        fontFamily: {
+          kop: ['Archivo', 'system-ui', 'sans-serif'],
+          tekst: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Figtree', system-ui, sans-serif; color: #1B1F3B; background: #F3F4F7; -webkit-font-smoothing: antialiased; }
+  .kop { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 118%; font-weight: 800; font-style: italic; letter-spacing: -0.02em; line-height: 0.98; text-wrap: balance; }
+  .kop-rustig { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 112%; font-weight: 700; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 5rem; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Schuine rand, zoals de belettering op de lesauto */
+  .schuin-l { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  .schuin-r { clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+  .baan { clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+  .baan-sectie { clip-path: polygon(0 0, 100% 3.5rem, 100% 100%, 0 100%); }
+  @media (max-width: 767px) {
+    .schuin-l { clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
+    .baan-sectie { clip-path: polygon(0 0, 100% 1.75rem, 100% 100%, 0 100%); }
+  }
+
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #F5C217; outline-offset: 3px; border-radius: 4px;
+  }
+
+  /* Eén entree-moment in de hero, alleen als JS draait */
+  .js .hero-foto { transform: translateX(3rem); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s; }
+  .js .hero-baan { transform: translateX(-4rem); opacity: 0; transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .1s, opacity 1.1s .1s; }
+  .js.klaar .hero-foto, .js.klaar .hero-baan { transform: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .hero-foto, .js .hero-baan { transform: none; opacity: 1; transition: none; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  window.addEventListener('DOMContentLoaded', function () {
+    requestAnimationFrame(function () { document.documentElement.classList.add('klaar'); });
+  });
+</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-inkdeep text-white/80 text-[13px] text-center py-2 px-4">
+  Demo voor Verkeersschool Louana, gemaakt door <a href="https://hagenweb.nl" class="text-white font-semibold underline underline-offset-2 hover:text-geel">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white sticky top-0 z-40 border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a href="#top" class="shrink-0" aria-label="Verkeersschool Louana, naar boven">
+      <img src="assets/site-01.webp" alt="Louana Verkeersschool" class="h-11 md:h-14 w-auto -ml-1">
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#lessen" class="hover:text-rood transition-colors">Lessen</a>
+      <a href="#spannend" class="hover:text-rood transition-colors">Rijangst</a>
+      <a href="#prijzen" class="hover:text-rood transition-colors">Prijzen</a>
+      <a href="#team" class="hover:text-rood transition-colors">Team</a>
+      <a href="#contact" class="hover:text-rood transition-colors">Contact</a>
+    </nav>
+    <a href="tel:0316528454" class="knop inline-flex items-center gap-2 rounded-full bg-ink text-white px-4 md:px-5 py-2.5 text-sm md:text-[15px] font-semibold hover:bg-rood">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="num">0316 528 454</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative bg-white overflow-hidden">
+  <div class="hero-baan baan hidden md:block absolute right-0 bottom-0 h-40 w-[85%] md:w-[62%] bg-geel" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto grid md:grid-cols-12 items-center">
+    <div class="order-2 md:order-1 md:col-span-6 lg:col-span-5 px-5 md:px-8 pt-6 pb-10 md:py-24 relative z-10">
+      <p class="text-[15px] font-semibold text-ink/60 mb-3 md:mb-4">Rijschool in Zevenaar, sinds 1985</p>
+      <h1 class="kop text-[2.55rem] sm:text-6xl lg:text-[5.2rem]">Instappen met een gerust gevoel.</h1>
+      <p class="mt-4 md:mt-6 text-[17px] md:text-lg leading-relaxed text-ink/75 max-w-md">
+        Leren rijden in schakel, automaat of op de motor. Vind je het spannend? Wij zijn gespecialiseerd in faalangst, ADD, ADHD en autisme.
+      </p>
+      <div class="mt-6 md:mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:0316528454" class="knop inline-flex items-center gap-3 rounded-full bg-rood hover:bg-roodhover text-white pl-6 pr-7 py-4 text-lg font-semibold shadow-[0_10px_30px_-10px_rgba(210,49,31,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Bel <span class="num">0316 528 454</span>
+        </a>
+        <a href="#contact" class="font-semibold underline decoration-2 decoration-geel underline-offset-[6px] hover:decoration-rood">Proefles aanvragen</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-ink/70">
+        <span class="text-geel text-lg tracking-tight" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-ink">4,6</strong> uit 88 Google-reviews</span>
+      </p>
+    </div>
+    <div class="order-1 md:order-2 md:col-span-6 lg:col-span-7 relative h-[190px] sm:h-[340px] md:h-[640px]">
+      <img src="assets/google-07.jpg" alt="Gele lesauto van Louana met de naam op de portieren"
+           class="hero-foto schuin-l absolute inset-0 w-full h-full object-cover object-[30%_50%] md:pb-10">
+    </div>
+  </div>
+</section>
+
+<!-- Spannend -->
+<section id="spannend" class="bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12 md:gap-10 items-start">
+    <div class="md:col-span-7">
+      <h2 class="kop text-4xl md:text-6xl">Spannend? Daar zijn we goed in.</h2>
+      <p class="mt-6 text-lg text-white/75 leading-relaxed max-w-xl">
+        Niet iedereen stapt ontspannen in. Daarom bouwen we de lessen rustig op, in jouw tempo en op jouw manier.
+        Met extra begeleiding bij faalangst, ADD, ADHD en autisme.
+      </p>
+      <dl class="mt-12 grid sm:grid-cols-2 gap-x-10 gap-y-8 max-w-2xl">
+        <div class="border-t-2 border-geel pt-4">
+          <dt class="kop-rustig text-lg">Gespecialiseerde begeleiding</dt>
+          <dd class="mt-2 text-white/70">Bij faalangst, ADD, ADHD en autisme nemen we de tijd. Twijfel je tussen schakel en automaat? Dat bespreken we samen.</dd>
+        </div>
+        <div class="border-t-2 border-geel pt-4">
+          <dt class="kop-rustig text-lg">Les in jouw taal</dt>
+          <dd class="mt-2 text-white/70">Rijles kan ook in het Engels, Russisch, Farsi of Turks, zodat je je tijdens de les prettig voelt.</dd>
+        </div>
+        <div class="border-t-2 border-geel pt-4">
+          <dt class="kop-rustig text-lg">Gratis proefles</dt>
+          <dd class="mt-2 text-white/70">Neem je een pakket, dan is de proefles gratis. Zo weet je eerst of het klikt.</dd>
+        </div>
+        <div class="border-t-2 border-geel pt-4">
+          <dt class="kop-rustig text-lg">Alles in één app</dt>
+          <dd class="mt-2 text-white/70">In de On My Way App staan je afspraken, je voortgang en uitleg met filmpjes om je les voor te bereiden.</dd>
+        </div>
+      </dl>
+    </div>
+    <figure class="md:col-span-5 md:mt-4">
+      <img src="assets/google-04.jpg" alt="Leerling naast een zwarte Louana-lesauto in een woonstraat" class="schuin-r w-full aspect-[4/3] object-cover object-[60%_50%]">
+      <blockquote class="mt-8 relative pl-6 border-l-4 border-rood">
+        <p class="text-lg md:text-xl leading-relaxed">“In één keer geslaagd! En dat mede door de zorgvuldige begeleiding van Imran. Het halen van mijn rijbewijs had ik al jaren uitgesteld, omdat ik het echt niet durfde. Toen ik contact opnam met Louana over mijn rijangst, werd er goed met mij meegedacht en ben ik gekoppeld aan hun partner Imran van Rijschool Prestige.”</p>
+        <footer class="mt-4 text-white/60 text-sm">Amber Noteborn <span aria-label="5 van 5 sterren" class="text-geel ml-1">★★★★★</span></footer>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- Lessen -->
+<section id="lessen" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="kop text-4xl md:text-6xl">Kies hoe je de weg op gaat.</h2>
+      <p class="mt-5 text-lg text-ink/70">Elke les duurt 90 minuten. Je rijdt in en rond Arnhem, Doetinchem en Zevenaar en doet examen bij het CBR in Arnhem of Doetinchem.</p>
+    </div>
+
+    <div class="mt-16 md:mt-20 space-y-16 md:space-y-24">
+      <!-- Schakel -->
+      <article class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <img src="assets/google-03.jpg" alt="Zwarte Louana-lesauto met gele baan, van opzij" class="md:col-span-7 w-full aspect-[16/10] object-cover rounded-sm">
+        <div class="md:col-span-5">
+          <p class="text-sm font-semibold text-ink/50">Auto, rijbewijs B</p>
+          <h3 class="kop text-3xl md:text-4xl mt-1">Schakel</h3>
+          <p class="mt-4 text-ink/75 leading-relaxed">Met een schakelrijbewijs mag je straks in elke auto rijden, schakel én automaat. We bouwen de lessen rustig op, zodat je de koppeling en de versnellingspook snel onder de knie hebt. Ook geschikt voor herintreders.</p>
+          <a href="#prijzen" class="mt-6 inline-block font-semibold underline decoration-2 decoration-geel underline-offset-[6px] hover:decoration-rood">Pakketten schakel bekijken</a>
+        </div>
+      </article>
+      <!-- Automaat -->
+      <article class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 md:order-1 order-2">
+          <p class="text-sm font-semibold text-ink/50">Auto, rijbewijs B</p>
+          <h3 class="kop text-3xl md:text-4xl mt-1">Automaat</h3>
+          <p class="mt-4 text-ink/75 leading-relaxed">Geen koppeling, geen schakelpook, weinig kans op afslaan. Je houdt al je aandacht voor het verkeer. Fijn als je rijden spannend vindt of moeite hebt met multitasken, en vaak leer je zo sneller rijden.</p>
+          <a href="#prijzen" class="mt-6 inline-block font-semibold underline decoration-2 decoration-geel underline-offset-[6px] hover:decoration-rood">Pakketten automaat bekijken</a>
+        </div>
+        <img src="assets/site-04.webp" alt="Drie Louana-lesauto's in geel en zwart op het parkeerterrein" class="md:col-span-7 md:order-2 order-1 w-full aspect-[16/10] object-cover rounded-sm">
+      </article>
+      <!-- Motor -->
+      <article class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <img src="assets/google-06.jpg" alt="Leerling op een motor voor de rijschool" class="md:col-span-4 md:col-start-2 w-full aspect-[4/5] object-cover object-[50%_60%] rounded-sm">
+        <div class="md:col-span-6 md:col-start-7">
+          <p class="text-sm font-semibold text-ink/50">Motor, rijbewijs A1, A2 of A</p>
+          <h3 class="kop text-3xl md:text-4xl mt-1">Motor</h3>
+          <p class="mt-4 text-ink/75 leading-relaxed">Motorrijden vraagt concentratie, techniek en verkeersinzicht. Onze instructeurs leren je dat rustig en duidelijk, inclusief AVB en AVD. Ben je 17 en heb je je autorijbewijs of theorie op zak? Dan kun je al beginnen.</p>
+          <p class="mt-4 text-ink/75 leading-relaxed">A1 vanaf 18 jaar, A2 vanaf 20 jaar, A vanaf 24 jaar (of 22 met A2-ervaring). We helpen je kiezen.</p>
+          <a href="#prijzen" class="mt-6 inline-block font-semibold underline decoration-2 decoration-geel underline-offset-[6px] hover:decoration-rood">Motorpakketten bekijken</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Prijzen -->
+<section id="prijzen" class="bg-white baan-sectie pt-28 md:pt-36 pb-20 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-8 items-end">
+      <h2 class="kop text-4xl md:text-6xl md:col-span-7">Eerlijke pakketten, zonder kleine lettertjes.</h2>
+      <p class="md:col-span-5 text-lg text-ink/70">Elk pakket is inclusief praktijkexamen. De proefles is gratis bij afname van een pakket en betalen in termijnen kan.</p>
+    </div>
+
+    <!-- Auto: vergelijken -->
+    <div class="mt-14">
+      <table class="w-full text-left num">
+        <caption class="sr-only">Autopakketten, schakel en automaat</caption>
+        <thead>
+          <tr class="text-sm text-ink/55">
+            <th scope="col" class="font-semibold pb-4 pr-2 md:pr-4 w-[38%] md:w-[40%]">Autopakket</th>
+            <th scope="col" class="font-semibold pb-4 px-2 md:px-4">Schakel</th>
+            <th scope="col" class="font-semibold pb-4 pl-2 md:pl-4">Automaat</th>
+          </tr>
+        </thead>
+        <tbody class="text-lg">
+          <tr class="border-t border-ink/15">
+            <th scope="row" class="py-6 pr-2 md:pr-4 font-normal">
+              <span class="kop-rustig text-base sm:text-xl block">25 uur rijles</span>
+              <span class="hidden sm:block text-[15px] text-ink/60">Snel starten, met praktijkexamen</span>
+            </th>
+            <td class="py-6 px-2 md:px-4 kop-rustig text-lg sm:text-2xl">€1877,50</td>
+            <td class="py-6 pl-2 md:pl-4 kop-rustig text-lg sm:text-2xl">€2065,-</td>
+          </tr>
+          <tr class="border-t border-ink/15 bg-geel/90">
+            <th scope="row" class="py-6 pr-2 pl-3 md:pl-4 font-normal">
+              <span class="kop-rustig text-base sm:text-xl block">30 uur rijles <span class="block sm:inline-block w-fit mt-1 sm:mt-0 sm:ml-2 text-xs font-tekst font-bold bg-ink text-white px-2 py-1 align-middle rounded-sm">meest gekozen</span></span>
+              <span class="hidden sm:block text-[15px] text-ink/70">Populair pakket, met praktijkexamen</span>
+            </th>
+            <td class="py-6 px-2 md:px-4 kop-rustig text-lg sm:text-2xl">€2190,-</td>
+            <td class="py-6 pl-2 md:pl-4 pr-3 md:pr-4 kop-rustig text-lg sm:text-2xl">€2415,-</td>
+          </tr>
+          <tr class="border-t border-b border-ink/15">
+            <th scope="row" class="py-6 pr-2 md:pr-4 font-normal">
+              <span class="kop-rustig text-base sm:text-xl block">35 uur rijles</span>
+              <span class="hidden sm:block text-[15px] text-ink/60">Extra rijtijd voor zelfverzekerd slagen</span>
+            </th>
+            <td class="py-6 px-2 md:px-4 kop-rustig text-lg sm:text-2xl">€2502,50</td>
+            <td class="py-6 pl-2 md:pl-4 kop-rustig text-lg sm:text-2xl">€2765,-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-16 grid lg:grid-cols-12 gap-12">
+      <!-- Motor -->
+      <div class="lg:col-span-7">
+        <h3 class="kop text-2xl md:text-3xl">Motor</h3>
+        <ul class="mt-6 num">
+          <li class="flex items-baseline justify-between gap-4 border-t border-ink/15 py-4">
+            <span><span class="kop-rustig text-lg">10 lessen</span><span class="block text-[15px] text-ink/60">van 90 minuten, met AVB- en AVD-examen</span></span>
+            <span class="kop-rustig text-xl">€1530,-</span>
+          </li>
+          <li class="flex items-baseline justify-between gap-4 border-t border-ink/15 py-4">
+            <span><span class="kop-rustig text-lg">15 lessen</span> <span class="text-xs font-bold bg-geel px-2 py-1 rounded-sm align-middle">populair</span><span class="block text-[15px] text-ink/60">van 90 minuten, met AVB- en AVD-examen</span></span>
+            <span class="kop-rustig text-xl">€2030,-</span>
+          </li>
+          <li class="flex items-baseline justify-between gap-4 border-y border-ink/15 py-4">
+            <span><span class="kop-rustig text-lg">20 lessen</span><span class="block text-[15px] text-ink/60">van 90 minuten, met AVB- en AVD-examen</span></span>
+            <span class="kop-rustig text-xl">€2480,-</span>
+          </li>
+        </ul>
+      </div>
+      <!-- Los -->
+      <div class="lg:col-span-5">
+        <h3 class="kop text-2xl md:text-3xl">Los erbij</h3>
+        <ul class="mt-6 num">
+          <li class="border-t border-ink/15 py-4">
+            <div class="flex items-baseline justify-between gap-4"><span class="kop-rustig text-lg">Tussentijdse Toets</span><span class="kop-rustig text-xl">€315,-</span></div>
+            <p class="text-[15px] text-ink/60 mt-1">Een officiële toets bij het CBR: ervaar vooraf een echt examenmoment, met kans op vrijstelling voor de bijzondere verrichtingen.</p>
+          </li>
+          <li class="border-y border-ink/15 py-4">
+            <div class="flex items-baseline justify-between gap-4"><span class="kop-rustig text-lg">Theoriepakket</span><span class="kop-rustig text-xl">€59,-</span></div>
+            <p class="text-[15px] text-ink/60 mt-1">On My Way Theorie: video's, oefenvragen en oefenexamens. Leren waar en wanneer je wilt.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-10 text-sm text-ink/50">Prijswijzigingen voorbehouden.</p>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-8 items-end">
+      <h2 class="kop text-4xl md:text-6xl md:col-span-7">Vaste gezichten aan de Didamseweg.</h2>
+      <p class="md:col-span-5 text-lg text-ink/70">Al sinds 1985 leiden we mensen op tot zelfverzekerde bestuurders. Dit zijn de mensen naast je in de auto.</p>
+    </div>
+  </div>
+  <figure class="mt-12 max-w-[96rem] mx-auto md:px-8">
+    <img src="assets/site-05.webp" alt="Het team van Louana voor het pand aan de Didamseweg 86 in Zevenaar" class="w-full aspect-[16/9] md:aspect-[21/9] object-cover object-[50%_60%] md:rounded-sm">
+  </figure>
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <ul class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+      <li>
+        <p class="kop-rustig text-xl">Tadj</p>
+        <p class="text-sm font-semibold text-rood">Eigenaar en instructeur</p>
+        <p class="mt-2 text-ink/70">“Met 15+ jaar ervaring leid ik je veilig en zelfverzekerd op tot meer dan CBR-niveau.”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Angelique</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto</p>
+        <p class="mt-2 text-ink/70">“Het belangrijkste is dat je met plezier instapt en je je ontspannen voelt in de auto.”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Bart</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto</p>
+        <p class="mt-2 text-ink/70">“Van taxi naar rijles: ik geef met rust en enthousiasme mijn rijplezier graag aan jou door!”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Nadia</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto</p>
+        <p class="mt-2 text-ink/70">“Ik help met passie bij autorijles en zie graag hoe leerlingen groeien in zelfvertrouwen.”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Duncan</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto en motor</p>
+        <p class="mt-2 text-ink/70">“Geslaagde leerlingen maken me blij. Rijbewijs halen? Leuk en ontspannen, dat kan bij mij!”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Eddy</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto en BE</p>
+        <p class="mt-2 text-ink/70">“Leer met plezier, veilig en technisch rijden. Samen halen we jouw rijbewijs!”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Minke</p>
+        <p class="text-sm font-semibold text-rood">Instructeur auto</p>
+        <p class="mt-2 text-ink/70">“Persoonlijk, leuk en ontspannen rijles? Dan ben je bij mij aan het juiste adres!”</p>
+      </li>
+      <li>
+        <p class="kop-rustig text-xl">Eldar</p>
+        <p class="text-sm font-semibold text-rood">In opleiding tot instructeur</p>
+        <p class="mt-2 text-ink/70">“Ik ben Eldar, in opleiding tot rijinstructeur. Ik kijk ernaar uit om samen te gaan rijden!”</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="bg-geel relative overflow-hidden" aria-labelledby="reviews-kop">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="reviews-kop" class="kop text-4xl md:text-6xl max-w-2xl">Wat leerlingen zeggen.</h2>
+      <p class="text-lg"><strong class="kop-rustig text-3xl align-middle">4,6</strong> <span class="align-middle">uit 88 reviews op Google</span></p>
+    </div>
+    <div class="mt-14 grid md:grid-cols-12 gap-6">
+      <blockquote class="md:col-span-7 bg-ink text-white p-8 md:p-10 rounded-sm">
+        <p class="text-xl md:text-2xl leading-snug">“Ik ben erg tevreden over de rijschool. Ik heb veel geleerd van mijn rijinstructeur Bart. In het begin wa het spannend, zelf rijden. Ik had de slag snel te pakken. Bart is een ervaren en deskundige rijinstructeur. Mede door Bart heb ik mijn roze papiertje in één keer gehaald 🎉🚗”</p>
+        <footer class="mt-6 text-white/60 text-sm">didi gerrits <span aria-label="5 van 5 sterren" class="text-geel ml-1">★★★★★</span></footer>
+      </blockquote>
+      <div class="md:col-span-5 grid gap-6">
+        <blockquote class="bg-white p-8 rounded-sm">
+          <p class="text-lg leading-snug">“Goeie zaak, ze denken altijd met je mee met plannen en hoe jij de stof oppakt, ook werken zij met het principe dat jij in 1 keer moet kunnen slagen en niet aan het geld echte toppertjes”</p>
+          <footer class="mt-4 text-ink/60 text-sm">Rick Van De Pavert <span aria-label="5 van 5 sterren" class="text-rood ml-1">★★★★★</span></footer>
+        </blockquote>
+        <blockquote class="bg-white p-8 rounded-sm">
+          <p class="text-lg leading-snug">“Vandaag in 1x.geslaagd! Bedankt nadia! Neem haar als je wilt slagen! Bedankt voor het zelfvertrouwen! Nadia is een toffe en rustgevende vrouw! Ze legt alles goed uit!”</p>
+          <footer class="mt-4 text-ink/60 text-sm">Celina Gerritsen <span aria-label="5 van 5 sterren" class="text-rood ml-1">★★★★★</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14 lg:gap-12">
+    <div class="lg:col-span-5">
+      <h2 class="kop text-4xl md:text-6xl">Plan je proefles.</h2>
+      <p class="mt-5 text-lg text-ink/70">Bel ons, mail ons of laat je gegevens achter. We denken met je mee over schakel of automaat en over hoeveel lessen je nodig hebt.</p>
+
+      <a href="tel:0316528454" class="knop mt-8 inline-flex items-center gap-3 rounded-full bg-rood hover:bg-roodhover text-white pl-6 pr-7 py-4 text-lg font-semibold">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        Bel <span class="num">0316 528 454</span>
+      </a>
+
+      <dl class="mt-12 space-y-6 text-[17px]">
+        <div>
+          <dt class="text-sm font-semibold text-ink/50">E-mail</dt>
+          <dd><a href="mailto:info@louana.nl" class="font-semibold underline decoration-2 decoration-geel underline-offset-4 hover:decoration-rood">info@louana.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-ink/50">Adres</dt>
+          <dd>Didamseweg 86, 6901 JT Zevenaar</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-ink/50">Bereikbaar</dt>
+          <dd class="num">Telefonisch maandag t/m woensdag, 09:00 tot 17:00<br>Per e-mail maandag t/m vrijdag, 09:00 tot 17:00</dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-ink/50">Werkgebied</dt>
+          <dd class="text-ink/75">Arnhem, Didam, Dieren, Doetinchem, Dinxperlo, Duiven, Gendringen, Silvolde, Ulft, Varsseveld, Velp, Wehl, Zeddam, Zevenaar en omstreken.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-7 lg:pl-8">
+      <form action="mailto:info@louana.nl" method="post" enctype="text/plain" class="bg-white p-6 sm:p-10 rounded-sm shadow-[0_30px_60px_-30px_rgba(27,31,59,.35)]">
+        <h3 class="kop text-2xl md:text-3xl">Proefles aanvragen</h3>
+        <div class="mt-8 grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-sm font-semibold">Naam</span>
+            <input name="naam" required autocomplete="name" class="mt-2 w-full rounded-sm border border-ink/20 bg-papier px-4 py-3 focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Telefoon</span>
+            <input name="telefoon" type="tel" required autocomplete="tel" class="mt-2 w-full rounded-sm border border-ink/20 bg-papier px-4 py-3 focus:border-ink">
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-sm font-semibold">E-mail</span>
+            <input name="email" type="email" autocomplete="email" class="mt-2 w-full rounded-sm border border-ink/20 bg-papier px-4 py-3 focus:border-ink">
+          </label>
+          <fieldset class="sm:col-span-2">
+            <legend class="text-sm font-semibold">Ik wil leren rijden in een</legend>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <label class="cursor-pointer"><input type="radio" name="soort" value="Schakel" class="peer sr-only" checked><span class="inline-block rounded-full border-2 border-ink/20 px-5 py-2 font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-geel">Schakelauto</span></label>
+              <label class="cursor-pointer"><input type="radio" name="soort" value="Automaat" class="peer sr-only"><span class="inline-block rounded-full border-2 border-ink/20 px-5 py-2 font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-geel">Automaat</span></label>
+              <label class="cursor-pointer"><input type="radio" name="soort" value="Motor" class="peer sr-only"><span class="inline-block rounded-full border-2 border-ink/20 px-5 py-2 font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-geel">Motor</span></label>
+            </div>
+          </fieldset>
+          <label class="block sm:col-span-2">
+            <span class="text-sm font-semibold">Wil je iets kwijt? <span class="font-normal text-ink/50">(optioneel)</span></span>
+            <textarea name="bericht" rows="3" placeholder="Bijvoorbeeld: ik vind rijden spannend, of ik wil les in het Engels." class="mt-2 w-full rounded-sm border border-ink/20 bg-papier px-4 py-3 focus:border-ink"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="knop mt-8 w-full sm:w-auto rounded-full bg-ink hover:bg-rood text-white px-8 py-4 text-lg font-semibold">Proefles aanvragen</button>
+        <p class="mt-4 text-sm text-ink/55">De proefles is gratis bij afname van een pakket.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-inkdeep text-white/70">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-14 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-6">
+      <p class="kop text-3xl text-white">Lou<span class="text-rood">A</span>na</p>
+      <p class="mt-1 text-white/80 font-semibold">Verkeersschool</p>
+      <p class="mt-6 max-w-sm">Veilig leren rijden, voor een leven lang onderweg.</p>
+    </div>
+    <div class="md:col-span-3 text-[15px] space-y-1">
+      <p><a href="tel:0316528454" class="hover:text-white num">0316 528 454</a></p>
+      <p><a href="mailto:info@louana.nl" class="hover:text-white">info@louana.nl</a></p>
+      <p>Didamseweg 86<br>6901 JT Zevenaar</p>
+    </div>
+    <nav class="md:col-span-3 text-[15px] space-y-1" aria-label="Footer">
+      <p><a href="#lessen" class="hover:text-white">Lessen</a></p>
+      <p><a href="#prijzen" class="hover:text-white">Prijzen</a></p>
+      <p><a href="#team" class="hover:text-white">Team</a></p>
+      <p><a href="#contact" class="hover:text-white">Contact</a></p>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 text-sm text-white/50 flex flex-wrap justify-between gap-2">
+      <p>© 2026 Louana, KVK 55018165</p>
+      <p>Demo door <a href="https://hagenweb.nl" class="underline hover:text-white">Hagenweb</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Vaste belbalk op mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-ink/10 p-3 flex gap-3">
+  <a href="tel:0316528454" class="knop flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-rood text-white py-3.5 font-semibold">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Bel ons
+  </a>
+  <a href="#contact" class="knop flex-1 inline-flex items-center justify-center rounded-full border-2 border-ink py-3 font-semibold">Proefles</a>
+</div>
+
+</body>
+</html>
