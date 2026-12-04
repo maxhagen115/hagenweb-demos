@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GO-tickets | Online ticketverkoop voor je evenement, uit Doetinchem</title>
+<meta name="description" content="Verkoop tickets en registreer bezoekers voor je evenement in Nederland en België. Binnen tien minuten live, betalen per verkocht ticket, persoonlijke hulp bij het inrichten.">
+<link rel="icon" href="assets/logo-oud.png">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#24132B',
+        inksoft: '#3A2442',
+        roze: { DEFAULT: '#E8457E', diep: '#C42C63', zacht: '#FBE4ED' },
+        lila: '#F7F2F5',
+      },
+      fontFamily: {
+        display: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Ticketvorm: halve cirkels links en rechts uitgespaard */
+  .ticket {
+    --n: 22px;
+    -webkit-mask:
+      radial-gradient(circle var(--n) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask:
+      radial-gradient(circle var(--n) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  /* Alleen rechts een uitsparing, zoals in het logo */
+  .ticket-r {
+    --n: 30px;
+    -webkit-mask: radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000);
+            mask: radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000);
+  }
+  @media (min-width:1024px){ .ticket-lg { --n:28px;
+    -webkit-mask: radial-gradient(circle var(--n) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--n) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; } }
+  @media (min-width:640px){ .ticket-r { --n:44px; } }
+  .perf-v { background-image: radial-gradient(circle, currentColor 2px, transparent 2.5px); background-size: 6px 12px; background-repeat: repeat-y; background-position: center top; width: 6px; }
+  .perf-h { background-image: radial-gradient(circle, currentColor 2px, transparent 2.5px); background-size: 12px 6px; background-repeat: repeat-x; height: 6px; }
+  .barcode {
+    background: repeating-linear-gradient(90deg,
+      #fff 0 3px, transparent 3px 5px, #fff 5px 6px, transparent 6px 9px,
+      #fff 9px 13px, transparent 13px 15px, #fff 15px 16px, transparent 16px 20px);
+  }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  :focus-visible { outline: 3px solid #E8457E; outline-offset: 3px; border-radius: 6px; }
+
+  /* Eén moment: het kaartje komt binnen en wordt gestempeld. Alleen met JS. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-ticket { animation: binnen .9s cubic-bezier(.2,.9,.25,1.15) both .15s; }
+    .js .stempel { animation: stempel .45s cubic-bezier(.3,1.6,.5,1) both 1.05s; }
+  }
+  @keyframes binnen { from { transform: translate(60px, 30px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes stempel { from { transform: scale(1.8) rotate(-4deg); opacity: 0; } to { transform: rotate(-14deg); opacity: 1; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-lila font-sans text-ink">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-ink text-white/80 text-[13px] text-center py-2 px-4 border-b border-white/10">
+  Demo voor Go Events B.v., gemaakt door <a href="https://hagenweb.nl" class="text-white underline underline-offset-2 hover:text-roze">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="bg-ink text-white">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6" aria-label="Hoofdmenu">
+    <a href="#" class="flex items-center gap-3 shrink-0" aria-label="GO-tickets, naar boven">
+      <svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true">
+        <defs><mask id="lm"><rect width="46" height="30" fill="#fff"/><circle cx="46" cy="15" r="7" fill="#000"/><rect x="14" y="0" width="2.5" height="30" fill="#000"/></mask></defs>
+        <rect width="46" height="30" rx="4" fill="#E8457E" mask="url(#lm)"/>
+        <text x="7.2" y="15" fill="#fff" font-family="Figtree, sans-serif" font-weight="700" font-size="10" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 7.2 15)">GO</text>
+      </svg>
+      <span class="font-display font-extrabold text-[26px] tracking-tight leading-none">GO-tickets</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-[15px] text-white/80">
+      <a href="#zo-werkt-het" class="hover:text-white transition-colors">Zo werkt het</a>
+      <a href="#voor-wie" class="hover:text-white transition-colors">Voor wie</a>
+      <a href="#vragen" class="hover:text-white transition-colors">Vragen</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="tel:+31263119029" class="hidden lg:inline text-[15px] text-white/80 hover:text-white">026-311 90 29</a>
+      <a href="https://www.go-tickets.nl/aanmelden" class="btn hidden sm:inline-flex items-center rounded-full bg-white text-ink font-semibold text-[15px] px-5 py-2.5 hover:bg-roze-zacht">Gratis aanmelden</a>
+      <a href="tel:+31263119029" class="sm:hidden inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold" aria-label="Bel GO-tickets">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        Bel
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="relative bg-ink text-white overflow-hidden grain">
+  <div aria-hidden="true" class="absolute -right-40 -top-40 w-[640px] h-[640px] rounded-full bg-roze/20 blur-[120px]"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 lg:pt-12 pb-28 lg:pb-32 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-8 items-center">
+    <div>
+      <p class="text-white/60 text-[15px] mb-4">Online ticketverkoop uit Doetinchem, sinds 2011</p>
+      <h1 class="font-display font-black uppercase leading-[.86] tracking-[-.01em] text-[64px] sm:text-[88px] lg:text-[100px]">
+        Jij organiseert.<br>Wij regelen de kaartjes.
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-white/75 max-w-[30rem] leading-relaxed">
+        Verkoop tickets en registreer bezoekers voor je evenement in Nederland en België. Binnen tien minuten live, en we helpen je persoonlijk bij het inrichten.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="https://www.go-tickets.nl/aanmelden" class="btn inline-flex items-center gap-3 rounded-full bg-roze hover:bg-roze-diep text-white font-semibold text-lg px-8 py-4 shadow-[0_14px_40px_-12px_rgba(232,69,126,.7)]">
+          Gratis aanmelden
+        </a>
+        <a href="tel:+31263119029" class="group inline-flex items-center gap-2 text-white/85 hover:text-white font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <span class="underline decoration-white/30 underline-offset-4 group-hover:decoration-roze">Of bel 026-311 90 29</span>
+        </a>
+      </div>
+      <a href="https://www.eventplanner.nl/bedrijven/330_gotickets.html" class="mt-8 inline-flex items-center gap-4 text-white/70 hover:text-white">
+        <span class="font-display font-black text-[44px] leading-none text-white">9.6</span>
+        <span class="text-sm leading-snug">Beoordeeld door organisatoren<br>op eventplanner.nl</span>
+      </a>
+    </div>
+
+    <!-- Het kaartje -->
+    <div class="relative flex justify-center lg:justify-end">
+      <div class="relative w-[90%] sm:w-full max-w-[540px] -rotate-[3deg] sm:-rotate-[5deg]">
+        <div aria-hidden="true" class="absolute inset-0 translate-x-5 translate-y-6 rotate-[7deg] rounded-[22px] ticket-r border-2 border-white/15 bg-inksoft"></div>
+        <div class="hero-ticket relative rounded-[22px] ticket-r bg-roze text-white flex shadow-2xl" role="img" aria-label="Een roze toegangsbewijs van GO-tickets, gescand en geldig">
+          <div class="w-[68px] sm:w-[84px] shrink-0 flex items-center justify-center border-r-0">
+            <span class="font-sans font-bold text-[28px] sm:text-[34px] -rotate-90 tracking-wide">GO</span>
+          </div>
+          <div class="perf-v text-ink/25 my-4"></div>
+          <div class="flex-1 py-7 sm:py-9 pl-5 sm:pl-8 pr-10 sm:pr-20">
+            <p class="text-[13px] text-white/75">Toegangsbewijs</p>
+            <p class="font-display font-black uppercase text-[40px] sm:text-[54px] leading-[.9] mt-1">Jouw<br>evenement</p>
+            <dl class="mt-6 grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-3 text-[13px]">
+              <div><dt class="text-white/70">Verkocht via</dt><dd class="font-semibold text-[14px] sm:text-[15px]">je eigen ticketshop</dd></div>
+              <div><dt class="text-white/70">Betaald met</dt><dd class="font-semibold text-[14px] sm:text-[15px] whitespace-nowrap">iDEAL | Wero</dd></div>
+            </dl>
+            <div class="barcode h-12 mt-7 opacity-90 rounded-sm max-w-[260px]"></div>
+          </div>
+        </div>
+        <div class="stempel absolute -bottom-8 -right-2 sm:right-10 rotate-[-14deg] w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-white text-ink grid place-items-center text-center shadow-xl ring-4 ring-ink">
+          <div>
+            <svg class="mx-auto text-roze-diep" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <p class="font-display font-black uppercase text-[26px] leading-none mt-1">Geldig</p>
+            <p class="hidden sm:block text-[11px] text-ink/60 mt-1">gescand aan de deur</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cijfers als afscheurstrookjes -->
+<section aria-label="GO-tickets in cijfers" class="relative -mt-16 lg:-mt-20 px-5 sm:px-8">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-3 sm:gap-4">
+    <div class="ticket bg-white rounded-2xl px-10 py-5 sm:py-8 text-center shadow-[0_20px_40px_-24px_rgba(36,19,43,.45)]">
+      <p class="font-display font-black text-[44px] sm:text-[60px] leading-none text-ink">20.000+</p>
+      <p class="mt-2 text-[15px] text-ink/70">evenementen in Nederland en België</p>
+    </div>
+    <div class="ticket bg-white rounded-2xl px-10 py-5 sm:py-8 text-center shadow-[0_20px_40px_-24px_rgba(36,19,43,.45)]">
+      <p class="font-display font-black text-[44px] sm:text-[60px] leading-none text-ink">2.500+</p>
+      <p class="mt-2 text-[15px] text-ink/70">organisatoren gingen je voor</p>
+    </div>
+    <div class="ticket bg-roze rounded-2xl px-10 py-5 sm:py-8 text-center text-white shadow-[0_20px_40px_-24px_rgba(196,44,99,.7)]">
+      <p class="font-display font-black text-[44px] sm:text-[60px] leading-none">2 miljoen+</p>
+      <p class="mt-2 text-[15px] text-white/85">online tickets verkocht</p>
+    </div>
+  </div>
+</section>
+
+<!-- Zo werkt het -->
+<section id="zo-werkt-het" class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 sm:pt-32 pb-20">
+  <div class="grid lg:grid-cols-[1fr_1.1fr] gap-6 lg:gap-16 items-end">
+    <h2 class="font-display font-black uppercase text-[52px] sm:text-[72px] leading-[.9]">In vijf stappen je ticketverkoop live</h2>
+    <p class="text-lg text-ink/75 leading-relaxed max-w-xl">
+      Het systeem is zo gebouwd dat iedereen een evenement kan aanmaken. Volg de stappen, verkoop tickets of laat bezoekers zich registreren en scan iedereen op de dag zelf. Loop je ergens tegenaan? Dan helpen we je persoonlijk verder.
+    </p>
+  </div>
+
+  <ol class="mt-14 bg-white rounded-3xl ticket-lg grid lg:grid-cols-5 shadow-[0_24px_50px_-30px_rgba(36,19,43,.4)]">
+    <li class="relative p-7 lg:p-8 lg:pl-12">
+      <p class="font-display font-black text-roze-diep text-[44px] leading-none">1</p>
+      <h3 class="mt-4 font-display font-extrabold uppercase text-[26px] leading-none">Aanmelden</h3>
+      <p class="mt-3 text-[15px] text-ink/70 leading-relaxed">Gratis en zonder contract. Na je aanmelding nemen we persoonlijk contact met je op.</p>
+    </li>
+    <li class="relative p-7 lg:p-8 border-t lg:border-t-0 border-dashed border-ink/15">
+      <span aria-hidden="true" class="hidden lg:block absolute left-0 top-6 bottom-6 perf-v text-ink/20 -translate-x-1/2"></span>
+      <p class="font-display font-black text-roze-diep text-[44px] leading-none">2</p>
+      <h3 class="mt-4 font-display font-extrabold uppercase text-[26px] leading-none">Evenement aanmaken</h3>
+      <p class="mt-3 text-[15px] text-ink/70 leading-relaxed">Binnen tien minuten je eigen ticketshop. Geen technische kennis nodig.</p>
+    </li>
+    <li class="relative p-7 lg:p-8 border-t lg:border-t-0 border-dashed border-ink/15">
+      <span aria-hidden="true" class="hidden lg:block absolute left-0 top-6 bottom-6 perf-v text-ink/20 -translate-x-1/2"></span>
+      <p class="font-display font-black text-roze-diep text-[44px] leading-none">3</p>
+      <h3 class="mt-4 font-display font-extrabold uppercase text-[26px] leading-none">Tickets verkopen</h3>
+      <p class="mt-3 text-[15px] text-ink/70 leading-relaxed">Bezoekers betalen standaard met iDEAL | Wero of Bancontact. PayPal, creditcard of factuur op aanvraag.</p>
+    </li>
+    <li class="relative p-7 lg:p-8 border-t lg:border-t-0 border-dashed border-ink/15">
+      <span aria-hidden="true" class="hidden lg:block absolute left-0 top-6 bottom-6 perf-v text-ink/20 -translate-x-1/2"></span>
+      <p class="font-display font-black text-roze-diep text-[44px] leading-none">4</p>
+      <h3 class="mt-4 font-display font-extrabold uppercase text-[26px] leading-none">Verkoop bijhouden</h3>
+      <p class="mt-3 text-[15px] text-ink/70 leading-relaxed">Uitbetaling kies je zelf: wekelijks op maandag of maandelijks op de 15e.</p>
+    </li>
+    <li class="relative p-7 lg:p-8 lg:pr-12 border-t lg:border-t-0 border-dashed border-ink/15">
+      <span aria-hidden="true" class="hidden lg:block absolute left-0 top-6 bottom-6 perf-v text-ink/20 -translate-x-1/2"></span>
+      <p class="font-display font-black text-roze-diep text-[44px] leading-none">5</p>
+      <h3 class="mt-4 font-display font-extrabold uppercase text-[26px] leading-none">Scannen</h3>
+      <p class="mt-3 text-[15px] text-ink/70 leading-relaxed">Met de gratis scan-app op je telefoon of tablet zie je direct wie er binnen is.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- Waarom -->
+<section class="bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[1fr_1.15fr] gap-14 lg:gap-20">
+    <div>
+      <h2 class="font-display font-black uppercase text-[52px] sm:text-[72px] leading-[.9]">Een systeem, met mensen erachter</h2>
+      <div class="mt-10 rounded-3xl bg-roze-zacht p-8 sm:p-10">
+        <h3 class="font-display font-extrabold uppercase text-[30px] leading-none">Persoonlijke service</h3>
+        <p class="mt-4 text-[17px] text-ink/80 leading-relaxed">Na je aanmelding nemen we persoonlijk contact met je op. We helpen je bij het inrichten van je ticketshop en zijn op werkdagen gewoon telefonisch bereikbaar, van 9:00 tot 17:00 uur.</p>
+        <a href="tel:+31263119029" class="btn mt-7 inline-flex items-center gap-3 rounded-full bg-ink text-white font-semibold px-6 py-3.5 hover:bg-inksoft">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          026-311 90 29
+        </a>
+      </div>
+    </div>
+    <dl class="divide-y divide-ink/10 border-y border-ink/10 self-start lg:mt-4">
+      <div class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+        <dt class="font-semibold text-lg">Gebruiksvriendelijk</dt>
+        <dd class="text-ink/70 leading-relaxed">Binnen tien minuten je eigen ticketshop live. Geen technische kennis nodig.</dd>
+      </div>
+      <div class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+        <dt class="font-semibold text-lg">Geen contract</dt>
+        <dd class="text-ink/70 leading-relaxed">Geen abonnement en geen opstartkosten. Je betaalt alleen per verkocht ticket, hoeveel evenementen je ook organiseert.</dd>
+      </div>
+      <div class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+        <dt class="font-semibold text-lg">Snelle uitbetaling</dt>
+        <dd class="text-ink/70 leading-relaxed">Kies voor wekelijkse uitbetaling op maandag of maandelijkse uitbetaling op de 15e.</dd>
+      </div>
+      <div class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+        <dt class="font-semibold text-lg">Registratie inbegrepen</dt>
+        <dd class="text-ink/70 leading-relaxed">Laat bezoekers zich registreren en scan tickets op de dag zelf met de gratis scan-app. Je ziet direct wie er binnen is.</dd>
+      </div>
+      <div class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+        <dt class="font-semibold text-lg">Veilig en stabiel</dt>
+        <dd class="text-ink/70 leading-relaxed">ISO 9001 en ISO 27001 gecertificeerd. Je data is veilig en het systeem blijft stabiel, ook bij grote verkooppieken.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Voor wie -->
+<section id="voor-wie" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+  <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-20 items-start">
+    <div>
+      <h2 class="font-display font-black uppercase text-[52px] sm:text-[72px] leading-[.9]">Van clubavond tot congres</h2>
+      <p class="mt-6 text-lg text-ink/75 leading-relaxed max-w-lg">
+        GO-tickets is een Nederlands ticketplatform uit Doetinchem. Sinds 2011 helpen we organisatoren van festivals, verenigingen, congressen en zakelijke evenementen in Nederland en België.
+      </p>
+    </div>
+    <ul class="flex flex-wrap gap-3 lg:pt-3">
+      <li class="ticket [--n:12px] bg-ink text-white rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">Festivals en concerten</li>
+      <li class="ticket [--n:12px] bg-white rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">Cafés, clubs en feesten</li>
+      <li class="ticket [--n:12px] bg-roze text-white rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">Verenigingen en scholen</li>
+      <li class="ticket [--n:12px] bg-white rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">Culturele evenementen</li>
+      <li class="ticket [--n:12px] bg-roze-zacht rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">Zakelijke evenementen</li>
+      <li class="ticket [--n:12px] bg-white rounded-xl px-8 py-5 font-display font-extrabold uppercase text-[24px] sm:text-[30px] leading-none">En alles daartussen</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Wat organisatoren zeggen -->
+<section class="bg-roze-zacht">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="font-display font-black uppercase text-[52px] sm:text-[72px] leading-[.9] max-w-3xl">Wat organisatoren zeggen</h2>
+      <div class="flex items-center gap-4">
+        <span class="font-display font-black text-[64px] leading-none text-roze-diep">9.6</span>
+        <span class="text-sm text-ink/70 leading-snug">Certificate of excellence<br>eventplanner.nl, 2017 tot en met 2026</span>
+      </div>
+    </div>
+    <div class="mt-12 columns-1 sm:columns-2 lg:columns-3 gap-5 [&>figure]:mb-5">
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="font-display font-extrabold text-[30px] leading-[1.02] uppercase">"Service van GO-tickets is top!"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Ilona Jansen</span><span class="text-ink/60">, Kaemingk</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="text-[19px] leading-relaxed">"GO-tickets denkt in oplossingen en ook buiten sluitingstijd en in het weekend staan ze altijd klaar"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Elise</span><span class="text-ink/60">, Maarsseveense Plassen</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-ink text-white rounded-2xl p-7">
+        <blockquote class="text-[19px] leading-relaxed">"Een aanrader voor elke eventorganisator, vooral het persoonlijke contact vind ik erg fijn!"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">S. Achleitner</span><span class="text-white/60">, Club 22-24</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="text-[19px] leading-relaxed">"Als je een gebruiksvriendelijk en betrouwbaar systeem zoekt, dan is GO-tickets de ideale keuze!"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Colette Meeuws</span><span class="text-ink/60">, Weleda</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="font-display font-extrabold text-[30px] leading-[1.02] uppercase">"Hele betrouwbare partner!"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Ireen Rientjes</span><span class="text-ink/60">, Ireen Rientjes Congresorganisatie</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="text-[19px] leading-relaxed">"Wat een fijne samenwerking hebben we met GO-tickets."</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Martine Rexwinkel</span><span class="text-ink/60">, Vive La France</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-roze text-white rounded-2xl p-7">
+        <blockquote class="font-display font-extrabold text-[30px] leading-[1.02] uppercase">"Zeer aan te raden en heel gebruiksvriendelijk!"</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">Marieke Jansen</span><span class="text-white/75">, Orangerie De Pol</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-white rounded-2xl p-7">
+        <blockquote class="text-[19px] leading-relaxed">"De online verkoop via GO-tickets verloopt prima."</blockquote>
+        <figcaption class="mt-5 text-[15px]"><span class="font-semibold">P. Lensink</span><span class="text-ink/60">, Bredevoort Schittert</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Vragen -->
+<section id="vragen" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+  <h2 class="font-display font-black uppercase text-[52px] sm:text-[72px] leading-[.9]">Vragen die we vaak krijgen</h2>
+  <div class="mt-12 grid md:grid-cols-2 gap-x-16 gap-y-10">
+    <div>
+      <h3 class="font-semibold text-xl">Wat kost GO-tickets?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Je betaalt per ticket of registratie, ook bij gratis evenementen. Geen contract, geen abonnement en geen opstartkosten. Verkoop je 500 tickets of meer? Dan bieden we je graag een scherp tarief op maat.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-xl">Hoe snel kan ik starten?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Je meldt je gratis aan en kunt binnen tien minuten live zijn. Wil je hulp bij het inrichten? Dan helpen we je graag persoonlijk.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-xl">Kan ik het ook alleen voor bezoekersregistratie gebruiken?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Ja. Je maakt een gratis ticketsoort aan en bezoekers melden zich aan via je eigen ticketshop. Heb je al een gastenlijst, dan importeren wij die voor je.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-xl">Hoe werkt het scannen op de dag zelf?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Met de gratis scan-app scan je tickets op een smartphone of tablet. De app laat direct zien of een ticket geldig is, al gescand is of ongeldig is.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-xl">Wanneer krijg ik de opbrengst?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Je kiest zelf: wekelijkse uitbetaling op maandag of maandelijkse uitbetaling op de 15e.</p>
+    </div>
+    <div>
+      <h3 class="font-semibold text-xl">Helpen jullie ook op locatie?</h3>
+      <p class="mt-3 text-ink/70 leading-relaxed">Nee, maar dat is ook niet nodig. Met de gratis scan-app regel je de toegang zelf, en we helpen je vooraf persoonlijk bij het inrichten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="px-5 sm:px-8 pb-24">
+  <div class="relative max-w-7xl mx-auto bg-ink text-white rounded-[28px] overflow-hidden grain">
+    <div aria-hidden="true" class="absolute -left-32 -bottom-40 w-[520px] h-[520px] rounded-full bg-roze/25 blur-[110px]"></div>
+    <div class="relative grid lg:grid-cols-[1.2fr_1fr] gap-12 p-8 sm:p-12 lg:p-16">
+      <div>
+        <h2 class="font-display font-black uppercase text-[56px] sm:text-[84px] leading-[.86]">Zet je evenement vandaag nog online</h2>
+        <p class="mt-6 text-lg text-white/75 max-w-lg leading-relaxed">Meld je gratis aan, of plan eerst een gratis demo van een half uur. Liever even bellen kan natuurlijk ook.</p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href="https://www.go-tickets.nl/aanmelden" class="btn inline-flex items-center rounded-full bg-roze hover:bg-roze-diep text-white font-semibold text-lg px-8 py-4">Gratis aanmelden</a>
+          <a href="https://calendly.com/go-tickets-info/30min" class="btn inline-flex items-center rounded-full border-2 border-white/30 hover:border-white text-white font-semibold text-lg px-7 py-3.5">Plan een gratis demo</a>
+        </div>
+      </div>
+      <div class="lg:border-l lg:border-white/15 lg:pl-12 space-y-7 self-center">
+        <div>
+          <p class="text-white/60 text-sm">Op werkdagen van 9:00 tot 17:00 uur</p>
+          <a href="tel:+31263119029" class="font-display font-black text-[44px] leading-none hover:text-roze transition-colors">026-311 90 29</a>
+        </div>
+        <div>
+          <p class="text-white/60 text-sm">Mail</p>
+          <a href="mailto:info@go-tickets.nl" class="text-xl font-semibold underline decoration-white/30 underline-offset-4 hover:decoration-roze">info@go-tickets.nl</a>
+        </div>
+        <div>
+          <p class="text-white/60 text-sm">Nood tijdens je evenement?</p>
+          <p class="text-lg">24/7 bereikbaar op aanvraag</p>
+        </div>
+        <div>
+          <p class="text-white/60 text-sm">Adres</p>
+          <p class="text-lg">Koopmanslaan 6, 7005 BK Doetinchem</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-ink/10 pb-24 sm:pb-0">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-6 justify-between text-sm text-ink/60">
+    <p><span class="font-semibold text-ink">GO-tickets</span>, een merk van Go Events B.v., Doetinchem</p>
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href="https://www.go-tickets.nl/algemene-voorwaarden" class="hover:text-ink">Algemene voorwaarden</a>
+      <a href="https://www.go-tickets.nl/privacybeleid--privacy-policy" class="hover:text-ink">Privacybeleid</a>
+      <a href="https://www.instagram.com/gotickets" class="hover:text-ink">Instagram</a>
+      <a href="https://linkedin.com/company/go-tickets" class="hover:text-ink">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiel: acties altijd binnen bereik -->
+<div class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 bg-lila/90 backdrop-blur border-t border-ink/10 grid grid-cols-[auto_1fr] gap-3">
+  <a href="tel:+31263119029" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold px-5 py-3.5" aria-label="Bel 026-311 90 29">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Bellen
+  </a>
+  <a href="https://www.go-tickets.nl/aanmelden" class="inline-flex items-center justify-center rounded-full bg-roze text-white font-semibold px-5 py-3.5">Gratis aanmelden</a>
+</div>
+
+</body>
+</html>
