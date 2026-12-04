@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh my Kitchen | Keukenrenovatie in Arnhem en omstreken</title>
+<meta name="description" content="Je keuken als nieuw, zonder nieuwe keuken. Remko Bekker vervangt deurtjes, werkbladen, grepen, kranen en apparatuur. Bij jou thuis in Arnhem en omstreken, vaak in minder dan 3 dagen.">
+<meta property="og:title" content="Refresh my Kitchen | Keukenrenovatie in Arnhem">
+<meta property="og:description" content="Je keuken als nieuw, zonder nieuwe keuken.">
+<meta property="og:image" content="assets/site-07.jpg">
+<link rel="icon" href="assets/logo-icoon.png">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        kalk: '#F5F4F0',
+        marmer: '#E7E5DF',
+        ink: '#2F302C',
+        noten: '#4A3527',
+        goud: '#D6C23C',
+        olijf: '#7A6B14',
+      },
+      fontFamily: {
+        kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        body: ['Figtree', 'system-ui', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Hero-foto in de vorm van een keukenfront: een grote ronde hoek */
+  .front { border-radius: 0 0 0 0; border-top-left-radius: 9rem; }
+  @media (max-width: 767px) { .front { border-top-left-radius: 5rem; } }
+  .greep { width: 10px; border-radius: 999px; background: linear-gradient(180deg, #D6C23C, #A4911F); }
+
+  .knop-goud { background: #D6C23C; color: #2F302C; transition: background-color .2s, transform .15s; }
+  .knop-goud:hover { background: #E3D159; }
+  .knop-goud:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #7A6B14; outline-offset: 3px; }
+
+  /* Voor/na-vergelijker. Zonder JS staat hij op de helft. */
+  .vn { --pos: 50%; position: relative; aspect-ratio: 1080 / 668; overflow: hidden; border-radius: 1.25rem; background: #E7E5DF; }
+  .vn img { position: absolute; left: 0; width: 100%; height: auto; max-width: none; }
+  .vn .na img { bottom: 0; }
+  .vn .voor { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .vn .voor img { top: 0; }
+  .vn .na { position: absolute; inset: 0; }
+  .vn .lijn { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  .vn .bol { position: absolute; top: 50%; left: var(--pos); width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 999px; background: #D6C23C; color: #2F302C; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(47,48,44,.3); pointer-events: none; }
+  .vn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  html:not(.js) .vn input, html:not(.js) .vn .bol { display: none; }
+  .vn .label-na { position: absolute; right: .9rem; top: .9rem; background: #D6C23C; color: #2F302C; font-weight: 800; font-family: "Bricolage Grotesque", sans-serif; padding: .2rem .7rem; border-radius: .4rem; font-size: 1.05rem; pointer-events: none; }
+
+  .belbalk { transition: transform .3s ease; }
+  .js .belbalk:not(.zicht) { transform: translateY(110%); }
+  .ster { color: #D6C23C; letter-spacing: .1em; }
+  .reviews { columns: 1; column-gap: 1.5rem; }
+  @media (min-width: 768px) { .reviews { columns: 2; } }
+  @media (min-width: 1100px) { .reviews { columns: 3; } }
+  .reviews > figure { break-inside: avoid; }
+
+  /* Animatie alleen als verrijking: JS zet .js, de inhoud is zonder JS gewoon zichtbaar */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-in { animation: in .7s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero-in.d2 { animation-delay: .12s; }
+    .js .hero-foto { animation: foto .9s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes foto { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-ink font-body">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 bg-white px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-ink text-white/80 text-[13px] text-center px-4 py-2">
+  Demo voor Refresh my Kitchen, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-white hover:text-goud">Hagenweb</a>
+</div>
+
+<header class="sticky top-0 z-40 bg-kalk/95 backdrop-blur border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Refresh my Kitchen, naar boven">
+      <img src="assets/logo-icoon.png" alt="" class="h-11 w-auto mix-blend-multiply">
+      <span class="font-kop font-extrabold uppercase tracking-tight text-[17px] sm:text-[19px] leading-none">Refresh my Kitchen</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#voor-na" class="hover:text-olijf transition-colors">Voor en na</a>
+      <a href="#wat-kan" class="hover:text-olijf transition-colors">Wat er kan</a>
+      <a href="#remko" class="hover:text-olijf transition-colors">Over Remko</a>
+      <a href="#werkwijze" class="hover:text-olijf transition-colors">Werkwijze</a>
+      <a href="#contact" class="hover:text-olijf transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31639046239" class="knop-goud rounded-full px-4 sm:px-5 py-2.5 font-semibold text-[15px] flex items-center gap-2 shrink-0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span class="hidden sm:inline">06 39046239</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-10 pb-14 md:pt-16 lg:pt-14 lg:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-5 relative z-10">
+      <p class="hero-in text-olijf font-semibold text-[15px] mb-5">Keukenrenovatie in Arnhem en omstreken</p>
+      <h1 class="hero-in font-kop font-extrabold text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[4.2rem] tracking-[-0.03em]">
+        Je keuken als nieuw. Zonder nieuwe keuken.
+      </h1>
+      <p class="hero-in d2 mt-6 text-lg leading-relaxed text-ink/75 max-w-md">
+        Nieuwe frontjes, een ander werkblad of moderne apparatuur. Remko doet het bij jou thuis, vaak in minder dan 3 dagen. Geen vrije middagen meer in keukenwinkels.
+      </p>
+      <div class="hero-in d2 mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <a href="tel:+31639046239" class="knop-goud whitespace-nowrap inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-lg font-bold shadow-[0_10px_24px_-10px_rgba(122,107,20,.7)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Bel Remko: 06 39046239
+        </a>
+        <a href="#contact" class="font-semibold underline decoration-goud decoration-2 underline-offset-[6px] hover:text-olijf whitespace-nowrap self-start sm:self-auto">Stuur foto's van je keuken</a>
+      </div>
+      <a href="#reviews" class="hero-in d2 mt-9 inline-flex items-center gap-3 text-[15px] group">
+        <span class="ster text-lg" aria-hidden="true">★★★★★</span>
+        <span><strong class="font-semibold">5,0</strong> <span class="text-ink/70 group-hover:text-ink">uit 82 Google-reviews</span></span>
+      </a>
+    </div>
+
+    <div class="lg:col-span-7 relative">
+      <div class="flex items-stretch gap-4 lg:gap-5">
+        <div class="hero-foto front overflow-hidden flex-1 aspect-[4/3.3] lg:aspect-[4/3.6] bg-marmer">
+          <img src="assets/site-07.jpg" alt="Remko Bekker plaatst een nieuw notenhouten front op een lade" class="w-full h-full object-cover object-[72%_35%]">
+        </div>
+        <div class="greep hidden sm:block my-16" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOOR / NA -->
+<section id="voor-na" class="bg-marmer/60 border-y border-ink/5">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+    <div class="grid lg:grid-cols-12 gap-6 items-end mb-12">
+      <h2 class="lg:col-span-6 font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Dezelfde keuken. Een paar dagen later.</h2>
+      <p class="lg:col-span-5 lg:col-start-8 text-lg text-ink/75 leading-relaxed">
+        De kasten blijven staan, de rest krijgt een nieuw leven. <span class="js-hint">Schuif over de foto's en zie het verschil.</span>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+      <figure>
+        <div class="vn" data-vn>
+          <div class="na"><img src="assets/google-03.jpg" alt="Na de renovatie: taupe greeploze fronten, licht werkblad en een strakke U-keuken"></div>
+          <div class="voor"><img src="assets/google-03.jpg" alt="Voor de renovatie: crèmekleurige klassieke kastjes met een zwart werkblad"></div>
+          <span class="label-na">NA</span>
+          <div class="lijn"></div>
+          <div class="bol" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na">
+        </div>
+        <figcaption class="mt-4 text-[15px] text-ink/70">Nieuwe fronten, werkblad en greeploze lades. Zelfde indeling, totaal andere keuken.</figcaption>
+      </figure>
+      <figure>
+        <div class="vn" data-vn>
+          <div class="na"><img src="assets/google-04.jpg" alt="Na de renovatie: matwitte fronten met zwarte grepen en verlichting onder de kastjes"></div>
+          <div class="voor"><img src="assets/google-04.jpg" alt="Voor de renovatie: hoogglans witte keuken met losse vaatwasser"></div>
+          <span class="label-na">NA</span>
+          <div class="lijn"></div>
+          <div class="bol" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na">
+        </div>
+        <figcaption class="mt-4 text-[15px] text-ink/70">Matte fronten, zwarte grepen en verlichting onder de bovenkasten. Rustig en af.</figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-16 lg:mt-20">
+      <h3 class="font-kop font-bold text-2xl mb-6">Meer opgeleverd werk</h3>
+      <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 lg:gap-4">
+        <img src="assets/google-08.jpg" alt="Witte greeploze keuken met eikenhouten bar en blauwgrijze tegels" class="col-span-2 lg:col-span-6 w-full h-64 sm:h-80 lg:h-[26rem] object-cover rounded-2xl">
+        <img src="assets/google-02.jpg" alt="Donkere houten fronten met een wit marmerlook werkblad" class="lg:col-span-3 w-full h-48 sm:h-64 lg:h-[26rem] object-cover rounded-2xl">
+        <img src="assets/google-05.jpg" alt="Hoge apothekerskast met uittrekbare rekken vol kruiden" class="lg:col-span-3 w-full h-48 sm:h-64 lg:h-[26rem] object-cover object-[50%_45%] rounded-2xl">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAT ER KAN -->
+<section id="wat-kan">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Wat wil jij vervangen?</h2>
+        <p class="mt-5 text-lg text-ink/75 leading-relaxed max-w-md">
+          Je kunt het zo gek niet bedenken of het kan. Eén scheef kastje, alleen nieuwe grepen of alles in één keer: het doel is dat je weer jarenlang plezier hebt van je keuken.
+        </p>
+        <img src="assets/site-05.jpg" alt="Remko aan het werk met een nieuw lade-front op een marmerlook werkblad" class="mt-10 w-full aspect-[4/3] object-cover rounded-2xl rounded-tl-[4rem]">
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <ul class="divide-y divide-ink/10 border-y border-ink/10">
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Keukendeurtjes</h3>
+          <p class="text-ink/75 leading-relaxed">Krassen, bladderende folie, een deurtje dat niet meer goed dicht gaat. Nieuwe fronten geven direct een andere keuken, in precies de stijl die jij wilt.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Werkbladen</h3>
+          <p class="text-ink/75 leading-relaxed">Vervangen in plaats van oplappen, zodat het jaren meegaat. Remko werkt vooral met multiplex laminaat, composiet en hardsteen, afgestemd op je wensen en budget.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Handgrepen</h3>
+          <p class="text-ink/75 leading-relaxed">Een kleine ingreep met groot effect. Landelijk met houten knoppen, klassiek in gesmeed zwart of modern en greeploos.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Kranen</h3>
+          <p class="text-ink/75 leading-relaxed">Een nieuwe kraan die past bij de rest van je keuken, netjes geplaatst.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Lades</h3>
+          <p class="text-ink/75 leading-relaxed">Meer opbergruimte en lades die weer soepel lopen, of een vernieuwd opbergsysteem.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Van het gas af</h3>
+          <p class="text-ink/75 leading-relaxed">Gasfornuis eruit, inductie erin. Remko past het werkblad en de kast eromheen aan.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Keukenapparatuur</h3>
+          <p class="text-ink/75 leading-relaxed">Dag oude oven of magnetron, hallo moderne inbouwapparatuur. Ingebouwd en afgewerkt.</p>
+        </li>
+        <li class="py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+          <h3 class="font-kop font-bold text-xl">Maatwerk</h3>
+          <p class="text-ink/75 leading-relaxed">Elke keuken is anders. Een kastje boven de afzuigkap, een extra element of je keuken uitbreiden: geen renovatie is te gek.</p>
+        </li>
+      </ul>
+
+      <div class="mt-10 rounded-2xl bg-marmer/70 p-7 sm:p-9">
+        <h3 class="font-kop font-bold text-2xl">Toch liever een nieuwe keuken?</h3>
+        <p class="mt-3 text-ink/75 leading-relaxed max-w-xl">Blijkt uit het gesprek dat je wensen beter tot hun recht komen in een complete nieuwe keuken, dan kan Remko die ook voor je realiseren. Alle keukens zijn maatwerk en uit het hogere segment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REMKO -->
+<section id="remko" class="bg-marmer/60 border-y border-ink/5">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="md:col-span-5 lg:col-span-5 relative">
+      <img src="assets/site-02.jpg" alt="Remko Bekker, eigenaar van Refresh my Kitchen, in een keuken met notenhouten kasten" class="w-full aspect-[4/5] object-cover object-top rounded-2xl rounded-tr-[6rem]">
+    </div>
+    <div class="md:col-span-7 lg:col-span-6 lg:col-start-7">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Eén vakman, van eerste belletje tot laatste schroef.</h2>
+      <div class="mt-7 space-y-5 text-lg text-ink/80 leading-relaxed max-w-xl">
+        <p>Ik ben Remko Bekker. Met ruim 20 jaar werkervaring, waarvan meer dan 10 jaar in keukens, geef ik bestaande keukens een nieuwe uitstraling. Elke keuken is anders en iedereen heeft een andere smaak. Jouw keuken, jouw droom.</p>
+        <p>Misschien heb je jaren geleden veel geld uitgegeven aan een goede keuken, maar voldoet hij niet meer. Dan is renoveren een mooie, duurzame oplossing. Daarna heb je weer 10 tot 15 jaar plezier van je keuken.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 gap-6 max-w-xl">
+        <div class="border-l-[6px] border-goud pl-5">
+          <p class="font-kop font-extrabold text-3xl">&lt; 3 dagen</p>
+          <p class="mt-1 text-ink/70">Zo lang duurt een renovatie meestal. Bij jou thuis.</p>
+        </div>
+        <div class="border-l-[6px] border-goud pl-5">
+          <p class="font-kop font-extrabold text-3xl">48 uur</p>
+          <p class="mt-1 text-ink/70">Binnen die tijd heb je een prijsopgave.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-noten text-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05] max-w-2xl">"Hij denkt perfect mee." Dat zeggen klanten.</h2>
+      <p class="flex items-center gap-3 text-lg"><span class="ster text-2xl" aria-hidden="true">★★★★★</span> <span><strong>5,0</strong> <span class="text-white/70">uit 82 Google-reviews</span></span></p>
+    </div>
+    <div class="reviews">
+      <figure class="mb-6 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-7">
+        <p class="ster" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-4 leading-relaxed text-white/90">"Heel erg blij met mijn "nieuwe" keuken! Remko heeft mijn keuken naar volle tevredenheid gerenoveerd. Nieuwe frontjes, nieuw aanrechtblad, inductiekookplaat en afzuigkap geinstalleerd, een kastje gemaakt boven de afzuigkap. Remko is een heel prettig persoon, denkt goed mee, geeft advies zonder te pushen, prettig in de c…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Fokkeline Zuidema</figcaption>
+      </figure>
+      <figure class="mb-6 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-7">
+        <p class="ster" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-4 leading-relaxed text-white/90">"We zijn super tevreden met Remko zijn werk! Hij heeft onze moderne strakke nogal kille keuken omgetoverd tot een prachtige landelijke warme woonkeuken. Hij denkt perfect mee, vertelt eerlijk wat wel en niet mogelijk is, komt zijn afspraken na en communiceert erg prettig. Maar bovenal vakwerk! Ik kan Refresh my Kitchen…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Erik Lemkens</figcaption>
+      </figure>
+      <figure class="mb-6 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-7">
+        <p class="ster" aria-label="4 van 5 sterren">★★★★<span class="text-white/25">★</span></p>
+        <blockquote class="mt-4 leading-relaxed text-white/90">"Ontzettend blij met onze gerenoveerde keuken!<br><br>Wij hebben onlangs onze keuken laten renoveren door Remko Bekker en zijn meer dan tevreden met het eindresultaat. Vanaf het eerste moment dacht hij met ons mee. We kregen goed advies over de verschillende mogelijkheden en hij heeft slimme verbeteringen aangebracht waar we…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Stella Posthumus</figcaption>
+      </figure>
+      <figure class="mb-6 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-7">
+        <p class="ster" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-4 leading-relaxed text-white/90">"Onze 'nieuwe' keuken is dankzij het vakmanschap van Remko weer helemaal van nu en voldoet naar grote tevredenheid aan onze wensen! Mocht je van plan zijn je keuken te renoveren, kunnen wij Refresh My Kitchen zeer aanbevelen; vanaf de eerste oriënterende afspraak, de offerte en de uiteindelijke eindmontage is alles door…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Ton Gepkens</figcaption>
+      </figure>
+      <figure class="mb-6 rounded-2xl bg-white/[.06] ring-1 ring-white/10 p-7">
+        <p class="ster" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-4 leading-relaxed text-white/90">"Remco werkt snel en professioneel en denkt goed met je mee. Hij is bovendien een prettige en rustig persoon om een tijdje om je heen te hebben tijdens de klus.<br>Wij zijn zeer tevreden over de upgrade van onze keuken. Helaas vind ik geen vóór foto:<br>nieuwe kastdeuren handgrepen en apparatuur en de ouderwetse gegolfde sier…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Christel Isphording</figcaption>
+      </figure>
+      <figure class="mb-6 rounded-2xl overflow-hidden">
+        <img src="assets/site-12.jpg" alt="Remko stelt een bovenkast af in een notenhouten keuken met kookeiland" class="w-full aspect-[4/3] object-cover">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="werkwijze">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-7">
+        <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Zo pakken we het aan</h2>
+        <p class="mt-5 text-lg text-ink/75 leading-relaxed max-w-xl">Het begint met een paar foto's van je keuken. Daarna weet je snel waar je aan toe bent, zonder verplichtingen.</p>
+        <ol class="mt-12 space-y-10">
+          <li class="grid grid-cols-[3.5rem_1fr] gap-5">
+            <span class="font-kop font-extrabold text-5xl leading-none text-olijf">1</span>
+            <div>
+              <h3 class="font-kop font-bold text-xl">Stuur een verzoek</h3>
+              <p class="mt-2 text-ink/75 leading-relaxed">Laat je gegevens achter en stuur een paar overzichtsfoto's van je keuken. Mailen of via WhatsApp mag allebei. Binnen 48 uur heb je een prijsopgave.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] gap-5">
+            <span class="font-kop font-extrabold text-5xl leading-none text-olijf">2</span>
+            <div>
+              <h3 class="font-kop font-bold text-xl">Kennismaking en offerte</h3>
+              <p class="mt-2 text-ink/75 leading-relaxed">Spreekt de prijsopgave je aan, dan komt Remko langs om alles precies in kaart te brengen. Daarna volgt een gedetailleerde offerte.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] gap-5">
+            <span class="font-kop font-extrabold text-5xl leading-none text-olijf">3</span>
+            <div>
+              <h3 class="font-kop font-bold text-xl">Rustig beslissen</h3>
+              <p class="mt-2 text-ink/75 leading-relaxed">De offerte heb je binnen een week. Neem gerust de tijd. Ga je akkoord, dan komt Remko nog een keer langs om de keuken op te meten.</p>
+            </div>
+          </li>
+          <li class="grid grid-cols-[3.5rem_1fr] gap-5">
+            <span class="font-kop font-extrabold text-5xl leading-none text-olijf">4</span>
+            <div>
+              <h3 class="font-kop font-bold text-xl">Aan de slag</h3>
+              <p class="mt-2 text-ink/75 leading-relaxed">Samen plannen jullie wanneer het werk start. Meestal staat je vernieuwde keuken er binnen 3 dagen.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="lg:col-span-5 space-y-8">
+        <img src="assets/site-03.jpg" alt="Remko stelt het scharnier van een bovenkastje af" class="w-full aspect-[4/5] object-cover rounded-2xl rounded-bl-[5rem]">
+        <div class="rounded-2xl bg-marmer/70 p-7">
+          <h3 class="font-kop font-bold text-xl">Wat kost een keukenrenovatie?</h3>
+          <p class="mt-3 text-ink/75 leading-relaxed">Dat hangt af van je keuken: het type, de kwaliteit, de nodige aftimmering en eventuele apparatuur. In een kort telefoongesprek brengt Remko de situatie in kaart. Heb je foto's? Stuur ze vooraf mee, dan is de prijsopgave zo nauwkeurig mogelijk.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="font-kop font-extrabold text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.05]">Benieuwd wat er met jouw keuken kan?</h2>
+      <p class="mt-5 text-lg text-white/75 leading-relaxed">Bel Remko of stuur een paar foto's. Binnen 48 uur heb je een prijsopgave.</p>
+      <a href="tel:+31639046239" class="knop-goud mt-8 inline-flex items-center gap-3 rounded-full px-8 py-4 text-lg font-bold">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        06 39046239
+      </a>
+
+      <dl class="mt-12 grid sm:grid-cols-2 gap-x-8 gap-y-7 text-[15px]">
+        <div>
+          <dt class="text-white/55">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@refreshmykitchen.nl" class="font-semibold hover:text-goud underline decoration-white/30 underline-offset-4">info@refreshmykitchen.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-white/55">Adres</dt>
+          <dd class="mt-1 font-semibold">Leemansweg 23-39<br>6827 BX Arnhem</dd>
+        </div>
+        <div>
+          <dt class="text-white/55">Werkgebied</dt>
+          <dd class="mt-1">Arnhem, Nijmegen, Zevenaar, Doetinchem, Winterswijk en omstreken</dd>
+        </div>
+        <div>
+          <dt class="text-white/55">Openingstijden</dt>
+          <dd class="mt-1">
+            <span class="grid grid-cols-[auto_1fr] gap-x-4"><span>ma t/m vr</span><span class="tabular-nums">09:00 tot 17:00</span><span>za en zo</span><span>gesloten</span></span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <form action="mailto:info@refreshmykitchen.nl" method="post" enctype="text/plain" class="rounded-3xl rounded-tl-[4rem] bg-white text-ink p-7 sm:p-10">
+        <h3 class="font-kop font-bold text-2xl">Vraag een prijsopgave aan</h3>
+        <p class="mt-2 text-ink/70">Vertel kort wat je wilt vernieuwen. Foto's kun je daarna mailen of via WhatsApp sturen.</p>
+        <div class="mt-7 grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-sm font-semibold">Naam</span>
+            <input name="Naam" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-kalk px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-goud/50">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Woonplaats</span>
+            <input name="Woonplaats" autocomplete="address-level2" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-kalk px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-goud/50">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Telefoon</span>
+            <input name="Telefoon" type="tel" autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-kalk px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-goud/50">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">E-mail</span>
+            <input name="E-mail" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-kalk px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-goud/50">
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="text-sm font-semibold">Wat wil je vernieuwen aan je keuken?</span>
+            <textarea name="Wensen" rows="4" class="mt-1.5 w-full rounded-xl border border-ink/15 bg-kalk px-4 py-3 focus:border-olijf focus:outline-none focus:ring-2 focus:ring-goud/50" placeholder="Bijvoorbeeld: nieuwe deurtjes en een ander werkblad"></textarea>
+          </label>
+        </div>
+        <button type="submit" class="knop-goud mt-7 w-full sm:w-auto rounded-full px-8 py-4 font-bold text-lg">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-ink text-white/60 border-t border-white/10 pb-24 lg:pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm">
+    <p><span class="font-kop font-extrabold uppercase text-white">Refresh my Kitchen</span>, keukenrenovatie op maat in Arnhem</p>
+    <p>Demo door <a href="https://hagenweb.nl" class="underline hover:text-white">Hagenweb</a></p>
+  </div>
+</footer>
+
+<!-- Mobiel: belknop altijd binnen bereik -->
+<div id="belbalk" class="belbalk lg:hidden fixed inset-x-0 bottom-0 z-40 p-3 bg-kalk/95 backdrop-blur border-t border-ink/10">
+  <div class="flex gap-3">
+    <a href="tel:+31639046239" class="knop-goud flex-1 inline-flex items-center justify-center gap-2 rounded-full py-3.5 font-bold">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      Bel Remko
+    </a>
+    <a href="mailto:info@refreshmykitchen.nl" class="flex-1 inline-flex items-center justify-center rounded-full py-3.5 font-semibold border-2 border-ink/80">Mail foto's</a>
+  </div>
+</div>
+
+<script>
+  var balk = document.getElementById('belbalk');
+  function checkBalk() { balk.classList.toggle('zicht', window.scrollY > 520); }
+  window.addEventListener('scroll', checkBalk, { passive: true }); checkBalk();
+  document.querySelectorAll('[data-vn]').forEach(function (el) {
+    var input = el.querySelector('input');
+    input.addEventListener('input', function () { el.style.setProperty('--pos', input.value + '%'); });
+  });
+</script>
+</body>
+</html>

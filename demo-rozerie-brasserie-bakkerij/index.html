@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozerie, Brasserie & Bakkerij in Barneveld</title>
+<meta name="description" content="Lunchen, koffie met appeltaart, high tea en vergaderen op de Langstraat 15 in Barneveld. Alles uit eigen keuken en bakkerij, gemaakt door mensen met een verstandelijke beperking.">
+<meta property="og:title" content="Rozerie, Brasserie & Bakkerij">
+<meta property="og:image" content="assets/site-04.webp">
+<link rel="icon" href="assets/logo-oud.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  document.documentElement.classList.add('js');
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bos: '#2D3A2A', bos2: '#3A4A36', salie: '#A9BCA3', blush: '#F7EAE5', blush2: '#F0DCD5',
+          roos: '#C0464F', roosdk: '#A63A43', koper: '#B87A4B', inkt: '#2A2421'
+        },
+        fontFamily: { kop: ['"Young Serif"', 'Georgia', 'serif'], body: ['Figtree', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; }
+  h1, h2, h3, .kop { font-family: "Young Serif", Georgia, serif; text-wrap: balance; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  .boog { border-radius: 999px 999px 0 0; }
+  .boog-groot { border-top-left-radius: 50% 42%; border-top-right-radius: 50% 42%; }
+  .btn { transition: background-color .2s, transform .15s, box-shadow .2s; }
+  .btn:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #B87A4B; outline-offset: 3px; border-radius: 6px; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .korrel::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
+  /* Eén laadmoment in de hero, alleen als JS draait */
+  .js .intro { animation: op .8s cubic-bezier(.2,.7,.2,1) both; }
+  .js .intro-2 { animation-delay: .12s; } .js .intro-3 { animation-delay: .24s; }
+  .js .hero-foto { animation: foto 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes op { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes foto { from { opacity: 0; transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .js .intro, .js .hero-foto { animation: none; } html { scroll-behavior: auto; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-blush text-inkt antialiased pb-[72px] md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-blush/90 text-[13px] text-center px-4 py-2">
+  Demo voor Rozerie - Brasserie &amp; Bakkerij, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="bg-bos text-blush relative z-30">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Rozerie, naar boven">
+      <span class="grid place-items-center w-11 h-11 rounded-full bg-blush"><img src="assets/logo-oud.webp" alt="" class="w-8 h-auto"></span>
+      <span class="leading-none">
+        <span class="kop block text-[26px]">Rozerie</span>
+        <span class="block text-[11px] tracking-[0.12em] text-salie mt-1">brasserie &amp; bakkerij</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#brasserie" class="hover:text-white/70 transition-colors">Brasserie</a>
+      <a href="#bakkerij" class="hover:text-white/70 transition-colors">Bakkerij</a>
+      <a href="#vergaderen" class="hover:text-white/70 transition-colors">Vergaderen</a>
+      <a href="#events" class="hover:text-white/70 transition-colors">Zaal huren</a>
+      <a href="#bezoek" class="hover:text-white/70 transition-colors">Bezoek ons</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+31342408440" class="btn hidden sm:inline-flex items-center gap-2 rounded-full border border-blush/40 px-5 py-2.5 text-[15px] font-semibold hover:bg-blush hover:text-bos">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        0342 408 440
+      </a>
+      <details class="lg:hidden relative">
+        <summary class="cursor-pointer rounded-full border border-blush/40 px-4 py-2.5 text-[15px] font-semibold">Menu</summary>
+        <div class="absolute right-0 mt-3 w-56 rounded-2xl bg-blush text-inkt shadow-[0_20px_40px_-12px_rgba(30,40,28,.45)] p-2 flex flex-col text-[16px] font-medium">
+          <a href="#brasserie" class="px-4 py-3 rounded-xl hover:bg-blush2">Brasserie</a>
+          <a href="#bakkerij" class="px-4 py-3 rounded-xl hover:bg-blush2">Bakkerij</a>
+          <a href="#vergaderen" class="px-4 py-3 rounded-xl hover:bg-blush2">Vergaderen</a>
+          <a href="#events" class="px-4 py-3 rounded-xl hover:bg-blush2">Zaal huren</a>
+          <a href="#bezoek" class="px-4 py-3 rounded-xl hover:bg-blush2">Bezoek ons</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section class="bg-bos text-blush relative overflow-hidden korrel">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-7 lg:gap-12 lg:items-center pt-5 md:pt-14 lg:pt-10 pb-10 lg:pb-0">
+    <div class="lg:col-span-5 lg:py-12 relative z-10 order-2 lg:order-1">
+      <p class="intro text-salie text-[14px] md:text-[15px] font-medium">Brasserie &amp; bakkerij op de Langstraat, Barneveld</p>
+      <h1 class="intro intro-2 mt-3 md:mt-4 text-[40px] leading-[1.02] sm:text-6xl lg:text-[68px] lg:leading-[0.98]">Met hart gebakken, met trots geserveerd.</h1>
+      <p class="intro intro-3 mt-4 md:mt-6 text-[16px] md:text-lg leading-relaxed text-blush/85 max-w-md">Lunch, koffie en appeltaart uit eigen keuken en bakkerij. Alles gemaakt en geserveerd door mensen met een verstandelijke beperking, die hier hun vak leren.</p>
+      <div class="intro intro-3 mt-6 md:mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31342408440" class="btn inline-flex items-center gap-3 rounded-full bg-roos hover:bg-roosdk text-white px-7 py-4 text-[17px] font-semibold shadow-[0_14px_30px_-10px_rgba(192,70,79,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Bel om te reserveren
+        </a>
+        <a href="#bakkerij" class="text-[16px] font-semibold underline decoration-koper decoration-2 underline-offset-[6px] hover:text-white">Gebak bestellen</a>
+      </div>
+      <p class="intro intro-3 mt-6 md:mt-8 flex items-center gap-2 text-[15px] text-blush/80">
+        <span class="text-koper tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-blush font-semibold">4,7</strong> uit 497 Google-reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-7 relative order-1 lg:order-2 lg:self-end">
+      <div class="hero-foto boog-groot overflow-hidden aspect-[16/9] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(700px,calc(100vh-150px))] lg:min-h-[560px] lg:-mr-24 xl:-mr-40 ring-1 ring-blush/10">
+        <img src="assets/site-04.webp" alt="Het bakkersteam van de Rozerie schilt samen appels voor de appeltaart" class="w-full h-full object-cover object-[58%_center]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRASSERIE & BAKKERIJ -->
+<section id="brasserie" class="scroll-mt-4 pt-20 md:pt-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div class="md:col-span-5 md:col-start-1 relative">
+      <img src="assets/site-05.webp" alt="Medewerker van de brasserie met een dienblad vol gebak" class="boog w-full max-w-[460px] aspect-[3/4] object-cover object-top">
+      <img src="assets/site-14.webp" alt="Punt taart met een cappuccino" class="hidden sm:block absolute -bottom-10 -right-4 md:-right-14 w-48 md:w-56 aspect-square object-cover rounded-[28px] border-[6px] border-blush shadow-[0_24px_40px_-18px_rgba(45,58,42,.55)]">
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05] text-bos">De brasserie: even goed zitten.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/80 max-w-xl">Broodjes en soep vers uit onze eigen keuken, een goede bak koffie en natuurlijk iets lekkers uit de bakkerij. Achter de smalle voorgevel opent zich een ruime, lichte zaak, sinds de zomer van 2023 op de Langstraat 15.</p>
+      <p class="mt-4 text-lg leading-relaxed text-inkt/80 max-w-xl">We werken met de seizoenen en met producten uit de regio, zoals Remeker, La Trappe en lokale wijnboeren.</p>
+      <div class="mt-9 grid sm:grid-cols-[auto,1fr] gap-5 items-center rounded-[28px] bg-blush2 p-4 pr-6">
+        <img src="assets/site-11.webp" alt="Etagère met hapjes en gebak voor de high tea" class="w-full sm:w-28 h-40 sm:h-28 object-cover rounded-[20px]">
+        <div>
+          <h3 class="text-xl text-bos">High tea op de entresol</h3>
+          <p class="mt-1 text-[15px] leading-relaxed text-inkt/75">Met een groep tot ongeveer 30 personen genieten van het beste uit bakkerij en brasserie. <a href="tel:+31342408440" class="font-semibold text-roos underline underline-offset-4">Bel ons</a> om af te spreken.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bakkerij" class="scroll-mt-4 pt-20 md:pt-40 pb-24 md:pb-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div class="md:col-span-6 order-2 md:order-1">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05] text-bos">De bakkerij: hier komt de beste appeltaart vandaan.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/80 max-w-xl">Appeltaart, smeuïge brownies, noten-kokoskoek en nog veel meer. Ons bakkersteam maakt alles zelf, voor de gasten in de zaak, voor particulieren en voor horeca.</p>
+      <dl class="mt-9 border-t border-bos/15 max-w-xl text-[16px]">
+        <div class="flex justify-between gap-6 py-4 border-b border-bos/15"><dt class="text-inkt/70">Bestellen</dt><dd class="font-medium text-right">minimaal 48 uur vooraf, ma t/m za</dd></div>
+        <div class="flex justify-between gap-6 py-4 border-b border-bos/15"><dt class="text-inkt/70">Bezorgen</dt><dd class="font-medium text-right">€7,50 binnen 10 km, vanaf €35</dd></div>
+        <div class="flex justify-between gap-6 py-4 border-b border-bos/15"><dt class="text-inkt/70">Taart gesneden</dt><dd class="font-medium text-right">€2 extra per taart</dd></div>
+        <div class="flex justify-between gap-6 py-4 border-b border-bos/15"><dt class="text-inkt/70">Sneller nodig?</dt><dd class="font-medium text-right">Bel even, dan kijken we wat kan</dd></div>
+      </dl>
+      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="#bestellen" class="btn inline-flex items-center rounded-full bg-bos hover:bg-bos2 text-blush px-7 py-4 font-semibold">Gebak bestellen</a>
+        <a href="tel:+31342408440" class="font-semibold underline decoration-koper decoration-2 underline-offset-[6px]">of bel 0342 408 440</a>
+      </div>
+    </div>
+    <div class="md:col-span-5 md:col-start-8 order-1 md:order-2">
+      <img src="assets/site-03.webp" alt="Bakker van de Rozerie houdt lachend een handvol appels vast" class="w-full aspect-[4/5] object-cover object-[40%_center] rounded-[36px] rounded-tr-[180px]">
+    </div>
+  </div>
+</section>
+
+<!-- MIDDEN IN DE SAMENLEVING -->
+<section id="verhaal" class="bg-salie/45 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-10 items-end">
+      <h2 class="md:col-span-7 text-4xl md:text-6xl leading-[1.03] text-bos">Midden in de samenleving.</h2>
+      <p class="md:col-span-5 text-lg leading-relaxed text-inkt/80">De Rozerie is een leerwerkplek voor mensen met een verstandelijke beperking. In de keuken, de bakkerij en de bediening leren zij het vak en de gastvrijheid. Zo doen ze volwaardig mee, en dat proeft u.</p>
+    </div>
+
+    <figure class="mt-14">
+      <img src="assets/site-01.webp" alt="Het team van de Rozerie in groene bedrijfskleding voor de gevel aan de Langstraat" class="w-full aspect-[16/10] md:aspect-[21/9] object-cover object-[center_62%] rounded-[36px]">
+    </figure>
+
+    <div class="mt-14 md:mt-20 grid md:grid-cols-12 gap-12 md:gap-10 items-start">
+      <blockquote class="md:col-span-7 relative pl-6 md:pl-10 border-l-[3px] border-koper">
+        <p class="kop text-2xl md:text-[30px] leading-[1.3] text-bos">“In de Bakkerij doe ik verschillende taken, bijvoorbeeld vulling voor de appeltaarten en ik maak ook soms brownie en noten-kokos koek. In de Lunchroom help ik de gasten en breng ik bestellingen weg naar de tafels.”</p>
+        <footer class="mt-5 text-[16px] font-semibold text-inkt/75">Liedewij, werkt in bakkerij, lunchroom en keuken</footer>
+      </blockquote>
+      <div class="md:col-span-4 md:col-start-9 rounded-[28px] bg-blush p-5">
+        <img src="assets/site-02.webp" alt="Het team van de Rozerie met de oorkonde op de Nederlandse Horeca Prijzen" class="w-full aspect-[3/2] object-cover rounded-[18px]">
+        <h3 class="mt-5 text-xl leading-snug text-bos">Twee keer tweede bij de Nederlandse Horeca Prijzen</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-inkt/75">In de categorieën Beste Lunchroom van Nederland en Beste Social Employer. Daar zijn we ontzettend trots op.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05] text-bos max-w-2xl">Wat gasten zeggen.</h2>
+      <p class="text-[16px] text-inkt/70"><span class="text-koper tracking-[2px]" aria-hidden="true">★★★★★</span> <strong class="text-inkt">4,7</strong> gemiddeld uit 497 reviews op Google</p>
+    </div>
+    <div class="mt-12 columns-1 md:columns-2 lg:columns-3 gap-6 [&>figure]:mb-6">
+      <figure class="break-inside-avoid rounded-[28px] bg-bos text-blush p-7 md:p-8">
+        <blockquote class="kop text-[19px] md:text-[22px] leading-[1.38]">“Tjeeee wat hebben wij super geluncht! Waren nog nooit in Barneveld centrum geweest, dus even voor de zekerheid hier gereserveerd. Afgaand op de voorgevel lijkt het niet zo groot, maar wat geweldig open als je binnenkomt, goed verzorgd. Je voelt je welkom. En wat een super lunch met geweldig brood en zorgzame bediening.”</blockquote>
+        <figcaption class="mt-6 text-[15px] text-blush/75"><span class="font-semibold text-blush">Jan van Betuw</span>, Google-review</figcaption>
+      </figure>
+      <figure class="break-inside-avoid rounded-[28px] bg-white/70 p-7 md:p-8">
+        <blockquote class="text-[17px] leading-relaxed">“Een mooie zaak met een nog mooiere (leer)plek om met een verstandelijke beperking mee te laten draaien in de maatschappij. De lunchkaart biedt voor ieder wat wils. Lekker broodjes en snacks. Het gebak, allemaal daar gebakken, is erg lekker.”</blockquote>
+        <figcaption class="mt-5 text-[15px] text-inkt/65"><span class="font-semibold text-inkt">Annemieke Veenendaal</span>, Google-review</figcaption>
+      </figure>
+      <figure class="break-inside-avoid rounded-[28px] bg-blush2 p-7 md:p-8">
+        <blockquote class="text-[17px] leading-relaxed">“Zeker een aanrader om te gaan lunchen. Fin dat deze mensen met een handicap zo’n plezier in hun werk hebben. Elke keer als wij in Barneveld zijn gaan wij bij ze langs om er wat te nuttigen”</blockquote>
+        <figcaption class="mt-5 text-[15px] text-inkt/65"><span class="font-semibold text-inkt">Krijn v Dijk</span>, Google-review</figcaption>
+      </figure>
+      <figure class="break-inside-avoid rounded-[28px] bg-roos text-white p-7 md:p-8">
+        <blockquote class="kop text-[24px] md:text-[26px] leading-[1.25]">“Super goed gegeten voor een normale prijs”</blockquote>
+        <figcaption class="mt-5 text-[15px] text-white/80"><span class="font-semibold text-white">Jeanette Bax</span>, Google-review</figcaption>
+      </figure>
+      <figure class="break-inside-avoid rounded-[28px] bg-white/70 p-7 md:p-8">
+        <blockquote class="text-[17px] leading-relaxed">“Met ons team hebben we een hele studiedag gebruik gemaakt van de locatie. we hebben heerlijk gegeten en het vergaderarrangement is dus voor ons een grote aanrader!”</blockquote>
+        <figcaption class="mt-5 text-[15px] text-inkt/65"><span class="font-semibold text-inkt">Esther Tempelaar-van den Brink</span>, Google-review</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- VERGADEREN -->
+<section id="vergaderen" class="scroll-mt-4 bg-white/60 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05] text-bos">Vergaderen met impact.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-inkt/80">Een volledig afgesloten vergaderruimte voor maximaal 18 personen, met presentatiescherm, videobar en flipover. U gebruikt alle voorzieningen van de brasserie, met een goede lunch en onbeperkt koffie en thee.</p>
+      <img src="assets/site-09.webp" alt="De vergaderruimte van de Rozerie met lange tafels en presentatiescherm" class="boog mt-10 w-full max-w-[420px] aspect-[4/5] object-cover">
+      <p class="kop mt-8 text-2xl leading-snug text-bos max-w-sm">“Bij de Rozerie voelt vergaderen als een uitje in plaats van een lange vergaderdag.”</p>
+    </div>
+    <div class="lg:col-span-7 lg:pt-4">
+      <div class="divide-y divide-bos/15 border-y border-bos/15">
+        <article class="py-8 grid sm:grid-cols-[1fr,auto] gap-x-8 gap-y-3">
+          <div>
+            <h3 class="text-2xl text-bos">Kort overleg</h3>
+            <p class="mt-1 text-[15px] text-inkt/65">Minimaal 2 uur, max 18 personen</p>
+            <p class="mt-3 text-[16px] leading-relaxed text-inkt/80">Presentatiescherm, flipover, onbeperkt koffie en thee en een zoete lekkernij uit eigen bakkerij.</p>
+          </div>
+          <p class="tab sm:text-right text-[16px] font-semibold text-bos whitespace-nowrap">€50 per uur<br><span class="font-normal text-inkt/70">+ €5 p.p.</span></p>
+        </article>
+        <article class="py-8 grid sm:grid-cols-[1fr,auto] gap-x-8 gap-y-3">
+          <div>
+            <h3 class="text-2xl text-bos">Halve dag met lunch</h3>
+            <p class="mt-1 text-[15px] text-inkt/65">Minimaal 4 uur, max 18 personen</p>
+            <p class="mt-3 text-[16px] leading-relaxed text-inkt/80">Alles van kort overleg, plus een lunch van de brasserie met zuivel en jus d’orange.</p>
+          </div>
+          <p class="tab sm:text-right text-[16px] font-semibold text-bos whitespace-nowrap">€50 per uur<br><span class="font-normal text-inkt/70">+ €17,50 p.p.</span></p>
+        </article>
+        <article class="py-8 grid sm:grid-cols-[1fr,auto] gap-x-8 gap-y-3">
+          <div>
+            <h3 class="text-2xl text-bos">Hele dag met lunch</h3>
+            <p class="mt-1 text-[15px] text-inkt/65">Minimaal 6 uur, max 18 personen</p>
+            <p class="mt-3 text-[16px] leading-relaxed text-inkt/80">Alles van de halve dag, aangevuld met fruit en frisdrank.</p>
+          </div>
+          <p class="tab sm:text-right text-[16px] font-semibold text-bos whitespace-nowrap">€40 per uur<br><span class="font-normal text-inkt/70">+ €22,50 p.p.</span></p>
+        </article>
+      </div>
+      <p class="mt-4 text-[14px] text-inkt/60">Prijzen zijn exclusief btw. Maatwerk kan ook, ook buiten onze openingstijden.</p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31342408440" class="btn inline-flex items-center rounded-full bg-bos hover:bg-bos2 text-blush px-7 py-4 font-semibold">Bel om te boeken</a>
+        <a href="mailto:rozerie@rozelaar.nl?subject=Vergaderruimte%20reserveren" class="font-semibold underline decoration-koper decoration-2 underline-offset-[6px]">Of mail uw aanvraag</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="scroll-mt-4 bg-bos text-blush relative overflow-hidden korrel py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 items-center relative">
+    <div class="lg:col-span-6 grid grid-cols-5 gap-4 order-2 lg:order-1">
+      <img src="assets/google-01.jpg" alt="De entresol van de Rozerie met trap en hangende bloemen" class="col-span-3 w-full aspect-[3/4] object-cover rounded-[28px] rounded-tl-[140px]">
+      <img src="assets/site-10.webp" alt="De lange groene bank in de brasserie met tropische planten" class="col-span-2 self-end w-full aspect-[3/5] object-cover rounded-[28px]">
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8 order-1 lg:order-2">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05]">Maak het onvergetelijk.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-blush/80">Huur de hele Rozerie voor uw feest, jubileum of bedrijfsevent. Dat kan binnen en buiten onze gewone openingstijden.</p>
+      <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-blush/20 pt-8">
+        <div><dt class="text-[14px] text-blush/65">zitplekken</dt><dd class="kop text-4xl md:text-5xl mt-1 -order-1">140</dd></div>
+        <div><dt class="text-[14px] text-blush/65">staand</dt><dd class="kop text-4xl md:text-5xl mt-1">300</dd></div>
+        <div><dt class="text-[14px] text-blush/65">open tot</dt><dd class="kop text-4xl md:text-5xl mt-1">22:00</dd></div>
+      </dl>
+      <a href="mailto:rozerie@rozelaar.nl?subject=Rozerie%20huren%20voor%20een%20event" class="btn mt-10 inline-flex items-center rounded-full bg-blush text-bos hover:bg-white px-7 py-4 font-semibold">Vraag de mogelijkheden aan</a>
+    </div>
+  </div>
+</section>
+
+<!-- CADEAUBON / STEMPELKAART -->
+<section class="py-24 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 items-center">
+    <img src="assets/site-12.webp" alt="Twee handen vol verse aardbeien" class="md:col-span-4 w-full aspect-[4/3] md:aspect-square object-cover rounded-full">
+    <div class="md:col-span-7 md:col-start-6 grid sm:grid-cols-2 gap-10">
+      <div>
+        <h3 class="text-2xl md:text-3xl text-bos">Cadeaubon</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-inkt/80">Iemand verrassen met een lunch of high tea? Onze eigen cadeaubon koopt u bij ons in de zaak. Vijf jaar geldig.</p>
+      </div>
+      <div>
+        <h3 class="text-2xl md:text-3xl text-bos">Stempelkaart</h3>
+        <p class="mt-3 text-[16px] leading-relaxed text-inkt/80">Bij elke €5 besteding een stempel. Kaart vol? Dan krijgt u twee warme drankjes naar keuze. Ook vijf jaar geldig.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEZOEK + BESTELLEN -->
+<section id="bezoek" class="scroll-mt-4 bg-salie/45 py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14 items-start">
+    <div class="lg:col-span-5">
+      <h2 class="text-4xl md:text-[54px] leading-[1.05] text-bos">Kom gerust langs.</h2>
+      <address class="not-italic mt-8 text-lg leading-relaxed">
+        Langstraat 15<br>3771 BA Barneveld
+      </address>
+      <div class="mt-6 flex flex-col gap-2 text-lg">
+        <a href="tel:+31342408440" class="font-semibold text-roos hover:text-roosdk w-fit">0342 408 440</a>
+        <a href="mailto:rozerie@rozelaar.nl" class="font-semibold text-roos hover:text-roosdk w-fit">rozerie@rozelaar.nl</a>
+      </div>
+      <h3 class="mt-12 text-2xl text-bos">Openingstijden</h3>
+      <dl class="tab mt-4 max-w-sm text-[16px] border-t border-bos/20">
+        <div class="flex justify-between py-2.5 border-b border-bos/20"><dt>Maandag</dt><dd>12:00 tot 16:00</dd></div>
+        <div class="flex justify-between py-2.5 border-b border-bos/20"><dt>Dinsdag t/m zaterdag</dt><dd>10:00 tot 16:00</dd></div>
+        <div class="flex justify-between py-2.5 border-b border-bos/20"><dt>Zondag</dt><dd>gesloten</dd></div>
+      </dl>
+      <a href="https://www.google.com/maps/search/?api=1&query=Langstraat+15+3771+BA+Barneveld" class="mt-8 inline-block font-semibold underline decoration-koper decoration-2 underline-offset-[6px]">Route plannen</a>
+      <img src="assets/site-13.webp" alt="Medewerker van de bakkerij met een schaal rode appels" class="hidden lg:block boog mt-12 w-64 aspect-[3/4] object-cover object-top">
+    </div>
+
+    <div id="bestellen" class="lg:col-span-7 scroll-mt-4 rounded-[36px] bg-blush p-6 md:p-10">
+      <h2 class="text-3xl md:text-4xl text-bos">Gebak bestellen</h2>
+      <p class="mt-3 text-[16px] leading-relaxed text-inkt/75 max-w-lg">Vul uw wensen in. Kunnen we de bestelling aannemen, dan laten we het u weten en is hij definitief. Minimaal 48 uur van tevoren, maandag t/m zaterdag.</p>
+      <form action="mailto:rozerie@rozelaar.nl?subject=Gebakbestelling" method="post" enctype="text/plain" class="mt-8 grid sm:grid-cols-2 gap-5 text-[15px]">
+        <label class="flex flex-col gap-1.5 font-medium">Naam
+          <input name="naam" required autocomplete="name" class="rounded-xl border border-bos/20 bg-white px-4 py-3 font-normal focus:border-bos focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5 font-medium">Telefoon
+          <input name="telefoon" type="tel" required autocomplete="tel" class="rounded-xl border border-bos/20 bg-white px-4 py-3 font-normal focus:border-bos focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5 font-medium">E-mail
+          <input name="email" type="email" required autocomplete="email" class="rounded-xl border border-bos/20 bg-white px-4 py-3 font-normal focus:border-bos focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5 font-medium">Ophalen of bezorgen op
+          <input name="datum" type="date" required class="rounded-xl border border-bos/20 bg-white px-4 py-3 font-normal focus:border-bos focus:outline-none">
+        </label>
+        <fieldset class="sm:col-span-2 flex flex-wrap gap-3">
+          <legend class="font-medium mb-2">Hoe wilt u het ontvangen?</legend>
+          <label class="inline-flex items-center gap-2 rounded-full border border-bos/20 bg-white px-4 py-2.5 cursor-pointer has-[:checked]:border-bos has-[:checked]:bg-bos has-[:checked]:text-blush"><input type="radio" name="levering" value="ophalen" class="sr-only" checked> Ophalen</label>
+          <label class="inline-flex items-center gap-2 rounded-full border border-bos/20 bg-white px-4 py-2.5 cursor-pointer has-[:checked]:border-bos has-[:checked]:bg-bos has-[:checked]:text-blush"><input type="radio" name="levering" value="bezorgen" class="sr-only"> Bezorgen (vanaf €35, binnen 10 km)</label>
+        </fieldset>
+        <label class="sm:col-span-2 flex flex-col gap-1.5 font-medium">Welke taarten en koeken wilt u?
+          <textarea name="bestelling" rows="4" required placeholder="Bijvoorbeeld: 2 appeltaarten, gesneden" class="rounded-xl border border-bos/20 bg-white px-4 py-3 font-normal focus:border-bos focus:outline-none"></textarea>
+        </label>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-5">
+          <button type="submit" class="btn rounded-full bg-roos hover:bg-roosdk text-white px-7 py-4 font-semibold">Bestelling aanvragen</button>
+          <p class="text-[14px] text-inkt/60">Gesneden taart: €2 extra per taart.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-bos text-blush/80">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-14 flex flex-col md:flex-row gap-8 md:items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="grid place-items-center w-11 h-11 rounded-full bg-blush"><img src="assets/logo-oud.webp" alt="" class="w-8 h-auto"></span>
+      <span class="leading-tight"><span class="kop text-blush text-2xl">Rozerie</span><br><span class="text-[14px]">Brasserie &amp; Bakkerij, Langstraat 15, Barneveld</span></span>
+    </div>
+    <div class="flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
+      <a href="tel:+31342408440" class="hover:text-white">0342 408 440</a>
+      <a href="mailto:rozerie@rozelaar.nl" class="hover:text-white">rozerie@rozelaar.nl</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-blush/95 backdrop-blur border-t border-bos/10 px-4 py-3 flex gap-3">
+  <a href="tel:+31342408440" class="btn flex-1 inline-flex justify-center items-center gap-2 rounded-full bg-roos text-white py-3.5 font-semibold">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Bel 0342 408 440
+  </a>
+  <a href="#bestellen" class="btn inline-flex items-center rounded-full border border-bos/25 text-bos px-5 font-semibold">Gebak</a>
+</div>
+
+</body>
+</html>
