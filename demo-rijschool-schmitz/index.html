@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="nl" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Schmitz | Rijlessen in Doetinchem bij Erwin</title>
+<meta name="description" content="Rustig en persoonlijk leren autorijden in Doetinchem. Eén vaste instructeur, lessen van 60 minuten, starten vanaf 16,5 jaar. Vraag een gratis proefles aan.">
+<meta property="og:title" content="Rijschool Schmitz, Doetinchem">
+<meta property="og:description" content="Rustig de weg op. Persoonlijke rijlessen bij Erwin Schmitz.">
+<meta property="og:image" content="assets/google-02.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1E20'/%3E%3Cpath d='M46 12C26 10 14 18 18 28s30 8 28 20-20 12-30 10' fill='none' stroke='%23E4AE2F' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          asfalt: { DEFAULT: '#1C1E20', licht: '#2A2D30', lijn: '#3A3E42' },
+          beton: '#EDEEEB',
+          goud: { DEFAULT: '#E4AE2F', donker: '#8C6410', zacht: '#F6E7C1' },
+          grijs: '#5A5F63',
+        },
+        fontFamily: {
+          kop: ['"Barlow Semi Condensed"', 'system-ui', 'sans-serif'],
+          tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .kop { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; }
+  /* Gebogen rand: een bocht in de weg */
+  .bocht { border-radius: 0 0 0 0; }
+  @media (min-width: 1024px) { .bocht { border-top-left-radius: 70% 100%; } }
+  .bocht-m { border-top-left-radius: 100% 42%; }
+  @media (min-width: 1024px) { .bocht-m { border-top-left-radius: 70% 100%; } }
+  /* Weg (verticaal, mobiel) */
+  .weg-v { background: #E4AE2F; }
+  .weg-v::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%);
+    background: repeating-linear-gradient(to bottom, #fff 0 10px, transparent 10px 20px); }
+  /* Rustige animatie, alleen als JS en motion toegestaan */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .weg-streep { animation: rijden 2.4s linear infinite; }
+    @keyframes rijden { to { stroke-dashoffset: -40; } }
+  }
+  :focus-visible { outline: 3px solid #E4AE2F; outline-offset: 3px; border-radius: 4px; }
+  .knop { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px) scale(.99); }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-asfalt text-asfalt pb-20 lg:pb-0">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-goud text-asfalt px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-goud text-asfalt text-[13px] text-center px-4 py-2 font-medium">
+  Demo voor Rijschool Schmitz, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold hover:no-underline">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-asfalt text-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3" aria-label="Rijschool Schmitz, naar boven">
+      <svg viewBox="0 0 48 64" class="h-11 w-auto" aria-hidden="true">
+        <path d="M42 6C18 3 4 12 9 24s30 10 28 24-18 14-32 11" fill="none" stroke="#E4AE2F" stroke-width="9" stroke-linecap="round"/>
+        <path d="M42 6C18 3 4 12 9 24s30 10 28 24-18 14-32 11" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4"/>
+      </svg>
+      <span class="kop leading-none uppercase">
+        <span class="block text-[13px] tracking-[0.18em] text-white/70 font-semibold">Rijschool</span>
+        <span class="block text-[28px] font-bold tracking-wide -mt-0.5">Schmitz</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] text-white/80" aria-label="Hoofdmenu">
+      <a href="#erwin" class="hover:text-white">Over Erwin</a>
+      <a href="#route" class="hover:text-white">De rijopleiding</a>
+      <a href="#reviews" class="hover:text-white">Reviews</a>
+      <a href="#proefles" class="hover:text-white">Contact</a>
+    </nav>
+    <a href="tel:+31613718174" class="knop hidden sm:inline-flex items-center gap-2 border border-white/25 hover:border-goud hover:text-goud rounded-full px-5 py-2.5 text-[15px] font-medium">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      06 13718174
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="relative bg-asfalt text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:grid lg:grid-cols-12 lg:min-h-[680px]">
+    <div class="relative z-10 lg:col-span-6 pt-10 pb-10 lg:py-24 flex flex-col justify-center">
+      <p class="text-goud font-medium text-[15px] sm:text-base">Rijschool in Doetinchem</p>
+      <h1 class="kop font-bold text-[56px] leading-[0.95] sm:text-7xl lg:text-[104px] tracking-[-0.01em] mt-3">Rustig de weg&nbsp;op.</h1>
+      <p class="mt-6 text-lg sm:text-xl text-white/75 max-w-[30rem] leading-relaxed">
+        Leren autorijden bij Erwin: één vaste instructeur, heldere uitleg en lessen in jouw tempo. Begin met een gratis proefles.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="tel:+31613718174" class="knop inline-flex items-center justify-center gap-3 bg-goud hover:bg-[#F0BD45] text-asfalt font-semibold text-lg rounded-full pl-6 pr-7 py-4 shadow-[0_10px_30px_-10px_rgba(228,174,47,0.6)]">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Bel Erwin: 06 13718174
+        </a>
+        <a href="#proefles" class="text-white underline decoration-goud decoration-2 underline-offset-[6px] hover:text-goud font-medium self-start sm:self-auto">Proefles aanvragen</a>
+      </div>
+      <a href="#reviews" class="mt-9 inline-flex items-center gap-3 text-[15px] text-white/75 hover:text-white self-start">
+        <span class="text-goud tracking-[0.15em] text-lg leading-none" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-white font-semibold">5,0</strong> uit 99 Google-reviews</span>
+      </a>
+    </div>
+  </div>
+  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%]">
+    <img src="assets/google-02.jpg" alt="De zwarte Mercedes lesauto van Rijschool Schmitz met dakbord, geparkeerd bij een vijver" class="bocht-m w-full h-[340px] sm:h-[440px] lg:h-full object-cover object-[62%_60%]">
+  </div>
+</section>
+
+<!-- Erwin -->
+<section id="erwin" class="bg-beton">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-5">
+      <div class="relative">
+        <img src="assets/site-07.jpg" alt="Erwin Schmitz, eigenaar en rijinstructeur van Rijschool Schmitz" class="w-full aspect-[4/5] object-cover object-top rounded-[28px] rounded-tr-[120px]">
+        <div class="absolute -bottom-6 left-6 right-6 sm:left-auto sm:-right-6 sm:w-72 bg-asfalt text-white rounded-2xl p-5">
+          <p class="text-[15px] leading-snug">"Erwin bleef altijd rustig, ook als er iets fout ging, en legde situaties heel duidelijk uit."</p>
+          <p class="mt-2 text-sm text-goud">Jelmer Steg</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 pt-8 lg:pt-0">
+      <h2 class="kop font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1]">Je krijgt les van mij. Elke les.</h2>
+      <div class="mt-7 space-y-5 text-lg leading-relaxed text-grijs max-w-xl">
+        <p>Ik ben Erwin Schmitz, eigenaar en rijinstructeur van Rijschool Schmitz. Ik vind het vooral leuk om met verschillende mensen te werken en iemand iets nieuws te leren.</p>
+        <p>Mijn doel is om jou op een rustige, duidelijke en prettige manier te leren autorijden. Je hoeft niet alles meteen goed te kunnen. We werken stap voor stap aan jouw vaardigheden en je vertrouwen in de auto.</p>
+      </div>
+      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 max-w-xl border-t border-asfalt/15 pt-8">
+        <div>
+          <dt class="kop font-bold text-3xl">1 instructeur</dt>
+          <dd class="text-grijs mt-1">Je weet precies wat je kunt verwachten.</dd>
+        </div>
+        <div>
+          <dt class="kop font-bold text-3xl">60 minuten</dt>
+          <dd class="text-grijs mt-1">Genoeg tijd om per les echt vooruit te gaan.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Route -->
+<section id="route" class="bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 lg:pt-28">
+    <div class="grid lg:grid-cols-12 gap-6 items-end">
+      <h2 class="lg:col-span-6 kop font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1]">Zo kom je van theorie tot de weg op.</h2>
+      <p class="lg:col-span-5 lg:col-start-8 text-lg text-grijs leading-relaxed">Waarom wachten tot je 18e? Bij Rijschool Schmitz begin je al met rijlessen als je 16,5 jaar bent.</p>
+    </div>
+  </div>
+
+  <!-- Desktop: slingerende weg -->
+  <div class="hidden lg:block max-w-7xl mx-auto px-8 mt-14" aria-hidden="true">
+    <svg viewBox="0 0 1200 170" class="w-full h-auto overflow-visible">
+      <path d="M-594 50 C -504 50, -372 125, -282 125 S -60 50, 30 50 S 252 125, 342 125 S 564 50, 654 50 S 876 125, 966 125 S 1188 50, 1278 50 S 1500 125, 1590 125" fill="none" stroke="#1C1E20" stroke-width="44" stroke-linecap="round"/>
+      <path d="M-594 50 C -504 50, -372 125, -282 125 S -60 50, 30 50 S 252 125, 342 125 S 564 50, 654 50 S 876 125, 966 125 S 1188 50, 1278 50 S 1500 125, 1590 125" fill="none" stroke="#E4AE2F" stroke-width="34" stroke-linecap="round"/>
+      <path class="weg-streep" d="M-594 50 C -504 50, -372 125, -282 125 S -60 50, 30 50 S 252 125, 342 125 S 564 50, 654 50 S 876 125, 966 125 S 1188 50, 1278 50 S 1500 125, 1590 125" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="20 20"/>
+      <g font-family="Barlow Semi Condensed" font-weight="700" font-size="22" text-anchor="middle">
+        <circle cx="30" cy="50" r="30" fill="#1C1E20"/><text x="30" y="58" fill="#E4AE2F">16</text>
+        <circle cx="342" cy="125" r="30" fill="#1C1E20"/><text x="342" y="133" fill="#E4AE2F">16,5</text>
+        <circle cx="654" cy="50" r="30" fill="#1C1E20"/><text x="654" y="58" fill="#E4AE2F">17</text>
+        <circle cx="966" cy="125" r="30" fill="#1C1E20"/><text x="966" y="133" fill="#E4AE2F">18</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-12 lg:mt-8 pb-20 lg:pb-28">
+    <ol class="relative grid lg:grid-cols-4 gap-10 lg:gap-8 pl-14 lg:pl-0">
+      <span class="weg-v lg:hidden absolute left-3 top-1 bottom-1 w-4 rounded-full" aria-hidden="true"></span>
+      <li class="relative">
+        <span class="lg:hidden absolute -left-[3.05rem] top-0 w-9 h-9 rounded-full bg-asfalt text-goud kop font-bold flex items-center justify-center text-sm">16</span>
+        <p class="text-goud-donker font-semibold">Vanaf 16 jaar</p>
+        <h3 class="kop font-bold text-2xl sm:text-3xl mt-1">Theorie-examen</h3>
+        <p class="mt-3 text-grijs leading-relaxed">Vanaf je 16e mag je al theorie-examen doen. Dan heb je dat alvast binnen.</p>
+      </li>
+      <li class="relative">
+        <span class="lg:hidden absolute -left-[3.05rem] top-0 w-9 h-9 rounded-full bg-asfalt text-goud kop font-bold flex items-center justify-center text-[12px]">16,5</span>
+        <p class="text-goud-donker font-semibold">Vanaf 16,5 jaar</p>
+        <h3 class="kop font-bold text-2xl sm:text-3xl mt-1">Je eerste rijles</h3>
+        <p class="mt-3 text-grijs leading-relaxed">Je maakt kennis met de auto en de eerste beginselen van het autorijden. Na afloop krijg je advies over het lespakket dat bij jou past.</p>
+      </li>
+      <li class="relative">
+        <span class="lg:hidden absolute -left-[3.05rem] top-0 w-9 h-9 rounded-full bg-asfalt text-goud kop font-bold flex items-center justify-center text-sm">17</span>
+        <p class="text-goud-donker font-semibold">Vanaf 17 jaar</p>
+        <h3 class="kop font-bold text-2xl sm:text-3xl mt-1">Praktijkexamen</h3>
+        <p class="mt-3 text-grijs leading-relaxed">Op je 17e verjaardag mag je examen doen. We bereiden je voor op alles wat de examinator van je verwacht.</p>
+      </li>
+      <li class="relative">
+        <span class="lg:hidden absolute -left-[3.05rem] top-0 w-9 h-9 rounded-full bg-asfalt text-goud kop font-bold flex items-center justify-center text-sm">18</span>
+        <p class="text-goud-donker font-semibold">Tot je 18e</p>
+        <h3 class="kop font-bold text-2xl sm:text-3xl mt-1">Rijden met een coach</h3>
+        <p class="mt-3 text-grijs leading-relaxed">Geslaagd? Dan mag je de weg op, met een coach naast je, zoals je vader of moeder. De begeleiderspas vraag je aan bij 2toDrive.</p>
+      </li>
+    </ol>
+
+    <div class="mt-16 lg:mt-20 grid md:grid-cols-2 gap-5">
+      <div class="bg-beton rounded-3xl p-7 sm:p-9">
+        <h3 class="kop font-bold text-2xl sm:text-[28px]">Elke les een uur, in overleg gepland</h3>
+        <p class="mt-3 text-grijs leading-relaxed">Je rijdt in principe 60 minuten per keer, maar daar kun je van afwijken. Vervolglessen plannen we samen. We wisselen regelmatig van leslocatie, zodat je breed ervaring opdoet.</p>
+      </div>
+      <div class="bg-asfalt text-white rounded-3xl p-7 sm:p-9">
+        <h3 class="kop font-bold text-2xl sm:text-[28px]">Je ziet precies hoe ver je bent</h3>
+        <p class="mt-3 text-white/70 leading-relaxed">Op een lesinstructiekaart houden we elke les je vorderingen bij. Zo zie je wat goed gaat en wat nog beter kan, en besteden we extra aandacht aan wat jij lastig vindt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wat je leert -->
+<section class="bg-beton">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="kop font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1]">Meer dan sturen en schakelen.</h2>
+      <p class="mt-6 text-lg text-grijs leading-relaxed max-w-md">Je rijbewijs halen is het begin. Het echte doel: zelfstandig, veilig en met vertrouwen de weg op. Daarom oefenen we alles wat daarbij hoort.</p>
+      <ul class="mt-10 kop font-semibold text-2xl sm:text-3xl divide-y divide-asfalt/15 border-y border-asfalt/15">
+        <li class="py-3.5 flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-full bg-goud shrink-0"></span>Voertuigbeheersing</li>
+        <li class="py-3.5 flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-full bg-goud shrink-0"></span>Kijkgedrag</li>
+        <li class="py-3.5 flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-full bg-goud shrink-0"></span>Verkeersinzicht</li>
+        <li class="py-3.5 flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-full bg-goud shrink-0"></span>Bijzondere verrichtingen</li>
+        <li class="py-3.5 flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-full bg-goud shrink-0"></span>Zelfstandig rijden</li>
+      </ul>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="bg-white rounded-3xl p-6 sm:p-10">
+        <h3 class="kop font-bold text-2xl sm:text-[28px]">Bijzondere verrichtingen, uitgetekend</h3>
+        <p class="mt-2 text-grijs leading-relaxed max-w-lg">Keren met een halve draai, vak parkeren, achteruit een bocht: Erwin legt het stap voor stap uit, met eigen tekeningen erbij.</p>
+        <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
+          <figure>
+            <img src="assets/site-13.jpg" alt="Tekening: keren door middel van een halve draai" class="w-full aspect-[3/4] object-cover rounded-xl bg-beton">
+            <figcaption class="mt-2 text-sm text-grijs">Halve draai</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/site-09.jpg" alt="Tekening: vooruit in een vak parkeren" class="w-full aspect-[3/4] object-cover rounded-xl bg-beton">
+            <figcaption class="mt-2 text-sm text-grijs">Vooruit in een vak</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/site-14.jpg" alt="Tekening: keren door middel van een bocht achteruit" class="w-full aspect-[3/4] object-cover rounded-xl bg-beton">
+            <figcaption class="mt-2 text-sm text-grijs">Bocht achteruit</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lesauto -->
+<section class="bg-asfalt text-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <div class="grid lg:grid-cols-12 gap-6 items-end">
+      <h2 class="lg:col-span-6 kop font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1]">Je lest in een Mercedes.</h2>
+      <p class="lg:col-span-5 lg:col-start-8 text-lg text-white/70 leading-relaxed">Vanaf de eerste les bestuur je zelf de hele auto. Dat bouwt meteen vertrouwen op achter het stuur.</p>
+    </div>
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-5">
+      <img src="assets/google-04.jpg" alt="Het dakbord van Rijschool Schmitz met regendruppels op het dak van de lesauto" class="col-span-2 lg:col-span-7 w-full aspect-[4/3] lg:aspect-auto lg:h-[600px] object-cover rounded-3xl">
+      <img src="assets/google-06.jpg" alt="Een blije leerling steekt zijn duim op naast de lesauto" class="lg:col-span-5 w-full aspect-[3/4] lg:aspect-auto lg:h-[600px] object-cover object-[50%_35%] rounded-3xl lg:rounded-tr-[120px]">
+      <img src="assets/site-05.jpg" alt="Het interieur van de lesauto: stuur en dashboard" class="lg:hidden w-full aspect-[3/4] object-cover rounded-3xl">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <h2 class="kop font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1] max-w-2xl">Wat leerlingen het vaakst zeggen: rustig.</h2>
+      <div class="flex items-center gap-4">
+        <span class="kop font-bold text-6xl leading-none">5,0</span>
+        <span>
+          <span class="block text-goud text-xl tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+          <span class="block text-grijs text-[15px]">99 reviews op Google</span>
+        </span>
+      </div>
+    </div>
+    <div class="mt-12 columns-1 md:columns-2 lg:columns-3 gap-5 [&>figure]:mb-5">
+      <figure class="break-inside-avoid bg-goud-zacht rounded-3xl p-7">
+        <blockquote class="text-lg leading-relaxed">"Dankzij de lessen van Erwin ben ik met vertrouwen geslaagd voor mijn rijexamen. Zijn rustige manier van lesgeven zorgde ervoor dat ik kalm bleef achter het stuur en fouten durfde te maken en ervan te leren. Ik heb veel praktische tips en inzichten meegekregen waar ik de rest van mijn leven als bestuurder iets aan zal h…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Noortje P <span class="text-goud-donker ml-1" aria-label="5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-beton rounded-3xl p-7">
+        <blockquote class="leading-relaxed">"Top rijschool!!! Een hele goede aanrader. Erwin kan super goed uitleggen en is fijn om als intructeur te hebben. Heb het bij hem snel opgepakt en in 1 keer geslaagd. Hij geeft goede ezelbruggetjes en blijft altijd rustig."</blockquote>
+        <figcaption class="mt-5 font-semibold">mike van eck <span class="text-goud-donker ml-1" aria-label="5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-beton rounded-3xl p-7">
+        <blockquote class="leading-relaxed">"Erwin is een erg duidelijke en rustige rijinstructeur. Mijn doel was om mijn rijbewijs in minder dan 30 lessen te halen. Al meteen werd aangegeven dat dit haalbaar zou moeten zijn met een goede instelling en focus. Ik wou dit graag voor een promotie bij mijn werkgever. Samen met Erwin heb ik uiteindelijk in 20 lessen e…"</blockquote>
+        <figcaption class="mt-5 font-semibold">lars wols <span class="text-goud-donker ml-1" aria-label="5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-asfalt text-white rounded-3xl p-7">
+        <blockquote class="leading-relaxed">"Erwin is een super fijne rij instructeur. Hij is erg rustig en neemt je serieus. Met elke vraag kan je bij hem terecht. Ook denkt hij graag met je mee. Hij gebruikt ook een app waar je theorie kan leren met filmpjes en oefenexamens dit is heel erg handig. In de app staat ook je voortgang zodat je weet hoe ver je bent."</blockquote>
+        <figcaption class="mt-5 font-semibold">Tess Krechting <span class="text-goud ml-1" aria-label="5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-beton rounded-3xl p-7">
+        <blockquote class="leading-relaxed">"Ik heb een goede ervaring gehad bij Erwin. Vanaf de eerste les laat hij je meteen alles van de auto besturen. Dat helpt erg goed om meteen je vertrouwen achter het stuur op te bouwen. Erwin bleef altijd rustig, ook als er iets fout ging, en legde situaties heel duidelijk uit. Je kunt hem ook altijd alles vragen en dat…"</blockquote>
+        <figcaption class="mt-5 font-semibold">Jelmer Steg <span class="text-goud-donker ml-1" aria-label="5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-goud rounded-3xl p-7">
+        <p class="kop font-bold text-3xl leading-tight">Zelf ervaren hoe rustig Erwin lesgeeft?</p>
+        <p class="mt-3 leading-relaxed">Je eerste kennismaking is een gratis proefles.</p>
+        <a href="#proefles" class="knop mt-6 inline-flex items-center bg-asfalt text-white font-semibold rounded-full px-6 py-3 hover:bg-asfalt-licht">Proefles aanvragen</a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Proefles + contact -->
+<section id="proefles" class="bg-asfalt text-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-14 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="kop font-bold text-5xl sm:text-6xl lg:text-7xl leading-[0.95]">Twijfel je nog? Rij eerst een proefles.</h2>
+      <p class="mt-6 text-lg text-white/70 leading-relaxed max-w-md">De proefles is gratis. Bel Erwin of laat je gegevens achter, dan neemt hij contact met je op.</p>
+      <a href="tel:+31613718174" class="knop mt-8 inline-flex items-center gap-3 bg-goud hover:bg-[#F0BD45] text-asfalt font-semibold text-lg rounded-full pl-6 pr-7 py-4">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        06 13718174
+      </a>
+      <dl class="mt-12 grid sm:grid-cols-2 gap-8 text-[15px]">
+        <div>
+          <dt class="text-goud font-semibold">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:erwin@rijschoolschmitz.nl" class="hover:text-goud underline underline-offset-4 decoration-white/30">erwin@rijschoolschmitz.nl</a></dd>
+        </div>
+        <div>
+          <dt class="text-goud font-semibold">Adres</dt>
+          <dd class="mt-1 text-white/80">Lijsterbeslaan 26<br>7004 AH Doetinchem</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-goud font-semibold">Bereikbaar</dt>
+          <dd class="mt-1 text-white/80">Maandag t/m vrijdag van 07:00 tot 18:00<br>Zaterdag en zondag gesloten</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form id="proefles-form" action="mailto:erwin@rijschoolschmitz.nl" method="post" enctype="text/plain" class="lg:col-span-6 lg:col-start-7 bg-asfalt-licht rounded-3xl p-6 sm:p-10 self-start">
+      <h3 class="kop font-bold text-3xl">Proefles aanvragen</h3>
+      <div class="mt-7 grid sm:grid-cols-2 gap-5">
+        <label class="block sm:col-span-2">
+          <span class="text-sm text-white/70">Naam</span>
+          <input name="Naam" required autocomplete="name" class="mt-1.5 w-full rounded-xl bg-asfalt border border-asfalt-lijn px-4 py-3.5 text-white placeholder-white/30 focus:border-goud focus:outline-none" placeholder="Voor- en achternaam">
+        </label>
+        <label class="block">
+          <span class="text-sm text-white/70">E-mailadres</span>
+          <input name="E-mail" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl bg-asfalt border border-asfalt-lijn px-4 py-3.5 text-white placeholder-white/30 focus:border-goud focus:outline-none" placeholder="naam@voorbeeld.nl">
+        </label>
+        <label class="block">
+          <span class="text-sm text-white/70">Telefoonnummer</span>
+          <input name="Telefoon" type="tel" required autocomplete="tel" class="mt-1.5 w-full rounded-xl bg-asfalt border border-asfalt-lijn px-4 py-3.5 text-white placeholder-white/30 focus:border-goud focus:outline-none" placeholder="06 12345678">
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm text-white/70">Bericht <span class="text-white/40">(optioneel)</span></span>
+          <textarea name="Bericht" rows="4" class="mt-1.5 w-full rounded-xl bg-asfalt border border-asfalt-lijn px-4 py-3.5 text-white placeholder-white/30 focus:border-goud focus:outline-none" placeholder="Bijvoorbeeld je leeftijd of wanneer je het liefst lest"></textarea>
+        </label>
+      </div>
+      <button type="submit" class="knop mt-7 w-full sm:w-auto bg-white hover:bg-goud text-asfalt font-semibold rounded-full px-8 py-4">Verstuur aanvraag</button>
+      <p id="form-melding" class="mt-4 text-sm text-white/60" role="status">Erwin neemt contact met je op om een moment te plannen.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-asfalt text-white/50 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-3 justify-between text-sm">
+    <p>Rijschool Schmitz, Lijsterbeslaan 26, Doetinchem</p>
+    <p><a href="tel:+31613718174" class="hover:text-white">06 13718174</a> <span class="mx-2">/</span> <a href="mailto:erwin@rijschoolschmitz.nl" class="hover:text-white">erwin@rijschoolschmitz.nl</a></p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-asfalt/95 backdrop-blur border-t border-white/10 px-4 py-3 flex gap-3">
+  <a href="tel:+31613718174" class="flex-1 inline-flex items-center justify-center gap-2 bg-goud text-asfalt font-semibold rounded-full py-3.5">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Bel Erwin
+  </a>
+  <a href="#proefles" class="inline-flex items-center justify-center border border-white/25 text-white font-medium rounded-full px-5 py-3.5">Proefles</a>
+</div>
+
+<script>
+  document.documentElement.classList.add('js');
+  const form = document.getElementById('proefles-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const body = [...d.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+    location.href = 'mailto:erwin@rijschoolschmitz.nl?subject=' + encodeURIComponent('Aanvraag proefles') + '&body=' + encodeURIComponent(body);
+    document.getElementById('form-melding').textContent = 'Je e-mailprogramma opent met je aanvraag. Verstuur het bericht om de aanvraag af te ronden.';
+  });
+</script>
+</body>
+</html>
