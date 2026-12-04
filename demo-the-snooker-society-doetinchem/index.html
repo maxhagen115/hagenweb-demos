@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snooker Society Doetinchem | Pool, snooker en darts aan de Walstraat</title>
+<meta name="description" content="Poolhal in het centrum van Doetinchem. Pool, snooker en darts, open tot 02:00 en in het weekend tot 04:00. Reserveer een tafel via 0314 326 256.">
+<meta property="og:title" content="The Snooker Society Doetinchem">
+<meta property="og:description" content="Pool, snooker en darts in hartje Doetinchem. De trap af, en de avond begint.">
+<meta property="og:image" content="assets/google-01.jpg">
+<link rel="icon" href="assets/site-11.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          kelder: '#0b1220',
+          rail: '#13203a',
+          laken: '#1f56b3',
+          lamp: '#7fd8e8',
+          bal: '#f2c63a',
+          krijt: '#eef2f8',
+        },
+        fontFamily: {
+          kop: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
+          tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0b1220; color: #eef2f8; font-family: "Instrument Sans", system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .kop { font-family: "Big Shoulders Display", Impact, sans-serif; letter-spacing: -0.01em; line-height: .92; }
+
+  /* Lampvormige uitsnede voor de hero-foto */
+  .lampvorm { border-radius: 50% 50% 1.5rem 1.5rem / 34% 34% 1.5rem 1.5rem; }
+  .gloed { background: radial-gradient(60% 55% at 70% 0%, rgba(127,216,232,.28), rgba(127,216,232,0) 70%); }
+  .laken-textuur {
+    background-color: #1f56b3;
+    background-image:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+  .krijtlijn { background-image: linear-gradient(to right, rgba(238,242,248,.22) 50%, transparent 0); background-size: 8px 1px; background-repeat: repeat-x; background-position: bottom; }
+
+  .knop-bal { background: #f2c63a; color: #0b1220; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; box-shadow: 0 10px 30px -10px rgba(242,198,58,.55); }
+  .knop-bal:hover { background: #ffd658; transform: translateY(-1px); }
+  .knop-bal:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #7fd8e8; outline-offset: 3px; border-radius: 6px; }
+
+  .js #belbalk { transform: translateY(160%); transition: transform .35s ease; }
+  .js #belbalk.toon { transform: none; }
+  .vandaag { background: rgba(127,216,232,.12); }
+  .vandaag td:first-child::after { content: "  vandaag"; color: #7fd8e8; font-size: .8em; font-weight: 600; }
+
+  /* De lamp gaat aan: alleen een helderheidseffect, inhoud blijft altijd zichtbaar */
+  .js .lamp-aan { animation: lampAan 1.4s ease-out both; }
+  @keyframes lampAan { from { filter: brightness(.35) saturate(.6); } to { filter: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .lamp-aan { animation: none; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="antialiased">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-bal focus:text-kelder focus:px-4 focus:py-2 focus:rounded">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-krijt text-kelder text-[13px] text-center px-4 py-2">
+  Demo voor The Snooker Society Doetinchem, gemaakt door <a href="https://hagenweb.nl" class="font-semibold underline underline-offset-2">Hagenweb</a>
+</div>
+
+<!-- Navigatie -->
+<header class="relative z-20">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8 py-4" aria-label="Hoofdmenu">
+    <a href="#top" class="shrink-0" aria-label="The Snooker Society Doetinchem, naar boven">
+      <img src="assets/site-11.png" alt="Logo Snooker Society" class="h-11 sm:h-14 w-auto">
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-[15px] text-krijt/80">
+      <li><a href="#spelen" class="hover:text-lamp transition-colors">Spelen</a></li>
+      <li><a href="#tafel" class="hover:text-lamp transition-colors">Openingstijden</a></li>
+      <li><a href="#vaker" class="hover:text-lamp transition-colors">Lessen en competitie</a></li>
+      <li><a href="#groepen" class="hover:text-lamp transition-colors">Groepen</a></li>
+      <li><a href="#route" class="hover:text-lamp transition-colors">Route</a></li>
+    </ul>
+    <a href="tel:+31314326256" class="inline-flex items-center gap-2 text-[15px] font-semibold text-lamp hover:text-krijt transition-colors">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span class="hidden sm:inline">0314 326 256</span><span class="sm:hidden">Bellen</span>
+    </a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="gloed absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-6 items-end pt-4 sm:pt-10 lg:pt-6">
+    <div class="lg:col-span-6 lg:pb-24">
+      <p class="text-lamp font-medium text-[15px] sm:text-base mb-4">Poolhal in hartje Doetinchem</p>
+      <h1 class="kop font-extrabold text-[3.6rem] sm:text-7xl lg:text-[6.4rem] uppercase" style="text-wrap: wrap">De trap af,<br> en de avond begint.</h1>
+      <p class="mt-6 text-lg sm:text-xl text-krijt/80 max-w-[30rem] leading-relaxed">Pool, snooker en darts onder de lampen aan de Walstraat. Loop gerust binnen, of bel even voor een tafel. Vrijdag en zaterdag zijn we open tot 04:00.</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="tel:+31314326256" class="knop-bal inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-lg font-semibold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Bel voor een tafel
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Walstraat+66+7001+BV+Doetinchem" target="_blank" rel="noopener" class="text-krijt/85 underline decoration-lamp/60 underline-offset-[6px] hover:text-lamp text-center sm:text-left">Route naar Walstraat 66</a>
+      </div>
+      <p class="mt-7 flex items-center justify-center sm:justify-start gap-2 text-sm text-krijt/70">
+        <span class="text-bal tracking-[.15em]" aria-hidden="true">★★★★☆</span>
+        <span><strong class="text-krijt font-semibold">4,3</strong> op Google, uit 183 reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-6 relative">
+      <img src="assets/google-01.jpg" alt="Speler legt aan op een blauwe Brunswick-pooltafel onder de turquoise hanglampen van de zaal" class="lamp-aan lampvorm w-full aspect-[5/4] lg:aspect-[5/6] object-cover object-[62%_50%] shadow-[0_40px_80px_-30px_rgba(31,86,179,.7)]">
+    </div>
+  </div>
+</section>
+
+<!-- Wat speel je -->
+<section id="spelen" class="relative mt-20 sm:mt-28">
+  <div class="laken-textuur">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="kop font-extrabold uppercase text-5xl sm:text-6xl">Wat speel je vanavond?</h2>
+          <p class="mt-5 text-lg text-krijt/85 max-w-md leading-relaxed">Of je nu beginner bent of al jaren speelt: er staan pooltafels, snookertafels en dartborden klaar. Je betaalt per tafel, niet per persoon.</p>
+
+          <dl class="mt-10 bg-kelder/85 rounded-2xl p-6 sm:p-8 shadow-[0_30px_60px_-30px_rgba(6,12,30,.9)]">
+            <div class="flex items-baseline justify-between gap-4 pb-4 krijtlijn">
+              <dt class="kop text-3xl font-bold uppercase">Pool</dt>
+              <dd class="text-right"><span class="kop text-4xl font-extrabold text-bal">€12</span> <span class="block text-krijt/70 text-sm">per uur, per tafel</span></dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-4 krijtlijn">
+              <dt class="kop text-3xl font-bold uppercase">Snooker</dt>
+              <dd class="text-right"><span class="kop text-4xl font-extrabold text-bal">€13</span> <span class="block text-krijt/70 text-sm">per uur, per tafel</span></dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 pt-4">
+              <dt class="kop text-3xl font-bold uppercase">Darten</dt>
+              <dd class="text-right"><span class="kop text-4xl font-extrabold text-bal">Gratis</span> <span class="block text-krijt/70 text-sm">consumptie verplicht</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-6 gap-3 sm:gap-4">
+          <figure class="col-span-6 relative">
+            <img src="assets/site-07.jpg" alt="Rijen blauwe Brunswick-pooltafels onder de hanglampen" class="w-full aspect-[16/9] object-cover rounded-2xl">
+            <figcaption class="absolute left-4 bottom-4 bg-kelder/80 backdrop-blur px-3 py-1.5 rounded-md text-sm">Pooltafels</figcaption>
+          </figure>
+          <figure class="col-span-3 relative">
+            <img src="assets/site-13.jpg" alt="Snookertafel met groen laken onder een grote tafellamp" class="w-full aspect-square object-cover rounded-2xl">
+            <figcaption class="absolute left-4 bottom-4 bg-kelder/80 backdrop-blur px-3 py-1.5 rounded-md text-sm">Snooker</figcaption>
+          </figure>
+          <figure class="col-span-3 relative">
+            <img src="assets/site-06.jpg" alt="Drie darts in de bull van een dartbord" class="w-full aspect-square object-cover object-[70%_50%] rounded-2xl">
+            <figcaption class="absolute left-4 bottom-4 bg-kelder/80 backdrop-blur px-3 py-1.5 rounded-md text-sm">Darts</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tafel zeker weten + openingstijden -->
+<section id="tafel" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+  <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="kop font-extrabold uppercase text-5xl sm:text-6xl">Zeker van een tafel?</h2>
+      <p class="mt-6 text-lg text-krijt/85 leading-relaxed max-w-xl">Je bent altijd welkom om zo binnen te lopen. Kom je met een groep, of wil je in het weekend zeker weten dat er een tafel vrij is? Bel dan even vooraf. Reserveren gaat telefonisch.</p>
+      <a href="tel:+31314326256" class="mt-8 inline-flex items-center gap-3 kop text-4xl sm:text-5xl font-bold text-bal hover:text-krijt transition-colors">0314 326 256</a>
+
+      <figure class="mt-12 border-l-2 border-lamp pl-6 max-w-xl">
+        <blockquote class="text-lg leading-relaxed text-krijt/90">"Als je zeker wilt zijn van een tafel, ga dan rond 19:30 uur of reserveer van tevoren. Wees er ook op tijd bij, want ze reserveren niet alle tafels."</blockquote>
+        <figcaption class="mt-3 text-sm text-krijt/60">noah Becht, op Google</figcaption>
+      </figure>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="bg-rail rounded-[1.75rem] p-6 sm:p-9">
+        <h3 class="kop uppercase font-bold text-3xl">Openingstijden</h3>
+        <table class="mt-6 w-full text-[17px]" style="font-variant-numeric: tabular-nums;">
+          <tbody id="uren">
+            <tr data-dag="1" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Maandag</td><td class="py-3 pr-3 text-right rounded-r-lg">19:00 – 02:00</td></tr>
+            <tr data-dag="2" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Dinsdag</td><td class="py-3 pr-3 text-right rounded-r-lg">19:00 – 02:00</td></tr>
+            <tr data-dag="3" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Woensdag</td><td class="py-3 pr-3 text-right rounded-r-lg">19:00 – 02:00</td></tr>
+            <tr data-dag="4" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Donderdag</td><td class="py-3 pr-3 text-right rounded-r-lg">19:00 – 02:00</td></tr>
+            <tr data-dag="5" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Vrijdag</td><td class="py-3 pr-3 text-right rounded-r-lg"><strong class="text-bal font-semibold">14:00 – 04:00</strong></td></tr>
+            <tr data-dag="6" class="border-b border-krijt/10"><td class="py-3 pl-3 rounded-l-lg">Zaterdag</td><td class="py-3 pr-3 text-right rounded-r-lg"><strong class="text-bal font-semibold">14:00 – 04:00</strong></td></tr>
+            <tr data-dag="0"><td class="py-3 pl-3 rounded-l-lg">Zondag</td><td class="py-3 pr-3 text-right rounded-r-lg">14:00 – 02:00</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-6 text-sm text-krijt/60">Op feestdagen kunnen de tijden afwijken. Twijfel je, bel dan even.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vaker spelen -->
+<section id="vaker" class="bg-rail/60 border-y border-krijt/5">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 class="kop font-extrabold uppercase text-5xl sm:text-6xl">Zin om vaker te spelen?</h2>
+        <p class="mt-6 text-lg text-krijt/85 leading-relaxed max-w-md">Wie de smaak te pakken krijgt, kan bij ons verder: met les, een lidmaatschap of in een van onze competitieteams.</p>
+        <figure class="mt-10">
+          <img src="assets/site-02.jpg" alt="Teamleden van Snooker Society poseren met een beker aan een blauwe pooltafel" class="w-full max-w-sm aspect-square object-cover rounded-[1.75rem] rounded-tr-[6rem]">
+          <figcaption class="mt-3 text-sm text-krijt/60">Spelers van de Snooker Society, met beker.</figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-7">
+        <ul class="divide-y divide-krijt/10 border-y border-krijt/10">
+          <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
+            <h3 class="kop text-3xl font-bold uppercase">Snookerles</h3>
+            <p class="sm:text-right text-bal font-semibold sm:row-span-2">vanaf €25 per les<span class="block text-krijt/60 font-normal text-sm">op afspraak</span></p>
+            <p class="text-krijt/75 leading-relaxed max-w-lg">Werk aan je techniek, positiespel en spelinzicht met persoonlijke begeleiding van ervaren spelers. Voor beginners en gevorderden.</p>
+          </li>
+          <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
+            <h3 class="kop text-3xl font-bold uppercase">Lidmaatschap</h3>
+            <p class="sm:text-right text-bal font-semibold sm:row-span-2">€75</p>
+            <p class="text-krijt/75 leading-relaxed max-w-lg">Snooker, pool of darts als vaste gewoonte? Met een lidmaatschap haal je er meer uit.</p>
+          </li>
+          <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
+            <h3 class="kop text-3xl font-bold uppercase">Toernooien</h3>
+            <p class="sm:text-right text-bal font-semibold sm:row-span-2">vanaf €12 deelname<span class="block text-krijt/60 font-normal text-sm">maandelijks</span></p>
+            <p class="text-krijt/75 leading-relaxed max-w-lg">Snooker- en pooltoernooien voor recreatieve en gevorderde spelers.</p>
+          </li>
+          <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
+            <h3 class="kop text-3xl font-bold uppercase">Competitie</h3>
+            <p class="sm:text-right text-bal font-semibold sm:row-span-2">op aanvraag<span class="block text-krijt/60 font-normal text-sm">wekelijks</span></p>
+            <p class="text-krijt/75 leading-relaxed max-w-lg">Speel in een van onze teams tegen andere clubs. Volg ze op Cuescore: Poolhall Junkies 1 en 2, Teflon Titans en Snooker Society 1 (Landelijke klasse Noord 2025-2026).</p>
+          </li>
+          <li class="py-6 grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
+            <h3 class="kop text-3xl font-bold uppercase">Jeugd</h3>
+            <p class="sm:text-right text-bal font-semibold sm:row-span-2">vanaf €5<span class="block text-krijt/60 font-normal text-sm">regelmatig</span></p>
+            <p class="text-krijt/75 leading-relaxed max-w-lg">Activiteiten en toernooien speciaal voor jonge spelers. Een sportieve manier om snooker te leren.</p>
+          </li>
+        </ul>
+        <p class="mt-8 text-krijt/80">Interesse? Bel <a href="tel:+31314326256" class="text-lamp underline underline-offset-4 hover:text-krijt">0314 326 256</a> of mail naar <a href="mailto:snookersociety.doetinchem@gmail.com" class="text-lamp underline underline-offset-4 hover:text-krijt break-all">snookersociety.doetinchem@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Groepen -->
+<section id="groepen" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-6 order-2 lg:order-1 grid grid-cols-5 gap-3 sm:gap-4">
+      <img src="assets/google-05.jpg" alt="Veltins-biertap op de houten bar" class="col-span-3 w-full aspect-[3/4] object-cover rounded-[1.75rem] rounded-bl-[6rem]">
+      <img src="assets/google-06.jpg" alt="Vers getapt Amstel op een bierviltje" class="col-span-2 self-end w-full aspect-[9/16] object-cover rounded-[1.75rem]">
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <h2 class="kop font-extrabold uppercase text-5xl sm:text-6xl">Met de hele club een avond uit</h2>
+      <p class="mt-6 text-lg text-krijt/85 leading-relaxed max-w-xl">Een verjaardag, een vriendenavond of een uitje met collega's: wij stellen een arrangement samen dat past bij jouw groep. Spelen, een drankje aan de bar en een snack tussendoor. Wij zorgen voor de sfeer en de tafels.</p>
+      <p class="mt-4 text-krijt/70">Groepsuitjes en bedrijfsuitjes zijn op aanvraag. Bel of mail, dan bespreken we de mogelijkheden.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+        <a href="tel:+31314326256" class="knop-bal inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-semibold">Bel 0314 326 256</a>
+        <a href="mailto:snookersociety.doetinchem@gmail.com?subject=Groepsuitje%20bij%20Snooker%20Society" class="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold border border-krijt/30 hover:border-lamp hover:text-lamp transition-colors">Mail je aanvraag</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="laken-textuur">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <h2 class="kop font-extrabold uppercase text-5xl sm:text-6xl">Wat gasten zeggen</h2>
+      <p class="text-krijt/85"><span class="kop text-4xl font-extrabold text-bal">4,3</span> uit 183 reviews op Google</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-12 gap-5 sm:gap-6">
+      <figure class="md:col-span-7 bg-kelder rounded-[1.75rem] p-7 sm:p-10 flex flex-col">
+        <p class="text-bal tracking-[.15em]" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="mt-4 text-xl sm:text-2xl leading-snug">"In een hoekje van het centrum ga je met de trap naar beneden en sta je ineens in een volwaardige poolhal! Vriendelijk personeel, goede sfeer. In het weekend in de avond kan het druk zijn dus dan evt reserveren."</blockquote>
+        <figcaption class="mt-auto pt-6 text-krijt/70">Demelza</figcaption>
+      </figure>
+      <div class="md:col-span-5 grid gap-5 sm:gap-6">
+        <figure class="bg-kelder/70 rounded-[1.75rem] p-7">
+          <p class="text-bal tracking-[.15em]" aria-label="5 van 5 sterren">★★★★★</p>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Altijd gezellig! En lekker druk, tegenwoordig beter bier dan vroeger, goede prijs."</blockquote>
+          <figcaption class="mt-4 text-krijt/70 text-sm">noah Becht</figcaption>
+        </figure>
+        <figure class="bg-kelder/70 rounded-[1.75rem] p-7">
+          <p class="text-bal tracking-[.15em]" aria-label="4 van 5 sterren">★★★★<span class="text-krijt/25">★</span></p>
+          <blockquote class="mt-3 text-lg leading-relaxed">"Vaak druk maar toch veel pool tafels aanwezig. Ruimte voor alles en iedereen. Gastvrije mensen en sfeer. Goede plaats om een rustige vrijdagavond te besteden."</blockquote>
+          <figcaption class="mt-4 text-krijt/70 text-sm">Tony Selwa Vreman</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sfeer -->
+<section aria-label="Sfeerbeelden" class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28">
+  <div class="grid grid-cols-2 md:grid-cols-12 md:grid-rows-[17rem_17rem] gap-3 sm:gap-4">
+    <img src="assets/google-02.jpg" alt="Speler mikt op de zwarte bal in warm licht" class="col-span-1 md:col-span-3 md:row-span-2 w-full h-full aspect-[3/4] md:aspect-auto object-cover rounded-2xl">
+    <img src="assets/site-08.jpg" alt="Triangel met ballen tussen twee keus op blauw laken" class="col-span-1 md:col-span-5 w-full aspect-[3/4] md:aspect-auto md:h-full object-cover rounded-2xl">
+    <img src="assets/google-07.jpg" alt="Hand vol gekleurde poolballen" class="col-span-1 md:col-span-4 md:row-span-2 w-full h-full aspect-[3/4] md:aspect-auto object-cover rounded-2xl">
+    <img src="assets/site-15.jpg" alt="De 8-bal rolt in de pocket" class="col-span-1 md:col-span-5 w-full aspect-[3/4] md:aspect-auto md:h-full object-cover rounded-2xl">
+  </div>
+</section>
+
+<!-- Route en contact -->
+<section id="route" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+  <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-7">
+      <h2 class="kop font-extrabold uppercase text-6xl sm:text-8xl">Walstraat 66</h2>
+      <p class="mt-4 text-xl text-krijt/80">7001 BV Doetinchem. In het centrum, de trap af naar beneden.</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4 sm:items-center">
+        <a href="tel:+31314326256" class="knop-bal inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-lg font-semibold">Bel 0314 326 256</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Walstraat+66+7001+BV+Doetinchem" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full px-7 py-4 font-semibold border border-krijt/30 hover:border-lamp hover:text-lamp transition-colors">Open in Google Maps</a>
+      </div>
+    </div>
+    <dl class="lg:col-span-5 grid gap-6 bg-rail rounded-[1.75rem] p-7 sm:p-9">
+      <div>
+        <dt class="text-sm text-krijt/60">Telefoon</dt>
+        <dd class="mt-1 text-xl"><a href="tel:+31314326256" class="hover:text-lamp">0314 326 256</a></dd>
+      </div>
+      <div>
+        <dt class="text-sm text-krijt/60">E-mail</dt>
+        <dd class="mt-1 text-lg break-all"><a href="mailto:snookersociety.doetinchem@gmail.com" class="hover:text-lamp">snookersociety.doetinchem@gmail.com</a></dd>
+      </div>
+      <div>
+        <dt class="text-sm text-krijt/60">Open</dt>
+        <dd class="mt-1 leading-relaxed">Ma t/m do 19:00 – 02:00<br>Vr en za 14:00 – 04:00<br>Zo 14:00 – 02:00</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-krijt/10 pb-28 md:pb-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-krijt/60">
+    <img src="assets/site-11.png" alt="Logo Snooker Society" class="h-14 w-auto">
+    <p>The Snooker Society Doetinchem, Walstraat 66, 7001 BV Doetinchem</p>
+  </div>
+</footer>
+
+<!-- Belknop mobiel -->
+<a href="tel:+31314326256" id="belbalk" class="knop-bal md:hidden fixed bottom-4 left-4 right-4 z-30 inline-flex items-center justify-center gap-3 rounded-full py-4 text-lg font-semibold">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+  Bel voor een tafel
+</a>
+
+<script>
+  // Vandaag markeren in de openingstijden (na middernacht telt nog de vorige avond tot 04:00)
+  (function () {
+    var nu = new Date();
+    var dag = nu.getDay();
+    if (nu.getHours() < 4) dag = (dag + 6) % 7;
+    var rij = document.querySelector('#uren tr[data-dag="' + dag + '"]');
+    if (rij) rij.classList.add('vandaag');
+  })();
+  // Mobiele belbalk verschijnt zodra de belknop in de hero uit beeld is
+  (function () {
+    var balk = document.getElementById('belbalk');
+    var hero = document.querySelector('#top .knop-bal');
+    if (!('IntersectionObserver' in window) || !hero) { balk.classList.add('toon'); return; }
+    new IntersectionObserver(function (e) { balk.classList.toggle('toon', !e[0].isIntersecting); }).observe(hero);
+  })();
+</script>
+</body>
+</html>

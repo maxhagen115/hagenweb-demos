@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVV Inspiratiepunt Groenlo | Welkom in vestingstad Grolle</title>
+<meta name="description" content="VVV Inspiratiepunt Groenlo aan de Kevelderstraat 1. Routes, stadswandelingen, arrangementen en Grolse Wanten. Maandag t/m zaterdag open van 10.00 tot 16.00 uur. Bel 0544 461 247.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#14284A',
+          inkt: '#0F1E38',
+          want: '#C2332B',
+          wantdonker: '#A12821',
+          vlak: '#EEF2F7',
+          papier: '#FAFAF8',
+          gracht: '#2F5D4E',
+        },
+        fontFamily: {
+          kop: ['"Zilla Slab"', 'Georgia', 'serif'],
+          tekst: ['Figtree', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Bastion: de vijfhoek uit het logo als beeldvorm */
+  .bastion { clip-path: polygon(0 20%, 34% 0, 100% 0, 100% 100%, 16% 100%); }
+  .hoek { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%); }
+  .hoek-l { clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%, 0 44px); }
+
+  /* Grolse Want-patroon */
+  .want-band {
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%2314284A'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3Crect x='24' y='24' width='8' height='8' fill='%23fff'/%3E%3Cg fill='%2314284A'%3E%3Crect x='0' y='0' width='4' height='4'/%3E%3Crect x='52' y='0' width='4' height='4'/%3E%3Crect x='0' y='52' width='4' height='4'/%3E%3Crect x='52' y='52' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    background-position: center;
+  }
+  .want-rand {
+    background: repeating-linear-gradient(90deg, #C2332B 0 14px, #14284A 14px 28px);
+  }
+
+  .btn-bel { transition: background-color .2s, transform .15s; }
+  .btn-bel:hover { background-color: #A12821; }
+  .btn-bel:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #C2332B; outline-offset: 3px; border-radius: 4px; }
+
+  .tijdlijn { scrollbar-width: thin; scrollbar-color: #C2332B transparent; }
+
+  /* Eén moment bij laden, alleen als JS draait */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-beeld { animation: bastionIn 1.1s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero-tekst > * { animation: omhoog .7s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero-tekst > *:nth-child(2) { animation-delay: .08s; }
+    .js .hero-tekst > *:nth-child(3) { animation-delay: .16s; }
+    .js .hero-tekst > *:nth-child(4) { animation-delay: .24s; }
+    .js .hero-tekst > *:nth-child(5) { animation-delay: .32s; }
+  }
+  @keyframes bastionIn { from { clip-path: polygon(100% 20%, 100% 0, 100% 0, 100% 100%, 100% 100%); } }
+  @keyframes omhoog { from { transform: translateY(14px); opacity: .001; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-inkt font-tekst">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-white/80 text-[13px] text-center px-4 py-2">
+  Demo voor VVV Inspiratiepunt Groenlo, gemaakt door <a href="https://hagenweb.nl" class="text-white underline underline-offset-2 hover:text-want">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-papier/95 backdrop-blur sticky top-0 z-40 border-b border-navy/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0">
+      <img src="assets/logo-oud.png" alt="" class="w-10 h-10 object-contain">
+      <span class="leading-none">
+        <span class="block font-kop font-bold text-[22px] text-navy tracking-tight">Groenlo</span>
+        <span class="block text-[12px] text-navy/70 mt-1">VVV Inspiratiepunt</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-navy" aria-label="Hoofdmenu">
+      <a href="#balie" class="hover:text-want transition-colors">Bij de VVV</a>
+      <a href="#verhalen" class="hover:text-want transition-colors">Ontdek Groenlo</a>
+      <a href="#eropuit" class="hover:text-want transition-colors">Eropuit</a>
+      <a href="#agenda" class="hover:text-want transition-colors">750 jaar</a>
+      <a href="#bezoek" class="hover:text-want transition-colors">Plan je bezoek</a>
+    </nav>
+    <a href="tel:+31544461247" class="btn-bel hidden sm:inline-flex items-center gap-2 bg-want text-white font-semibold text-[15px] px-5 py-2.5 rounded-md">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+      0544 461 247
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-6 items-center pt-5 pb-12 lg:pt-14 lg:pb-20">
+    <div class="hero-tekst lg:col-span-5 relative z-10 order-2 lg:order-1">
+      <p class="font-medium text-want text-[15px]">VVV Inspiratiepunt, Groenlo</p>
+      <h1 class="font-kop font-bold text-navy text-[42px] leading-[0.98] sm:text-6xl lg:text-[84px] lg:leading-[0.92] tracking-[-0.02em] mt-2 lg:mt-3">Welkom binnen de wallen.</h1>
+      <p class="text-[17px] lg:text-lg leading-relaxed text-inkt/80 mt-4 lg:mt-5 max-w-[30rem]">Grolle is een vestingstad vol verhalen, midden in de Achterhoek. Wij helpen je op weg: met routes, een wandeling met gids of gewoon een goede tip aan de balie.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mt-5 lg:mt-7">
+        <a href="tel:+31544461247" class="btn-bel inline-flex items-center gap-3 bg-want text-white font-semibold text-lg px-7 py-4 rounded-md shadow-[0_10px_24px_-10px_rgba(194,51,43,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+          Bel 0544 461 247
+        </a>
+        <a href="#bezoek" class="font-semibold text-navy underline decoration-want decoration-2 underline-offset-[6px] hover:text-want">Kom langs aan de Kevelderstraat</a>
+      </div>
+      <p class="flex items-center gap-2 mt-7 text-[15px] text-inkt/75">
+        <span class="text-want tracking-[2px]" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-navy">4,6</strong> uit 68 Google-reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-7 order-1 lg:order-2 relative">
+      <img src="assets/site-01.jpg" alt="De toren van Groenlo boven de daken bij zonsondergang" class="hero-beeld bastion w-full h-[210px] sm:h-[420px] lg:h-[600px] object-cover object-[50%_40%]">
+    </div>
+  </div>
+</section>
+
+<!-- BIJ DE VVV -->
+<section id="balie" class="bg-vlak">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14">
+    <div class="lg:col-span-6 relative self-start">
+      <img src="assets/google-06.jpg" alt="Een gezin zoekt routes op de interactieve kaarttafel in het VVV Inspiratiepunt" class="hoek w-full aspect-[4/3] object-cover">
+      <img src="assets/google-04.jpg" alt="De gevel van het VVV Inspiratiepunt aan de Kevelderstraat" class="hidden sm:block absolute -bottom-10 -right-4 lg:-right-10 w-[44%] aspect-[4/3] object-cover border-[6px] border-vlak">
+    </div>
+    <div class="lg:col-span-6 lg:pl-4 sm:pt-10 lg:pt-0">
+      <h2 class="font-kop font-bold text-navy text-4xl lg:text-[52px] leading-[1.02] tracking-[-0.01em]">Begin je bezoek bij ons aan de balie.</h2>
+      <p class="text-lg leading-relaxed text-inkt/80 mt-5 max-w-[34rem]">Het Inspiratiepunt staat aan de Kevelderstraat, de straat waar ooit het Grolse bier werd gebrouwen. Zoek op de grote kaarttafel je route uit, of vraag ons gewoon wat je vandaag moet zien. We denken graag met je mee.</p>
+      <ul class="mt-8 divide-y divide-navy/15 border-y border-navy/15">
+        <li class="py-4 sm:flex gap-4"><span class="block font-kop font-semibold text-navy text-xl sm:w-56 shrink-0">Stadswandeling met gids</span><span class="block mt-1 sm:mt-0 text-inkt/75">Privé met je eigen groep, of stap in bij een instapwandeling.</span></li>
+        <li class="py-4 sm:flex gap-4"><span class="block font-kop font-semibold text-navy text-xl sm:w-56 shrink-0">Kerkerbezichtiging</span><span class="block mt-1 sm:mt-0 text-inkt/75">De 17e-eeuwse kerkers onder het oude stadhuis.</span></li>
+        <li class="py-4 sm:flex gap-4"><span class="block font-kop font-semibold text-navy text-xl sm:w-56 shrink-0">Routes en arrangementen</span><span class="block mt-1 sm:mt-0 text-inkt/75">Fiets- en wandelroutes en VVV-arrangementen voor een dagje uit.</span></li>
+        <li class="py-4 sm:flex gap-4"><span class="block font-kop font-semibold text-navy text-xl sm:w-56 shrink-0">Grolse Wanten</span><span class="block mt-1 sm:mt-0 text-inkt/75">Handgebreid door lokale vakvrouwen. Bekijk en koop ze bij ons.</span></li>
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-[15px]">
+        <p><span class="block text-inkt/60">Open</span><strong class="text-navy">ma t/m za, 10.00 tot 16.00 uur</strong></p>
+        <p><span class="block text-inkt/60">Bellen</span><a href="tel:+31544461247" class="font-semibold text-want hover:underline">0544 461 247</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Want-band -->
+<div aria-hidden="true">
+  <div class="want-rand h-2"></div>
+  <div class="want-band h-[112px]"></div>
+  <div class="want-rand h-2"></div>
+</div>
+
+<!-- VERHALEN -->
+<section id="verhalen" class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-28">
+  <div class="grid lg:grid-cols-12 gap-6 items-end">
+    <h2 class="lg:col-span-7 font-kop font-bold text-navy text-4xl lg:text-[60px] leading-[1] tracking-[-0.015em]">Hier komt historie dichterbij dan ooit.</h2>
+    <p class="lg:col-span-5 text-lg leading-relaxed text-inkt/80">Groenlo, oftewel Grol of Grolle. Wandel over de oude stadswal, langs kanon en gracht, proef de bierhistorie en neem een stukje vesting in wol mee naar huis.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-5 mt-12 lg:mt-16">
+    <!-- Vestingverleden -->
+    <article class="lg:col-span-7 lg:row-span-2 relative bg-navy text-white overflow-hidden hoek flex flex-col">
+      <img src="assets/site-03.jpg" alt="Het Grols kanon op het Mussenbergbolwerk aan de gracht" class="w-full h-72 lg:h-[420px] object-cover">
+      <div class="p-7 lg:p-10">
+        <h3 class="font-kop font-bold text-3xl lg:text-4xl">Vestingverleden</h3>
+        <p class="mt-3 text-white/80 leading-relaxed max-w-[36rem]">In de zomer van 1627 trok Prins Frederik Hendrik met 20.000 man naar de "starcke stadt Groll". Na een maand gaven de Spanjaarden zich over. Gracht, stadswal, ravelijn en het Grols kanon op het Mussenbergbolwerk vertellen het verhaal nog steeds.</p>
+        <p class="mt-4 text-white/60 italic font-kop text-lg">"Zo vaste as Grolle."</p>
+      </div>
+    </article>
+
+    <!-- Slag om Grolle -->
+    <article class="lg:col-span-5 bg-vlak grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 overflow-hidden">
+      <img src="assets/site-06.jpg" alt="Re-enactors in 17e-eeuwse harnassen tijdens de Slag om Grolle" class="w-full h-56 sm:h-full lg:h-56 xl:h-full object-cover">
+      <div class="p-7">
+        <h3 class="font-kop font-bold text-navy text-2xl">Slag om Grolle</h3>
+        <p class="mt-2 text-inkt/75 leading-relaxed text-[15px]">Honderden re-enactors uit binnen- en buitenland, kanongebulder en de geur van kampvuren: de belegering van 1627 opnieuw beleefd.</p>
+      </div>
+    </article>
+
+    <!-- Bierhistorie -->
+    <article class="lg:col-span-5 bg-want text-white p-7 lg:p-9 relative overflow-hidden">
+      <p class="font-kop font-bold text-[88px] leading-none text-white/15 absolute -right-2 -bottom-3 select-none" aria-hidden="true">1615</p>
+      <h3 class="font-kop font-bold text-2xl relative">Bierhistorie</h3>
+      <p class="mt-2 text-white/90 leading-relaxed text-[15px] relative max-w-[26rem]">Brouwer Peter Kuijper vroeg Jenneken drie keer ten huwelijk. Pas met een bier van twee soorten hop zei ze ja. Zo begon het verhaal dat uitgroeide tot Grolsch. Proef het nu bij Brouwersnös in Villa Adriana.</p>
+    </article>
+  </div>
+
+  <!-- Grolse Wanten -->
+  <article class="mt-5 grid lg:grid-cols-12 bg-white border border-navy/10">
+    <div class="lg:col-span-4 want-band min-h-[180px] relative" aria-hidden="true">
+      <div class="absolute inset-y-0 right-0 w-3 want-rand hidden lg:block"></div>
+      <div class="absolute inset-x-0 bottom-0 h-3 want-rand lg:hidden"></div>
+    </div>
+    <div class="lg:col-span-8 p-7 lg:p-10">
+      <h3 class="font-kop font-bold text-navy text-2xl lg:text-3xl">Grolse Wanten, een stukje vesting in wol</h3>
+      <p class="mt-3 text-inkt/75 leading-relaxed max-w-[44rem]">De achtpuntige ster staat voor de bastions en ravelijnen, het blok in het midden voor de stadsgracht, de rood-blauwe rand voor de trots van de stad. Al meer dan 150 jaar met de hand gebreid van zuivere wol, en sinds 2017 erkend als immaterieel erfgoed. Je koopt ze bij de VVV.</p>
+    </div>
+  </article>
+</section>
+
+<!-- TIJDLIJN -->
+<section class="bg-inkt text-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 lg:pt-24">
+    <h2 class="font-kop font-bold text-3xl lg:text-5xl leading-tight max-w-2xl">Van Grol naar Groenlo, in acht jaartallen.</h2>
+  </div>
+  <ol class="tijdlijn max-w-7xl mx-auto px-5 lg:px-8 pb-16 lg:pb-24 mt-10 flex gap-0 overflow-x-auto snap-x scroll-pl-5 lg:scroll-pl-8">
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">610</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Rond dit jaar ontstaat Grol. De naam verwijst naar groen bos.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">1277</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Grol krijgt stadsrechten.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">1615</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Op 11 mei start Willem Neerfeldt zijn brouwerij in Grol.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-want pt-5"><p class="font-kop font-bold text-4xl text-want">1627</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Frederik Hendrik belegert de stad. Op 19 augustus geven de Spanjaarden zich over.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">1897</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Theo de Groen koopt brouwerij De Klok en introduceert de beugelfles.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">1922</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Fusie met de Enschedese Bierbrouwerij: het merk Grolsch is geboren.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-want">2017</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">De Grolse Wanten komen op de Nationale Inventaris van Immaterieel Erfgoed.</p></li>
+    <li class="snap-start shrink-0 w-[220px] lg:w-auto lg:flex-1 pr-6 border-t-2 border-white/25 pt-5"><p class="font-kop font-bold text-4xl text-white">2027</p><p class="mt-2 text-white/80 text-[15px] leading-relaxed">Groenlo bestaat 750 jaar.</p></li>
+  </ol>
+</section>
+
+<!-- EROPUIT -->
+<section id="eropuit" class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-28">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-28">
+      <h2 class="font-kop font-bold text-navy text-4xl lg:text-[52px] leading-[1.02] tracking-[-0.01em]">Tussen vesting en natuur.</h2>
+      <p class="text-lg leading-relaxed text-inkt/80 mt-5">Stap op de fiets door het Achterhoekse coulisselandschap, wandel door bossen en veengebieden of peddel over het water. En wil je blijven: van knusse B&amp;B tot camping, hotel of vakantiewoning.</p>
+      <div class="mt-8 grid grid-cols-2 gap-x-6 text-[15px]">
+        <div>
+          <h3 class="font-kop font-semibold text-gracht text-xl mb-2">Zien &amp; doen</h3>
+          <ul class="space-y-1.5 text-inkt/80">
+            <li>Fietsroutes</li><li>Wandelroutes</li><li>Musea &amp; kunst</li><li>Bierbeleving</li><li>Eten &amp; drinken</li><li>Winkelen</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-kop font-semibold text-gracht text-xl mb-2">Blijven slapen</h3>
+          <ul class="space-y-1.5 text-inkt/80">
+            <li>Bed &amp; Breakfasts</li><li>Hotels</li><li>Campings</li><li>Camperplaatsen</li><li>Vakantiewoningen</li><li>Groepsaccommodaties</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-8 text-[15px] text-inkt/75">Vraag aan de balie welke route of slaapplek bij jou past, of bel <a href="tel:+31544461247" class="font-semibold text-want hover:underline">0544 461 247</a>.</p>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-6 gap-4">
+      <img src="assets/site-02.jpg" alt="Twee fietsers op een pad tussen de hagen" class="hoek-l col-span-6 w-full aspect-[16/10] object-cover">
+      <img src="assets/site-09.jpg" alt="Kanoën over de rivier tussen het riet" class="col-span-3 w-full aspect-square object-cover">
+      <img src="assets/site-04.jpg" alt="Wandelen over een bospad" class="col-span-3 w-full aspect-square object-cover">
+      <img src="assets/site-10.jpg" alt="Fietsen langs een boerderij onder grote bomen" class="hoek col-span-6 w-full aspect-[16/8] object-cover">
+    </div>
+  </div>
+</section>
+
+<!-- 750 JAAR -->
+<section id="agenda" class="bg-navy text-white relative overflow-hidden">
+  <img src="assets/logo-oud.png" alt="" aria-hidden="true" class="absolute -right-24 -top-10 w-[520px] opacity-[0.08] invert pointer-events-none">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-8 items-end relative">
+    <div class="lg:col-span-7">
+      <p class="font-kop font-bold text-[96px] lg:text-[168px] leading-[0.85] tracking-[-0.03em] text-white">750</p>
+      <h2 class="font-kop font-bold text-3xl lg:text-5xl leading-tight mt-2">In 2027 viert Groenlo 750 jaar stadsrechten.</h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="text-lg leading-relaxed text-white/80">Organiseer je iets in of rond Groenlo? Een concert, markt, rondleiding of feest? Meld je activiteit aan, dan zetten we hem in de agenda.</p>
+      <a href="mailto:agenda@visitgroenlo.nl?subject=Activiteit%20aanmelden%20voor%20de%20agenda" class="inline-flex mt-6 items-center gap-2 border-2 border-white text-white font-semibold px-6 py-3 rounded-md hover:bg-white hover:text-navy transition-colors">Meld je activiteit aan</a>
+      <p class="mt-3 text-sm text-white/60">agenda@visitgroenlo.nl</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 class="font-kop font-bold text-navy text-4xl lg:text-[52px] leading-[1.02]">Wat bezoekers zeggen.</h2>
+    <p class="text-inkt/75"><span class="text-want tracking-[2px]" aria-hidden="true">★★★★★</span> <strong class="text-navy">4,6</strong> uit 68 reviews op Google</p>
+  </div>
+  <div class="mt-12 grid md:grid-cols-12 gap-5">
+    <figure class="md:col-span-7 md:row-span-2 bg-vlak p-8 lg:p-12 flex flex-col justify-between hoek">
+      <blockquote class="font-kop text-navy text-2xl lg:text-[32px] leading-snug">"Zeer vriendelijk ontvangen door een enthausiaste mevrouw. Een leuke puzzeltocht gelopen met de kinderen. Ze mochten na afloop nog een cadeautje grabbelen en kregen nog allemaal een leuk boekje met boekenlegger mee. Een leuke indruk van Groenlo gekregen, mede door het enthousiasme van de medewerksters van de vvv. Dankje"</blockquote>
+      <figcaption class="mt-8 text-[15px]"><strong class="text-navy">Miranda van de Nieuwenhof</strong> <span class="text-want ml-1" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+    </figure>
+    <figure class="md:col-span-5 border-l-4 border-want pl-6 py-2">
+      <blockquote class="text-lg leading-relaxed text-inkt/85">"We hebben een stadswandeling gedaan met een zeer deskundig gids Hemmie<br>Nog hartelijk bedankt<br>Denk nog eens na over  de David ster in de kerk"</blockquote>
+      <figcaption class="mt-3 text-[15px]"><strong class="text-navy">Ct Hazenberg</strong> <span class="text-want ml-1" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+    </figure>
+    <figure class="md:col-span-5 border-l-4 border-navy/20 pl-6 py-2">
+      <blockquote class="text-lg leading-relaxed text-inkt/85">"Zag er goed uit.gezellig staan kletsen krijg leuke tekst op het zakje. Nou vind ik ander dialect. Leuk.."</blockquote>
+      <figcaption class="mt-3 text-[15px]"><strong class="text-navy">Marielle Prins</strong> <span class="text-want ml-1" aria-label="4 van 5 sterren">★★★★<span class="text-navy/20">★</span></span></figcaption>
+    </figure>
+    <figure class="md:col-span-7 border-l-4 border-navy/20 pl-6 py-2">
+      <blockquote class="text-lg leading-relaxed text-inkt/85">"Enthousiaste medewerkster die veel informatie weet te geven."</blockquote>
+      <figcaption class="mt-3 text-[15px]"><strong class="text-navy">Louise Melchers</strong> <span class="text-want ml-1" aria-label="4 van 5 sterren">★★★★<span class="text-navy/20">★</span></span></figcaption>
+    </figure>
+    <figure class="md:col-span-5 border-l-4 border-want pl-6 py-2">
+      <blockquote class="text-lg leading-relaxed text-inkt/85">"Leuk om de erkers te bezoeken."</blockquote>
+      <figcaption class="mt-3 text-[15px]"><strong class="text-navy">Anita R</strong> <span class="text-want ml-1" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- BEZOEK -->
+<section id="bezoek" class="bg-vlak">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="lg:col-span-6 order-2 lg:order-1">
+      <h2 class="font-kop font-bold text-navy text-4xl lg:text-[52px] leading-[1.02] tracking-[-0.01em]">Plan je bezoek.</h2>
+      <p class="text-lg leading-relaxed text-inkt/80 mt-4 max-w-[32rem]">Je vindt ons midden in de vesting, op loopafstand van het stadhuis en de kerk.</p>
+
+      <dl class="mt-8 grid sm:grid-cols-2 gap-8">
+        <div>
+          <dt class="font-kop font-semibold text-navy text-xl">Adres</dt>
+          <dd class="mt-2 text-inkt/80 leading-relaxed">Kevelderstraat 1<br>7141 BE Groenlo<br><a href="https://www.google.com/maps/search/?api=1&query=VVV+Inspiratiepunt+Groenlo+Kevelderstraat+1" class="inline-block mt-2 font-semibold text-navy underline decoration-want decoration-2 underline-offset-4 hover:text-want">Route plannen</a></dd>
+        </div>
+        <div>
+          <dt class="font-kop font-semibold text-navy text-xl">Contact</dt>
+          <dd class="mt-2 text-inkt/80 leading-relaxed"><a href="tel:+31544461247" class="font-semibold text-want hover:underline">0544 461 247</a><br><a href="mailto:info@vvvgroenlo.nl" class="hover:text-want underline underline-offset-2">info@vvvgroenlo.nl</a></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="font-kop font-semibold text-navy text-xl">Openingstijden</dt>
+          <dd class="mt-3">
+            <table class="w-full max-w-md text-[15px] [font-variant-numeric:tabular-nums]">
+              <tbody class="divide-y divide-navy/10">
+                <tr><td class="py-2 pr-4">Maandag t/m zaterdag</td><td class="py-2 text-right font-semibold text-navy">10.00 tot 16.00 uur</td></tr>
+                <tr><td class="py-2 pr-4">Zon- en feestdagen</td><td class="py-2 text-right text-inkt/70">gesloten</td></tr>
+                <tr><td class="py-2 pr-4">Donderdag 24 december</td><td class="py-2 text-right text-navy">10.00 tot 13.00 uur</td></tr>
+                <tr><td class="py-2 pr-4">Donderdag 31 december</td><td class="py-2 text-right text-navy">10.00 tot 13.00 uur</td></tr>
+                <tr><td class="py-2 pr-4">Zaterdag 2 januari</td><td class="py-2 text-right text-inkt/70">gesloten</td></tr>
+              </tbody>
+            </table>
+          </dd>
+        </div>
+      </dl>
+      <a href="tel:+31544461247" class="btn-bel inline-flex mt-9 items-center gap-3 bg-want text-white font-semibold text-lg px-7 py-4 rounded-md">Bel ons: 0544 461 247</a>
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <img src="assets/google-02.jpg" alt="Het witte stadhuis van Groenlo met terrassen ervoor" class="bastion w-full h-[280px] sm:h-[420px] lg:h-[560px] object-cover object-[40%_50%]">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-inkt text-white/75 pb-24 sm:pb-0">
+  <div class="want-rand h-2"></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" class="w-10 h-10 object-contain invert">
+      <div>
+        <p class="font-kop font-bold text-white text-xl leading-none">VVV Inspiratiepunt Groenlo</p>
+        <p class="text-sm mt-1.5">Kevelderstraat 1, 7141 BE Groenlo</p>
+      </div>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[15px]" aria-label="Footer">
+      <a href="#balie" class="hover:text-white">Bij de VVV</a>
+      <a href="#verhalen" class="hover:text-white">Ontdek Groenlo</a>
+      <a href="#eropuit" class="hover:text-white">Eropuit</a>
+      <a href="#agenda" class="hover:text-white">750 jaar</a>
+      <a href="#bezoek" class="hover:text-white">Plan je bezoek</a>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="max-w-7xl mx-auto px-5 lg:px-8 py-5 text-sm text-white/50">© 2026 Stichting Achterhoek Toerisme</p>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-papier/95 backdrop-blur border-t border-navy/10 p-3 flex gap-3">
+  <a href="tel:+31544461247" class="btn-bel flex-1 inline-flex justify-center items-center gap-2 bg-want text-white font-semibold py-3.5 rounded-md">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+    Bel de VVV
+  </a>
+  <a href="https://www.google.com/maps/search/?api=1&query=VVV+Inspiratiepunt+Groenlo+Kevelderstraat+1" class="inline-flex items-center justify-center px-5 border-2 border-navy text-navy font-semibold rounded-md">Route</a>
+</div>
+
+</body>
+</html>

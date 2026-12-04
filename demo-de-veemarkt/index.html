@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café De Veemarkt | Biljartcafé en biljartvereniging in Doetinchem</title>
+<meta name="description" content="Biljartcafé en biljartvereniging De Veemarkt in Doetinchem, sinds 1955. Speel een partij, kijk naar de competitie of word lid. Veemarkt 4, bel 0314 323 585.">
+<meta property="og:title" content="Café De Veemarkt, Doetinchem">
+<meta property="og:image" content="assets/site-02.jpg">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        laken: { DEFAULT: '#0B6E74', diep: '#085A5F', licht: '#2BB3BC' },
+        mahonie: { DEFAULT: '#3E1D12', diep: '#2B130B', licht: '#6B3420' },
+        ivoor: { DEFAULT: '#F4EEDD', diep: '#E8DFC7' },
+        rood: { DEFAULT: '#C8261D', diep: '#A51E16' },
+        geel: '#E9B52F',
+        inkt: '#24140D'
+      },
+      fontFamily: {
+        kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        tekst: ['"Source Sans 3"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Source Sans 3", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Biljartband: mahonie rand met parelmoeren diamantjes */
+  .band {
+    position: relative;
+    padding: 18px;
+    border-radius: 28px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.10), rgba(0,0,0,.18)),
+      repeating-linear-gradient(100deg, #4a2316 0 9px, #3a1a10 9px 15px, #52281a 15px 26px);
+    box-shadow: 0 30px 60px -20px rgba(20, 8, 4, .65), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -3px 0 rgba(0,0,0,.35);
+  }
+  @media (min-width: 768px) { .band { padding: 26px; border-radius: 36px; } }
+  .band > .laken-binnen {
+    position: relative; overflow: hidden; border-radius: 12px;
+    box-shadow: inset 0 0 0 4px #0d8a92, 0 0 0 2px rgba(0,0,0,.35);
+  }
+  @media (min-width: 768px) { .band > .laken-binnen { border-radius: 14px; } }
+  .ruit { position: absolute; display: flex; justify-content: space-around; pointer-events: none; }
+  .ruit i { width: 7px; height: 7px; background: #efe6d2; transform: rotate(45deg); box-shadow: 0 0 0 1px rgba(0,0,0,.25); opacity: .9; }
+  .ruit.boven { top: 6px; left: 40px; right: 40px; }
+  .ruit.onder { bottom: 6px; left: 40px; right: 40px; }
+  .ruit.links { left: 6px; top: 40px; bottom: 40px; flex-direction: column; }
+  .ruit.rechts { right: 6px; top: 40px; bottom: 40px; flex-direction: column; }
+  @media (min-width: 768px) {
+    .ruit i { width: 9px; height: 9px; }
+    .ruit.boven { top: 9px; } .ruit.onder { bottom: 9px; }
+    .ruit.links { left: 9px; } .ruit.rechts { right: 9px; }
+  }
+
+  /* Lakenstructuur: heel subtiele vilt-ruis */
+  .vilt {
+    background-color: #0B6E74;
+    background-image:
+      radial-gradient(ellipse 55% 45% at 75% 55%, rgba(43,179,188,.32), transparent 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .knop-rood { transition: background-color .2s, transform .15s, box-shadow .2s; box-shadow: 0 10px 24px -10px rgba(200,38,29,.8), inset 0 -3px 0 rgba(0,0,0,.18); }
+  .knop-rood:hover { background-color: #A51E16; }
+  .knop-rood:active { transform: translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #E9B52F; outline-offset: 3px; }
+
+  .logo-wit { filter: invert(1) brightness(1.1); }
+
+  /* Eén laadmoment in de hero, alleen als JS de class zet */
+  @keyframes op { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .js .hero-in { animation: op .8s cubic-bezier(.2,.7,.2,1) both; }
+  .js .hero-in.later { animation-delay: .15s; }
+  @media (prefers-reduced-motion: reduce) { .js .hero-in { animation: none; } html { scroll-behavior: auto; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-ivoor text-inkt antialiased">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-ivoor px-4 py-2 rounded">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-inkt text-ivoor/80 text-xs sm:text-sm text-center py-2 px-4">
+  Demo voor De Veemarkt, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-ivoor hover:text-geel">Hagenweb</a>
+</div>
+
+<!-- Kop -->
+<header class="vilt text-ivoor" style="background-image:none">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-20">
+    <a href="#" class="flex items-center gap-3" aria-label="Café De Veemarkt, naar boven">
+      <img src="assets/logo-oud.png" alt="Logo De Veemarkt" class="logo-wit h-9 w-auto">
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden md:flex items-center gap-8 text-[15px] font-medium">
+      <a href="#cafe" class="hover:text-geel transition-colors">Het café</a>
+      <a href="#agenda" class="hover:text-geel transition-colors">Agenda</a>
+      <a href="#vereniging" class="hover:text-geel transition-colors">Vereniging</a>
+      <a href="#contact" class="hover:text-geel transition-colors">Contact</a>
+      <a href="tel:0314323585" class="font-semibold border border-ivoor/40 rounded-full px-4 py-2 hover:bg-ivoor hover:text-laken transition-colors tabular">0314 323 585</a>
+    </nav>
+    <a href="tel:0314323585" class="md:hidden font-semibold border border-ivoor/40 rounded-full px-4 py-2 text-sm tabular">Bellen</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<main id="inhoud">
+<section class="vilt text-ivoor relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 md:pt-10 md:pb-24 grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+    <div class="md:col-span-5 order-1 hero-in">
+      <p class="text-laken-licht font-semibold text-[15px] sm:text-base mb-4">Biljartcafé en vereniging in Doetinchem</p>
+      <h1 class="font-extrabold tracking-[-0.03em] leading-[0.95] text-[44px] sm:text-6xl lg:text-[80px]">Pak een keu en schuif aan.</h1>
+      <p class="mt-6 text-lg sm:text-xl leading-relaxed text-ivoor/85 max-w-md">Sinds 1955 de thuisbasis van biljartend Doetinchem. Speel een partij, kijk naar een wedstrijd of word lid van de club.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:0314323585" class="knop-rood inline-flex items-center gap-3 bg-rood text-white font-semibold text-lg rounded-full pl-5 pr-7 py-4">
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span class="tabular">Bel 0314 323 585</span>
+        </a>
+        <a href="#agenda" class="font-semibold underline decoration-laken-licht decoration-2 underline-offset-[6px] hover:text-geel">Bekijk de agenda</a>
+      </div>
+      <p class="mt-8 flex items-center gap-2 text-[15px] text-ivoor/80">
+        <span class="text-geel tracking-[2px]" aria-hidden="true">★★★★<span class="opacity-40">★</span></span>
+        <span><strong class="text-ivoor font-semibold">4,3</strong> uit 89 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-7 order-2 hero-in later">
+      <div class="band md:rotate-[1.5deg] md:ml-6">
+        <span class="ruit boven" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="ruit onder" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="ruit links" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ruit rechts" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="laken-binnen">
+          <img src="assets/site-02.jpg" alt="Biljarter mikt over zijn keu op de witte bal, met de gele bal ernaast op het turquoise laken" class="w-full aspect-[4/3] md:aspect-[16/11] object-cover object-[50%_40%]">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Het café -->
+<section id="cafe" class="bg-ivoor">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl text-mahonie">Een café waar het om het spel draait.</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-inkt/80 max-w-xl">
+        <p>Je hoeft geen lid te zijn om bij ons te spelen. Loop binnen voor een partij biljart, kom met een groep poolen of kijk mee bij een competitiewedstrijd met een drankje erbij.</p>
+        <p>Achter de bar staat een team dat iedereen op zijn gemak stelt, van vaste klant tot iemand die voor het eerst een keu vasthoudt.</p>
+      </div>
+      <figure class="mt-10 rounded-2xl overflow-hidden">
+        <img src="assets/google-02.jpg" alt="Pooltafel met opgezette ballen en twee keuen in het café" class="w-full aspect-[16/10] object-cover object-[50%_60%]">
+      </figure>
+    </div>
+
+    <!-- Openingstijden als scorebord -->
+    <aside class="lg:col-span-5 lg:col-start-8" aria-labelledby="tijden-kop">
+      <div class="bg-mahonie text-ivoor rounded-[22px] p-7 sm:p-9 shadow-[0_30px_60px_-30px_rgba(62,29,18,.8)]">
+        <h3 id="tijden-kop" class="font-bold text-2xl">Openingstijden</h3>
+        <dl class="mt-6 divide-y divide-ivoor/15 tabular text-[17px]">
+          <div class="flex justify-between py-3"><dt>Maandag</dt><dd>12:00 – 00:00</dd></div>
+          <div class="flex justify-between py-3"><dt>Dinsdag</dt><dd>11:00 – 00:00</dd></div>
+          <div class="flex justify-between py-3"><dt>Woensdag</dt><dd>12:00 – 00:00</dd></div>
+          <div class="flex justify-between py-3"><dt>Donderdag</dt><dd>12:00 – 00:00</dd></div>
+          <div class="flex justify-between py-3"><dt>Vrijdag</dt><dd>12:00 – 01:00</dd></div>
+          <div class="flex justify-between py-3"><dt>Zaterdag</dt><dd>10:00 – 01:00</dd></div>
+          <div class="flex justify-between py-3 text-ivoor/55"><dt>Zondag</dt><dd>Gesloten</dd></div>
+        </dl>
+        <p class="mt-6 text-ivoor/70 text-[15px] leading-relaxed">Bij toernooien en op feestdagen kan het anders zijn. Kijk in de <a href="#agenda" class="underline underline-offset-2 hover:text-geel">agenda</a> of bel even.</p>
+        <a href="tel:0314323585" class="mt-6 inline-flex items-center gap-2 font-semibold text-geel hover:text-ivoor tabular">Bel 0314 323 585</a>
+      </div>
+    </aside>
+  </div>
+
+  <figure class="max-w-7xl mx-auto px-5 sm:px-8 pb-20 md:pb-28">
+    <img src="assets/site-12.jpg" alt="De biljartzaal van De Veemarkt tijdens een wedstrijd, met publiek aan tafels onder de groene lampen" class="w-full rounded-[22px] aspect-[16/9] md:aspect-[21/8] object-cover object-[50%_80%]">
+    <figcaption class="mt-3 text-sm text-inkt/60">De zaal tijdens een wedstrijdavond. Foto: Ton Smilde.</figcaption>
+  </figure>
+</section>
+
+<!-- Agenda -->
+<section id="agenda" class="vilt text-ivoor">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4">
+      <h2 class="font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl">Wat staat er op de tafel?</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ivoor/80">De wedstrijden, toernooien en gesloten dagen van december 2026.</p>
+      <div class="mt-10 border-t border-ivoor/20 pt-6">
+        <h3 class="font-bold text-xl">Wedstrijd verzetten of iets organiseren?</h3>
+        <p class="mt-3 text-ivoor/75 leading-relaxed">Geef het aan ons door, dan houden we de agenda actueel voor iedereen.</p>
+        <a href="mailto:info@deveemarkt.nl?subject=Agenda" class="mt-4 inline-block font-semibold underline decoration-laken-licht decoration-2 underline-offset-[6px] hover:text-geel">info@deveemarkt.nl</a>
+      </div>
+    </div>
+
+    <ol class="lg:col-span-8 rounded-[22px] bg-laken-diep/70 ring-1 ring-ivoor/10 divide-y divide-ivoor/10 overflow-hidden">
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">6 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span class="text-ivoor/60 text-lg">Gesloten</span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/50 tabular">10:00 – 11:00</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">7 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span><span class="block text-lg font-semibold">De Veemarkt 4 tegen D.L.S. 1</span><span class="block text-ivoor/65 text-[15px]">Dagcompetitie 2026-2027, libre poule C</span></span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/70 tabular">13:00 – 16:00</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">9 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span class="text-lg font-semibold">Grand Prix driebanden groot</span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/70 tabular">10:00</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">13 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span class="text-ivoor/60 text-lg">Gesloten</span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/50 tabular">10:00 – 14:45</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">16 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span><span class="block text-lg font-semibold">De Veemarkt 5 tegen Buitenmolen 1</span><span class="block text-ivoor/65 text-[15px]">Driebanden B1</span></span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/70 tabular">19:00 – 22:00</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline bg-ivoor/[0.06]">
+        <span class="font-kop font-bold text-2xl tabular text-geel">19 <span class="text-base font-medium text-geel/70">dec</span></span>
+        <span class="text-lg font-semibold">Finale Grand Prix driebanden groot</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular whitespace-nowrap">21<span class="text-base font-medium text-ivoor/60">-22 dec</span></span>
+        <span class="text-lg font-semibold">1e klasse driebanden klein</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular whitespace-nowrap">24<span class="text-base font-medium text-ivoor/60">-27 dec</span></span>
+        <span class="text-ivoor/60 text-lg">Gesloten</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular whitespace-nowrap">29<span class="text-base font-medium text-ivoor/60">-30 dec</span></span>
+        <span class="text-lg font-semibold">Bandstoten 2e klasse</span>
+      </li>
+      <li class="grid grid-cols-[5.25rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-5 gap-y-1 px-5 sm:px-7 py-5 items-baseline">
+        <span class="font-kop font-bold text-2xl tabular">31 <span class="text-base font-medium text-ivoor/60">dec</span></span>
+        <span class="text-lg font-semibold">Oudejaarsmiddag</span>
+        <span class="col-start-2 sm:col-start-3 text-sm text-ivoor/70 tabular">12:00 – 18:00</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Vereniging -->
+<section id="vereniging" class="bg-mahonie text-ivoor relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-6 lg:order-2">
+      <p class="text-geel font-semibold mb-4">Biljartvereniging sinds 1955</p>
+      <h2 class="font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl">Winnen is mooi. Vriendschap blijft.</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-ivoor/80 max-w-xl">
+        <p>De Veemarkt is meer dan een biljartclub. Onze leden, van beginner tot ervaren speler, spelen samen in regionale competities en delen naast de tafel net zo veel verhalen als erop.</p>
+        <p>Nieuw in de sport? Ervaren spelers helpen je op weg. Zo leert iedereen bij, in een sfeer van respect en een serieuze partij met een lach.</p>
+      </div>
+
+      <h3 class="mt-10 font-bold text-xl">Onze teams spelen</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-3 max-w-lg">
+        <li class="flex items-center gap-3 rounded-xl bg-ivoor/[0.07] px-4 py-3 font-semibold"><span class="w-3.5 h-3.5 rounded-full bg-ivoor shrink-0" aria-hidden="true"></span>Libre, kader en band</li>
+        <li class="flex items-center gap-3 rounded-xl bg-ivoor/[0.07] px-4 py-3 font-semibold"><span class="w-3.5 h-3.5 rounded-full bg-geel shrink-0" aria-hidden="true"></span>Driebanden</li>
+        <li class="flex items-center gap-3 rounded-xl bg-ivoor/[0.07] px-4 py-3 font-semibold"><span class="w-3.5 h-3.5 rounded-full bg-rood shrink-0" aria-hidden="true"></span>Artistiek</li>
+        <li class="flex items-center gap-3 rounded-xl bg-ivoor/[0.07] px-4 py-3 font-semibold"><span class="w-3.5 h-3.5 rounded-full bg-laken-licht shrink-0" aria-hidden="true"></span>Pool</li>
+      </ul>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="mailto:bestuur@deveemarkt.nl?subject=Lid%20worden%20van%20De%20Veemarkt" class="knop-rood inline-flex items-center bg-rood text-white font-semibold text-lg rounded-full px-7 py-4">Word lid</a>
+        <span class="text-ivoor/70">of vraag het aan de bar</span>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 lg:order-1">
+      <figure class="relative">
+        <img src="assets/site-10.jpg" alt="Jonge biljarter strekt zich over de tafel voor een stoot, met scheidsrechter en groene lampen op de achtergrond" class="w-full rounded-[22px] aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] object-cover object-[55%_50%]">
+        <img src="assets/site-11.jpg" alt="Speelbal met rode stippen naast de kegeltjes op het laken" class="hidden sm:block absolute -bottom-10 -right-6 lg:-right-10 w-1/2 aspect-square object-cover object-[45%_50%] rounded-full ring-[10px] ring-mahonie">
+      </figure>
+    </div>
+  </div>
+
+  <!-- Ereleden -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-20 md:pb-24">
+    <div class="border-t border-ivoor/15 pt-10 grid md:grid-cols-12 gap-6">
+      <h3 class="md:col-span-3 font-bold text-xl">Onze ereleden</h3>
+      <p class="md:col-span-9 text-lg leading-relaxed text-ivoor/80">Fred Jansen, Ferdinand Polman, Bart Siebelink, Frits Klomp †, Peter van Dijk †, Hilbert de Vries † en René Dericks. Zij hebben zich jarenlang ingezet voor De Veemarkt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Toernooien -->
+<section class="bg-ivoor">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 md:pt-28">
+    <div class="grid lg:grid-cols-12 gap-10 items-end">
+      <h2 class="lg:col-span-7 font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl text-mahonie">Toernooien met een volle zaal.</h2>
+      <p class="lg:col-span-5 text-lg leading-relaxed text-inkt/75">Bij een toernooi zit het café vol met spelers en publiek. Iedereen is welkom om te komen kijken.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 md:py-16 grid lg:grid-cols-12 gap-10">
+    <figure class="lg:col-span-8">
+      <img src="assets/site-01.jpg" alt="Publiek aan tafels kijkt geconcentreerd naar een speler aan de biljarttafel" class="w-full rounded-[22px] aspect-[16/10] md:aspect-[16/8] object-cover object-[45%_50%]">
+    </figure>
+    <div class="lg:col-span-4">
+      <h3 class="font-bold text-xl text-mahonie">Dit jaar onder andere</h3>
+      <ul class="mt-4 divide-y divide-mahonie/15 text-lg">
+        <li class="py-3">Masters biljart artistiek</li>
+        <li class="py-3">Frits Klomp driebandentoernooi</li>
+        <li class="py-3">Damestoernooi</li>
+        <li class="py-3">Biljart artistiek korte broekentoernooi</li>
+        <li class="py-3">Halve finale kader</li>
+        <li class="py-3">Grand Prix driebanden groot</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="bg-ivoor-diep">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl text-mahonie max-w-xl">Wat gasten over ons zeggen.</h2>
+      <p class="flex items-center gap-3 text-lg"><span class="text-geel text-2xl tracking-[2px]" aria-hidden="true">★★★★<span class="opacity-40">★</span></span><span><strong class="font-semibold">4,3</strong> uit 89 reviews op Google</span></p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-2 gap-6 md:gap-8">
+      <figure class="md:row-span-2 bg-laken text-ivoor rounded-[22px] p-8 sm:p-10 flex flex-col justify-between">
+        <blockquote class="font-kop font-medium text-2xl sm:text-[28px] leading-snug">"Super gezellige cafe annex biljartcentrum ...super gezellige dames achter de bar ...super lekker eten dus SUPER 💖👍💖"</blockquote>
+        <figcaption class="mt-8 flex items-center justify-between"><span class="font-semibold">martin schutte</span><span class="text-geel" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="bg-ivoor rounded-[22px] p-7 sm:p-8">
+        <blockquote class="text-lg leading-relaxed">"Erg leuke cafe. Gezellige personeel, lief en zelfs de lokale klanten waren aardig. Wij hadden een neefjes, nichtjes dag en het was erg leuk om daar te mogen poolen met een groep. Dank jullie wel."</blockquote>
+        <figcaption class="mt-5 flex items-center justify-between"><span class="font-semibold">Gharibeh Ashena</span><span class="text-geel" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="bg-ivoor rounded-[22px] p-7 sm:p-8">
+        <blockquote class="text-lg leading-relaxed">"Café de Veemarkt is een geweldige vereniging. De medewerkers zijn ontzettend vriendelijk en de sfeer is perfect om te biljarten en te oefenen. Ik kan Café de Veemarkt zeker aanbevelen! 👍🏻"</blockquote>
+        <figcaption class="mt-5 flex items-center justify-between"><span class="font-semibold">emrah tatli</span><span class="text-geel" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+      </figure>
+      <figure class="md:col-span-2 bg-mahonie text-ivoor rounded-[22px] p-7 sm:p-8 md:flex md:items-center md:gap-10">
+        <blockquote class="text-lg leading-relaxed md:flex-1">"Wederom het jaarlijkse biljartkampioenschap gespeeld, ondanks mijn beperking sinds dit seizoen toch nog 2 komplete kampooenschappen weten binnen te harken in deze geweldige locatie"</blockquote>
+        <figcaption class="mt-5 md:mt-0 flex items-center gap-4 shrink-0"><span class="font-semibold">Martin Hengeveld</span><span class="text-geel" aria-label="5 van 5 sterren">★★★★★</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-ivoor">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="font-extrabold tracking-[-0.02em] leading-[1.02] text-4xl sm:text-5xl text-mahonie">Je vindt ons aan de Veemarkt.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-inkt/75 max-w-lg">Midden in Doetinchem, achter de witte gevel met het groene biljartbord. Bel of mail gerust als je met een groep wilt komen.</p>
+
+      <img src="assets/google-04.jpg" alt="De gevel van Café De Veemarkt met de opschriften Biljart en Café De Veemarkt" class="mt-8 w-full rounded-[22px] aspect-[3/2] object-cover">
+
+      <dl class="mt-8 grid sm:grid-cols-2 gap-6 text-lg">
+        <div>
+          <dt class="text-sm font-semibold text-inkt/55">Adres</dt>
+          <dd class="mt-1"><a href="https://www.google.com/maps/search/?api=1&query=Veemarkt+4+7001+EE+Doetinchem" class="hover:text-laken underline decoration-laken-licht decoration-2 underline-offset-4">Veemarkt 4<br>7001 EE Doetinchem</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-semibold text-inkt/55">Telefoon</dt>
+          <dd class="mt-1"><a href="tel:0314323585" class="font-semibold hover:text-laken tabular">0314 323 585</a></dd>
+          <dt class="mt-4 text-sm font-semibold text-inkt/55">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@deveemarkt.nl" class="hover:text-laken">info@deveemarkt.nl</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-6">
+      <form class="bg-ivoor-diep rounded-[22px] p-7 sm:p-10" action="mailto:info@deveemarkt.nl" method="post" enctype="text/plain">
+        <h3 class="font-bold text-2xl text-mahonie">Stuur ons een bericht</h3>
+        <p class="mt-2 text-inkt/70">Voor een groepsuitje, een vraag over lid worden of iets anders.</p>
+        <div class="mt-7 grid sm:grid-cols-2 gap-5">
+          <label class="block"><span class="text-sm font-semibold">Voornaam</span>
+            <input required name="voornaam" class="mt-2 w-full rounded-xl bg-ivoor border border-mahonie/15 px-4 py-3 focus:border-laken outline-none"></label>
+          <label class="block"><span class="text-sm font-semibold">Achternaam</span>
+            <input required name="achternaam" class="mt-2 w-full rounded-xl bg-ivoor border border-mahonie/15 px-4 py-3 focus:border-laken outline-none"></label>
+          <label class="block sm:col-span-2"><span class="text-sm font-semibold">E-mail</span>
+            <input required type="email" name="email" class="mt-2 w-full rounded-xl bg-ivoor border border-mahonie/15 px-4 py-3 focus:border-laken outline-none"></label>
+          <label class="block sm:col-span-2"><span class="text-sm font-semibold">Bericht</span>
+            <textarea required name="bericht" rows="5" class="mt-2 w-full rounded-xl bg-ivoor border border-mahonie/15 px-4 py-3 focus:border-laken outline-none"></textarea></label>
+        </div>
+        <button type="submit" class="mt-6 inline-flex items-center rounded-full bg-mahonie text-ivoor font-semibold px-7 py-4 hover:bg-mahonie-licht transition-colors">Verstuur bericht</button>
+      </form>
+
+      <div class="mt-10">
+        <h3 class="font-bold text-xl text-mahonie">Het bestuur</h3>
+        <p class="mt-2 text-inkt/70">Algemene vragen aan het bestuur: <a href="mailto:bestuur@deveemarkt.nl" class="underline decoration-laken-licht decoration-2 underline-offset-4 hover:text-laken">bestuur@deveemarkt.nl</a></p>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[16px]">
+          <li><span class="font-semibold block">Edwin Egging</span><span class="text-inkt/60">Voorzitter</span></li>
+          <li><span class="font-semibold block">Edwin Willemsen</span><span class="text-inkt/60">Penningmeester</span></li>
+          <li><span class="font-semibold block">Manuela Mulderij</span><span class="text-inkt/60">Secretaris</span></li>
+          <li><span class="font-semibold block">Henk Limbeek</span><span class="text-inkt/60">Bestuurslid</span></li>
+          <li><span class="font-semibold block">Samantha Mulderij</span><span class="text-inkt/60">Bestuurslid</span></li>
+          <li><span class="font-semibold block">Djeno Verwiel</span><span class="text-inkt/60">Bestuurslid</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-mahonie-diep text-ivoor/75 pb-28 md:pb-0">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="flex items-center gap-4">
+      <img src="assets/logo-oud.png" alt="Logo De Veemarkt" class="logo-wit h-8 w-auto opacity-90">
+      <span class="text-sm">Café De Veemarkt, Veemarkt 4, Doetinchem</span>
+    </div>
+    <nav aria-label="Footer" class="flex flex-wrap gap-6 text-sm">
+      <a href="#cafe" class="hover:text-geel">Het café</a>
+      <a href="#agenda" class="hover:text-geel">Agenda</a>
+      <a href="#vereniging" class="hover:text-geel">Vereniging</a>
+      <a href="#contact" class="hover:text-geel">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-mahonie-diep/95 backdrop-blur border-t border-ivoor/10">
+  <a href="tel:0314323585" class="knop-rood flex items-center justify-center gap-3 bg-rood text-white font-semibold text-lg rounded-full py-4">
+    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+    <span class="tabular">Bel 0314 323 585</span>
+  </a>
+</div>
+
+</body>
+</html>
