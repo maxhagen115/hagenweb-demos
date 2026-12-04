@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odin Zutphen: biologische winkel en bakkerij in de Spittaalstraat</title>
+<meta name="description" content="Odin Zutphen, Spittaalstraat 22. Vers brood, kaas, groente en fruit en al je biologische boodschappen. Elke dag open. Bel 0575 544 412.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='30' ry='22' fill='%23B3123F'/%3E%3Ctext x='32' y='40' font-family='Georgia' font-size='22' fill='white' text-anchor='middle'%3EOdin%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        framboos: { DEFAULT: '#B3123F', donker: '#8E0D31', licht: '#F7DCE3' },
+        blad: { DEFAULT: '#1E3B2C', licht: '#3C6B4E' },
+        stro: '#F3E3BE',
+        papier: '#FFFCF6',
+        inkt: '#2B211D',
+      },
+      fontFamily: {
+        kop: ['"Young Serif"', 'Georgia', 'serif'],
+        tekst: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+}
+</script>
+<style>
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .boog { border-radius: 999px 999px 1.25rem 1.25rem; }
+  .boog-klein { border-radius: 999px 999px .75rem .75rem; }
+  .woordmerk {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #B3123F; color: #fff; border-radius: 50%;
+    font-family: "Young Serif", Georgia, serif;
+    padding: .2rem 1rem .35rem; font-size: 1.35rem; line-height: 1;
+    box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #B3123F;
+  }
+  .knop { transition: background-color .2s, transform .15s; }
+  .knop:active { transform: translateY(1px); }
+  :focus-visible { outline: 3px solid #B3123F; outline-offset: 3px; }
+  .dag-vandaag { background: #B3123F !important; color: #fff; }
+  .dag-vandaag span { color: #fff !important; }
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  #belbalk { transition: transform .3s ease, opacity .3s ease; }
+  .js #belbalk.weg { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-papier text-inkt antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 z-50">Naar de inhoud</a>
+
+<!-- Demobalk -->
+<div class="bg-inkt text-white/85 text-center text-xs sm:text-sm py-2 px-4">
+  Demo voor Odin Zutphen, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-papier/95 backdrop-blur border-b border-inkt/10">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3" aria-label="Odin Zutphen, naar boven">
+      <span class="woordmerk">Odin</span>
+      <span class="font-kop text-lg leading-none">Zutphen</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#winkel" class="hover:text-framboos">De winkel</a>
+      <a href="#groentetas" class="hover:text-framboos">Groentetas</a>
+      <a href="#lid" class="hover:text-framboos">Lid worden</a>
+      <a href="#bezoek" class="hover:text-framboos">Bezoek ons</a>
+    </nav>
+    <a href="tel:+31575544412" class="knop hidden sm:inline-flex items-center gap-2 rounded-full border-2 border-framboos text-framboos px-4 py-2 text-sm font-semibold hover:bg-framboos hover:text-white">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      0575 544 412
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 pt-5 pb-12 md:pt-14 md:pb-20 grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+    <div class="md:col-span-6 order-2 md:order-1">
+      <p class="text-framboos font-semibold">Biologische winkel en bakkerij in Zutphen</p>
+      <h1 class="font-kop text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem] mt-3 tracking-tight">Goed voor boer en bij. En voor jou.</h1>
+      <p class="mt-5 text-lg leading-relaxed text-inkt/80 max-w-md">Vers brood van desem en spelt, groente en fruit van het seizoen en al je biologische boodschappen. Midden in de Spittaalstraat, elke dag open.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31575544412" class="knop inline-flex items-center gap-3 rounded-full bg-framboos hover:bg-framboos-donker text-white px-7 py-4 text-lg font-semibold shadow-[0_10px_24px_-10px_rgba(179,18,63,.7)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          Bel 0575 544 412
+        </a>
+        <a href="#bezoek" class="font-semibold underline decoration-framboos decoration-2 underline-offset-[6px] hover:text-framboos">Route en openingstijden</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-sm text-inkt/75">
+        <span class="text-framboos tracking-[.15em] text-base" aria-hidden="true">★★★★<span class="opacity-40">★</span></span>
+        <span><strong class="text-inkt">4,4</strong> uit 111 Google-reviews</span>
+      </p>
+    </div>
+    <div class="md:col-span-6 order-1 md:order-2 relative">
+      <div class="relative mx-auto w-[78%] sm:w-[60%] md:w-full max-w-[480px]">
+        <div class="absolute -inset-3 md:-inset-4 boog border-2 border-framboos/70 translate-x-3 translate-y-3 md:translate-x-5 md:translate-y-5" aria-hidden="true"></div>
+        <div class="relative boog overflow-hidden aspect-[20/21] md:aspect-[4/5] bg-stro">
+          <img src="assets/site-02.jpg" alt="Drie medewerkers in schort voor de winkel van Odin aan de Spittaalstraat in Zutphen, met de grote boog van glas-in-lood boven de pui" class="w-full h-full object-cover object-[62%_center]">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Openingstijden strook -->
+<section aria-label="Openingstijden" class="bg-stro">
+  <div class="max-w-6xl mx-auto px-5 py-6 md:py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+    <div class="shrink-0">
+      <p class="font-kop text-xl">Elke dag open</p>
+      <p class="text-sm text-inkt/70">Spittaalstraat 22, Zutphen</p>
+    </div>
+    <ul id="dagen" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 text-center text-sm flex-1">
+      <li data-dag="1" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">ma</span><span class="text-inkt/70">8 - 19</span></li>
+      <li data-dag="2" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">di</span><span class="text-inkt/70">8 - 19</span></li>
+      <li data-dag="3" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">wo</span><span class="text-inkt/70">8 - 19</span></li>
+      <li data-dag="4" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">do</span><span class="text-inkt/70">8 - 19</span></li>
+      <li data-dag="5" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">vr</span><span class="text-inkt/70">8 - 19</span></li>
+      <li data-dag="6" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">za</span><span class="text-inkt/70">8 - 18</span></li>
+      <li data-dag="0" class="rounded-lg bg-papier/70 py-2"><span class="block font-semibold">zo</span><span class="text-inkt/70">12 - 18</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- De winkel -->
+<section id="winkel" class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+  <div class="grid md:grid-cols-12 gap-6 items-end">
+    <h2 class="md:col-span-6 font-kop text-4xl sm:text-5xl leading-[1.08]">Wat eten we morgen?</h2>
+    <p class="md:col-span-5 md:col-start-8 text-lg leading-relaxed text-inkt/80">Een ruime winkel met een goede keuze, van het brood op de plank tot bijzondere meelsoorten. Zoek je iets specifieks? Elke medewerker kan je adviseren en helpen het product te vinden dat jij zoekt.</p>
+  </div>
+
+  <div class="mt-12 grid grid-cols-6 md:grid-cols-12 gap-4 md:gap-5">
+    <figure class="reveal col-span-6 md:col-span-7 md:row-span-2">
+      <div class="overflow-hidden rounded-2xl aspect-[4/3] md:aspect-auto md:h-full">
+        <img src="assets/google-06.jpg" alt="Broodplank met desem- en speltbrood en een lange vitrine vol kaas bij Odin Zutphen" class="w-full h-full object-cover" loading="lazy">
+      </div>
+    </figure>
+    <div class="reveal col-span-6 md:col-span-5 bg-framboos text-white rounded-2xl p-7 md:p-8 flex flex-col justify-between min-h-[220px]">
+      <h3 class="font-kop text-3xl">Brood en kaas</h3>
+      <p class="mt-4 leading-relaxed text-white/90">Desem, spelt en meer op de broodplank, en een vitrine vol biologische kaas, olijven en lekkers voor op brood of de borrelplank.</p>
+    </div>
+    <figure class="reveal col-span-6 md:col-span-5">
+      <div class="overflow-hidden rounded-2xl aspect-[4/3]">
+        <img src="assets/google-07.jpg" alt="Rieten manden vol appels, peren, citrus en meloenen op de groente- en fruitafdeling" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <figcaption class="mt-3 text-sm text-inkt/70"><span class="font-semibold text-inkt">Groente en fruit.</span> Van het seizoen, netjes bijgehouden in rieten manden.</figcaption>
+    </figure>
+
+    <figure class="reveal col-span-6 md:col-span-4">
+      <div class="overflow-hidden boog-klein aspect-[4/5] md:aspect-[3/4] max-w-sm md:max-w-none">
+        <img src="assets/google-03.jpg" alt="Het ruime interieur van Odin Zutphen met roze pilaren, tegelvloer en de boogramen aan de straatkant" class="w-full h-full object-cover object-[60%_center]" loading="lazy">
+      </div>
+    </figure>
+    <div class="reveal col-span-6 md:col-span-4 flex flex-col justify-center md:px-4">
+      <h3 class="font-kop text-3xl">Even zoeken, veel vinden</h3>
+      <p class="mt-4 leading-relaxed text-inkt/80">Klanten vertellen het zelf: hier haal je je acidophilus melk, zuurdesem, bijzondere meelsoorten als boekweit en zelfs starterskits voor kefir. Liever glutenvrij of zonder suiker? Vraag het gerust, we denken mee.</p>
+    </div>
+    <figure class="reveal col-span-6 md:col-span-4">
+      <div class="overflow-hidden rounded-2xl aspect-[16/10] md:aspect-[3/4]">
+        <img src="assets/google-04.jpg" alt="Volle schappen met biologische producten, noten en droogwaren" class="w-full h-full object-cover" loading="lazy">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Groentetas -->
+<section id="groentetas" class="bg-stro">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-24 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-5">
+      <div class="overflow-hidden rounded-[2rem] aspect-square max-w-md">
+        <img src="assets/google-05.jpg" alt="Papieren Odin groentetas groot, gevuld met biologische groente" class="w-full h-full object-cover" loading="lazy">
+      </div>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h2 class="font-kop text-4xl sm:text-5xl leading-[1.08]">Elke week een tas vol seizoen</h2>
+      <p class="mt-5 text-lg leading-relaxed text-inkt/80">Met de groente- en fruittas krijg je elke week superverse biologische groente en fruit van het seizoen, zo veel mogelijk onverpakt en lokaal. Inclusief heerlijke recepten.</p>
+      <ul class="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-3">
+        <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-blad-licht shrink-0"></span>Direct van de boer</li>
+        <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-blad-licht shrink-0"></span>Zo onverpakt mogelijk</li>
+        <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-blad-licht shrink-0"></span>100% biologisch, het liefst biodynamisch</li>
+        <li class="flex gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-blad-licht shrink-0"></span>Wekelijks recepten en verhalen</li>
+      </ul>
+      <p class="mt-7 text-inkt/80">Kleine tas vanaf <strong class="text-inkt">€ 10,00</strong> per week, de grote groente- en fruittas voor <strong class="text-inkt">€ 18,50</strong>. Even een weekje niet? Je kunt altijd pauzeren of stoppen.</p>
+      <a href="tel:+31575544412" class="mt-6 inline-flex font-semibold underline decoration-framboos decoration-2 underline-offset-[6px] hover:text-framboos">Bel of vraag ernaar in de winkel</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lid worden -->
+<section id="lid" class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-12 gap-10 items-center">
+  <div class="md:col-span-6 order-2 md:order-1">
+    <h2 class="font-kop text-4xl sm:text-5xl leading-[1.08]">Een winkel van de leden</h2>
+    <p class="mt-5 text-lg leading-relaxed text-inkt/80">Odin is een coöperatie. Als lid word je mede-eigenaar en doe je je boodschappen met ledenvoordeel.</p>
+    <p class="mt-4 leading-relaxed text-inkt/80">Want met elke euro die je uitgeeft aan boodschappen maak je een keuze, en bepaal je mee hoe de wereld eruitziet. Je draagt bij aan vitale voeding, gezonde landbouw, meer biodiversiteit en eerlijke prijzen voor boeren en producenten.</p>
+    <p class="mt-6 text-inkt/80">Vraag aan de kassa hoe het lidmaatschap werkt.</p>
+  </div>
+  <div class="md:col-span-5 md:col-start-8 order-1 md:order-2">
+    <div class="overflow-hidden boog aspect-[4/5] max-w-sm mx-auto md:ml-auto">
+      <img src="assets/site-03.jpg" alt="Lachende vrouw met krullen houdt een Odin-ledenpas omhoog" class="w-full h-full object-cover object-[45%_center]" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section aria-labelledby="reviews-kop" class="border-t border-inkt/10">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 id="reviews-kop" class="font-kop text-4xl sm:text-5xl leading-[1.08]">Wat klanten zeggen</h2>
+      <p class="text-inkt/70"><strong class="text-inkt">4,4</strong> gemiddeld uit 111 reviews op Google</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-12 gap-6">
+      <figure class="reveal md:col-span-7 bg-framboos-licht/60 rounded-2xl p-8 md:p-10">
+        <blockquote class="font-kop text-xl md:text-2xl leading-snug">"Prachtige winkel al kom ik hier niet voor de grote boodschappen. Wel iets om in de toekomst naartoe te werken! Ik kan hier wel altijd mijn acidophilus melk kopen. Maar ook zuurdesem stremsel voor broodbakken en bijzondere meelsoorten als boekweit. En heb er ook starterskits kefir gezien. Echt super leuk en lekker!"</blockquote>
+        <figcaption class="mt-6 text-sm"><span class="text-framboos" aria-label="5 van 5 sterren">★★★★★</span> <span class="font-semibold ml-1">Yelena Myshko</span></figcaption>
+      </figure>
+      <div class="md:col-span-5 grid gap-6">
+        <figure class="reveal rounded-2xl border border-inkt/15 p-7">
+          <blockquote class="leading-relaxed text-inkt/85">"Fijne winkel, ruim van opzet, goede keuze, ik heb wel veel etiketten moeten lezen om iets glutenvrij / zonder suiker te vinden. De foto is een tip van een medewerker, hiermee kan je variëren en extra dingen toevoegen zoals ander meel, rozijnen ed"</blockquote>
+          <figcaption class="mt-4 text-sm"><span class="text-framboos" aria-label="5 van 5 sterren">★★★★★</span> <span class="font-semibold ml-1">M.E.W. Moolenaar</span></figcaption>
+        </figure>
+        <figure class="reveal rounded-2xl border border-inkt/15 p-7">
+          <blockquote class="leading-relaxed text-inkt/85">"Goed assortiment fijne medewerkers ook in deze tijd (Corona) doet ze echt hun best om je boodschappen veilig te kunnen blijven doen. Uiteraard is ook hier samen opletten de sleutel. Groente en fruit afdeling wordt goed bijgehouden wat fijn is als je veel met verse producten kookt."</blockquote>
+          <figcaption class="mt-4 text-sm"><span class="text-framboos" aria-label="5 van 5 sterren">★★★★★</span> <span class="font-semibold ml-1">Claudia Rotteveel - van Duiven</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bezoek -->
+<section id="bezoek" class="bg-blad text-white">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-24 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-6">
+      <h2 class="font-kop text-4xl sm:text-5xl leading-[1.08]">Kom langs in de Spittaalstraat</h2>
+      <p class="mt-5 text-lg leading-relaxed text-white/80 max-w-md">Je herkent ons aan de grote boog met glas-in-lood. Loop binnen, of bel even als je wilt weten of we iets op voorraad hebben.</p>
+      <dl class="mt-10 space-y-6">
+        <div>
+          <dt class="text-sm text-white/60">Adres</dt>
+          <dd class="mt-1 text-lg">Spittaalstraat 22<br>7201 ED Zutphen</dd>
+          <dd class="mt-2"><a href="https://www.google.com/maps/search/?api=1&query=Odin+Spittaalstraat+22+7201+ED+Zutphen" class="underline underline-offset-4 decoration-white/40 hover:decoration-white" target="_blank" rel="noopener">Plan je route</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-white/60">Telefoon</dt>
+          <dd class="mt-1"><a href="tel:+31575544412" class="text-2xl font-kop hover:underline underline-offset-4">0575 544 412</a></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-white/60">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:info@safira.nl" class="text-lg hover:underline underline-offset-4">info@safira.nl</a></dd>
+        </div>
+      </dl>
+      <a href="tel:+31575544412" class="knop mt-10 inline-flex items-center gap-3 rounded-full bg-framboos hover:bg-framboos-donker text-white px-7 py-4 text-lg font-semibold">Bel de winkel</a>
+    </div>
+    <div class="md:col-span-5 md:col-start-8">
+      <div class="boog bg-white/[.06] border border-white/15 px-8 pt-20 pb-10 md:px-10">
+        <h3 class="font-kop text-2xl text-center">Openingstijden</h3>
+        <table class="mt-8 w-full text-[17px]">
+          <tbody id="tijden" class="divide-y divide-white/10">
+            <tr data-dag="1"><td class="py-2.5">Maandag</td><td class="py-2.5 text-right tabular-nums">08:00 - 19:00</td></tr>
+            <tr data-dag="2"><td class="py-2.5">Dinsdag</td><td class="py-2.5 text-right tabular-nums">08:00 - 19:00</td></tr>
+            <tr data-dag="3"><td class="py-2.5">Woensdag</td><td class="py-2.5 text-right tabular-nums">08:00 - 19:00</td></tr>
+            <tr data-dag="4"><td class="py-2.5">Donderdag</td><td class="py-2.5 text-right tabular-nums">08:00 - 19:00</td></tr>
+            <tr data-dag="5"><td class="py-2.5">Vrijdag</td><td class="py-2.5 text-right tabular-nums">08:00 - 19:00</td></tr>
+            <tr data-dag="6"><td class="py-2.5">Zaterdag</td><td class="py-2.5 text-right tabular-nums">08:00 - 18:00</td></tr>
+            <tr data-dag="0"><td class="py-2.5">Zondag</td><td class="py-2.5 text-right tabular-nums">12:00 - 18:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-blad text-white/70 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row gap-4 justify-between text-sm">
+    <div class="flex items-center gap-3">
+      <span class="woordmerk !text-base !shadow-none">Odin</span>
+      <span>Odin Zutphen, Spittaalstraat 22, 7201 ED Zutphen</span>
+    </div>
+    <p>Demo door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-white">Hagenweb</a></p>
+  </div>
+</footer>
+
+<!-- Mobiele belknop -->
+<a id="belbalk" href="tel:+31575544412" class="knop md:hidden fixed bottom-4 inset-x-4 z-50 flex items-center justify-center gap-3 rounded-full bg-framboos text-white py-4 text-lg font-semibold shadow-[0_12px_30px_-8px_rgba(43,33,29,.55)]">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+  Bel de winkel
+</a>
+
+<script>
+  (function () {
+    var d = new Date().getDay();
+    document.querySelectorAll('#dagen [data-dag="' + d + '"]').forEach(function (el) { el.classList.add('dag-vandaag'); });
+    document.querySelectorAll('#tijden [data-dag="' + d + '"]').forEach(function (el) { el.classList.add('font-semibold', 'text-white'); el.firstElementChild.textContent += ' (vandaag)'; });
+
+    var bel = document.getElementById('belbalk');
+    var heroKnop = document.querySelector('main section a[href^="tel:"]');
+    var stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('js');
+    var items = [].slice.call(document.querySelectorAll('.reveal'));
+    if (stil) items.forEach(function (el) { el.classList.add('in'); });
+    function check() {
+      var h = window.innerHeight;
+      items = items.filter(function (el) {
+        if (el.getBoundingClientRect().top < h * 0.92) { el.classList.add('in'); return false; }
+        return true;
+      });
+      if (bel && heroKnop) { var r = heroKnop.getBoundingClientRect(); bel.classList.toggle('weg', r.bottom > 0 && r.top < h); }
+    }
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+  })();
+</script>
+</body>
+</html>

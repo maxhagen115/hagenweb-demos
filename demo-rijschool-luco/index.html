@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Luco | Rijles in de Achterhoek en de Liemers</title>
+<meta name="description" content="Rijles bij Luco Hondeveld in Silvolde. Persoonlijke begeleiding in een BMW 1- of 3-serie, ook aanhangwagen (BE). Bel 06 12576515.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lesbord: '#1F4FD1',
+          nacht: '#0E1B3D',
+          kenteken: '#F5C400',
+          asfalt: '#F2F4F8',
+          grijs: '#5B6478',
+        },
+        fontFamily: {
+          kop: ['Archivo', 'system-ui', 'sans-serif'],
+          tekst: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Public Sans', system-ui, sans-serif; color: #0E1B3D; }
+  .kop { font-family: 'Archivo', system-ui, sans-serif; font-variation-settings: 'wdth' 112; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .lbord { display: inline-grid; place-items: center; background: #1F4FD1; color: #fff; font-family: 'Archivo', sans-serif; font-weight: 900; border-radius: 6px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), inset 0 0 0 4px #1F4FD1; }
+  .knop-geel { background: #F5C400; color: #0E1B3D; transition: transform .2s, background-color .2s, box-shadow .2s; box-shadow: 0 10px 24px -10px rgba(170,130,0,.7); }
+  .knop-geel:hover { background: #FFD21F; transform: translateY(-1px); }
+  .knop-geel:active { transform: translateY(1px) scale(.98); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #F5C400; outline-offset: 3px; }
+  /* Hero-foto met schuine rand, als een weg die het beeld in loopt */
+  .hero-foto { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  @media (min-width: 1024px) { .hero-foto { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); } }
+  /* Wegmarkering */
+  .streep { background-image: linear-gradient(to bottom, #F5C400 55%, transparent 55%); background-size: 4px 28px; background-repeat: repeat-y; }
+  @media (min-width: 768px) { .streep-h { background-image: linear-gradient(to right, #F5C400 55%, transparent 55%); background-size: 28px 4px; background-repeat: repeat-x; } }
+  .tabel-num { font-variant-numeric: tabular-nums; }
+  /* Rustige intro, alleen als JS draait */
+  .js .intro { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
+  .js.klaar .intro { opacity: 1; transform: none; }
+  .js.klaar .intro-2 { transition-delay: .12s; }
+  .js.klaar .intro-3 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) { .js .intro { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  window.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(function () { document.documentElement.classList.add('klaar'); }); });
+</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white font-tekst antialiased pb-20 md:pb-0">
+
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-kenteken px-4 py-2 font-semibold">Naar de inhoud</a>
+
+<!-- Demo-balk -->
+<div class="bg-nacht text-white/80 text-[13px] text-center px-4 py-2">
+  Demo voor Rijschool Luco, gemaakt door <a href="https://hagenweb.nl" class="text-white font-semibold underline underline-offset-2 hover:text-kenteken">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white border-b border-nacht/10 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3" aria-label="Rijschool Luco, naar boven">
+      <span class="lbord w-10 h-10 text-2xl lg:w-11 lg:h-11">L</span>
+      <span class="leading-none">
+        <span class="block text-[11px] font-semibold tracking-wide text-grijs">Rijschool</span>
+        <span class="kop block text-2xl font-extrabold text-nacht">Luco</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#luco" class="hover:text-lesbord transition-colors">Over Luco</a>
+      <a href="#tarieven" class="hover:text-lesbord transition-colors">Tarieven</a>
+      <a href="#autos" class="hover:text-lesbord transition-colors">Lesauto's</a>
+      <a href="#contact" class="hover:text-lesbord transition-colors">Contact</a>
+    </nav>
+    <a href="tel:+31612576515" class="hidden sm:inline-flex items-center gap-2 rounded-lg border-2 border-nacht px-4 py-2 text-sm font-bold hover:bg-nacht hover:text-white transition-colors">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+      06 12576515
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- Hero -->
+<section class="relative bg-asfalt overflow-hidden">
+  <div class="lg:grid lg:grid-cols-12 lg:min-h-[640px]">
+    <div class="relative lg:order-2 lg:col-span-7 h-[230px] sm:h-[380px] lg:h-auto">
+      <img src="assets/site-01.jpg" alt="Luco Hondeveld leunt op de open deur van zijn BMW-lesauto met het L-bord op het dak" class="hero-foto absolute inset-0 w-full h-full object-cover object-[78%_30%]">
+    </div>
+    <div class="relative lg:order-1 lg:col-span-5 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-4 pt-5 pb-12 lg:py-20 flex flex-col justify-center">
+      <p class="intro text-[15px] font-semibold text-lesbord mb-4">Rijles in de Achterhoek en de Liemers</p>
+      <h1 class="intro intro-2 kop text-[2.35rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-extrabold text-nacht">Jij aan het stuur. Luco ernaast.</h1>
+      <p class="intro intro-2 mt-4 text-base sm:text-lg leading-relaxed text-grijs max-w-md">Persoonlijke rijlessen vanuit Silvolde, in een comfortabele BMW. Met flexibele lestijden en een instructeur die het vak al sinds 1989 uitoefent.</p>
+      <div class="intro intro-3 mt-6 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31612576515" class="knop-geel inline-flex items-center gap-3 rounded-xl px-6 py-4 text-lg font-bold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          Bel Luco: 06 12576515
+        </a>
+        <a href="#tarieven" class="font-semibold text-nacht underline decoration-2 decoration-lesbord underline-offset-4 hover:text-lesbord">Bekijk de tarieven</a>
+      </div>
+      <p class="intro intro-3 mt-8 flex items-center gap-2 text-sm text-grijs">
+        <span class="text-kenteken text-lg tracking-tight" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-nacht">5 sterren</strong> op Google, 3 reviews</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Over Luco -->
+<section id="luco" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-6 relative">
+      <img src="assets/site-08.jpg" alt="Twee instructeurs van Rijschool Luco bij een grijze BMW 3-serie en een witte BMW 1-serie" class="w-full rounded-2xl object-cover aspect-[4/3] object-left shadow-[0_30px_60px_-30px_rgba(14,27,61,.45)]">
+      <span class="lbord w-16 h-16 text-4xl absolute -bottom-6 -right-3 lg:-right-6 rotate-3" aria-hidden="true">L</span>
+    </div>
+    <div class="lg:col-span-6 lg:pt-4">
+      <h2 class="kop text-4xl lg:text-5xl font-extrabold leading-[1.05]">Een vertrouwd gezicht naast je in de auto</h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-grijs max-w-xl">
+        <p>Ik ben Luco Hondeveld, gediplomeerd rijinstructeur sinds 1989. Anderen helpen hun rijbewijs te halen geeft me nog altijd veel plezier en voldoening. Daarom ben ik in juni 2014 met trots mijn eigen rijschool begonnen.</p>
+        <p>Wat je van me mag verwachten:</p>
+      </div>
+      <ul class="mt-4 grid grid-cols-2 gap-3 max-w-xl">
+        <li class="rounded-xl bg-asfalt px-4 py-3 font-semibold">Hoge kwaliteit</li>
+        <li class="rounded-xl bg-asfalt px-4 py-3 font-semibold">Persoonlijke begeleiding</li>
+        <li class="rounded-xl bg-asfalt px-4 py-3 font-semibold">Een ontspannen sfeer</li>
+        <li class="rounded-xl bg-asfalt px-4 py-3 font-semibold">Een scherpe prijs</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="max-w-5xl mx-auto px-5 lg:px-8 mt-20 lg:mt-28">
+    <div class="relative border-l-4 border-kenteken pl-6 lg:pl-10">
+      <blockquote class="kop text-2xl lg:text-[2.1rem] leading-snug font-semibold text-nacht" style="font-variation-settings:'wdth' 100">
+        "Wat een goede begeleiding geeft deze man! Beide zonen hebben er rijles gehad en de jongste is vandaag geslaagd. Hij maakt ze vertrouwd met de snelweg en leert ze alle routes die de examinatoren nemen. Als je er klaar voor bent kan het examen snel gaan. Hartelijk dank voor de goede samenwerking."
+      </blockquote>
+      <figcaption class="mt-6 flex items-center gap-3 text-grijs">
+        <span class="text-kenteken" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-nacht">Judith Bouwman</strong>, Google-review</span>
+      </figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- Wanneer beginnen -->
+<section class="bg-asfalt py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="kop text-4xl lg:text-5xl font-extrabold max-w-2xl leading-[1.05]">Wanneer mag je beginnen?</h2>
+    <div class="mt-12 relative">
+      <div class="streep streep-h absolute left-[27px] top-4 bottom-4 w-1 md:w-auto md:h-1 md:left-14 md:right-14 md:top-[27px] md:bottom-auto" aria-hidden="true"></div>
+    <ol class="relative grid md:grid-cols-3 gap-10 md:gap-8">
+      <li class="relative flex md:block gap-5">
+        <span class="lbord shrink-0 w-14 h-14 text-xl">16,5</span>
+        <div class="md:mt-6">
+          <h3 class="kop text-xl font-bold">Starten met rijlessen</h3>
+          <p class="mt-2 text-grijs leading-relaxed max-w-xs">Ben je 16,5 jaar en wil je dolgraag je rijbewijs? Dan mag je beginnen met lessen.</p>
+        </div>
+      </li>
+      <li class="relative flex md:block gap-5">
+        <span class="lbord shrink-0 w-14 h-14 text-xl">17</span>
+        <div class="md:mt-6">
+          <h3 class="kop text-xl font-bold">Praktijkexamen doen</h3>
+          <p class="mt-2 text-grijs leading-relaxed max-w-xs">Vanaf 17 jaar mag je op voor je praktijkexamen. Luco leert je ook de routes die examinatoren rijden.</p>
+        </div>
+      </li>
+      <li class="relative flex md:block gap-5">
+        <span class="lbord shrink-0 w-14 h-14 text-2xl">L</span>
+        <div class="md:mt-6">
+          <h3 class="kop text-xl font-bold">Of gewoon later</h3>
+          <p class="mt-2 text-grijs leading-relaxed max-w-xs">Ben je wat ouder en wordt het eens tijd om achter het stuur te kruipen? Je bent net zo welkom.</p>
+        </div>
+      </li>
+    </ol>
+    </div>
+    <p class="mt-12 text-grijs">Eerst kennismaken? Maak geheel vrijblijvend een afspraak: <a href="tel:+31612576515" class="font-semibold text-nacht underline decoration-lesbord decoration-2 underline-offset-4">bel 06 12576515</a>.</p>
+  </div>
+</section>
+
+<!-- Tarieven -->
+<section id="tarieven" class="bg-nacht text-white py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <h2 class="kop lg:col-span-7 text-4xl lg:text-5xl font-extrabold leading-[1.05]">Wat kost rijles bij Luco?</h2>
+      <p class="lg:col-span-5 text-white/70 leading-relaxed">Kies een pakket met 20, 25 of 30 lessen, met of zonder tussentijdse toets. Alle examens zijn exclusief de kosten van een gezondheidsverklaring.</p>
+    </div>
+
+    <!-- Pakkettabel -->
+    <div class="mt-12 overflow-hidden rounded-2xl ring-1 ring-white/15 tabel-num">
+      <div class="grid grid-cols-[4.25rem_1fr_1fr] sm:grid-cols-3 text-sm font-semibold text-white/60 bg-white/5">
+        <div class="px-4 sm:px-6 py-4">Lessen</div>
+        <div class="px-4 sm:px-6 py-4 border-l border-white/10"><span class="sm:hidden">Met examen</span><span class="hidden sm:inline">Met praktijkexamen</span></div>
+        <div class="px-4 sm:px-6 py-4 border-l border-white/10"><span class="sm:hidden">Plus toets</span><span class="hidden sm:inline">Plus tussentijdse toets</span></div>
+      </div>
+      <div class="grid grid-cols-[4.25rem_1fr_1fr] sm:grid-cols-3 border-t border-white/10">
+        <div class="px-4 sm:px-6 py-6 flex items-baseline gap-2"><span class="kop text-3xl sm:text-4xl font-extrabold">20</span><span class="hidden sm:inline text-white/60 text-sm">lessen</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket A</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 1.515</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket B</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 1.790</span></div>
+      </div>
+      <div class="grid grid-cols-[4.25rem_1fr_1fr] sm:grid-cols-3 border-t border-white/10">
+        <div class="px-4 sm:px-6 py-6 flex items-baseline gap-2"><span class="kop text-3xl sm:text-4xl font-extrabold">25</span><span class="hidden sm:inline text-white/60 text-sm">lessen</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket C</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 1.825</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket D</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 2.100</span></div>
+      </div>
+      <div class="grid grid-cols-[4.25rem_1fr_1fr] sm:grid-cols-3 border-t border-white/10">
+        <div class="px-4 sm:px-6 py-6 flex items-baseline gap-2"><span class="kop text-3xl sm:text-4xl font-extrabold">30</span><span class="hidden sm:inline text-white/60 text-sm">lessen</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket E</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 2.135</span></div>
+        <div class="px-4 sm:px-6 py-6 border-l border-white/10"><span class="text-xs text-white/50 block">Pakket F</span><span class="kop text-xl sm:text-3xl font-bold whitespace-nowrap">€ 2.410</span></div>
+      </div>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h3 class="kop text-2xl font-bold">Losse lessen en examens</h3>
+        <dl class="mt-5 divide-y divide-white/10 border-y border-white/10 tabel-num">
+          <div class="flex justify-between py-3.5"><dt>Losse rijles (60 min.)</dt><dd class="font-semibold">€ 63</dd></div>
+          <div class="flex justify-between py-3.5"><dt>Praktijkexamen</dt><dd class="font-semibold">€ 275</dd></div>
+          <div class="flex justify-between py-3.5"><dt>Tussentijdse toets</dt><dd class="font-semibold">€ 275</dd></div>
+          <div class="flex justify-between py-3.5"><dt>Faalangstexamen</dt><dd class="font-semibold">€ 325</dd></div>
+          <div class="flex justify-between py-3.5"><dt>BNOR</dt><dd class="font-semibold">€ 320</dd></div>
+        </dl>
+      </div>
+      <div class="lg:col-span-5 rounded-2xl bg-lesbord p-7 lg:p-8 flex flex-col sm:flex-row lg:flex-col gap-6 items-start">
+        <img src="assets/site-09.png" alt="Cadeaubon van Rijschool Luco voor 1 gratis rijles" class="w-48 rounded-lg -rotate-2 shadow-[0_20px_40px_-15px_rgba(0,0,0,.5)]">
+        <div>
+          <h3 class="kop text-2xl font-bold">Rijles cadeau geven</h3>
+          <p class="mt-2 text-white/85 leading-relaxed">Leuk voor een verjaardag: een cadeaukaart ter waarde van 1 rijles. Bel of mail Luco om er een te bestellen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lesauto's en aanhangwagen -->
+<section id="autos" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="kop text-4xl lg:text-5xl font-extrabold leading-[1.05] max-w-2xl">Lessen in een BMW</h2>
+    <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <article class="lg:col-span-7">
+        <img src="assets/site-06.jpg" alt="De twee lesauto's van Rijschool Luco: een grijze BMW 3-serie en een witte BMW 1-serie" class="w-full aspect-[3/2] object-cover rounded-2xl">
+        <h3 class="kop text-2xl font-bold mt-6">Rijbewijs B</h3>
+        <p class="mt-2 text-grijs text-lg leading-relaxed max-w-lg">Je lest in een BMW 1- of 3-serie: een comfortabele auto om je rijbewijs in te halen.</p>
+      </article>
+      <article class="lg:col-span-5 lg:mt-24">
+        <img src="assets/site-07.jpg" alt="BMW 3-serie met de dubbelassige aanhangwagen van Rijschool Luco" class="w-full aspect-[4/3] object-cover rounded-2xl">
+        <h3 class="kop text-2xl font-bold mt-6">Aanhangwagen, rijbewijs BE</h3>
+        <p class="mt-2 text-grijs text-lg leading-relaxed">Ook categorie BE kan bij Luco. Je lest in een BMW 3-serie met een dubbelassige aanhangwagen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Handige links -->
+<section class="bg-asfalt py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="kop text-3xl lg:text-4xl font-extrabold leading-[1.1]">Handig om te regelen bij het CBR</h2>
+      <p class="mt-4 text-grijs leading-relaxed">Deze drie dingen regel je zelf. Twijfel je? Vraag het Luco gerust.</p>
+    </div>
+    <ul class="lg:col-span-8 divide-y divide-nacht/10 border-y border-nacht/10">
+      <li>
+        <a href="https://www.cbr.nl" target="_blank" rel="noopener" class="group flex items-center justify-between gap-6 py-6">
+          <span><span class="kop block text-xl font-bold group-hover:text-lesbord transition-colors">Theorie-examen aanvragen</span><span class="block mt-1 text-grijs">Je vraagt het theorie-examen eenvoudig aan via de website van het CBR.</span></span>
+          <span class="lbord shrink-0 w-10 h-10 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.cbr.nl" target="_blank" rel="noopener" class="group flex items-center justify-between gap-6 py-6">
+          <span><span class="kop block text-xl font-bold group-hover:text-lesbord transition-colors">Gezondheidsverklaring invullen</span><span class="block mt-1 text-grijs">Die vul je in als je rijexamen gaat doen.</span></span>
+          <span class="lbord shrink-0 w-10 h-10 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.cbr.nl" target="_blank" rel="noopener" class="group flex items-center justify-between gap-6 py-6">
+          <span><span class="kop block text-xl font-bold group-hover:text-lesbord transition-colors">Rijschool machtigen</span><span class="block mt-1 text-grijs">Zo kan Luco je praktijkexamen auto voor je reserveren bij het CBR.</span></span>
+          <span class="lbord shrink-0 w-10 h-10 text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="kop text-4xl lg:text-5xl font-extrabold leading-[1.05]">Zin om te beginnen? Bel even.</h2>
+      <p class="mt-5 text-lg text-grijs leading-relaxed max-w-md">Voor een vraag over de opleiding of een vrijblijvende kennismaking. Je kunt elke dag bellen tussen 07:30 en 21:30.</p>
+
+      <div class="mt-10 grid sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-asfalt p-6">
+          <p class="kop text-xl font-bold">Luco</p>
+          <a href="tel:+31612576515" class="mt-3 block text-lg font-semibold hover:text-lesbord">06 12576515</a>
+          <a href="mailto:lcmhondeveld@gmail.com" class="mt-1 block text-grijs break-all hover:text-lesbord">lcmhondeveld@gmail.com</a>
+        </div>
+        <div class="rounded-2xl bg-asfalt p-6">
+          <p class="kop text-xl font-bold">Jordy</p>
+          <a href="tel:+31683576936" class="mt-3 block text-lg font-semibold hover:text-lesbord">06 83576936</a>
+          <a href="mailto:jordyhondeveld@hotmail.com" class="mt-1 block text-grijs break-all hover:text-lesbord">jordyhondeveld@hotmail.com</a>
+        </div>
+      </div>
+
+      <dl class="mt-8 grid sm:grid-cols-2 gap-6 text-[15px]">
+        <div>
+          <dt class="font-semibold">Adres</dt>
+          <dd class="mt-1 text-grijs">Pastoor Bluemersplein 1<br>7064 BK Silvolde<br><a href="https://www.google.com/maps/search/?api=1&query=Pastoor+Bluemersplein+1+7064+BK+Silvolde" target="_blank" rel="noopener" class="inline-block mt-2 font-semibold text-nacht underline decoration-lesbord decoration-2 underline-offset-4">Route plannen</a></dd>
+        </div>
+        <div>
+          <dt class="font-semibold">Bereikbaar</dt>
+          <dd class="mt-1 text-grijs">Maandag tot en met zondag<br>07:30 tot 21:30</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form action="mailto:lcmhondeveld@gmail.com" method="post" enctype="text/plain" class="lg:col-span-6 rounded-3xl bg-nacht text-white p-7 lg:p-10">
+      <h3 class="kop text-2xl font-bold">Liever een bericht sturen?</h3>
+      <p class="mt-2 text-white/70">Laat je gegevens achter, Luco neemt contact met je op.</p>
+      <div class="mt-8 space-y-5">
+        <label class="block">
+          <span class="text-sm font-semibold">Naam</span>
+          <input name="naam" required autocomplete="name" class="mt-2 w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-white placeholder-white/40 focus:bg-white/15">
+        </label>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block">
+            <span class="text-sm font-semibold">Telefoon</span>
+            <input name="telefoon" type="tel" required autocomplete="tel" class="mt-2 w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-white">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold">Leeftijd</span>
+            <input name="leeftijd" inputmode="numeric" class="mt-2 w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-white">
+          </label>
+        </div>
+        <label class="block">
+          <span class="text-sm font-semibold">Waar gaat het over?</span>
+          <textarea name="bericht" rows="4" placeholder="Bijvoorbeeld: ik wil graag een kennismakingsles voor rijbewijs B." class="mt-2 w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-white placeholder-white/40"></textarea>
+        </label>
+      </div>
+      <button type="submit" class="knop-geel mt-7 w-full rounded-xl px-6 py-4 text-lg font-bold">Verstuur bericht</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-asfalt border-t border-nacht/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-center justify-between text-sm text-grijs">
+    <div class="flex items-center gap-3">
+      <span class="lbord w-9 h-9 text-xl">L</span>
+      <span><strong class="text-nacht">Rijschool Luco</strong>, Silvolde. Rijles in de Achterhoek en de Liemers.</span>
+    </div>
+    <p>KVK 60751479</p>
+  </div>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-nacht/10 p-3 flex gap-3">
+  <a href="tel:+31612576515" class="knop-geel flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-3.5 font-bold">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+    Bel Luco
+  </a>
+  <a href="mailto:lcmhondeveld@gmail.com" class="inline-flex items-center justify-center rounded-xl border-2 border-nacht px-5 font-bold">Mail</a>
+</div>
+
+</body>
+</html>
