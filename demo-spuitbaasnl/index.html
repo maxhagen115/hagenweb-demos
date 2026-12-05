@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spuitbaas.nl | Lak- en latex spuitwerk in Doetinchem</title>
+<meta name="description" content="Henky en zoon spuiten uw woning of bedrijfspand met lak en latex. Ook glasvliesbehang, schilderwerk en decostuc. Vrijblijvende offerte binnen 24 uur.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { wit:'#F2F3F1', muur:'#E4E6E3', grafiet:'#25282D', steen:'#5E636B', roze:'#D6306B', rozed:'#B8235A' },
+  fontFamily: { kop:['"Bricolage Grotesque"','sans-serif'], tekst:['"Instrument Sans"','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family:'Instrument Sans',sans-serif; font-size:17px; line-height:1.6; background:#F2F3F1; color:#25282D; padding-bottom:64px; }
+  h1,h2,h3,.kop { font-family:'Bricolage Grotesque',sans-serif; letter-spacing:-0.02em; line-height:1.0; text-wrap:balance; }
+  p { max-width:65ch; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; background:#D6306B; color:#fff; font-weight:600; border-radius:999px; transition:background .15s, transform .05s; }
+  .btn:hover { background:#B8235A; }
+  .btn:active { transform:translateY(1px); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, label:focus-within { outline:2px solid #D6306B; outline-offset:2px; }
+  .boog { border-radius:999px 999px 0 0; }
+  .foto { width:100%; height:100%; object-fit:cover; display:block; }
+  /* hero */
+  .hero-foto { height:62vw; max-height:520px; }
+  .streep { position:absolute; background:#D6306B; height:6px; width:70%; left:-12%; bottom:18%; transform:rotate(-8deg); transform-origin:left center; z-index:0; }
+  html.js .streep { animation: teken 1s .2s ease-out both; }
+  @keyframes teken { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @media (min-width:1024px){ .hero-foto { height:78vh; max-height:none; min-height:520px; } .streep{ width:60%; left:-18%; bottom:22%; } }
+  @media (prefers-reduced-motion: reduce){ html.js .streep{ animation:none; } }
+  /* diensten */
+  .dienst { display:grid; grid-template-columns:88px 1fr; gap:20px; padding:28px 0; border-top:1px solid #C9CCC8; align-items:start; }
+  .dienst:first-child { border-top:0; padding-top:0; }
+  .mini { width:88px; height:112px; border-radius:999px 999px 0 0; overflow:hidden; }
+  @media (min-width:640px){ .dienst{ grid-template-columns:120px 1fr; gap:32px; } .mini{ width:120px; height:150px; } }
+  /* stappen */
+  .nr { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:56px; line-height:.9; color:#D6306B; letter-spacing:-0.03em; }
+  /* werk */
+  .werk-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .werk-grid figure { margin:0; }
+  .werk-grid img { border-radius:6px; width:100%; height:100%; object-fit:cover; display:block; }
+  .werk-grid .vlak { height:230px; }
+  .werk-grid .groot { grid-column: span 2; }
+  .werk-grid .groot .vlak { height:460px; border-radius:999px 999px 0 0; overflow:hidden; }
+  .werk-grid .groot img { border-radius:0; }
+  .werk-grid .breed { grid-column: span 2; }
+  @media (min-width:1024px){
+    .werk-grid { grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto auto; gap:24px; }
+    .werk-grid .vlak { height:260px; }
+    .werk-grid .groot { grid-column:1; grid-row: span 2; }
+    .werk-grid .groot .vlak { height:calc(100% - 32px); min-height:560px; }
+    .werk-grid .groot { display:flex; flex-direction:column; }
+    .werk-grid .breed { grid-column: span 2; }
+    .werk-grid .breed:last-child { grid-column: 2 / span 2; }
+    .werk-grid .breed .vlak { height:260px; }
+  }
+  figcaption { color:#5E636B; font-size:15px; margin-top:8px; line-height:1.4; }
+  /* reviews */
+  .masonry { column-count:1; column-gap:48px; }
+  @media (min-width:700px){ .masonry{ column-count:2; } }
+  @media (min-width:1100px){ .masonry{ column-count:3; } }
+  .rev { break-inside:avoid; margin-bottom:36px; }
+  .rev::before { content:"\201C"; display:block; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:56px; line-height:.6; height:28px; color:#D6306B; }
+  /* formulier */
+  .veld { width:100%; background:#fff; color:#25282D; border:1px solid #fff; border-radius:8px; padding:12px 14px; font:inherit; }
+  .keuze input { position:absolute; opacity:0; }
+  .keuze span { display:inline-block; padding:10px 18px; border-radius:999px; border:1.5px solid #6a6f77; color:#fff; cursor:pointer; transition:background .15s; }
+  .keuze input:checked + span { background:#D6306B; border-color:#D6306B; }
+  .keuze input:focus-visible + span { outline:2px solid #D6306B; outline-offset:2px; }
+  .vink input { accent-color:#D6306B; width:20px; height:20px; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-grafiet text-white text-[13px] text-center py-2 px-3 leading-tight">
+  Demo voor Spuitbaas.nl, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-roze">Hagenweb</a>
+</div>
+
+<header class="bg-wit sticky top-0 z-40 border-b border-muur">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+    <a href="#" class="kop font-extrabold text-2xl tracking-tight" aria-label="Spuitbaas.nl">SPUIT<span class="text-roze">BAAS</span><span class="text-sm font-bold text-steen">.nl</span></a>
+    <nav class="hidden md:flex gap-8 font-medium" aria-label="Hoofdmenu">
+      <a href="#diensten" class="hover:text-roze">Diensten</a>
+      <a href="#werk" class="hover:text-roze">Werk</a>
+      <a href="#reviews" class="hover:text-roze">Reviews</a>
+      <a href="#offerte" class="hover:text-roze">Offerte</a>
+    </nav>
+    <a href="tel:0681916619" class="btn hidden md:inline-flex px-6 py-2.5">Bel 06 81916619</a>
+    <a href="tel:0681916619" class="btn md:hidden w-11 h-11" aria-label="Bel 06 81916619">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="bg-wit overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-10 lg:pt-0 grid lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
+    <div class="lg:col-span-5 lg:py-16 flex flex-col justify-center">
+      <p class="text-steen font-medium mb-4">Lak- en latex spuitwerk in Doetinchem</p>
+      <h1 class="font-extrabold text-[44px] sm:text-6xl lg:text-[68px]">Strak gespoten, netjes achtergelaten.</h1>
+      <p class="mt-6 text-lg">Henky en zoon spuiten uw woning of bedrijfspand met lak en latex. Ook voor glasvliesbehang, schilderwerk en decostuc. U krijgt binnen 24 uur een vrijblijvende offerte.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href="tel:0681916619" class="btn text-lg px-8 py-4">Bel 06 81916619</a>
+        <a href="#offerte" class="font-semibold text-roze underline underline-offset-4 hover:text-rozed">Offerte aanvragen</a>
+      </div>
+      <p class="mt-6 flex items-center gap-2 text-sm text-steen">
+        <span class="text-roze text-lg tracking-widest" aria-hidden="true">★★★★★</span> 5 sterren op Google
+      </p>
+    </div>
+    <div class="lg:col-span-7 relative lg:self-end mt-2 lg:mt-0">
+      <div class="streep" aria-hidden="true"></div>
+      <div class="hero-foto boog overflow-hidden relative z-10 lg:ml-10">
+        <img src="assets/site-02.jpg" alt="Door Spuitbaas.nl gespoten woning met boogdoorgang en grote ramen" class="foto" style="object-position:50% 45%" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten" class="bg-wit py-20 lg:py-28 border-t border-muur">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <h2 class="font-extrabold text-4xl lg:text-5xl">Wat wij voor u spuiten</h2>
+        <p class="mt-5 text-steen">Voor woningen en bedrijfspanden in Doetinchem en omgeving.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <div class="dienst">
+        <div class="mini"><img class="foto" src="assets/site-03.jpg" alt="Gespoten lakwerk" style="object-position:70% 50%" loading="lazy"></div>
+        <div><h3 class="font-bold text-2xl mb-2">Lak spuiten</h3><p>Keukens, kasten, trappenhuis, kozijnen en deuren. Overspuiten in plaats van vervangen: u krijgt een nieuwe uitstraling zonder een complete verbouwing.</p></div>
+      </div>
+      <div class="dienst">
+        <div class="mini"><img class="foto" src="assets/site-12.jpg" alt="Spuitmachine bij het latex spuiten" style="object-position:20% 70%" loading="lazy"></div>
+        <div><h3 class="font-bold text-2xl mb-2">Latex spuiten</h3><p>Wanden en plafonds, in uw woning of bedrijfspand. Gelijkmatig en strak, zonder rollerstrepen.</p></div>
+      </div>
+      <div class="dienst">
+        <div class="mini"><img class="foto" src="assets/site-06.jpg" alt="Glasvliesbehang aangebracht" style="object-position:40% 50%" loading="lazy"></div>
+        <div><h3 class="font-bold text-2xl mb-2">Glasvliesbehang</h3><p>Scheur- en stootvast en verbergt kleine scheurtjes. Daarna in elke kleur te schilderen.</p></div>
+      </div>
+      <div class="dienst">
+        <div class="mini"><img class="foto" src="assets/google-03.jpg" alt="Schilderwerk" loading="lazy"></div>
+        <div><h3 class="font-bold text-2xl mb-2">Schilderwerk binnen en buiten</h3><p>Muren, plafonds, kozijnen en deuren. Met grondige voorbereiding: gaten en scheuren worden eerst hersteld.</p></div>
+      </div>
+      <div class="dienst">
+        <div class="mini"><img class="foto" src="assets/google-07.jpg" alt="Decostuc wand" loading="lazy"></div>
+        <div><h3 class="font-bold text-2xl mb-2">Decostuc</h3><p>Decoratief stucwerk met structuur en diepte, ook in badkamers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZO WERKEN WE -->
+<section class="bg-muur py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-5">
+      <div class="boog overflow-hidden w-full" style="height:min(110vw,560px)">
+        <img src="assets/google-08.jpg" alt="Henky met kwast, in een shirt met het Spuitbaas-logo" class="foto" style="object-position:50% 30%" loading="lazy">
+      </div>
+    </div>
+    <div class="lg:col-span-7 lg:pl-8">
+      <h2 class="font-extrabold text-4xl lg:text-5xl">Eerst kijken, dan spuiten.</h2>
+      <p class="mt-5 text-lg">Henky en zoon luisteren naar uw wensen.</p>
+      <ol class="mt-10 space-y-8">
+        <li class="flex gap-6"><span class="nr w-14 shrink-0">1</span><div><h3 class="font-bold text-xl mb-1">Aanvraag</h3><p>Beschrijf de klus en stuur foto's mee. Meestal nemen we dezelfde dag contact met u op.</p></div></li>
+        <li class="flex gap-6"><span class="nr w-14 shrink-0">2</span><div><h3 class="font-bold text-xl mb-1">Gratis inspectie</h3><p>We bepalen samen met u wat er moet gebeuren.</p></div></li>
+        <li class="flex gap-6"><span class="nr w-14 shrink-0">3</span><div><h3 class="font-bold text-xl mb-1">Prijsopgave</h3><p>U ontvangt binnen 24 uur een duidelijke, vrijblijvende prijsopgave.</p></div></li>
+        <li class="flex gap-6"><span class="nr w-14 shrink-0">4</span><div><h3 class="font-bold text-xl mb-1">Spuiten</h3><p>We werken met materialen van kwaliteitsmerken, nemen het afval mee en leveren netjes op.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- WERK -->
+<section id="werk" class="bg-wit py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="font-extrabold text-4xl lg:text-5xl mb-12 max-w-2xl">Recent gespoten en afgewerkt</h2>
+    <div class="werk-grid">
+      <figure class="groot"><div class="vlak"><img src="assets/site-04.jpg" alt="Badkamer met boogspiegel" loading="lazy"></div><figcaption>Badkamer met boogspiegel</figcaption></figure>
+      <figure class="breed"><div class="vlak"><img src="assets/google-04.jpg" alt="Wand met visgraat decostuc" loading="lazy"></div><figcaption>Decowand in visgraat</figcaption></figure>
+      <figure class="breed"><div class="vlak"><img src="assets/google-01.jpg" alt="Wand in betonlook in een bedrijfspand" style="object-position:50% 70%" loading="lazy"></div><figcaption>Betonlook-wand in een bedrijfspand</figcaption></figure>
+      <figure><div class="vlak"><img src="assets/site-07.jpg" alt="Strakke latexwand met visgraatvloer" loading="lazy"></div><figcaption>Strakke latexwand</figcaption></figure>
+      <figure class="breed"><div class="vlak"><img src="assets/site-09.jpg" alt="Afgewerkt spuitwerk" loading="lazy"></div><figcaption>Afgewerkt spuitwerk</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-muur py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="font-extrabold text-4xl lg:text-5xl mb-12">Wat klanten zeggen</h2>
+    <figure class="mb-16 max-w-4xl">
+      <blockquote class="kop font-semibold text-2xl lg:text-[32px]" style="line-height:1.2;letter-spacing:-0.01em">
+        <span class="text-roze">&ldquo;</span>De spuitbaas heeft bij ons de hele woning gespoten. Deuren en kozijnen en plafonds en wanden. Ik ben zeer content met het eind resultaat!&rdquo;
+      </blockquote>
+      <figcaption class="mt-5 text-base text-steen"><strong class="text-grafiet">Roos Wassink</strong>, Google, <span class="text-roze" aria-label="5 sterren">★★★★★</span></figcaption>
+    </figure>
+    <div class="masonry">
+      <figure class="rev"><blockquote>De Spuitbaas heeft bij ons het plafond latex gespoten. Dat is zeer vakkundig gedaan, ziet er mooi strak uit. Werkt netjes en neemt het afval ook weer mee. Zeker een aanrader.</blockquote><figcaption class="mt-3 font-semibold">Joop Huisk</figcaption></figure>
+      <figure class="rev"><blockquote>Henky en zoon leveren goed latex spuitwerk en luisteren goed naar de klant. Prijs is concurrerend en ze laten alles weer netjes achter.</blockquote><figcaption class="mt-3 font-semibold">Hen Welten</figcaption></figure>
+      <figure class="rev"><blockquote>De gevelbekleding van ons bedrijfspand laten spuiten. Duidelijke afspraken, mooi resultaat en netjes opgeruimd opgeleverd. Aanrader.</blockquote><figcaption class="mt-3 font-semibold">Eddy Takkenkamp</figcaption></figure>
+      <figure class="rev"><blockquote>2 weken geleden de gehele beneden verdieping laten spuiten. Zeer tevreden over het resultaat en de communicatie. Dit bedrijf is zeker een aanrader.</blockquote><figcaption class="mt-3 font-semibold">Shaquille Starke</figcaption></figure>
+      <figure class="rev"><blockquote>De spuitbaas heeft heel mijn woning gespoten. Wanden voorzien van deco stuc. Zeer blij met het resultaat! Echt een aanrader!</blockquote><figcaption class="mt-3 font-semibold">Rowan Freij</figcaption></figure>
+      <figure class="rev"><blockquote>Super snelle en nette schilder.. Binnen een week was ons hele huis klaar.</blockquote><figcaption class="mt-3 font-semibold">Max Riekel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERTE -->
+<section id="offerte" class="bg-grafiet text-white pt-20 lg:pt-28 pb-16">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="font-extrabold text-4xl lg:text-5xl">Vraag uw offerte aan</h2>
+    <p class="mt-4 text-lg text-white/80">Omschrijf de klus en stuur foto's mee. U krijgt binnen 24 uur een vrijblijvende offerte.</p>
+    <div class="mt-12 grid lg:grid-cols-12 gap-14">
+      <form class="lg:col-span-7 space-y-8" action="mailto:info@spuitbaas.nl" method="post" enctype="text/plain">
+        <fieldset>
+          <legend class="font-semibold mb-3">Type project</legend>
+          <div class="flex flex-wrap gap-3">
+            <label class="keuze relative"><input type="radio" name="Type project" value="Nieuwbouw" required><span>Nieuwbouw</span></label>
+            <label class="keuze relative"><input type="radio" name="Type project" value="Bestaande bouw"><span>Bestaande bouw</span></label>
+            <label class="keuze relative"><input type="radio" name="Type project" value="Bedrijfspand"><span>Bedrijfspand</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="font-semibold mb-3">Oppervlakken</legend>
+          <div class="flex flex-wrap gap-x-8 gap-y-3">
+            <label class="vink flex items-center gap-2.5"><input type="checkbox" name="Oppervlakken" value="Wanden">Wanden</label>
+            <label class="vink flex items-center gap-2.5"><input type="checkbox" name="Oppervlakken" value="Plafonds">Plafonds</label>
+            <label class="vink flex items-center gap-2.5"><input type="checkbox" name="Oppervlakken" value="Kozijnen en deuren">Kozijnen en deuren</label>
+          </div>
+        </fieldset>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block"><span class="block font-semibold mb-2">Naam</span><input class="veld" type="text" name="Naam" required autocomplete="name"></label>
+          <label class="block"><span class="block font-semibold mb-2">E-mail</span><input class="veld" type="email" name="E-mail" required autocomplete="email"></label>
+          <label class="block sm:col-span-2"><span class="block font-semibold mb-2">Telefoon</span><input class="veld" type="tel" name="Telefoon" required autocomplete="tel"></label>
+          <label class="block sm:col-span-2"><span class="block font-semibold mb-2">Extra informatie</span><textarea class="veld" name="Extra informatie" rows="5"></textarea></label>
+        </div>
+        <button type="submit" class="btn text-lg px-8 py-4 cursor-pointer">Offerte aanvragen</button>
+      </form>
+
+      <div class="lg:col-span-5 lg:pl-8 lg:border-l lg:border-white/15">
+        <h3 class="font-bold text-3xl">Liever direct bellen?</h3>
+        <a href="tel:0681916619" class="btn text-xl px-8 py-5 mt-6 w-full sm:w-auto">06 81916619</a>
+        <dl class="mt-10 space-y-6">
+          <div><dt class="text-white/60 text-[15px]">E-mail</dt><dd><a href="mailto:info@spuitbaas.nl" class="font-medium underline underline-offset-4 hover:text-roze">info@spuitbaas.nl</a></dd></div>
+          <div><dt class="text-white/60 text-[15px]">Adres</dt><dd>Houtmolenstraat 5H<br>7008 AP Doetinchem</dd></div>
+          <div><dt class="text-white/60 text-[15px]">Tijden</dt><dd>Maandag t/m zaterdag, zondag gesloten</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-grafiet text-white border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid md:grid-cols-12 gap-8 items-start">
+    <div class="md:col-span-5">
+      <img src="assets/site-01.webp" alt="Spuitbaas" class="h-14 w-auto mb-5">
+      <p class="text-white/75">Hoogwaardig schilder- en spuitwerk voor woningen en bedrijfspanden.</p>
+    </div>
+    <nav class="md:col-span-4 flex flex-wrap gap-x-6 gap-y-2 font-medium" aria-label="Footermenu">
+      <a href="#diensten" class="hover:text-roze">Diensten</a>
+      <a href="#werk" class="hover:text-roze">Werk</a>
+      <a href="#reviews" class="hover:text-roze">Reviews</a>
+      <a href="#offerte" class="hover:text-roze">Offerte</a>
+    </nav>
+    <div class="md:col-span-3 md:text-right"><a href="#" class="text-white/75 underline underline-offset-4 hover:text-roze">Privacybeleid</a></div>
+  </div>
+</footer>
+
+<a href="tel:0681916619" class="btn md:hidden fixed bottom-0 inset-x-0 z-50 h-14 rounded-none text-lg">Bel 06 81916619</a>
+
+</body>
+</html>
