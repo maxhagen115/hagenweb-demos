@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFC De Kiekmure | Multifunctioneel centrum in Harderwijk</title>
+<meta name="description" content="Een kop koffie aan de bar, een zaal voor uw vergadering of een markt vol kramen. MFC De Kiekmure aan de Tesselschadelaan in Harderwijk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+document.documentElement.classList.add('js');
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bg: '#F3F5F0', groen: '#1E4636', tekst: '#2B3A33', gedempt: '#5E6E66',
+        geel: '#F4C230', geelhover: '#E8B21C',
+        paars: '#7A4E9C', mint: '#7CC6B4', blauw: '#23407A', oranje: '#E2733A', licht: '#6BA539', rood: '#D6453D'
+      },
+      fontFamily: {
+        kop: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        tekst: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 18px; line-height: 1.6; color: #2B3A33; background: #F3F5F0; }
+  h1, h2, h3, .kop { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #1E4636; }
+  .hoek-lb { --c: 56px; clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+  .hoek-rb { --c: 56px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+  .hoek-s { --c: 36px; clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+  .ruit { display: inline-block; width: 14px; height: 14px; transform: rotate(45deg); flex: none; }
+  .knop { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-weight: 700; transition: background-color .15s, color .15s; }
+  .knop-geel { background: #F4C230; color: #1E4636; }
+  .knop-geel:hover { background: #E8B21C; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #23407A; outline-offset: 2px; }
+  @keyframes schuif { from { transform: translateX(-28px); } to { transform: none; } }
+  .js .cluster-anim { animation: schuif .9s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .js .cluster-anim { animation: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 1023px) { .hoek-lb, .hoek-rb { --c: 40px; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 lg:pb-0">
+
+<!-- Demobalk -->
+<div class="bg-groen text-white text-[13px] leading-none text-center py-2.5 px-3">
+  Demo voor MFC De Kiekmure, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-geel">Hagenweb</a>
+</div>
+
+<!-- Woordmerk (hergebruikt via symbol) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cluster" viewBox="0 0 70 40">
+    <g>
+      <polygon points="20,1 29,10 20,19 11,10" fill="#7A4E9C"/>
+      <polygon points="40,1 49,10 40,19 31,10" fill="#7CC6B4"/>
+      <polygon points="60,1 69,10 60,19 51,10" fill="#23407A"/>
+      <polygon points="10,11 19,20 10,29 1,20" fill="#E2733A"/>
+      <polygon points="30,11 39,20 30,29 21,20" fill="#6BA539"/>
+      <polygon points="50,11 59,20 50,29 41,20" fill="#D6453D"/>
+      <polygon points="20,21 29,30 20,39 11,30" fill="#F4C230"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-bg/95 backdrop-blur border-b border-groen/10">
+  <div class="max-w-[1200px] mx-auto px-5 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3" aria-label="MFC De Kiekmure, naar boven">
+      <svg class="w-12 h-[27px]" aria-hidden="true"><use href="#cluster"/></svg>
+      <span class="kop text-[24px] leading-none">De Kiekmure</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[17px] font-bold text-groen" aria-label="Hoofdmenu">
+      <a href="#activiteiten" class="hover:underline underline-offset-4 decoration-2">Activiteiten</a>
+      <a href="#zaal" class="hover:underline underline-offset-4 decoration-2">Zaal huren</a>
+      <a href="#reviews" class="hover:underline underline-offset-4 decoration-2">Reviews</a>
+      <a href="#route" class="hover:underline underline-offset-4 decoration-2">Route en tijden</a>
+    </nav>
+    <a href="tel:0341434749" class="knop knop-geel hidden lg:inline-flex h-11 px-5">Bel 0341 434 749</a>
+    <a href="tel:0341434749" class="knop knop-geel lg:hidden w-11 h-11" aria-label="Bel 0341 434 749">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E4636" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="relative">
+  <div class="grid lg:grid-cols-12 items-center">
+    <div class="lg:col-span-5 px-5 pt-10 pb-10 lg:py-16 lg:pl-[max(1.25rem,calc((100vw-1200px)/2+1.25rem))] lg:pr-10">
+      <p class="text-gedempt text-[18px] mb-4">Multifunctioneel centrum in Harderwijk</p>
+      <h1 class="text-[46px] sm:text-[58px] lg:text-[64px] xl:text-[72px]">Kom binnen, er is altijd wat te doen.</h1>
+      <p class="mt-6 max-w-[34rem]">Een kop koffie aan de bar, een zaal voor uw vergadering of een markt vol kramen. Maandag tot en met zaterdag van 8.00 tot 23.00 uur aan de Tesselschadelaan.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:0341434749" class="knop knop-geel h-16 px-8 text-[22px] w-full sm:w-auto">Bel 0341 434 749</a>
+        <a href="#zaal" class="font-bold text-groen underline underline-offset-4 decoration-2 hover:text-gedempt">Zaal aanvragen</a>
+      </div>
+      <p class="mt-8 flex items-center gap-3 text-[16px] text-gedempt">
+        <span class="flex items-center gap-0.5" aria-label="4,4 sterren">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4C230" aria-hidden="true"><path id="ster" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6L7 14.5 1.7 9.5l7.2-.9z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4C230" aria-hidden="true"><use href="#ster"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4C230" aria-hidden="true"><use href="#ster"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4C230" aria-hidden="true"><use href="#ster"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4C230" fill-opacity=".35" aria-hidden="true"><use href="#ster"/></svg>
+        </span>
+        <span><strong class="text-groen">4,4</strong> uit 252 Google-reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-7 relative">
+      <div class="aspect-[4/3] lg:aspect-auto lg:h-[80vh] lg:min-h-[560px] hoek-lb overflow-hidden">
+        <img src="assets/google-05.jpg" alt="Het atrium van De Kiekmure met de groene wand en de bar" class="w-full h-full object-cover" style="object-position:center 60%" fetchpriority="high">
+      </div>
+      <svg class="cluster-anim absolute -bottom-8 left-4 lg:left-0 lg:-translate-x-1/2 w-32 lg:w-48 h-auto" viewBox="0 0 70 40" aria-hidden="true"><use href="#cluster"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Activiteiten -->
+<section id="activiteiten" class="max-w-[1200px] mx-auto px-5 pt-24 lg:pt-32 pb-16 lg:pb-24">
+  <h2 class="text-[38px] lg:text-[54px] max-w-[16ch]">Eén gebouw, veel mogelijkheden</h2>
+  <div class="mt-10 lg:mt-14 grid lg:grid-cols-2 gap-x-10 gap-y-12">
+    <div class="contents lg:flex lg:flex-col lg:gap-14">
+      <article class="order-1 lg:order-none">
+        <div class="aspect-[4/3] hoek-s overflow-hidden"><img src="assets/google-04.jpg" alt="Lichte zaal met tafels en stoelen" class="w-full h-full object-cover" loading="lazy"></div>
+        <h3 class="mt-5 text-[28px] flex items-center gap-3.5"><span class="ruit bg-blauw"></span>Vergaderen en cursussen</h3>
+        <p class="mt-3 max-w-[34rem]">Een ruime zaal met tafels en stoelen, klaar voor uw vergadering, training of cursus. Vertel ons wat u wilt doen en wij denken mee over de opstelling.</p>
+      </article>
+      <article class="order-4 lg:order-none">
+        <div class="aspect-[3/4] hoek-s overflow-hidden"><img src="assets/google-07.jpg" alt="Een vrouw schildert tulpen op een ezel" class="w-full h-full object-cover" style="object-position:60% 62%" loading="lazy"></div>
+        <h3 class="mt-5 text-[28px] flex items-center gap-3.5"><span class="ruit bg-licht"></span>Creatief bezig</h3>
+        <p class="mt-3 max-w-[34rem]">Schilderen, tekenen of een andere creatieve cursus: er is ruimte om rustig aan de slag te gaan met kwast, doek en gezelschap.</p>
+      </article>
+    </div>
+    <div class="contents lg:flex lg:flex-col lg:gap-14 lg:pt-20">
+      <article class="order-2 lg:order-none">
+        <div class="aspect-[3/4] hoek-s overflow-hidden"><img src="assets/google-02.jpg" alt="Het café met grote ramen en ronde tafels" class="w-full h-full object-cover" style="object-position:55% 70%" loading="lazy"></div>
+        <h3 class="mt-5 text-[28px] flex items-center gap-3.5"><span class="ruit bg-oranje"></span>Koffie en lunch aan de bar</h3>
+        <p class="mt-3 max-w-[34rem]">Even binnenlopen voor een kop koffie kan elke dag behalve zondag. Het is er gezellig, met veel licht en een betaalbare kop koffie.</p>
+      </article>
+      <article class="order-3 lg:order-none">
+        <div class="aspect-video hoek-s overflow-hidden"><img src="assets/google-01.jpg" alt="Een markt met kramen in de grote zaal" class="w-full h-full object-cover" loading="lazy"></div>
+        <h3 class="mt-5 text-[28px] flex items-center gap-3.5"><span class="ruit bg-paars"></span>Markten en beurzen</h3>
+        <p class="mt-3 max-w-[34rem]">De grote zaal is ook een marktplaats: kramen vol sieraden, spullen en boeken, met bezoekers uit de buurt.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Gastvrijheid -->
+<section class="max-w-[1200px] mx-auto px-5 pb-20 lg:pb-28">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-6 aspect-[4/3] hoek-rb overflow-hidden">
+      <img src="assets/google-06.jpg" alt="Drie medewerkers bij een plantenbak voor de gevel van De Kiekmure" class="w-full h-full object-cover" style="object-position:center 20%" loading="lazy">
+    </div>
+    <div class="lg:col-span-6">
+      <blockquote>
+        <p class="kop text-[34px] sm:text-[42px] lg:text-[48px]">&ldquo;Een mooi gebouw met vriendelijke gastheren en vrouwen&rdquo;</p>
+        <footer class="mt-5 flex items-center gap-3 text-[17px]">
+          <span class="ruit bg-geel"></span>
+          <span><strong class="text-groen">Suleyman Spaans</strong>, <span aria-label="5 sterren" class="text-[#B8890A] tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+        </footer>
+      </blockquote>
+      <p class="mt-8 max-w-[32rem]">Iedereen uit Harderwijk is welkom, of u nu komt voor een kop koffie of een activiteit. Bel gerust of loop gewoon binnen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Zaal aanvragen -->
+<section id="zaal" class="bg-groen text-white">
+  <div class="max-w-[1200px] mx-auto px-5 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-[42px] lg:text-[58px] !text-white">Een ruimte nodig?</h2>
+      <p class="mt-6 text-white/90 max-w-[30rem]">Vertel ons de datum, het aantal personen en wat u wilt doen. Wij denken met u mee.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="tel:0341434749" class="knop knop-geel h-14 px-7 text-[19px]">Bel 0341 434 749</a>
+        <a href="mailto:dekiekmure@mfcharderwijk.nl" class="knop h-14 px-7 border-2 border-white text-white hover:bg-white hover:text-groen">Mail ons</a>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="aanvraag" action="mailto:dekiekmure@mfcharderwijk.nl" method="post" enctype="text/plain" class="bg-white rounded-2xl p-6 lg:p-9 text-tekst grid sm:grid-cols-2 gap-5">
+        <label class="block text-[16px] font-bold text-groen">Naam
+          <input name="Naam" required class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3.5 font-normal text-tekst">
+        </label>
+        <label class="block text-[16px] font-bold text-groen">E-mail
+          <input name="E-mail" type="email" required class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3.5 font-normal text-tekst">
+        </label>
+        <label class="block text-[16px] font-bold text-groen">Telefoon
+          <input name="Telefoon" type="tel" class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3.5 font-normal text-tekst">
+        </label>
+        <label class="block text-[16px] font-bold text-groen">Datum
+          <input name="Datum" type="date" class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3.5 font-normal text-tekst">
+        </label>
+        <label class="block text-[16px] font-bold text-groen">Aantal personen
+          <input name="Aantal personen" type="number" min="1" class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3.5 font-normal text-tekst">
+        </label>
+        <label class="block text-[16px] font-bold text-groen">Soort activiteit
+          <select name="Soort activiteit" class="mt-1.5 w-full h-12 rounded-[10px] border border-groen/30 bg-bg px-3 font-normal text-tekst">
+            <option>Vergadering of cursus</option>
+            <option>Markt of beurs</option>
+            <option>Creatieve activiteit</option>
+            <option>Anders</option>
+          </select>
+        </label>
+        <label class="block text-[16px] font-bold text-groen sm:col-span-2">Bericht
+          <textarea name="Bericht" rows="4" class="mt-1.5 w-full rounded-[10px] border border-groen/30 bg-bg px-3.5 py-3 font-normal text-tekst"></textarea>
+        </label>
+        <div class="sm:col-span-2">
+          <button type="submit" class="knop knop-geel h-14 px-8 text-[19px] w-full sm:w-auto">Aanvraag versturen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="max-w-[1200px] mx-auto px-5 py-20 lg:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+    <h2 class="text-[38px] lg:text-[54px]">Wat bezoekers zeggen</h2>
+    <p class="text-gedempt"><strong class="text-groen">4,4</strong> uit 252 Google-reviews</p>
+  </div>
+  <div class="mt-10 grid lg:grid-cols-12 gap-6 items-start">
+    <figure class="lg:col-span-8 bg-white rounded-2xl p-7 lg:p-10">
+      <span class="ruit bg-paars mb-5"></span>
+      <blockquote class="kop text-[26px] lg:text-[32px] !leading-[1.2] !font-bold">&ldquo;Hier zit ook het CBR en daar 08-09-2025 geslaagd voor mijn motorrijbewijs en dag op mijn 50e. Uiterst vriendelijke mensen daar, mooi pand en voldoende parkeergelegenheid.&rdquo;</blockquote>
+      <figcaption class="mt-5 text-[17px]"><strong class="text-groen">René Soeters</strong>, <span aria-label="5 sterren" class="text-[#B8890A] tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span></figcaption>
+    </figure>
+    <figure class="lg:col-span-4 bg-white rounded-2xl p-7 lg:p-8 lg:mt-14">
+      <span class="ruit bg-oranje mb-5"></span>
+      <blockquote class="kop text-[24px] lg:text-[28px] !leading-[1.2] !font-bold">&ldquo;Vriendelijk personeel en de koffie is niet duur.&rdquo;</blockquote>
+      <figcaption class="mt-5 text-[17px]"><strong class="text-groen">Jan-Willem van de Water</strong>, <span aria-label="5 sterren" class="text-[#B8890A] tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Route en openingstijden -->
+<section id="route" class="max-w-[1200px] mx-auto px-5 pb-20 lg:pb-28">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div class="lg:col-span-5 aspect-[3/4] lg:aspect-[3/4.2] hoek-lb overflow-hidden">
+      <img src="assets/google-03.jpg" alt="De gevel van De Kiekmure met logo, terras en bomen" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div class="lg:col-span-7">
+      <h2 class="text-[38px] lg:text-[54px]">Route en openingstijden</h2>
+      <address class="not-italic mt-7 space-y-1.5">
+        <p class="font-bold text-groen">MFC De Kiekmure</p>
+        <p>Tesselschadelaan 1<br>3842 GA Harderwijk</p>
+        <p class="pt-2"><a href="tel:0341434749" class="font-bold text-groen underline underline-offset-4 decoration-2">0341 434 749</a></p>
+        <p><a href="mailto:dekiekmure@mfcharderwijk.nl" class="font-bold text-groen underline underline-offset-4 decoration-2 break-all">dekiekmure@mfcharderwijk.nl</a></p>
+      </address>
+      <p class="mt-5"><a href="https://www.google.com/maps/search/?api=1&query=Tesselschadelaan+1%2C+3842+GA+Harderwijk" target="_blank" rel="noopener" class="knop h-12 px-6 border-2 border-groen text-groen hover:bg-groen hover:text-white">Route plannen</a></p>
+      <div class="mt-10 grid sm:grid-cols-[1fr_200px] gap-8 items-stretch">
+        <table class="tnum w-full text-[18px] self-start">
+          <caption class="sr-only">Openingstijden</caption>
+          <tbody class="divide-y divide-groen/15">
+            <tr><th scope="row" class="py-3 text-left font-bold text-groen">Maandag t/m zaterdag</th><td class="py-3 text-right">08:00 &ndash; 23:00</td></tr>
+            <tr><th scope="row" class="py-3 text-left font-bold text-groen">Zondag</th><td class="py-3 text-right text-gedempt">Gesloten</td></tr>
+          </tbody>
+        </table>
+        <div class="hidden sm:block aspect-square overflow-hidden rounded-2xl">
+          <img src="assets/google-08.jpg" alt="Buitenactiviteit met een kookpot op een driepoot" class="w-full h-full object-cover" style="object-position:50% 55%" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-groen text-white/90 text-[16px]">
+  <div class="max-w-[1200px] mx-auto px-5 py-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-4">
+    <div class="flex items-center gap-3 text-white">
+      <svg class="w-12 h-[27px]" aria-hidden="true"><use href="#cluster"/></svg>
+      <span class="kop !text-white text-[22px] leading-none">De Kiekmure</span>
+    </div>
+    <p>Tesselschadelaan 1, 3842 GA Harderwijk</p>
+    <p><a href="tel:0341434749" class="hover:underline">0341 434 749</a> &nbsp;|&nbsp; <a href="mailto:dekiekmure@mfcharderwijk.nl" class="hover:underline">dekiekmure@mfcharderwijk.nl</a></p>
+    <p>Demo door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-geel">Hagenweb</a></p>
+  </div>
+</footer>
+
+<!-- Vaste onderbalk mobiel -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-bg border-t border-groen/15 p-3 grid grid-cols-2 gap-3">
+  <a href="tel:0341434749" class="knop knop-geel h-12">Bellen</a>
+  <a href="mailto:dekiekmure@mfcharderwijk.nl" class="knop h-12 bg-white border-2 border-groen text-groen">Mailen</a>
+</div>
+
+<script>
+// Verzenden opent een mailto met de ingevulde tekst.
+document.getElementById('aanvraag').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = new FormData(this), regels = [];
+  f.forEach(function (v, k) { if (v) regels.push(k + ': ' + v); });
+  location.href = 'mailto:dekiekmure@mfcharderwijk.nl?subject=' + encodeURIComponent('Aanvraag zaal via de website') +
+    '&body=' + encodeURIComponent(regels.join('\n'));
+});
+</script>
+</body>
+</html>
