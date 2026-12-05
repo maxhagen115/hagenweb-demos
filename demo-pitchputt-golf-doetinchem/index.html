@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch&amp;Putt Golf Doetinchem | Slaan, putten en proosten</title>
+<meta name="description" content="Pitch & putt, footgolf en fungolf aan de Liemersweg in Doetinchem. Met terras, feestlocatie en zakelijke teamuitjes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { kop: ['"Bricolage Grotesque"', 'sans-serif'], brood: ['Figtree', 'sans-serif'] },
+  colors: { fairway: '#163F2A', gras: '#2E8B3E', vlag: '#F2A32B', licht: '#EAF2E1', inkt: '#1B2A20' }
+} } };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: Figtree, sans-serif; font-size: 17px; line-height: 1.6; color: #1B2A20; background: #fff; }
+  h1, h2, h3, .kop { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; line-height: 1.05; color: #163F2A; }
+  h1 { font-weight: 800; } h2 { font-weight: 700; } h3 { font-weight: 700; }
+  .prose-p { max-width: 65ch; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; transition: background .15s, color .15s; }
+  .btn-vlag { background: #F2A32B; color: #163F2A; }
+  .btn-vlag:hover { background: #E08E12; }
+  .btn-rand { border: 2px solid #163F2A; color: #163F2A; font-weight: 600; }
+  .btn-rand:hover { background: #163F2A; color: #fff; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #F2A32B; outline-offset: 2px; }
+  .foto { border-radius: 20px; object-fit: cover; width: 100%; height: 100%; display: block; }
+
+  /* Hero-curves */
+  .hero-foto-wrap { clip-path: url(#curve-mobiel); height: 36svh; min-height: 250px; }
+  .hero-tekst { margin-top: -1.25rem; }
+  .hero-foto-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+  @media (min-width: 1024px) {
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(88vh, 820px); align-items: stretch; }
+    .hero .hero-tekst { margin-top: 0; padding-left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem)); padding-right: 1rem; align-self: center; }
+    .hero-foto-wrap { clip-path: url(#curve-desktop); height: auto; min-height: 0; margin-left: -4rem; }
+  }
+  html.js .hero-foto-wrap img { animation: schuif 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes schuif { from { transform: translateX(36px) scale(1.04); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html.js .hero-foto-wrap img { animation: none; } html { scroll-behavior: auto; } }
+
+  /* Scorekaart */
+  .kaart { width: 100%; border-collapse: collapse; border-top: 2px solid #2E8B3E; }
+  .kaart th { text-align: left; font-weight: 600; color: #163F2A; padding: .6rem .75rem .6rem 0; border-bottom: 2px solid #2E8B3E; }
+  .kaart td { padding: .85rem .75rem .85rem 0; border-bottom: 1px solid #2E8B3E; vertical-align: top; font-variant-numeric: tabular-nums; }
+  .kaart .cijfer { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kaart tr.open td { font-weight: 700; color: #163F2A; }
+  .kaart tr.dicht td { color: #1B2A20; opacity: .75; }
+  @media (max-width: 767px) {
+    .kaart-zakelijk thead { display: none; }
+    .kaart-zakelijk tr { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid #2E8B3E; padding: .85rem 0; }
+    .kaart-zakelijk td { border: 0; padding: 0; }
+    .kaart-zakelijk td.naam { font-weight: 700; color: #163F2A; font-family: 'Bricolage Grotesque'; font-size: 1.15rem; }
+    .kaart-zakelijk td.wat { padding-top: .15rem; }
+    .kaart-zakelijk td.prijs { padding-top: .35rem; font-weight: 600; color: #163F2A; }
+  }
+
+  /* Vlag-bullet */
+  .vlag { list-style: none; padding: 0; }
+  .vlag li { position: relative; padding-left: 1.6rem; }
+  .vlag li::before { content: ""; position: absolute; left: .25rem; top: .45em; width: 11px; height: 14px; background: #F2A32B; clip-path: polygon(0 0, 100% 30%, 0 60%, 0 100%, 0 100%); }
+  .vlag li::after { content: ""; position: absolute; left: .25rem; top: .45em; width: 2px; height: 20px; background: #163F2A; }
+  .vlag li::after { z-index: 0; }
+
+  .veld { width: 100%; border: 1.5px solid #2E8B3E; border-radius: 12px; padding: .7rem .9rem; background: #fff; font: inherit; color: #1B2A20; }
+  .veld:focus { border-color: #163F2A; }
+  label span.l { display: block; font-weight: 600; color: #163F2A; margin-bottom: .25rem; font-size: 15px; }
+
+  summary { list-style: none; } summary::-webkit-details-marker { display: none; }
+  body { padding-bottom: 76px; }
+  @media (min-width: 1024px) { body { padding-bottom: 0; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- SVG clip-paths -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="curve-desktop" clipPathUnits="objectBoundingBox">
+      <path d="M0.16,0 H1 V1 H0.03 C0.03,0.62 0.16,0.5 0.16,0 Z"/>
+    </clipPath>
+    <clipPath id="curve-mobiel" clipPathUnits="objectBoundingBox">
+      <path d="M0,0 H1 V0.9 C0.7,1.02 0.4,0.78 0,0.94 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- Demobalk -->
+<div class="bg-fairway text-white text-center" style="font-size:13px;line-height:1.4;padding:.45rem 1rem">
+  Demo voor Pitch&amp;Putt Golf Doetinchem, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-vlag">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b border-licht">
+  <div class="mx-auto max-w-[1200px] px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="leading-none" aria-label="Pitch&Putt Doetinchem, naar boven">
+      <span class="kop block text-[26px]" style="font-weight:800">Pitch<span style="color:#F2A32B">&amp;</span>Putt</span>
+      <span class="block text-[13px] font-semibold text-gras" style="margin-top:2px">Doetinchem</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 font-semibold text-fairway" aria-label="Hoofdmenu">
+      <a href="#spelen" class="hover:text-gras">Spelen</a>
+      <a href="#eten" class="hover:text-gras">Eten</a>
+      <a href="#feesten" class="hover:text-gras">Feesten</a>
+      <a href="#zakelijk" class="hover:text-gras">Zakelijk</a>
+      <a href="#contact" class="hover:text-gras">Contact</a>
+      <a href="tel:+31314364698" class="btn btn-vlag px-5 py-2.5">Bel 0314 364 698</a>
+    </nav>
+    <div class="flex lg:hidden items-center gap-3">
+      <a href="tel:+31314364698" class="btn btn-vlag w-11 h-11" aria-label="Bel 0314 364 698">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      </a>
+      <details class="relative">
+        <summary class="btn btn-rand w-11 h-11 cursor-pointer" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="absolute right-0 top-14 w-56 bg-white border-2 border-fairway rounded-[20px] p-3 flex flex-col font-semibold text-fairway">
+          <a href="#spelen" class="px-3 py-2.5">Spelen</a>
+          <a href="#eten" class="px-3 py-2.5">Eten</a>
+          <a href="#feesten" class="px-3 py-2.5">Feesten</a>
+          <a href="#zakelijk" class="px-3 py-2.5">Zakelijk</a>
+          <a href="#contact" class="px-3 py-2.5">Contact</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero flex flex-col-reverse lg:grid overflow-hidden bg-white">
+  <div class="hero-tekst px-6 pt-2 pb-12 lg:py-16 mx-auto lg:mx-0 w-full max-w-[640px] lg:max-w-none">
+    <p class="font-semibold text-gras mb-2">Golf, eten en feesten in Doetinchem</p>
+    <h1 class="text-[38px] sm:text-6xl lg:text-[68px]">Slaan, putten en proosten.</h1>
+    <p class="mt-3 sm:mt-5 sm:max-w-[44ch]">Op onze baan aan de Liemersweg speel je pitch &amp; putt, footgolf of fungolf. Daarna schuif je aan op het terras. Voor een dagje uit, je feest of je hele afdeling.</p>
+    <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href="tel:+31314364698" class="btn btn-vlag text-lg px-7 py-4">Bel 0314 364 698</a>
+      <a href="#zakelijk" class="btn btn-rand px-5 py-3.5">Feest of uitje plannen</a>
+    </div>
+    <p class="mt-4 font-semibold text-fairway"><span style="color:#2E8B3E">★</span> 4,3 op Google (155 reviews)</p>
+  </div>
+  <div class="hero-foto-wrap">
+    <img src="assets/google-02.jpg" alt="Oranje vlag op de green van de baan in Doetinchem" fetchpriority="high">
+  </div>
+</section>
+
+<!-- Spelen -->
+<section id="spelen" class="bg-white py-16 lg:py-24">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <div class="max-w-3xl">
+      <h2 class="text-4xl lg:text-5xl">Drie manieren om de baan op te gaan.</h2>
+      <p class="mt-4 prose-p">Onze baan is uitdagend, maar ook prima te doen voor recreatieve spelers. Wil je het spel echt leren? Dan is er ook een golfschool.</p>
+    </div>
+    <div class="mt-10 grid lg:grid-cols-2 gap-10 items-start">
+      <div class="aspect-[4/3]"><img class="foto" src="assets/google-01.jpg" alt="De golfbaan van Pitch&Putt Doetinchem"></div>
+      <ul class="vlag-none divide-y divide-gras/40 border-y-2 border-gras" style="list-style:none;padding:0;margin:0">
+        <li class="flex gap-5 items-center py-5">
+          <img class="foto shrink-0" style="width:96px;height:96px" src="assets/site-02.jpg" alt="Pitch en putt">
+          <div><h3 class="text-2xl">Pitch &amp; putt</h3><p class="mt-1">De klassieker op onze uitdagende baan, ook voor recreatieve spelers.</p></div>
+        </li>
+        <li class="flex gap-5 items-center py-5">
+          <img class="foto shrink-0" style="width:96px;height:96px;object-position:50% 40%" src="assets/google-07.jpg" alt="Footgolf op de baan">
+          <div><h3 class="text-2xl">Footgolf</h3><p class="mt-1">Voetbal ontmoet golf: schop de bal in zo min mogelijk keren in de hole.</p></div>
+        </li>
+        <li class="flex gap-5 items-center py-5">
+          <img class="foto shrink-0" style="width:96px;height:96px" src="assets/google-03.jpg" alt="Fungolf">
+          <div><h3 class="text-2xl">Fungolf</h3><p class="mt-1">Speels golfen met het hele gezelschap, ook voor kinderfeestjes.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-[1fr_auto] gap-10 items-start">
+      <div class="max-w-2xl">
+        <h3 class="text-3xl mb-4">Openingstijden</h3>
+        <table class="kaart">
+          <tbody>
+            <tr class="dicht"><td>Maandag</td><td class="cijfer">Gesloten</td></tr>
+            <tr class="dicht"><td>Dinsdag</td><td class="cijfer">Gesloten</td></tr>
+            <tr class="dicht"><td>Woensdag</td><td class="cijfer">Gesloten</td></tr>
+            <tr class="dicht"><td>Donderdag</td><td class="cijfer">Gesloten</td></tr>
+            <tr class="open"><td>Vrijdag</td><td class="cijfer">10:00 – 18:00</td></tr>
+            <tr class="open"><td>Zaterdag</td><td class="cijfer">10:00 – 18:00</td></tr>
+            <tr class="open"><td>Zondag</td><td class="cijfer">10:00 – 18:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <img src="assets/site-06.png" alt="Plattegrond van de baan" class="w-full max-w-[280px]" width="394" height="548">
+    </div>
+  </div>
+</section>
+
+<!-- Eten -->
+<section id="eten" class="bg-licht py-16 lg:py-24">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <div class="max-w-3xl">
+      <h2 class="text-4xl lg:text-5xl">Na de laatste hole schuif je aan.</h2>
+      <p class="mt-4 prose-p">Een barbecue op het terras, een uitgebreid buffet of een luxe diner. Ook voor de borrel hebben we arrangementen met hapjes en drankjes. Alles wordt vers bereid, en heb je dieetwensen of allergieën? Dan stemmen we het graag op maat af.</p>
+    </div>
+    <div class="mt-10 grid lg:grid-cols-12 gap-5 relative">
+      <div class="lg:col-span-7 relative">
+        <img class="foto aspect-square lg:aspect-auto lg:h-full" style="min-height:360px" src="assets/site-03.jpg" alt="Gasten op het terras">
+        <blockquote class="relative lg:absolute lg:-bottom-10 lg:right-[-4rem] mt-[-3rem] mx-4 lg:mx-0 lg:w-[420px] bg-white p-6" style="border-radius:20px;border-left:6px solid #2E8B3E">
+          <p class="kop" style="font-weight:600;font-size:28px;line-height:1.15">“Erg lekkere tosti ham kaas, prima aan te bevelen!”</p>
+          <footer class="mt-3 text-[15px] font-semibold text-gras">Dineren4life, Google</footer>
+        </blockquote>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-5 lg:pl-10">
+        <img class="foto aspect-[4/3]" src="assets/google-05.jpg" alt="De zaal">
+        <img class="foto aspect-[3/4] lg:aspect-[4/3]" style="object-position:50% 60%" src="assets/site-07.jpg" alt="Uitzicht vanaf het terras">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feesten -->
+<section id="feesten" class="bg-fairway text-white relative">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block w-full h-12 lg:h-20 -mt-px" style="background:#EAF2E1" aria-hidden="true"><path fill="#163F2A" d="M0,90 V50 C240,0 480,100 760,52 C1020,8 1240,10 1440,48 V90 Z"/></svg>
+  <div class="mx-auto max-w-[1200px] px-6 pb-16 lg:pb-24 pt-8 lg:pt-4 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-4xl lg:text-5xl" style="color:#fff">Je feest, wij regelen de rest.</h2>
+      <p class="mt-4 prose-p text-white/90">Verjaardagen, jubilea, personeelsfeesten of een bruiloft: bij ons ben je op een sfeervolle plek met persoonlijke service en arrangementen op maat.</p>
+      <img class="mt-8 w-full max-w-[460px] object-cover aspect-[4/5]" style="border-radius:999px 999px 20px 20px" src="assets/site-05.jpg" alt="Bruidspaar bij Pitch&Putt Doetinchem">
+    </div>
+    <div class="space-y-8">
+      <figure>
+        <blockquote class="text-lg leading-relaxed">
+          <p>“Wij hebben afgelopen zaterdag onze trouwgelofte vernieuwd bij Pitch &amp; Putt Doetinchem en hadden daarbij onze wensen. Al deze wensen zijn meer dan vervuld, niks was teveel gevraagd.</p>
+          <p class="mt-3">wij hebben ontzettend genoten samen met onze gasten en kregen alleen maar positieve reacties en vooral heel veel complimenten over het eten.</p>
+          <p class="mt-3">Eigenlijk niks dan lof voor al het personeel!</p>
+          <p class="mt-3">wij hebben een onvergetelijke dag/avond gehad.”</p>
+        </blockquote>
+        <figcaption class="mt-3 font-bold" style="color:#F2A32B">Erwin Reuterink</figcaption>
+      </figure>
+      <figure class="pt-8 border-t border-white/25">
+        <blockquote class="text-lg leading-relaxed">
+          <p>“Laatst heb ik bij Pitch en Putt voor onze vereniging een feest georganiseerd. Zeer tevreden over het meedenken van het personeel bij het feest en de mogelijkheden die er zijn op de locatie. Eten en drinken was erg goed geregeld en de bediening was top. Kortom een super feest gehad!”</p>
+        </blockquote>
+        <figcaption class="mt-3 font-bold" style="color:#F2A32B">Stefan Van Rienen</figcaption>
+      </figure>
+      <a href="tel:+31314364698" class="inline-block font-bold text-xl underline underline-offset-4 decoration-2 hover:text-vlag">Bespreek je feest: 0314 364 698</a>
+    </div>
+  </div>
+</section>
+
+<!-- Zakelijk -->
+<section id="zakelijk" class="bg-white py-16 lg:py-24">
+  <div class="mx-auto max-w-[1200px] px-6">
+    <div class="max-w-3xl">
+      <h2 class="text-4xl lg:text-5xl">Uit met de afdeling.</h2>
+      <p class="mt-4 prose-p">Flexibele ruimtes, catering op maat en een unieke, inspirerende omgeving. Combineer je bijeenkomst met een rondje golf of een teamactiviteit.</p>
+    </div>
+    <div class="mt-10 grid lg:grid-cols-[1fr_300px] gap-12 items-start">
+      <div>
+        <table class="kaart kaart-zakelijk">
+          <thead><tr><th>Activiteit</th><th>Wat je doet</th><th>Prijs</th></tr></thead>
+          <tbody>
+            <tr><td class="naam">De Alleskunner</td><td class="wat">Hilarische opdrachten in teams van ongeveer vier.</td><td class="prijs cijfer">€27,50 p.p.</td></tr>
+            <tr><td class="naam">180 secondes</td><td class="wat">Raadsels en puzzels, 180 seconden per opdracht, twee uur lang.</td><td class="prijs cijfer">€29,50 p.p.</td></tr>
+            <tr><td class="naam">Hitster de spelshow XXL</td><td class="wat">90 minuten, in teams van 3 tot 6. Optie met band: €995 ex btw.</td><td class="prijs">t/m 25 pers. €600<br>26 t/m 75: €17,50 p.p.<br>76 t/m 100: €15 p.p.</td></tr>
+            <tr><td class="naam">Zandsculpturen</td><td class="wat">Bouwen met speciaal rivierzand.</td><td class="prijs cijfer">€34,50 p.p. vanaf 30 pers.</td></tr>
+            <tr><td class="naam">IJssculpturen</td><td class="wat">Ook op jullie eigen locatie.</td><td class="prijs cijfer">€34,50 p.p. (30 pers.)</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-3 text-[15px]">Kleinere groepen: meerprijs. Prijzen gelden t/m 31 december 2026; voor 2027 vraag je een offerte aan.</p>
+        <figure class="mt-10 max-w-2xl">
+          <blockquote class="kop" style="font-weight:600;font-size:24px;line-height:1.25;letter-spacing:-0.01em">“Prima uitje met de afdeling gehad. Oorspronkelijk gepland te gaan golfen, maar door het verwachte slechte weer geannuleerd. Men was zo flexibel de aanvangstijd van het eten te ververvroegen. Uiteindelijk viel het weer mee en konden degenen die het wilden nog een rondje midgetgolf spelen. Uitstekend buffet en bediening!”</blockquote>
+          <figcaption class="mt-3 font-semibold text-gras">Michiel</figcaption>
+        </figure>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-1 gap-5 lg:sticky lg:top-24">
+        <img class="foto aspect-[3/4] lg:ml-0" style="object-position:50% 30%" src="assets/site-14.jpg" alt="De Alleskunner: opdrachten in teams">
+        <img class="foto aspect-[4/3] mt-8 lg:mt-0 lg:ml-10" src="assets/site-11.jpg" alt="Zandsculptuur">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="bg-licht py-16 lg:py-20">
+  <div class="mx-auto max-w-[900px] px-6">
+    <div class="flex items-baseline gap-4 flex-wrap">
+      <span class="kop text-8xl" style="font-weight:800">4,3</span>
+      <span class="text-xl font-semibold text-fairway">uit 155 Google-reviews</span>
+    </div>
+    <div class="mt-8 md:columns-2 gap-8 [&>figure]:break-inside-avoid">
+      <figure class="mb-8 bg-white p-6" style="border-radius:20px">
+        <blockquote>“Het 50ste verjaardagsfeest van mijn vrouw was erg goed verzorgd door Pitch&amp;Putt. De BBQ was erg lekker, wat we ook van onze gasten hoorden. Het personeel liep de hele avond heel vaak rond met drankjes en hapjes, en hielp proactief mee met bijzondere dingen die we hadden zoals het aansnijden van een grote verjaardagstaart. Ik kan iedereen aanraden hier zijn of haar feest te vieren.”</blockquote>
+        <figcaption class="mt-3 font-bold text-fairway">Martijn van der Heden</figcaption>
+      </figure>
+      <figure class="mb-8 bg-white p-6" style="border-radius:20px">
+        <blockquote>
+          <p class="font-semibold text-fairway">“Leuke middag voetgolf met z’n zessen</p>
+          <p class="mt-2">We waren met zes personen en gingen een middag voetgolf spelen. Vooraf kregen we een eenvoudige, maar lekkere lunch. Prima begin dus, want sporten op een lege maag is natuurlijk nooit verstandig.</p>
+          <p class="mt-2">Daarna kregen we zes ballen en een notitieblaadje met een overzicht van het terrein.”</p>
+        </blockquote>
+        <figcaption class="mt-3 font-bold text-fairway">Hans Doornbos</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-white pb-16 lg:pb-24">
+  <div class="mx-auto max-w-[1200px] px-6 pt-10">
+    <img class="foto w-full aspect-[16/9] lg:aspect-[21/9]" style="object-position:50% 60%" src="assets/google-08.jpg" alt="De baan met het clubgebouw">
+    <div class="mt-12 grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-4xl lg:text-5xl">Kom langs of bel even.</h2>
+        <a href="tel:+31314364698" class="kop block mt-6 text-4xl lg:text-5xl text-fairway hover:text-gras" style="font-weight:800">0314 364 698</a>
+        <p class="mt-3"><a href="mailto:info@pitch-putt-doetinchem.nl" class="font-semibold underline underline-offset-4 decoration-gras text-fairway">info@pitch-putt-doetinchem.nl</a></p>
+        <p class="mt-5">Liemersweg 99<br>7006 GG Doetinchem</p>
+        <p class="mt-5"><span class="font-semibold text-fairway">Open:</span> vrijdag, zaterdag en zondag van 10:00 tot 18:00.<br>Maandag t/m donderdag gesloten.</p>
+        <p class="mt-5"><a href="https://www.google.com/maps/search/?api=1&amp;query=Liemersweg+99+7006+GG+Doetinchem" class="btn btn-rand px-6 py-3" target="_blank" rel="noopener">Route plannen</a></p>
+      </div>
+      <form action="mailto:info@pitch-putt-doetinchem.nl" method="post" enctype="text/plain" class="space-y-4">
+        <label class="block"><span class="l">Onderwerp</span>
+          <select name="onderwerp" class="veld"><option>Golfen</option><option>Feest of bruiloft</option><option>Zakelijk</option><option>Anders</option></select></label>
+        <label class="block"><span class="l">Naam</span><input class="veld" type="text" name="naam" required autocomplete="name"></label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="l">E-mail</span><input class="veld" type="email" name="email" required autocomplete="email"></label>
+          <label class="block"><span class="l">Telefoon</span><input class="veld" type="tel" name="telefoon" autocomplete="tel"></label>
+        </div>
+        <label class="block"><span class="l">Bericht</span><textarea class="veld" name="bericht" rows="5"></textarea></label>
+        <button type="submit" class="btn btn-vlag text-lg px-8 py-4">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-fairway text-white py-12">
+  <div class="mx-auto max-w-[1200px] px-6 grid md:grid-cols-3 gap-8">
+    <div class="leading-none">
+      <span class="kop block text-3xl" style="font-weight:800;color:#fff">Pitch<span style="color:#F2A32B">&amp;</span>Putt</span>
+      <span class="block text-sm font-semibold mt-1 text-white/80">Doetinchem</span>
+    </div>
+    <div>
+      <p>Liemersweg 99<br>7006 GG Doetinchem</p>
+      <p class="mt-3"><a href="tel:+31314364698" class="hover:text-vlag">0314 364 698</a><br><a href="mailto:info@pitch-putt-doetinchem.nl" class="hover:text-vlag">info@pitch-putt-doetinchem.nl</a></p>
+    </div>
+    <div>
+      <p>Vrijdag t/m zondag<br>10:00 – 18:00</p>
+      <p class="mt-1 text-white/70">Maandag t/m donderdag gesloten</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky onderbalk mobiel -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-licht p-3 flex gap-3">
+  <a href="tel:+31314364698" class="btn btn-vlag flex-1 py-3.5 text-lg">Bel 0314 364 698</a>
+  <a href="mailto:info@pitch-putt-doetinchem.nl" class="btn btn-rand px-5 py-3.5">Mail</a>
+</div>
+
+</body>
+</html>

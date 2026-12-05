@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Dikke Tinus | Nederlandstalig café in Doetinchem</title>
+<meta name="description" content="Meezingen tot vier uur 's nachts. Elke vrijdag en zaterdag de grootste Nederlandstalige hits in de Grutstraat in Doetinchem. Besloten feesten vanaf 50 personen.">
+<link rel="icon" href="assets/site-03.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { nacht:'#1C0709', wijn:'#3A0D12', fluweel:'#7E1620', creme:'#F4E6C8', zacht:'#C9B48F', goud:'#F2B83B' },
+  fontFamily: { kop:['"Abril Fatface"','serif'], brood:['"Instrument Sans"','sans-serif'] }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#1C0709; color:#F4E6C8; font-family:'Instrument Sans',sans-serif; font-size:17px; line-height:1.6; }
+  @media (min-width:768px){ body { font-size:18px; } }
+  h1,h2,h3,.kop { font-family:'Abril Fatface',serif; font-weight:400; letter-spacing:-0.01em; line-height:1.05; }
+  p { max-width:62ch; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:100; opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .boog { border-radius:50% 50% 0 0 / 30% 30% 0 0; }
+  .lampjes { border:7px dotted #F2B83B; padding:14px; border-radius:50% 50% 0 0 / 30% 30% 0 0; border-bottom:0;
+    filter:drop-shadow(0 0 6px #F2B83B88); }
+  .lampjes > img { display:block; width:100%; height:100%; object-fit:cover; object-position:40% center; }
+  .scheiding { display:block; height:8px; width:220px;max-width:100%;overflow:hidden; margin-top:18px;
+    background-image:radial-gradient(circle, #F2B83B 3.5px, transparent 4px); background-size:20px 8px; background-repeat:repeat-x;
+    filter:drop-shadow(0 0 4px #F2B83B88); }
+  .knop { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; background:#F2B83B; color:#1C0709;
+    font-weight:600; padding:16px 30px; font-size:18px; transition:background .2s, transform .2s; box-shadow:0 8px 24px #0a020488; }
+  .knop:hover { background:#F7C867; transform:translateY(-1px); }
+  .polaroid { box-shadow:0 20px 40px #0a0204aa; }
+  .tekstlink { color:#F4E6C8; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#F2B83B; }
+  .tekstlink:hover { color:#F2B83B; }
+  a:focus-visible { outline:2px solid #F2B83B; outline-offset:3px; }
+  /* Verrijking: lampjes gaan één keer aan als JS draait */
+  .js .lampjes { animation:aan 1.4s ease-out 1; }
+  @keyframes aan { from { filter:drop-shadow(0 0 0 #F2B83B00) brightness(.5); } to { filter:drop-shadow(0 0 6px #F2B83B88) brightness(1); } }
+  /* Sticky balk: standaard zichtbaar op mobiel, JS verbergt hem zolang de hero in beeld is */
+  #sticky { display:none; }
+  @media (max-width:767px){
+    #sticky { display:flex; }
+    .js.hero-zichtbaar #sticky { transform:translateY(120%); }
+    body { padding-bottom:84px; }
+  }
+  #sticky { transition:transform .3s; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Demobalk -->
+<div class="bg-goud text-nacht text-center text-[13px] font-medium py-1.5 px-3">
+  Demo voor Café Dikke Tinus, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<!-- 2. Header -->
+<header class="bg-nacht border-b border-fluweel/50">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/site-03.png" alt="Logo Café Dikke Tinus" class="h-11 w-11 rounded-full object-cover">
+      <span class="kop text-xl md:text-2xl">Café Dikke Tinus</span>
+    </a>
+    <nav class="flex items-center gap-6 text-[16px]">
+      <a href="#avond" class="hidden md:inline hover:text-goud">Avond</a>
+      <a href="#feesten" class="hidden md:inline hover:text-goud">Feesten</a>
+      <a href="#vind-ons" class="hidden md:inline hover:text-goud">Vind ons</a>
+      <a href="mailto:info@cafedikketinus.nl" class="border border-goud text-goud rounded-full px-4 py-1.5 text-[15px] font-medium hover:bg-goud hover:text-nacht transition">Mail ons</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- 3. Hero -->
+<section id="hero" class="bg-nacht overflow-hidden">
+  <div class="max-w-7xl mx-auto md:pl-8 grid md:grid-cols-12 md:items-end gap-8 md:gap-10">
+    <div class="order-2 md:order-1 md:col-span-5 px-5 md:px-0 pb-12 md:pb-20 md:self-center">
+      <p class="text-goud font-semibold text-[17px] mb-4">Nederlandstalig café in Doetinchem</p>
+      <h1 class="text-[46px] sm:text-6xl md:text-[64px] lg:text-7xl text-creme">Meezingen tot vier uur 's nachts.</h1>
+      <p class="mt-6 text-zacht md:text-[19px]">Elke vrijdag en zaterdag staat de kroeg bol van de grootste Nederlandstalige hits, gezongen door onze eigen zangers. Kom binnen, zing mee en blijf hangen.</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-5">
+        <a href="mailto:info@cafedikketinus.nl?subject=Besloten%20feest%20bij%20Caf%C3%A9%20Dikke%20Tinus" class="knop">Vraag je feest aan</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Grutstraat+24+7001+BX+Doetinchem" class="tekstlink text-center sm:text-left">Route naar de Grutstraat</a>
+      </div>
+      <p class="mt-6 text-sm text-zacht">★ 4,4 op Google (31 reviews) &nbsp;·&nbsp; Vr en za 20:00 tot 04:00</p>
+    </div>
+    <div class="order-1 md:order-2 md:col-span-7 px-6 md:px-0 pt-8 md:pt-10">
+      <div class="lampjes h-[60vw] min-h-[240px] md:h-[640px] mx-auto max-w-[560px] md:max-w-none">
+        <img src="assets/google-01.png" alt="Feestavond in Café Dikke Tinus" class="boog">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Zo gaat een avond -->
+<section id="avond" class="bg-nacht py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl">
+      <h2 class="text-4xl md:text-6xl">Een kroeg waar iedereen meezingt.</h2>
+      <p class="mt-6">Dikke Tinus is een oer-Hollandse kroeg die elke vrijdag en zaterdag bol staat van de gezelligheid. Geen vreemden, alleen mensen die de avond willen maken.</p>
+      <p class="mt-4 text-zacht">Onze zangers staan op het podium en de hele zaal zingt de grootste Nederlandstalige hits mee.</p>
+    </div>
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
+      <img src="assets/google-05.png" alt="Gast en zanger tijdens een avond" class="col-span-2 md:col-span-5 md:row-span-2 w-full aspect-[4/5] object-cover object-[50%_25%] rounded-md">
+      <img src="assets/google-02.png" alt="Sfeer in de kroeg" class="md:col-span-4 w-full aspect-square object-cover rounded-md">
+      <img src="assets/google-06.png" alt="Feest in de zaal" class="md:col-span-3 w-full aspect-square md:aspect-[3/4] object-cover rounded-md md:translate-y-12">
+      <img src="assets/google-03.jpg" alt="Drumstel op het podium" class="hidden md:block md:col-start-6 md:col-span-4 w-full aspect-[4/3] object-cover object-center rounded-md">
+    </div>
+  </div>
+</section>
+
+<!-- 5. Besloten feesten -->
+<section id="feesten" class="bg-wijn py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-6">
+      <img src="assets/site-01.png" alt="Polaroids van feesten in Café Dikke Tinus" class="w-full h-auto -rotate-3 md:max-w-xl mx-auto">
+    </div>
+    <div class="md:col-span-6">
+      <h2 class="text-4xl md:text-6xl">Jouw feest, onze kroeg.</h2>
+      <span class="scheiding" aria-hidden="true"></span>
+      <p class="mt-7">Vier je besloten feest bij Café Dikke Tinus. Dat kan al vanaf 50 personen. Wij staan voor je klaar. Stuur ons gerust een mail, dan vertellen we vrijblijvend wat er mogelijk is.</p>
+      <ul class="kop text-[32px] md:text-[40px] mt-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-creme" style="line-height:1.2">
+        <li>Verjaardag</li><li class="text-goud" aria-hidden="true">•</li>
+        <li>Jubileum</li><li class="text-goud" aria-hidden="true">•</li>
+        <li>Bedrijfsfeest</li><li class="text-goud" aria-hidden="true">•</li>
+        <li>Bruiloft</li>
+      </ul>
+      <p class="mt-4 text-sm text-zacht">Vanaf 50 personen</p>
+      <a href="mailto:info@cafedikketinus.nl?subject=Besloten%20feest%20bij%20Caf%C3%A9%20Dikke%20Tinus" class="knop mt-8">Mail voor de mogelijkheden</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Gasten -->
+<section class="bg-nacht py-16 md:py-24 text-center">
+  <div class="max-w-3xl mx-auto px-5">
+    <p class="kop text-[96px] text-goud mx-auto" style="line-height:1">4,4</p>
+    <p class="text-zacht mx-auto mt-2">uit 31 Google-reviews</p>
+    <blockquote class="mt-10 text-[26px] md:text-[28px] leading-snug mx-auto max-w-[30ch]">
+      "Het was een leuke avond met gezellige mensen"
+      <footer class="mt-4 text-base text-zacht">Jordy Brugman</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 7. Vind ons -->
+<section id="vind-ons" class="bg-wijn py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+    <div>
+      <img src="assets/site-02.png" alt="Polaroids met het portret van Dikke Tinus" class="w-full h-auto rotate-[4deg] md:max-w-lg mx-auto">
+    </div>
+    <div>
+      <h2 class="text-4xl md:text-6xl">Tot vrijdag?</h2>
+      <address class="not-italic mt-6 text-[19px]">Grutstraat 24<br>7001 BX Doetinchem</address>
+      <table class="mt-6 w-full max-w-md text-[17px]">
+        <tbody>
+          <tr class="border-b border-fluweel/70 text-goud font-semibold"><th class="text-left py-2.5 font-semibold">Vrijdag</th><td class="text-right whitespace-nowrap">20:00 tot 04:00</td></tr>
+          <tr class="border-b border-fluweel/70 text-goud font-semibold"><th class="text-left py-2.5 font-semibold">Zaterdag</th><td class="text-right whitespace-nowrap">20:00 tot 04:00</td></tr>
+          <tr class="text-zacht"><th class="text-left py-2.5 font-normal">Maandag t/m donderdag en zondag</th><td class="text-right whitespace-nowrap">Gesloten</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-6"><a href="mailto:info@cafedikketinus.nl" class="tekstlink">info@cafedikketinus.nl</a></p>
+      <p class="mt-4"><a href="https://www.google.com/maps/search/?api=1&query=Grutstraat+24+7001+BX+Doetinchem" class="text-goud font-semibold underline underline-offset-4">Route plannen</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8. Footer -->
+<footer class="bg-nacht py-8 border-t border-fluweel/50">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 text-sm text-zacht">
+    <img src="assets/site-03.png" alt="" class="h-8 w-8 rounded-full object-cover">
+    <span class="kop text-lg text-creme">Café Dikke Tinus</span>
+    <span>Grutstraat 24, 7001 BX Doetinchem</span>
+    <a href="mailto:info@cafedikketinus.nl" class="tekstlink">info@cafedikketinus.nl</a>
+    <span class="md:ml-auto">© Café Dikke Tinus</span>
+  </div>
+</footer>
+
+<!-- 9. Mobiele sticky balk -->
+<div id="sticky" class="fixed bottom-0 inset-x-0 z-50 gap-3 p-3 bg-nacht/95 border-t border-fluweel">
+  <a href="mailto:info@cafedikketinus.nl?subject=Besloten%20feest%20bij%20Caf%C3%A9%20Dikke%20Tinus" class="knop flex-1 !py-3 !px-4 !text-base">Feest aanvragen</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Grutstraat+24+7001+BX+Doetinchem" class="flex-none inline-flex items-center justify-center rounded-full border border-goud text-goud px-6 py-3 font-semibold">Route</a>
+</div>
+
+<script>
+  document.documentElement.classList.add('js');
+  var hero = document.getElementById('hero');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.documentElement.classList.toggle('hero-zichtbaar', e[0].isIntersecting);
+    }, { threshold: 0.4 }).observe(hero);
+  }
+</script>
+</body>
+</html>
