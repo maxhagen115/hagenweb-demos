@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Coureur Rijschool Deventer | Rijlessen en rijbewijs</title>
+<meta name="description" content="Rijschool in Deventer en omgeving Apeldoorn. Handgeschakeld, automaat, spoed en taxi-opleiding. Bel 06 570 4 570 6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --asfalt:#1C1D1F; --licht:#26282B; --lijn:#3A3D41;
+  --goud:#D4A62A; --goud-d:#B88D1C; --tekst:#F3F3F1; --gedempt:#A3A6AA;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--asfalt);color:var(--tekst);font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;padding-bottom:56px}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3,.kop{font-family:'Saira Condensed',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 40px}}
+p{max-width:65ch}
+.tekst-gedempt{color:var(--gedempt)}
+.goud{color:var(--goud)}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:6px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.btn-goud{background:var(--goud);color:var(--asfalt)}
+.btn-goud:hover{background:var(--goud-d)}
+.btn-groot{padding:16px 28px;font-size:19px}
+.btn-outline{border:2px solid var(--goud);color:var(--goud);padding:12px 24px}
+.btn-outline:hover{background:var(--goud);color:var(--asfalt)}
+.tlink{color:var(--tekst);text-decoration:underline;text-decoration-color:var(--goud);text-underline-offset:5px;text-decoration-thickness:2px}
+.tlink:hover{color:var(--goud)}
+
+/* wegstreep */
+.streep-h{height:4px;background:repeating-linear-gradient(90deg,var(--goud) 0 28px,transparent 28px 46px)}
+.streep-v{width:4px;background:repeating-linear-gradient(180deg,var(--goud) 0 28px,transparent 28px 46px)}
+.streep-donker{height:4px;background:repeating-linear-gradient(90deg,var(--asfalt) 0 28px,transparent 28px 46px)}
+
+/* demobalk + nav */
+.demo{background:var(--goud);color:var(--asfalt);font-size:13px;height:32px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;line-height:1.1}
+.demo a{font-weight:600;text-underline-offset:3px}
+.nav{position:sticky;top:0;z-index:50;background:var(--asfalt);border-bottom:1px solid var(--lijn)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.merk{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Saira Condensed';font-weight:700;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.merk img{height:28px;width:auto}
+.nav-links{display:none;gap:32px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--gedempt)}
+.nav-links a:hover{color:var(--goud)}
+.nav .btn{padding:10px 14px;font-size:15px;white-space:nowrap}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;border:1px solid var(--lijn);border-radius:6px;padding:8px 12px;font-weight:600;font-size:15px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:48px;background:var(--licht);border:1px solid var(--lijn);border-radius:6px;display:flex;flex-direction:column;min-width:180px}
+.menu nav a{padding:12px 16px;text-decoration:none;border-bottom:1px solid var(--lijn)}
+.menu nav a:last-child{border:0}
+.nav-tel-lang{display:none}
+@media(max-width:520px){.merk{font-size:17px;gap:8px}.merk img{height:22px}.nav-in{gap:8px}.nav .btn{padding:9px 12px;font-size:14px}.menu summary{padding:7px 10px;font-size:14px}}
+@media(max-width:400px){.merk span{display:none}}
+@media(min-width:900px){.nav-links{display:flex}.menu{display:none}.nav-tel-lang{display:inline}.nav-tel-kort{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr}
+.hero-foto{position:relative;height:40svh;min-height:260px;overflow:hidden;clip-path:url(#bocht-onder)}
+.hero-foto img,.taxi-foto img{position:absolute;left:0;top:0;width:100%;height:113.6%;object-fit:cover;object-position:50% 0}
+.hero-lijn{display:none}
+.hero-tekst{padding:20px 20px 40px}
+.eyebrow{font-weight:500;color:var(--goud);font-size:15px;margin:0 0 10px}
+.hero h1{font-weight:800;font-size:44px;margin:0 0 16px}
+.intro{color:var(--tekst);opacity:.9;margin:0 0 22px;max-width:36ch}
+.hero .cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sterren{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:var(--gedempt)}
+.sterren svg{width:18px;height:18px;fill:var(--goud)}
+@media(min-width:900px){
+  .hero{min-height:calc(88dvh - 96px)}
+  .hero-grid{grid-template-columns:5fr 7fr;min-height:inherit}
+  .hero-tekst{grid-column:1;grid-row:1;padding:64px 24px 64px max(40px,calc((100vw - 1200px)/2 + 40px));align-self:center;position:relative;z-index:2}
+  .hero-foto{grid-column:2;grid-row:1}
+  .hero h1{font-size:clamp(64px,6.4vw,88px)}
+  .hero-foto{height:auto;min-height:620px;clip-path:url(#bocht-links);margin-left:-60px}
+  .hero-lijn{display:block;position:absolute;inset:0 0 0 calc(41.66% - 60px);width:calc(58.34% + 60px);height:100%;pointer-events:none;z-index:3}
+  .hero-lijn path{vector-effect:non-scaling-stroke}
+}
+.hero-lijn path{fill:none;stroke:var(--goud);stroke-width:4;stroke-dasharray:28 18}
+html.js .hero-lijn{animation:lijn 1.4s ease-out both}
+@keyframes lijn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+/* aanpak */
+.sectie{padding:72px 0}
+.sectie.licht{background:var(--licht)}
+.sectie h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;margin:0 0 18px}
+.aanpak-grid{display:grid;gap:40px}
+@media(min-width:900px){.aanpak-grid{grid-template-columns:5fr 7fr;gap:80px}.sectie{padding:104px 0}}
+.punten{position:relative;list-style:none;margin:0;padding:0 0 0 44px}
+.punten::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:4px;background:repeating-linear-gradient(180deg,var(--goud) 0 28px,transparent 28px 46px)}
+.punten li{position:relative;padding:0 0 26px;font-size:19px;font-weight:500;max-width:34ch}
+.punten li:last-child{padding-bottom:0}
+.punten li::before{content:"";position:absolute;left:-44px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--goud);border:5px solid var(--licht);box-sizing:border-box;box-shadow:0 0 0 2px var(--goud)}
+.punten li{max-width:none}
+.punten b{font-weight:600}
+
+/* stappen */
+.stappen{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0;position:relative}
+.stap{position:relative;padding:0 0 32px 64px}
+.stap:last-child{padding-bottom:0}
+.stap::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:4px;background:repeating-linear-gradient(180deg,var(--goud) 0 14px,transparent 14px 24px)}
+.stap:last-child::before{display:none}
+.stap .nr{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--goud);color:var(--asfalt);display:flex;align-items:center;justify-content:center;font-family:'Saira Condensed';font-weight:800;font-size:26px}
+.stap h3{font-size:26px;margin:0 0 4px;padding-top:6px}
+.stap p{margin:0;color:var(--gedempt);font-size:16px}
+@media(min-width:900px){
+  .stappen{grid-template-columns:repeat(5,1fr);gap:24px;padding-top:0}
+  .stappen::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,var(--goud) 0 28px,transparent 28px 46px)}
+  .stap{padding:64px 0 0}
+  .stap::before{display:none}
+  .stap .nr{left:0;top:0}
+  .stap h3{padding-top:0}
+}
+
+/* pakketten */
+.pak-lijst{margin:40px 0 0;border-top:1px solid var(--lijn)}
+.rij{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:22px 0 22px 0;border-bottom:1px solid var(--lijn);align-items:baseline}
+.rij .naam{font-family:'Saira Condensed';font-weight:700;font-size:28px;line-height:1.1}
+.rij .inhoud{grid-column:1/2;color:var(--gedempt);font-size:16px;margin:0}
+.rij .inhoud b{color:var(--tekst);font-weight:600}
+.rij .prijs{grid-row:1/3;grid-column:2;text-align:right;font-family:'Saira Condensed';font-weight:700;font-size:34px;font-variant-numeric:tabular-nums;line-height:1.1}
+.rij .prijs small{display:block;font-family:'Figtree';font-weight:500;font-size:14px;color:var(--gedempt)}
+.rij.fav{background:var(--asfalt);border-left:4px solid var(--goud);padding-left:20px}
+.rij .tag{display:block;font-family:'Figtree';font-weight:600;font-size:14px;color:var(--goud);letter-spacing:0}
+@media(min-width:800px){
+  .rij{grid-template-columns:230px 1fr 190px;padding:26px 0;align-items:center;gap:24px}
+  .rij .inhoud{grid-column:2}
+  .rij .prijs{grid-row:auto;grid-column:3}
+  .rij.fav{padding-left:20px;margin-left:-24px;padding-right:0}
+}
+.los{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:28px;font-size:17px}
+.los span{color:var(--gedempt)}
+.los b{font-family:'Saira Condensed';font-size:26px;margin-left:8px;font-variant-numeric:tabular-nums}
+.inbegrepen{margin-top:48px;display:grid;gap:24px;background:var(--asfalt);padding:28px;border-left:4px solid var(--goud)}
+.inbegrepen h3{font-size:28px;margin:0}
+.inbegrepen ul{margin:0;padding:0;list-style:none;display:grid;gap:8px 32px}
+.inbegrepen li{padding-left:22px;position:relative}
+.inbegrepen li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:4px;background:var(--goud)}
+@media(min-width:800px){.inbegrepen{grid-template-columns:240px 1fr;padding:32px 40px}.inbegrepen ul{grid-template-columns:1fr 1fr}}
+.pak-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:40px}
+
+/* reviews */
+.reviews{background:var(--goud);color:var(--asfalt);position:relative;padding:88px 0}
+.reviews::before,.reviews::after{content:"";position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--asfalt) 0 28px,transparent 28px 46px)}
+.reviews::before{top:22px}.reviews::after{bottom:22px}
+.rev-grid{display:grid;gap:40px}
+.score{font-family:'Saira Condensed';font-weight:800;font-size:112px;line-height:.85;letter-spacing:-.02em}
+.rev-sub{font-weight:600;font-size:18px;margin-top:10px}
+.quote{margin:0}
+.quote p{margin:0 0 10px;max-width:60ch}
+.quote cite{font-style:normal;font-weight:600}
+.quote.groot p{font-family:'Saira Condensed';font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.quote.klein p{font-size:17px}
+.rev-rechts{display:grid;gap:32px}
+.rev-onder{display:grid;gap:28px;border-top:2px solid rgba(28,29,31,.35);padding-top:28px}
+@media(min-width:900px){
+  .reviews{padding:112px 0}
+  .rev-grid{grid-template-columns:4fr 8fr;gap:72px}
+  .score{font-size:140px}
+  .rev-onder{grid-template-columns:1fr 1fr;gap:40px}
+}
+
+/* taxi */
+.taxi-grid{display:grid;gap:36px}
+.taxi-foto{position:relative;height:56svh;min-height:320px;overflow:hidden;clip-path:url(#bocht-onder)}
+.taxi-tekst{padding-bottom:72px}
+.vanaf{display:flex;align-items:baseline;gap:12px;margin:0 0 20px}
+.vanaf b{font-family:'Saira Condensed';font-weight:700;font-size:44px;color:var(--goud);font-variant-numeric:tabular-nums}
+.leer{list-style:none;margin:0 0 20px;padding:0}
+.leer li{padding:12px 0 12px 26px;border-bottom:1px solid var(--lijn);position:relative}
+.leer li::before{content:"";position:absolute;left:0;top:1.35em;width:12px;height:4px;background:var(--goud)}
+@media(min-width:900px){
+  .taxi-grid{grid-template-columns:6fr 6fr;gap:0;align-items:stretch}
+  .taxi-foto{height:auto;min-height:700px;clip-path:url(#bocht-rechts);margin-left:calc((100vw - min(100vw,1200px))/-2 - 0px)}
+  .taxi-tekst{padding:96px 40px 96px 24px;align-self:center}
+  .taxi-tekst h2{font-size:clamp(36px,3.6vw,52px)}
+  .taxi-sectie{overflow:hidden}
+}
+
+/* vragen */
+.vragen{display:grid;gap:0 72px;margin-top:40px}
+.vragen div{padding:22px 0;border-top:1px solid var(--lijn)}
+.vragen h3{font-size:26px;margin:0 0 8px}
+.vragen p{margin:0;color:var(--gedempt)}
+@media(min-width:800px){.vragen{grid-template-columns:1fr 1fr}}
+
+/* contact */
+.contact-grid{display:grid;gap:56px}
+.grote-tel{display:block;font-family:'Saira Condensed';font-weight:800;font-size:clamp(40px,6vw,60px);color:var(--goud);text-decoration:none;line-height:1;margin:8px 0 24px}
+.grote-tel:hover{color:var(--goud-d)}
+.cgeg{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cgeg a{text-underline-offset:4px}
+.tijden{width:100%;border-collapse:collapse;margin-top:8px}
+.tijden td{padding:12px 0;border-bottom:1px solid var(--lijn);font-variant-numeric:tabular-nums}
+.tijden td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.cform{display:grid;gap:14px}
+.cform label{display:grid;gap:6px;font-weight:500;font-size:15px;color:var(--gedempt)}
+.cform input,.cform select,.cform textarea{background:var(--licht);border:1px solid var(--lijn);border-radius:6px;color:var(--tekst);font:inherit;padding:12px 14px;width:100%}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--goud);outline-offset:1px}
+.cform button{border:0;cursor:pointer;padding:15px 24px;font-size:17px;font-family:inherit}
+.contact-h3{font-size:30px;margin:0 0 12px}
+@media(min-width:1000px){.contact-grid{grid-template-columns:4.5fr 4fr 4fr;gap:48px}}
+
+/* footer */
+footer{border-top:1px solid var(--lijn);padding:56px 0 40px;color:var(--gedempt);font-size:15px}
+.foot{display:grid;gap:28px}
+.foot img{height:34px;width:auto;margin-bottom:12px}
+.foot .slogan{font-family:'Saira Condensed';font-weight:700;font-size:26px;color:var(--tekst)}
+@media(min-width:800px){.foot{grid-template-columns:2fr 1fr 1fr}}
+
+/* onderbalk mobiel */
+.onderbalk{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr;height:56px}
+.onderbalk a{display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;font-size:17px}
+.onderbalk .bel{background:var(--goud);color:var(--asfalt)}
+.onderbalk .wa{background:var(--asfalt);color:var(--tekst);border-top:1px solid var(--lijn)}
+@media(min-width:900px){.onderbalk{display:none}body{padding-bottom:0}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- clip-paths -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="bocht-links" clipPathUnits="objectBoundingBox">
+      <path d="M0.22,0 L1,0 L1,1 L0.02,1 C0.02,0.55 0.22,0.45 0.22,0 Z"/>
+    </clipPath>
+    <clipPath id="bocht-rechts" clipPathUnits="objectBoundingBox">
+      <path d="M0,0 L0.8,0 C0.8,0.45 0.98,0.55 0.98,1 L0,1 Z"/>
+    </clipPath>
+    <clipPath id="bocht-onder" clipPathUnits="objectBoundingBox">
+      <path d="M0,0 L1,0 L1,0.9 C0.7,1.02 0.35,0.78 0,0.94 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<div class="demo">
+  <span>Demo voor Top Coureur Rijschool, gemaakt door&nbsp;<a href="https://hagenweb.nl">Hagenweb</a></span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="merk" href="#top"><img src="assets/site-01.png" alt=""><span>Top Coureur Rijschool</span></a>
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#aanpak">Aanpak</a>
+      <a href="#pakketten">Pakketten</a>
+      <a href="#taxi">Taxi</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-goud" href="tel:0657045706"><span class="nav-tel-lang">Bel 06 570 4 570 6</span><span class="nav-tel-kort">Bel ons</span></a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav>
+          <a href="#aanpak">Aanpak</a>
+          <a href="#pakketten">Pakketten</a>
+          <a href="#taxi">Taxi</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-foto">
+      <img src="assets/google-04.jpg" alt="Lesauto van Top Coureur Rijschool met daklicht">
+    </div>
+    <svg class="hero-lijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0.02,1 C0.02,0.55 0.22,0.45 0.22,0" transform="translate(0.012,0)"/>
+    </svg>
+    <div class="hero-tekst wrap" style="max-width:none">
+      <p class="eyebrow">Rijschool in Deventer en omgeving Apeldoorn</p>
+      <h1>Start als leerling, eindig als Top Coureur.</h1>
+      <p class="intro">Een geduldige instructeur, een lesplan op jouw tempo en lessen in de ochtend, avond of het weekend. Je doet examen in dezelfde vertrouwde lesauto.</p>
+      <div class="cta">
+        <a class="btn btn-goud btn-groot" href="tel:0657045706">Bel 06 570 4 570 6</a>
+        <a class="tlink" href="#pakketten">Bekijk de pakketten</a>
+      </div>
+      <div class="sterren">
+        <span style="display:flex;gap:2px" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </span>
+        <span>5,0 op Google, 18 reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AANPAK -->
+<section class="sectie licht" id="aanpak">
+  <div class="wrap aanpak-grid">
+    <div>
+      <h2>Rustig leren, sterk in het echte verkeer.</h2>
+      <p class="tekst-gedempt">Elke leerling is anders. Daarom krijg je bij ons persoonlijke aandacht en een lesplan dat past bij jouw tempo en leerstijl. Zo word je niet alleen klaar voor het examen, maar ook een zelfverzekerde bestuurder.</p>
+    </div>
+    <ul class="punten">
+      <li>Geduldige instructeurs die precies weten wat het CBR verwacht</li>
+      <li>Een persoonlijk lesplan, afgestemd op jouw niveau en doelen</li>
+      <li>Lessen in de ochtend, avond en weekend</li>
+      <li>Rijlessen en examen in dezelfde vertrouwde lesauto</li>
+      <li>Spoedtrajecten voor wie snel zijn rijbewijs wil halen</li>
+      <li>Begeleiding bij faalangst en onzekerheid</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ZO WERKT HET -->
+<section class="sectie" id="stappen">
+  <div class="wrap">
+    <h2>Van proefles tot rijbewijs</h2>
+    <ol class="stappen">
+      <li class="stap"><span class="nr">1</span><h3>Proefles</h3><p>Optioneel. Maak kennis met je instructeur en krijg een realistische inschatting van jouw startniveau.</p></li>
+      <li class="stap"><span class="nr">2</span><h3>Pakket kiezen</h3><p>Kies handgeschakeld of automaat en het rijlespakket dat past bij jouw doel en tempo.</p></li>
+      <li class="stap"><span class="nr">3</span><h3>Rijlessen en voortgang</h3><p>Stap voor stap beter rijden met duidelijke doelen en persoonlijke feedback.</p></li>
+      <li class="stap"><span class="nr">4</span><h3>Examentraining</h3><p>Gericht oefenen op examenroutes en de onderdelen waar het CBR op let.</p></li>
+      <li class="stap"><span class="nr">5</span><h3>CBR-praktijkexamen</h3><p>Je doet het examen bij voorkeur in onze lesauto, voor rust en herkenning.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PAKKETTEN -->
+<section class="sectie licht" id="pakketten">
+  <div class="wrap">
+    <h2>Kies je pakket</h2>
+    <p class="tekst-gedempt" style="margin:0">Vanaf Voorsprong 20 zit het examen erbij.</p>
+
+    <div class="pak-lijst">
+      <div class="rij">
+        <div class="naam">Extra 10</div>
+        <p class="inhoud"><b>10 lessen</b>, persoonlijk lesplan, examen niet inbegrepen</p>
+        <div class="prijs">€600</div>
+      </div>
+      <div class="rij">
+        <div class="naam">Voorsprong 20</div>
+        <p class="inhoud"><b>20 lessen</b>, praktijkexamen en proefles inbegrepen</p>
+        <div class="prijs">€1.450</div>
+      </div>
+      <div class="rij">
+        <div class="naam">Standaard 25</div>
+        <p class="inhoud"><b>25 lessen</b>, gestructureerd lesplan, examen en proefles inbegrepen</p>
+        <div class="prijs">€1.750<small>automaat €1.850</small></div>
+      </div>
+      <div class="rij fav">
+        <div class="naam">Favoriet 30<span class="tag">Meest gekozen</span></div>
+        <p class="inhoud"><b>30 lessen</b>, extra examenvoorbereiding, examen en proefles inbegrepen</p>
+        <div class="prijs">€2.050<small>automaat €2.150</small></div>
+      </div>
+      <div class="rij">
+        <div class="naam">VIP Turbo 30</div>
+        <p class="inhoud"><b>30 lessen</b>, spoedopleiding mogelijk, prioriteit in planning</p>
+        <div class="prijs">€2.250</div>
+      </div>
+      <div class="rij">
+        <div class="naam">Expert 40</div>
+        <p class="inhoud"><b>40 lessen</b>, intensieve begeleiding, geschikt voor een rustig of onzeker leertraject</p>
+        <div class="prijs">€2.650<small>automaat €2.750</small></div>
+      </div>
+    </div>
+
+    <div class="los">
+      <span>Losse rijles<b>€65</b></span>
+      <span>Praktijkexamen<b>€350</b></span>
+      <span>BNOR-examen<b>€415</b></span>
+    </div>
+
+    <div class="inbegrepen">
+      <h3>Bij elk pakket</h3>
+      <div>
+        <ul>
+          <li>Voortgangsfeedback</li>
+          <li>Gratis proefexamenroutes</li>
+          <li>Examen in eigen lesauto</li>
+          <li>Flexibele planning</li>
+        </ul>
+        <p class="tekst-gedempt" style="margin:16px 0 0;font-size:15px">Eenmalig inschrijfgeld €30.</p>
+      </div>
+    </div>
+
+    <div class="pak-cta">
+      <a class="btn btn-goud btn-groot" href="tel:0657045706">Bel om een pakket te kiezen</a>
+      <a class="tlink" href="mailto:info@topcoureurrijschool.nl">Mail ons</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap rev-grid">
+    <div>
+      <div class="score">5,0</div>
+      <div class="rev-sub">18 reviews op Google</div>
+    </div>
+    <div class="rev-rechts">
+      <figure class="quote groot">
+        <p>“Ik ben meer dan tevreden over deze rijschool. Er is altijd een hele fijne en gezellige sfeer in de auto. Er wordt goed uitgelegd hoe je het beste iets kan doen waardoor je het rijden heel snel leert en oppakt. Ik ben in 1x geslaagd en ik zou iedereen aanraden die nog naar een rijschool zoekt!”</p>
+        <cite>Danté Te winkel</cite>
+      </figure>
+      <div class="rev-onder">
+        <figure class="quote klein">
+          <p>“Geduldige instructeur, duidelijke uitleg en een heel fijne sfeer in de auto. Dankzij de goede begeleiding met veel zelfvertrouwen mijn rijbewijs gehaald. Absoluut een aanrader voor iedereen in de regio!”</p>
+          <cite>Devid Vrijburg</cite>
+        </figure>
+        <figure class="quote klein">
+          <p>“Een uitstekende rijschool met een vriendelijke en eerlijke instructeur. Plezierig autorijden, flexibele lestijden en een comfortabele omgeving – dat is waar Top Coureur Rijschool voor staat.”</p>
+          <cite>Влад Самойленко</cite>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAXI -->
+<section class="sectie taxi-sectie" id="taxi" style="padding-bottom:0;padding-top:0">
+  <div class="taxi-grid" style="max-width:1440px;margin:0 auto">
+    <div class="taxi-foto">
+      <img src="assets/google-01.jpg" alt="Zwarte Golf lesauto van Top Coureur Rijschool in de avond" style="object-position:50% 0">
+    </div>
+    <div class="taxi-tekst wrap" style="max-width:none">
+      <h2>Je taxirijbewijs, gericht op het CBR.</h2>
+      <p class="vanaf"><span class="tekst-gedempt">Opleiding</span> <b>vanaf €750</b></p>
+      <ul class="leer">
+        <li>Taxirijden in stad en op de snelweg</li>
+        <li>Klantgericht omgaan met passagiers</li>
+        <li>Examentraining in dezelfde auto als het examen</li>
+        <li>Volledige voorbereiding op het CBR-praktijkexamen</li>
+      </ul>
+      <p class="tekst-gedempt" style="margin:0 0 24px">Lessen in Deventer en Rotterdam.</p>
+      <a class="btn btn-outline btn-groot" href="tel:0657045706">Meld je aan</a>
+    </div>
+  </div>
+</section>
+
+<!-- VRAGEN -->
+<section class="sectie licht" id="vragen">
+  <div class="wrap">
+    <h2>Nog vragen?</h2>
+    <div class="vragen">
+      <div><h3>Kan ik tussentijds van pakket wisselen?</h3><p>Ja, dat is mogelijk. In overleg kijken we samen welk pakket het beste aansluit bij jouw voortgang en doel.</p></div>
+      <div><h3>Geven jullie ook les in het weekend?</h3><p>Ja, rijlessen zijn mogelijk in het weekend en in de avond, afhankelijk van beschikbaarheid.</p></div>
+      <div><h3>Is het examen inbegrepen?</h3><p>Vanaf het Voorsprong Pakket is het CBR-praktijkexamen inbegrepen. Bij het Extra 10 Pakket boek je het examen los.</p></div>
+      <div><h3>Moet ik voor het taxi-examen zelf een auto meenemen?</h3><p>Nee. Je gebruikt onze moderne lesauto tijdens het examen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sectie" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Plan je proefles.</h2>
+      <a class="grote-tel" href="tel:0657045706">06 570 4 570 6</a>
+      <ul class="cgeg">
+        <li><a href="mailto:info@topcoureurrijschool.nl">info@topcoureurrijschool.nl</a></li>
+        <li><a href="https://wa.me/31657045706">Liever WhatsApp? Stuur een bericht</a></li>
+        <li class="tekst-gedempt">Loomanstraat 5, 7416 BS Deventer</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="contact-h3">Openingstijden</h3>
+      <table class="tijden">
+        <tr><td>Maandag tot en met vrijdag</td><td>07:00 - 21:00</td></tr>
+        <tr><td>Zaterdag</td><td>12:00 - 20:00</td></tr>
+        <tr><td>Zondag</td><td>12:00 - 18:00</td></tr>
+      </table>
+    </div>
+    <form class="cform" action="#" onsubmit="event.preventDefault();this.querySelector('button').textContent='Bedankt, we nemen contact op';">
+      <h3 class="contact-h3">Stuur een bericht</h3>
+      <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
+      <label>Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
+      <label>Waar gaat het over?
+        <select name="keuze">
+          <option>Handgeschakeld</option>
+          <option>Automaat</option>
+          <option>Taxi</option>
+          <option>Proefles</option>
+        </select>
+      </label>
+      <label>Bericht<textarea name="bericht" rows="3"></textarea></label>
+      <button class="btn btn-goud" type="submit">Verstuur</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/site-01.png" alt="Top Coureur Rijschool">
+      <div class="slogan">Start als leerling, eindig als Top Coureur.</div>
+    </div>
+    <div>
+      Loomanstraat 5<br>7416 BS Deventer<br>KVK 95521674
+    </div>
+    <div>
+      <a href="tel:0657045706">06 570 4 570 6</a><br>
+      <a href="mailto:info@topcoureurrijschool.nl">info@topcoureurrijschool.nl</a><br>
+      <span style="display:block;margin-top:12px">Demo gemaakt door <a href="https://hagenweb.nl" style="color:var(--goud)">Hagenweb</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="onderbalk">
+  <a class="bel" href="tel:0657045706">Bel nu</a>
+  <a class="wa" href="https://wa.me/31657045706">WhatsApp</a>
+</div>
+
+</body>
+</html>

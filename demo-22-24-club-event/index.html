@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22-24 Club & Event Doetinchem | Hier gaat het oosten uit.</title>
+<meta name="description" content="22-24 Club & Event aan de Grutstraat in Doetinchem. Bekijk de agenda, pak je tickets of regel een VIP-tafel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { nacht:'#170F1C', pruim:'#2A1733', paars:'#6B2C6E', goud:'#CDB56A', licht:'#F3EEE6', dempt:'#B7A9BC' },
+  fontFamily: { kop:['"Big Shoulders Display"','Impact','sans-serif'], tekst:['Figtree','system-ui','sans-serif'] }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background:#170F1C; color:#F3EEE6; font-family:Figtree,system-ui,sans-serif; font-size:17px; line-height:1.6; }
+  .kop { font-family:'Big Shoulders Display',Impact,sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-0.01em; line-height:0.9; }
+  .naam { font-family:'Big Shoulders Display',Impact,sans-serif; font-weight:800; letter-spacing:-0.01em; line-height:1; }
+  .tekst { max-width:60ch; }
+  .korrel { position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.09; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .knop { display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; font-weight:600; transition:background .2s, transform .2s; }
+  .knop-goud { background:#CDB56A; color:#170F1C; }
+  .knop-goud:hover { background:#E0CB82; }
+  .knop-lijn { border:1.5px solid #CDB56A; color:#F3EEE6; }
+  .knop-lijn:hover { background:rgba(205,181,106,.14); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid #CDB56A; outline-offset:3px; }
+
+  /* Hero */
+  .hero-cirkel { aspect-ratio:1; border-radius:50%; overflow:hidden; }
+  .hero-cirkel img { width:100%; height:100%; object-fit:cover; object-position:60% 40%; }
+  .punt { background:#CDB56A; border-radius:50%; }
+  .js .punt-land { animation: landen 1s cubic-bezier(.3,1.4,.5,1) both; }
+  @keyframes landen { from { transform:translateY(-60px) scale(.6); } to { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .js .punt-land { animation:none; } }
+
+  /* Agenda */
+  .rij { display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 1.25rem 1rem; margin:0 -1.25rem; }
+  .rij > li { flex:0 0 72%; scroll-snap-align:center; }
+  @media (min-width:768px) { .rij { display:grid; grid-template-columns:repeat(3,1fr); gap:3.5rem 2rem; overflow:visible; padding:0; margin:0; }
+    .rij > li { flex:none; } }
+  .poster { aspect-ratio:768/1086; width:100%; display:block; object-fit:contain; background:#2A1733; }
+  .datum { width:5.5rem; height:5.5rem; border-radius:50%; background:#CDB56A; color:#170F1C; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:none; }
+
+  /* Overgang */
+  .boog-boven { border-top-left-radius:50% 4.5rem; border-top-right-radius:50% 4.5rem; }
+  .boog-foto { border-radius:9999px 9999px 0 0; }
+
+  .veld { width:100%; background:rgba(243,238,230,.06); border:1px solid rgba(183,169,188,.4); border-radius:1rem; padding:.7rem 1rem; color:#F3EEE6; font:inherit; }
+  .veld::placeholder { color:#B7A9BC; }
+  .scrollrij { scrollbar-width:none; } .scrollrij::-webkit-scrollbar { display:none; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 md:pb-0">
+<div class="korrel" aria-hidden="true"></div>
+
+<!-- Bovenbalk -->
+<div class="bg-goud text-nacht text-center text-sm font-medium py-1.5 px-3">
+  Demo voor 22-24 Club &amp; Event, gemaakt door <a href="https://hagenweb.nl" class="underline font-semibold">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-nacht/95 backdrop-blur border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-5 flex items-center justify-between">
+    <a href="#top" aria-label="22-24 Club & Event, naar boven"><img src="assets/site-01.png" alt="22-24 Club & Event" class="h-12 md:h-16 w-auto"></a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium" aria-label="Hoofdmenu">
+      <a href="#agenda" class="hover:text-goud">Agenda</a>
+      <a href="#fotos" class="hover:text-goud">Foto's</a>
+      <a href="#vip" class="hover:text-goud">VIP</a>
+      <a href="#vieren" class="hover:text-goud">Iets te vieren?</a>
+      <a href="#contact" class="hover:text-goud">Contact</a>
+      <a href="#agenda" class="knop knop-goud px-6 py-2">Tickets</a>
+    </nav>
+    <a href="#agenda" class="md:hidden knop knop-goud px-5 py-2 text-[15px]">Tickets</a>
+  </div>
+  <nav class="md:hidden scrollrij overflow-x-auto flex gap-6 px-5 pb-2 text-sm font-medium text-dempt whitespace-nowrap" aria-label="Menu">
+    <a href="#agenda">Agenda</a><a href="#fotos">Foto's</a><a href="#vip">VIP</a><a href="#vieren">Iets te vieren?</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:grid md:grid-cols-12 md:items-center md:min-h-[740px]">
+    <!-- Cirkel mobiel -->
+    <div class="md:hidden relative h-[70vw] mt-4">
+      <div class="hero-cirkel absolute left-1/2 -translate-x-1/2 top-0 w-[120vw]"><img src="assets/site-02.jpg" alt="Volle dansvloer bij 22-24 Club &amp; Event"></div>
+      <div class="absolute inset-x-0 bottom-0 h-[26vw] bg-gradient-to-t from-nacht to-transparent"></div>
+    </div>
+
+    <div class="md:col-span-5 relative z-10 mt-0 md:mt-0 pt-3 pb-8 md:py-20">
+      <p class="font-medium text-dempt">Club &amp; Event in Doetinchem</p>
+      <h1 class="kop text-[56px] md:text-[96px] mt-2">Hier gaat het oosten uit.</h1>
+      <p class="mt-5 tekst text-licht/90">Grote namen, eigen feesten en een volle dansvloer aan de Grutstraat. Check wat er deze maand gebeurt, pak je tickets of regel een VIP-tafel voor jou en je vrienden.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="#agenda" class="knop knop-goud text-lg px-8 py-4 w-full sm:w-auto">Bekijk agenda &amp; tickets</a>
+        <a href="#vip" class="underline underline-offset-4 decoration-goud font-medium hover:text-goud">VIP-tafel reserveren</a>
+      </div>
+    </div>
+
+    <!-- Cirkel desktop -->
+    <div class="hidden md:block md:col-span-7 relative self-stretch">
+      <div class="hero-cirkel absolute top-1/2 -translate-y-1/2 left-4 w-[720px]"><img src="assets/site-02.jpg" alt="Volle dansvloer bij 22-24 Club &amp; Event"></div>
+      <div class="punt punt-land absolute w-[90px] h-[90px] left-0 bottom-16"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Agenda -->
+<section id="agenda" class="py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5">
+    <h2 class="kop text-5xl md:text-7xl mb-10">Deze maand in de club</h2>
+    <ul class="rij pb-6">
+      <li>
+        <img class="poster" src="assets/site-03.jpg" alt="Poster Sequoia XXL" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">5</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">Sequoia XXL</h3><p class="text-sm text-dempt">Zaterdag 5 december, gratis toegang</p>
+          <a href="mailto:info@22-24.com?subject=Tickets Sequoia XXL" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+      <li>
+        <img class="poster" src="assets/site-04.jpg" alt="Poster Cafe Dikke Tinus XXL" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">12</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">Cafe Dikke Tinus XXL</h3><p class="text-sm text-dempt">Zaterdag 12 december</p>
+          <a href="mailto:info@22-24.com?subject=Tickets Cafe Dikke Tinus XXL" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+      <li>
+        <img class="poster" src="assets/site-05.jpg" alt="Poster Stêlz je niet aan!" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">19</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">Stêlz je niet aan!</h3><p class="text-sm text-dempt">19 december</p>
+          <a href="mailto:info@22-24.com?subject=Tickets Stêlz je niet aan!" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+      <li>
+        <img class="poster" src="assets/site-06.jpg" alt="Poster No-Go Zone" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">25</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">No-Go Zone</h3><p class="text-sm text-dempt">25 december</p>
+          <a href="mailto:info@22-24.com?subject=Tickets No-Go Zone" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+      <li>
+        <img class="poster" src="assets/site-07.jpg" alt="Poster Playground Winter Wonderland" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">26</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">Playground Winter Wonderland</h3><p class="text-sm text-dempt">26 december</p>
+          <a href="mailto:info@22-24.com?subject=Tickets Playground Winter Wonderland" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+      <li>
+        <img class="poster" src="assets/site-08.jpg" alt="Poster In vuur en vlam, New Years Eve" loading="lazy">
+        <div class="flex items-center gap-4 mt-4">
+          <div class="datum"><span class="naam text-3xl">31</span><span class="text-xs font-semibold leading-none">dec</span></div>
+          <div><h3 class="naam text-2xl uppercase">In vuur en vlam</h3><p class="text-sm text-dempt">New Years Eve, 31 december</p>
+          <a href="mailto:info@22-24.com?subject=Tickets In vuur en vlam" class="knop knop-lijn px-4 py-1.5 text-sm mt-2">Tickets &amp; info</a></div>
+        </div>
+      </li>
+    </ul>
+    <p class="mt-10 text-dempt text-sm">Wees als eerste op de hoogte via onze socials.</p>
+  </div>
+</section>
+
+<!-- 3. Sfeer -->
+<section id="fotos" class="bg-pruim boog-boven pt-20 pb-16 md:pt-28 md:pb-24">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="md:grid md:grid-cols-12 md:gap-12 items-start">
+      <div class="md:col-span-5 md:sticky md:top-28">
+        <h2 class="kop text-5xl md:text-7xl">Zo ziet een avond eruit</h2>
+        <p class="mt-5 tekst text-licht/90">22-24 is dé club en evenementenlocatie van het oosten. Beleving staat centraal: licht, rook, confetti en een zaal die meezingt.</p>
+      </div>
+      <div class="md:col-span-7 mt-10 md:mt-0 grid grid-cols-6 gap-3 md:gap-4">
+        <div class="col-span-6 relative mb-10 md:mb-14">
+          <img src="assets/google-01.jpg" alt="Rook en kanonnen in de zaal" class="w-full aspect-[3/2] object-cover" loading="lazy">
+          <img src="assets/google-02.jpg" alt="Confetti en het 22-24 logo op het scherm" class="absolute -bottom-10 -right-1 md:-bottom-14 md:-right-6 w-32 h-32 md:w-52 md:h-52 rounded-full object-cover border-4 border-pruim" loading="lazy">
+        </div>
+        <img src="assets/google-03.jpg" alt="Feestende zaal" class="col-span-6 sm:col-span-3 w-full aspect-video object-cover" style="object-position:center 60%" loading="lazy">
+        <img src="assets/google-06.jpg" alt="Carnaval in de club, de Prins op het scherm" class="col-span-6 sm:col-span-3 w-full aspect-video object-cover" loading="lazy">
+      </div>
+    </div>
+    <div class="mt-16">
+      <h3 class="naam text-3xl uppercase mb-4">Eerdere avonden</h3>
+      <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-x-10 border-t border-white/10">
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">Vroegzat</span><span class="text-dempt text-sm">10.10.2026</span></li>
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">Bloom</span><span class="text-dempt text-sm">31.01.2026</span></li>
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">Jannes in de club</span><span class="text-dempt text-sm">03.01.2026</span></li>
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">Cafe Dikke Tinus XXL</span><span class="text-dempt text-sm">13.12.2025</span></li>
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">19-jarig bestaan</span><span class="text-dempt text-sm">11.10.2025</span></li>
+        <li class="flex justify-between items-baseline gap-4 py-3 border-b border-white/10"><span class="naam text-2xl uppercase">No Go Zone</span><span class="text-dempt text-sm">27.09.2025</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. VIP -->
+<section id="vip" class="bg-paars py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:grid md:grid-cols-12 md:gap-14 items-center">
+    <div class="md:col-span-7">
+      <h2 class="kop text-5xl md:text-7xl">Vier het als een VIP</h2>
+      <p class="mt-5 tekst text-licht/95">Til jouw avond en die van je vrienden naar een nog hoger niveau met een van onze VIP-arrangementen. Liever als een echte celebrity aankomen? Samen met Five Star Limo brengen we je met de limousine tot voor de deur.</p>
+      <ul class="mt-8 max-w-xl">
+        <li class="flex items-center justify-between gap-4 py-4 border-b border-goud"><span class="naam text-3xl uppercase">VIP-tafel</span><a href="mailto:info@22-24.com?subject=VIP-tafel" class="underline underline-offset-4 decoration-goud font-semibold">Vraag aan</a></li>
+        <li class="flex items-center justify-between gap-4 py-4 border-b border-goud"><span class="naam text-3xl uppercase">Limo-service</span><a href="mailto:info@22-24.com?subject=Limo-service" class="underline underline-offset-4 decoration-goud font-semibold">Vraag aan</a></li>
+      </ul>
+      <div class="mt-10 flex items-center gap-8">
+        <img src="assets/site-09.png" alt="" class="h-10 w-auto opacity-70">
+        <img src="assets/site-10.png" alt="" class="h-10 w-auto opacity-70">
+      </div>
+    </div>
+    <div class="md:col-span-5 mt-12 md:mt-0">
+      <img src="assets/google-05.jpg" alt="Bier op de bar" class="boog-foto w-full max-w-sm mx-auto md:max-w-none aspect-[4/5] object-cover" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 5. Iets te vieren -->
+<section id="vieren" class="py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:grid md:grid-cols-2 md:gap-16 items-center">
+    <h2 class="kop text-6xl md:text-[9rem]">Iets te vieren?</h2>
+    <div class="mt-8 md:mt-0">
+      <p class="tekst text-licht/90">Verjaardag, bedrijfsfeest of eigen event: vertel ons wat je in gedachten hebt, dan denken we met je mee.</p>
+      <a href="mailto:info@22-24.com?subject=Iets te vieren" class="knop knop-goud text-lg px-8 py-4 mt-6">Mail ons</a>
+      <form class="mt-8 grid sm:grid-cols-2 gap-3 max-w-xl" action="mailto:info@22-24.com" method="post" enctype="text/plain">
+        <label class="sr-only" for="f-naam">Naam</label><input id="f-naam" class="veld" name="naam" placeholder="Naam">
+        <label class="sr-only" for="f-mail">E-mail</label><input id="f-mail" class="veld" type="email" name="email" placeholder="E-mail">
+        <label class="sr-only" for="f-datum">Datum</label><input id="f-datum" class="veld" name="datum" placeholder="Datum">
+        <label class="sr-only" for="f-aantal">Aantal personen</label><input id="f-aantal" class="veld" name="aantal" placeholder="Aantal personen">
+        <label class="sr-only" for="f-bericht">Bericht</label><textarea id="f-bericht" class="veld sm:col-span-2" rows="3" name="bericht" placeholder="Wat wil je vieren?"></textarea>
+        <button class="knop knop-lijn px-6 py-3 sm:col-span-2 justify-self-start" type="submit">Verstuur</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 6. Contact -->
+<footer id="contact" class="bg-pruim boog-boven pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="md:flex md:items-end md:justify-between gap-10">
+      <div class="flex items-end gap-1">
+        <span class="kop text-[96px] md:text-[150px]">22</span>
+        <span class="punt w-5 h-5 md:w-8 md:h-8 mb-[34px] md:mb-[58px] mx-1"></span>
+        <span class="kop text-[96px] md:text-[150px]">24</span>
+      </div>
+      <address class="not-italic mt-6 md:mt-0 md:pb-6">
+        <p>Grutstraat 22-24<br>7001 BX Doetinchem</p>
+        <p class="mt-2"><a href="mailto:info@22-24.com" class="underline underline-offset-4 decoration-goud">info@22-24.com</a></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Grutstraat+22+7001+BX+Doetinchem" class="knop knop-goud px-6 py-2 mt-4" target="_blank" rel="noopener">Route</a>
+      </address>
+    </div>
+    <div class="mt-14 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-sm text-dempt">
+      <p>&copy; 2026 Club 22&middot;24</p>
+      <p class="flex gap-5"><a href="#contact" class="hover:text-licht">Privacy</a><a href="#contact" class="hover:text-licht">Cookies</a><a href="#contact" class="hover:text-licht">Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky onderbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-nacht/95 backdrop-blur border-t border-white/10 px-4 py-3 flex gap-3">
+  <a href="#agenda" class="knop knop-goud flex-1 py-3">Tickets</a>
+  <a href="mailto:info@22-24.com" class="knop knop-lijn flex-1 py-3">Mail</a>
+</div>
+
+<script>document.documentElement.classList.add('js');</script>
+</body>
+</html>
