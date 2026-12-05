@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkeersschool van den Bergh | Rijschool in Arnhem</title>
+<meta name="description" content="Rijles in Arnhem voor auto, automaat, motor, scooter en aanhanger. Bel 026 351 2024 voor een proefles.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { oranje:'#EE7B1E', oranjedk:'#D96A10', asfalt:'#25292E', lblauw:'#0D5FB3', wegdek:'#EEF0EF', grijs:'#5D646B' },
+    fontFamily: { kop:['"Barlow Condensed"','sans-serif'], tekst:['"Source Sans 3"','sans-serif'] }
+  } } }
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { font-family: "Source Sans 3", sans-serif; font-size: 17px; line-height: 1.6; color: #25292E; padding-bottom: 76px; background:#fff; }
+  @media (min-width: 768px) { body { font-size: 18px; padding-bottom: 0; } }
+  h1, h2, h3, .kop { font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: .95; letter-spacing: -0.01em; }
+  p { max-width: 65ch; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:6px; font-weight:600; transition: background .15s; }
+  .btn-oranje { background:#EE7B1E; color:#25292E; }
+  .btn-oranje:hover { background:#D96A10; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #EE7B1E; outline-offset: 2px; }
+
+  .lbord { display:inline-flex; align-items:center; justify-content:center; background:#0D5FB3; color:#fff; border-radius:4px; font-family:"Barlow Condensed",sans-serif; font-weight:700; line-height:1; }
+  .wegstreep-h { height:4px; background: repeating-linear-gradient(90deg, #fff 0 24px, transparent 24px 40px); }
+  .wegstreep-v { width:4px; background: repeating-linear-gradient(180deg, #fff 0 24px, transparent 24px 40px); }
+  .wegstreep-grijs { height:4px; background: repeating-linear-gradient(90deg, #25292E 0 24px, transparent 24px 40px); opacity:.25; }
+
+  /* Hero */
+  .hero-foto { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  @media (min-width: 1024px) {
+    .hero-foto { clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%); }
+  }
+  .hero-foto img { object-position: 62% 40%; }
+  .schuin-l { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 96%); }
+  .foto-schuin { clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%); }
+  .foto-schuin-b { clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%); }
+
+  @keyframes schuif { from { transform: translateX(28px); } to { transform: none; } }
+  html.js .hero-foto img { animation: schuif .9s cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { html.js .hero-foto img { animation: none; } html { scroll-behavior: auto; } }
+
+  .tekstlink { font-weight:600; text-decoration: underline; text-decoration-color:#EE7B1E; text-decoration-thickness:3px; text-underline-offset:4px; }
+  .tekstlink:hover { color:#D96A10; }
+
+  .contact-vlak { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 1024px) { .contact-vlak { clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); } }
+
+  label { display:block; font-weight:600; font-size:15px; margin-bottom:4px; }
+  .veld { width:100%; border:2px solid #C9CED2; border-radius:6px; padding:10px 12px; background:#fff; font: inherit; }
+  .veld:focus { border-color:#EE7B1E; outline: 3px solid rgba(238,123,30,.35); outline-offset:0; }
+  .quote-teken { font-family:"Barlow Condensed",sans-serif; font-weight:700; color:#EE7B1E; line-height:.6; }
+  td, th { font-variant-numeric: tabular-nums; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- Demo-balk -->
+<div class="bg-asfalt text-white text-[13px] py-1.5 px-4 text-center leading-snug">
+  Demo voor Verkeersschool van den Bergh, gemaakt door <a href="https://hagenweb.nl" class="underline font-semibold">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+    <a href="#top" aria-label="Verkeersschool van den Bergh, naar boven"><img src="assets/site-01.png" alt="Verkeersschool van den Bergh, Spoedles.nl" class="h-[34px] md:h-[44px] w-auto"></a>
+    <nav class="hidden md:flex items-center gap-8 font-semibold text-[16px]" aria-label="Hoofdmenu">
+      <a href="#opleidingen" class="hover:text-oranjedk">Opleidingen</a>
+      <a href="#werkwijze" class="hover:text-oranjedk">Zo werkt het</a>
+      <a href="#reviews" class="hover:text-oranjedk">Reviews</a>
+      <a href="#contact" class="hover:text-oranjedk">Contact</a>
+    </nav>
+    <a href="tel:0263512024" class="btn btn-oranje px-4 md:px-5 py-2 md:py-2.5 text-[15px] md:text-[16px] whitespace-nowrap">026 351 2024</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="relative bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-12 lg:min-h-[640px]">
+    <div class="relative lg:col-span-5 lg:order-1 order-2 px-4 md:px-8 pt-6 pb-12 lg:py-16 flex flex-col justify-center z-10">
+      <p class="font-semibold text-grijs text-[16px] md:text-[17px] max-w-[34ch]">Rijschool in Arnhem, voor auto, motor, scooter en aanhanger</p>
+      <h1 class="mt-3 text-[46px] md:text-[72px] xl:text-[88px]">Jij aan het stuur. Wij ernaast.</h1>
+      <p class="mt-5 text-[17px] md:text-[18px] max-w-[44ch]">Rijles in de auto, automaat, op de motor, scooter of met aanhanger. We halen je op in de hele regio Arnhem en gaan pas naar het CBR als je er echt klaar voor bent.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:0263512024" class="btn btn-oranje text-[19px] md:text-[21px] px-7 py-4">Bel 026 351 2024</a>
+        <a href="#contact" class="tekstlink">Plan een proefles</a>
+      </div>
+      <div class="mt-7 flex items-center gap-3">
+        <span class="flex text-oranje text-[22px] leading-none" aria-hidden="true">★★★★★</span>
+        <span class="text-[16px] font-semibold">4,9 op Google, uit 875 reviews</span>
+      </div>
+    </div>
+    <div class="relative lg:col-span-7 order-1 lg:order-2">
+      <div class="hero-foto overflow-hidden aspect-[16/11] lg:aspect-auto lg:h-full lg:absolute lg:inset-y-0 lg:left-0 lg:right-[calc((100vw-80rem)/-2)] lg:w-auto" style="--x:0">
+        <img src="assets/google-07.jpg" alt="Instructeur met beide duimen omhoog voor een lesauto van Verkeersschool van den Bergh" class="w-full h-full object-cover">
+      </div>
+      <span class="lbord absolute z-10 left-4 bottom-[8%] lg:left-0 lg:bottom-10 lg:-translate-x-1/2 w-[72px] h-[72px] text-[56px]" aria-hidden="true">L</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Opleidingen -->
+<section id="opleidingen" class="bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <h2 class="text-[40px] md:text-[64px] max-w-[14ch]">Welk rijbewijs wil je halen?</h2>
+    <div class="wegstreep-grijs mt-6 w-40"></div>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-x-10 gap-y-12">
+      <div class="flex flex-col gap-12">
+        <article>
+          <div class="foto-schuin overflow-hidden aspect-[16/9]"><img src="assets/google-01.jpg" alt="Lesauto van Verkeersschool van den Bergh" class="w-full h-full object-cover" style="object-position:30% center" loading="lazy"></div>
+          <h3 class="mt-5 text-[34px] md:text-[40px]">Auto en automaat</h3>
+          <p class="mt-2">Je leert in een van onze Audi's of in de automaat Hyundai Tucson. Kies je voor automaat, dan hoef je niet te koppelen en schakelen en heb je vaak minder lessen nodig. Je krijgt dan wel de code automaat op je rijbewijs.</p>
+          <a href="tel:0263512024" class="tekstlink inline-block mt-3">Bel ons</a>
+        </article>
+        <article>
+          <div class="foto-schuin overflow-hidden aspect-[4/3]"><img src="assets/google-05.jpg" alt="Scooter bij Verkeersschool van den Bergh" class="w-full h-full object-cover" loading="lazy"></div>
+          <h3 class="mt-5 text-[34px] md:text-[40px]">Bromfiets en scooter</h3>
+          <p class="mt-2">Eerst de theorie met I-Theorie e-learning, daarna les en CBR-examen op één dag.</p>
+          <a href="tel:0263512024" class="tekstlink inline-block mt-3">Bel ons</a>
+        </article>
+      </div>
+      <div class="flex flex-col gap-12 md:pt-24">
+        <article>
+          <div class="foto-schuin overflow-hidden aspect-[4/5]"><img src="assets/google-02.jpg" alt="Motorles bij Verkeersschool van den Bergh" class="w-full h-full object-cover" loading="lazy"></div>
+          <h3 class="mt-5 text-[34px] md:text-[40px]">Motor</h3>
+          <p class="mt-2">Voor A1, A2 en A, inclusief AVB en AVD.</p>
+          <a href="tel:0263512024" class="tekstlink inline-block mt-3">Bel ons</a>
+        </article>
+        <article>
+          <div class="foto-schuin overflow-hidden aspect-[4/3]"><img src="assets/google-06.jpg" alt="Rijles met aanhanger" class="w-full h-full object-cover" loading="lazy"></div>
+          <h3 class="mt-5 text-[34px] md:text-[40px]">Aanhanger (E)</h3>
+          <p class="mt-2">Een dagopleiding, ook voor ervaren caravanrijders.</p>
+          <a href="tel:0263512024" class="tekstlink inline-block mt-3">Bel ons</a>
+        </article>
+      </div>
+    </div>
+
+    <p class="mt-14 text-[19px] font-semibold max-w-[50ch]">Benieuwd naar de pakketten? Bel of mail, we sturen je de actuele prijzen.</p>
+  </div>
+</section>
+
+<!-- 3. Zo werkt het -->
+<section id="werkwijze" class="bg-asfalt text-white py-16 md:py-24 schuin-l">
+  <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <h2 class="text-[40px] md:text-[64px]">Van proefles tot rijbewijs</h2>
+
+    <ol class="relative mt-12 md:mt-16 grid md:grid-cols-4 gap-10 md:gap-8">
+      <div class="wegstreep-h hidden md:block absolute top-[27px] left-[27px] right-[27px]" aria-hidden="true"></div>
+      <div class="wegstreep-v md:hidden absolute left-[26px] top-[27px] bottom-[27px]" aria-hidden="true"></div>
+
+      <li class="relative pl-[80px] md:pl-0">
+        <span class="lbord absolute left-0 top-0 md:static w-[54px] h-[54px] text-[34px] ring-8 ring-asfalt">1</span>
+        <h3 class="md:mt-6 text-[30px]">Aanmelden</h3>
+        <p class="mt-2 text-white/85">Via het formulier, telefonisch of door langs te komen op kantoor.</p>
+      </li>
+      <li class="relative pl-[80px] md:pl-0">
+        <span class="lbord absolute left-0 top-0 md:static w-[54px] h-[54px] text-[34px] ring-8 ring-asfalt">2</span>
+        <h3 class="md:mt-6 text-[30px]">Proefles</h3>
+        <p class="mt-2 text-white/85">Vrijblijvend, en we halen je gewoon op.</p>
+      </li>
+      <li class="relative pl-[80px] md:pl-0">
+        <span class="lbord absolute left-0 top-0 md:static w-[54px] h-[54px] text-[34px] ring-8 ring-asfalt">3</span>
+        <h3 class="md:mt-6 text-[30px]">Zelf plannen</h3>
+        <p class="mt-2 text-white/85">Plan je lessen zelf in de app, tot 60 dagen vooruit. Annuleren kan tot 48 uur van tevoren.</p>
+      </li>
+      <li class="relative pl-[80px] md:pl-0">
+        <span class="lbord absolute left-0 top-0 md:static w-[54px] h-[54px] text-[34px] ring-8 ring-asfalt">4</span>
+        <h3 class="md:mt-6 text-[30px]">Examen</h3>
+        <p class="mt-2 text-white/85">Zodra je klaar bent, reserveert je instructeur het CBR-examen. Wij kopen examens vooraf in. Een tussentijdse toets is mogelijk.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Motor uitgelicht -->
+<section class="bg-white py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-6 relative pb-24 md:pb-32">
+      <div class="foto-schuin overflow-hidden aspect-[3/2] w-[78%]"><img src="assets/google-04.jpg" alt="Motoren van Verkeersschool van den Bergh" class="w-full h-full object-cover" loading="lazy"></div>
+      <div class="foto-schuin-b overflow-hidden aspect-[3/4] w-[46%] absolute right-0 bottom-0 border-4 border-white"><img src="assets/google-08.jpg" alt="BMW lesmotor" class="w-full h-full object-cover" loading="lazy"></div>
+    </div>
+    <div class="lg:col-span-6">
+      <h2 class="text-[40px] md:text-[60px] max-w-[14ch]">Elke motor heeft zijn eigen karakter.</h2>
+      <p class="mt-6">Lessen plannen we doordeweeks overdag, maar ook een paar avonden en op zaterdagochtend, zonder meerprijs. Je begint met AVB en sluit af met AVD. Heb je een autorijbewijs? Dan mag je het AVB-examen al afleggen zonder theoriecertificaat.</p>
+      <figure class="mt-8 border-l-4 border-oranje pl-5">
+        <blockquote class="text-[18px] italic">"Ze hebben diverse type motoren met allemaal eigen karakter, daardoor kun je zelf een beetje proberen welke het beste bij je past en dat helpt bij een stukje zelfvertrouwen tijdens het rijden."</blockquote>
+        <figcaption class="mt-2 font-semibold text-grijs">Mr Joachim</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Reviews -->
+<section id="reviews" class="bg-wegdek py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-8">
+        <div class="kop text-[110px] md:text-[140px] leading-[.85]">4,9</div>
+        <div class="text-oranje text-[28px] leading-none mt-2" aria-hidden="true">★★★★★</div>
+        <p class="mt-3 font-semibold text-[18px]">uit 875 Google-reviews</p>
+        <div class="lbord w-[44px] h-[44px] text-[28px] mt-8" aria-hidden="true">L</div>
+      </div>
+    </div>
+    <div class="lg:col-span-8 grid md:grid-cols-2 gap-6 items-start">
+      <div class="flex flex-col gap-6">
+        <figure class="bg-white rounded-[10px] p-7 md:p-9">
+          <span class="quote-teken text-[90px] block h-[44px]" aria-hidden="true">“</span>
+          <blockquote class="text-[20px] md:text-[22px] leading-snug mt-2">Toprijschool! Fijne, duidelijke lessen van zowel Robert als Mart, met precies de juiste aanwijzingen op het juiste moment. Met veel vertrouwen mijn rijbewijs gehaald. Zeker een aanrader!</blockquote>
+          <figcaption class="mt-4 font-semibold">Iman Soltani</figcaption>
+        </figure>
+        <figure class="bg-white rounded-[10px] p-6">
+          <span class="quote-teken text-[64px] block h-[30px]" aria-hidden="true">“</span>
+          <blockquote class="mt-1 text-[16.5px]">Wij zijn erg tevreden met deze rijschool! Alle drie onze dochters hebben hier hun bromfietsrijbewijs gehaald. De communicatie verliep altijd prettig en duidelijk, waardoor we precies wisten waar we aan toe waren en er geen verrassingen waren.</blockquote>
+          <figcaption class="mt-3 font-semibold">Shai Blum</figcaption>
+        </figure>
+      </div>
+      <div class="flex flex-col gap-6 md:pt-14">
+        <figure class="bg-white rounded-[10px] p-6">
+          <span class="quote-teken text-[64px] block h-[30px]" aria-hidden="true">“</span>
+          <blockquote class="mt-1 text-[16.5px]">In één dag mijn E-rijbewijs gehaald! Prima instructie gehad, zeer volledige uitleg ontvangen over alle relevante theorie. Tijdens de rij-instructie veel tips ontvangen. Ook voor mensen die al jaren met caravan rijden valt er nog steeds iets te leren en te verbeteren. Ik was goed voorbereid op mijn examen. Aanrader!</blockquote>
+          <figcaption class="mt-3 font-semibold">jeroen liefferink</figcaption>
+        </figure>
+        <figure class="bg-white rounded-[10px] p-6">
+          <span class="quote-teken text-[64px] block h-[30px]" aria-hidden="true">“</span>
+          <blockquote class="mt-1 text-[16.5px]">Streng doch rechtvaardig! Samen met mijn zoon het avontuur aangegaan om ons motorrijbewijs te gaan halen. Niet altijd fijn om te horen wat je anders moet doen maar Robert corrigeert op een respectvolle manier. Hij zet je op scherp!</blockquote>
+          <figcaption class="mt-3 font-semibold">Driestroomhuis Angerlo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Contact -->
+<section id="contact" class="bg-white">
+  <div class="grid lg:grid-cols-12">
+    <div class="contact-vlak lg:col-span-6 bg-asfalt text-white px-4 md:px-8 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-24 py-16 md:py-20">
+      <h2 class="text-[44px] md:text-[64px]">Zin om te beginnen?</h2>
+      <a href="tel:0263512024" class="kop block mt-6 text-[46px] md:text-[68px] text-oranje hover:text-white">026 351 2024</a>
+      <ul class="mt-4 space-y-1 text-[18px]">
+        <li><a href="mailto:info@spoedles.nl" class="underline underline-offset-4 decoration-oranje decoration-2">info@spoedles.nl</a></li>
+        <li>Snelliusweg 53, 6827 DG Arnhem</li>
+      </ul>
+      <table class="mt-8 text-[17px] w-full max-w-sm">
+        <caption class="sr-only">Openingstijden</caption>
+        <tbody class="divide-y divide-white/20">
+          <tr><th scope="row" class="text-left font-semibold py-2 pr-4">Maandag t/m vrijdag</th><td class="py-2 text-right">08:00 tot 22:00</td></tr>
+          <tr><th scope="row" class="text-left font-semibold py-2 pr-4">Zaterdag</th><td class="py-2 text-right">08:00 tot 18:00</td></tr>
+          <tr><th scope="row" class="text-left font-semibold py-2 pr-4">Zondag</th><td class="py-2 text-right">Gesloten</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-8 text-white/85 max-w-[44ch]">We halen je op in de hele regio Arnhem. Woon je verder weg, dan spreken we af op een station.</p>
+    </div>
+    <div class="lg:col-span-6 px-4 md:px-8 lg:pr-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pl-16 py-14 md:py-20">
+      <h2 class="text-[36px] md:text-[48px]">Proefles aanvragen</h2>
+      <form action="mailto:info@spoedles.nl" method="post" enctype="text/plain" class="mt-6 grid gap-4 max-w-xl">
+        <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" class="veld" required autocomplete="name"></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" class="veld" autocomplete="tel"></div>
+          <div><label for="mail">E-mail</label><input id="mail" name="email" type="email" class="veld" required autocomplete="email"></div>
+        </div>
+        <div><label for="rb">Welk rijbewijs?</label>
+          <select id="rb" name="rijbewijs" class="veld">
+            <option>Auto</option><option>Automaat</option><option>Motor</option><option>Bromfiets of scooter</option><option>Aanhanger (E)</option>
+          </select></div>
+        <div><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="4" class="veld"></textarea></div>
+        <button type="submit" class="btn btn-oranje text-[18px] px-7 py-4 justify-self-start cursor-pointer">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. Footer -->
+<footer class="bg-asfalt text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-3 gap-8 items-start">
+    <div class="bg-white rounded-[10px] p-4 inline-block justify-self-start"><img src="assets/site-01.png" alt="Verkeersschool van den Bergh, Spoedles.nl" class="h-[44px] w-auto"></div>
+    <address class="not-italic text-[16px] leading-relaxed">
+      Snelliusweg 53<br>6827 DG Arnhem<br>
+      <a href="tel:0263512024" class="underline underline-offset-4">026 351 2024</a><br>
+      <a href="mailto:info@spoedles.nl" class="underline underline-offset-4">info@spoedles.nl</a>
+    </address>
+    <nav class="flex flex-wrap md:flex-col gap-x-6 gap-y-2 font-semibold text-[16px]" aria-label="Footermenu">
+      <a href="#opleidingen" class="hover:text-oranje">Opleidingen</a>
+      <a href="#werkwijze" class="hover:text-oranje">Zo werkt het</a>
+      <a href="#reviews" class="hover:text-oranje">Reviews</a>
+      <a href="#contact" class="hover:text-oranje">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-asfalt/10 p-3 flex gap-3">
+  <a href="tel:0263512024" class="btn btn-oranje flex-1 py-3.5 text-[18px]">Bellen</a>
+  <a href="#contact" class="btn flex-1 py-3.5 text-[18px] border-2 border-asfalt text-asfalt">Proefles</a>
+</div>
+
+<script>document.documentElement.classList.add('js');</script>
+</body>
+</html>
