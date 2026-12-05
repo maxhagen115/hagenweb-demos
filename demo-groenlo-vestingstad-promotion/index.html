@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groepsuitjes Groenlo | Een dag Grol, met de hele groep</title>
+<meta name="description" content="Teamuitje, vrijgezellenfeest of familiedag in vestingstad Groenlo. Kies een uitje of laat ons een programma op maat samenstellen. Bel 0544 463 752.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { navy:'#14213D', gras:'#7DB03A', grashover:'#6A9A2E', mos:'#2E4A1E', mist:'#F2F5EE', lijn:'#D5DCCB' },
+  fontFamily: { kop:['"Zilla Slab"','serif'], tekst:['"Source Sans 3"','sans-serif'] }
+}}};
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { font-family:'Source Sans 3',sans-serif; font-size:17px; line-height:1.6; color:#14213D; background:#fff; }
+  h1,h2,h3,.kop { font-family:'Zilla Slab',serif; letter-spacing:-0.01em; line-height:1.05; font-weight:700; }
+  .tekst { max-width:65ch; }
+  /* bastionpunt: scherpe punt links (wijst naar de tekst) */
+  .bastion-l { clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%); }
+  .bastion-r { clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); }
+  .bastion-b { clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); }
+  .bastion-hoek { clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%); }
+  @media (min-width:1024px){ .bastion-l-lg { clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%); } }
+  .schuin-onder { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 28px)); }
+  .hero-foto-m { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 36px)); }
+  .navy-schuin { clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 36px), 0 100%); }
+  @media (min-width:1024px){
+    .navy-schuin { clip-path: polygon(0 70px, 100% 0, 100% calc(100% - 70px), 0 100%); }
+    .schuin-onder { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 50px)); }
+  }
+  .mos-schuin { clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 100%); }
+  @media (min-width:1024px){ .mos-schuin { clip-path: polygon(0 0, 100% 70px, 100% 100%, 0 100%); } }
+  .ster { background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L61 30 L88 16 L74 42 L96 50 L74 58 L88 84 L61 70 L50 96 L39 70 L12 84 L26 58 L4 50 L26 42 L12 16 L39 30 Z' fill='none' stroke='%23D5DCCB' stroke-width='1.6' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+  .bullet { list-style:none; }
+  .bullet li { position:relative; padding-left:1.6rem; }
+  .bullet li::before { content:""; position:absolute; left:0; top:.4em; width:.95rem; height:.95rem; background:#7DB03A;
+    clip-path: polygon(50% 0, 62% 33%, 100% 20%, 74% 46%, 100% 56%, 70% 64%, 85% 100%, 50% 78%, 15% 100%, 30% 64%, 0 56%, 26% 46%, 0 20%, 38% 33%); }
+  .btn { transition: background-color .2s, transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .snap-rij { scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .snap-rij > * { scroll-snap-align:center; }
+  input, select, textarea { border:1.5px solid #D5DCCB; background:#fff; padding:.6rem .75rem; width:100%; font:inherit; color:#14213D; }
+  input:focus, select:focus, textarea:focus { outline:3px solid #7DB03A; outline-offset:0; border-color:#14213D; }
+  label span { display:block; font-weight:600; font-size:15px; margin-bottom:.25rem; }
+  a:focus-visible, button:focus-visible { outline:3px solid #7DB03A; outline-offset:3px; }
+  /* animatie als verrijking: alleen als JS de class zet */
+  @media (prefers-reduced-motion: no-preference){
+    .js .hero-foto { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 50%); animation: open 1.1s cubic-bezier(.2,.7,.2,1) .15s forwards; }
+    @keyframes open { to { clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%); } }
+    @media (max-width:1023px){
+      .js .hero-foto { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); animation: openm 1s cubic-bezier(.2,.7,.2,1) .1s forwards; }
+      @keyframes openm { to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 36px)); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} .btn:hover{transform:none} }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-16 lg:pb-0">
+
+<!-- 0. Demobalk -->
+<div class="bg-navy text-white text-[13px] text-center py-1.5 px-3 leading-snug">
+  Demo voor Groenlo Vestingstad Promotion, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-gras">Hagenweb</a>
+</div>
+
+<!-- 1. Header -->
+<header class="bg-white border-b border-lijn sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between h-[64px] lg:h-[76px]">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/site-08.png" alt="Logo Groepsuitjes Groenlo" class="h-11 lg:h-14 w-auto">
+      <span class="kop text-lg lg:text-xl leading-tight">Groepsuitjes<br class="sm:hidden"> Groenlo</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 font-semibold" aria-label="Hoofdmenu">
+      <a href="#uitjes" class="hover:text-grashover">Uitjes</a>
+      <a href="#rondleiding" class="hover:text-grashover">Rondleiding</a>
+      <a href="#op-maat" class="hover:text-grashover">Op maat</a>
+      <a href="#reviews" class="hover:text-grashover">Reviews</a>
+      <a href="#contact" class="hover:text-grashover">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="tel:0544463752" class="btn hidden lg:inline-block bg-gras hover:bg-grashover text-navy font-semibold px-5 py-2.5">Bel 0544 463 752</a>
+      <a href="tel:0544463752" aria-label="Bel 0544 463 752" class="btn lg:hidden bg-gras text-navy w-11 h-11 flex items-center justify-center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      </a>
+      <details class="lg:hidden relative">
+        <summary class="list-none cursor-pointer w-11 h-11 flex items-center justify-center border-2 border-navy" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </summary>
+        <nav class="absolute right-0 top-14 w-56 bg-white border-2 border-navy flex flex-col font-semibold" aria-label="Mobiel menu">
+          <a href="#uitjes" class="px-4 py-3 border-b border-lijn">Uitjes</a>
+          <a href="#rondleiding" class="px-4 py-3 border-b border-lijn">Rondleiding</a>
+          <a href="#op-maat" class="px-4 py-3 border-b border-lijn">Op maat</a>
+          <a href="#reviews" class="px-4 py-3 border-b border-lijn">Reviews</a>
+          <a href="#contact" class="px-4 py-3">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 2. Hero -->
+<section class="bg-mist relative overflow-hidden">
+  <div class="ster hidden lg:block absolute left-[-60px] bottom-[-80px] w-[320px] h-[320px] opacity-90" aria-hidden="true"></div>
+  <div class="flex flex-col lg:grid lg:grid-cols-12 lg:min-h-[640px] lg:items-stretch">
+    <div class="lg:col-span-5 lg:order-1 order-2 px-5 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 py-8 lg:py-20 flex flex-col justify-center relative">
+      <p class="text-grashover font-semibold text-lg mb-3" style="color:#4F7A1C">Groepsuitjes in vestingstad Groenlo</p>
+      <h1 class="text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">Een dag Grol, met de hele groep.</h1>
+      <p class="mt-5 text-lg tekst">Teamuitje, vrijgezellenfeest of familiedag: wij maken er een fantastisch dagje Groenlo van. Kies een van onze uitjes, of laat ons een programma op maat samenstellen.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="tel:0544463752" class="btn bg-gras hover:bg-grashover text-navy font-semibold text-xl px-8 py-4 shadow-[4px_4px_0_#14213D] hover:shadow-[2px_2px_0_#14213D]">Bel 0544 463 752</a>
+        <a href="#uitjes" class="font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-grashover">Bekijk de uitjes</a>
+      </div>
+      <div class="mt-7 flex items-center gap-3 text-sm">
+        <span class="text-gras text-xl tracking-wider" aria-hidden="true">★★★★★</span>
+        <span>4,4 uit 8 Google-reviews</span>
+      </div>
+    </div>
+    <div class="lg:col-span-7 lg:order-2 order-1 relative h-[300px] lg:h-auto">
+      <div class="hero-foto hero-foto-m lg:bastion-l-lg absolute inset-0">
+        <img src="assets/google-01.jpg" alt="De Markt in Groenlo met stadhuis, kerktoren en terrassen" class="w-full h-full object-cover" style="object-position:center 40%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Get the Picture -->
+<section class="bg-white py-16 lg:py-24 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="lg:col-span-5">
+      <div class="bastion-r lg:bastion-r bg-navy p-0">
+        <img src="assets/site-05.webp" alt="Affiche van het uitje Get the Picture" class="w-full aspect-[3/2] object-cover bastion-r">
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <h2 class="text-4xl lg:text-5xl">Get the Picture</h2>
+      <div class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+        <p><span class="block text-sm font-semibold">Volwassenen</span><span class="kop text-4xl lg:text-5xl">€ 14,50</span> <span class="font-semibold">p.p.</span></p>
+        <p><span class="block text-sm font-semibold">Kinderen t/m 12 jaar</span><span class="kop text-4xl lg:text-5xl">€ 8,50</span> <span class="font-semibold">p.p.</span></p>
+      </div>
+      <ul class="bullet mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3">
+        <li>Vanaf 4 personen</li>
+        <li>Tijdsduur 1,5 uur</li>
+        <li>Start: Stadsboerderij Grolle, Notenboomstraat 15, Groenlo</li>
+        <li>Inclusief consumptie in de Stadsboerderij</li>
+        <li>Grabbelton voor kinderen</li>
+        <li>Prijsje voor de beste groep</li>
+        <li>Geschikt voor grote groepen, kinderen, honden en rolstoelgebruikers</li>
+        <li>Geen reserveringskosten</li>
+      </ul>
+      <p class="mt-7 border-l-4 border-gras bg-mist px-4 py-3 tekst">Extra: de kontenklopper (soort appelflap) bij de koffie, € 3,00 p.p.</p>
+      <a href="#reserveren" class="btn mt-8 inline-block bg-gras hover:bg-grashover text-navy font-semibold text-lg px-7 py-3.5">Reserveer Get the Picture</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Meer uitjes -->
+<section id="uitjes" class="bg-mist pt-20 pb-16 lg:pt-28 lg:pb-24 relative overflow-hidden -mt-[28px] lg:-mt-[50px]" style="clip-path:none">
+  <div class="ster hidden lg:block absolute right-[-70px] top-10 w-[300px] h-[300px]" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+    <h2 class="text-4xl lg:text-5xl mb-10">Meer uitjes in Grol</h2>
+    <div class="snap-rij flex lg:grid lg:grid-cols-12 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:items-start">
+      <article class="shrink-0 w-[82%] sm:w-[60%] lg:w-auto lg:col-span-5">
+        <img src="assets/site-09.webp" alt="Affiche De DaVinci Code" class="w-full aspect-[3/2] object-cover border-4 border-navy" style="object-position:center">
+        <h3 class="text-2xl mt-4">De DaVinci Code</h3>
+        <a href="#reserveren" class="inline-block mt-1 font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-grashover">Vraag naar de mogelijkheden</a>
+      </article>
+      <article class="shrink-0 w-[82%] sm:w-[60%] lg:w-auto lg:col-span-4 lg:mt-12">
+        <img src="assets/site-02.webp" alt="Affiche Kraak de Code" class="w-full aspect-[3/2] object-cover border-4 border-navy">
+        <h3 class="text-2xl mt-4">Kraak de Code</h3>
+        <a href="#reserveren" class="inline-block mt-1 font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-grashover">Vraag naar de mogelijkheden</a>
+      </article>
+      <article class="shrink-0 w-[82%] sm:w-[60%] lg:w-auto lg:col-span-3 lg:mt-24">
+        <img src="assets/site-03.webp" alt="Affiche Stop de tijd" class="w-full aspect-[3/2] object-cover border-4 border-navy">
+        <h3 class="text-2xl mt-4">Stop de tijd</h3>
+        <a href="#reserveren" class="inline-block mt-1 font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-grashover">Vraag naar de mogelijkheden</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Groenlo Experience -->
+<section id="rondleiding" class="navy-schuin bg-navy text-white py-24 lg:py-40 -mt-[36px] lg:-mt-[70px] -mb-[36px] lg:-mb-[70px] relative z-10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 relative pb-16 lg:pb-20">
+      <div class="bastion-l bg-white w-[88%]">
+        <div class="aspect-[4/3] overflow-hidden bastion-l">
+          <img src="assets/google-06.jpg" alt="Gidsen en vaandels tijdens een historisch spektakel in Groenlo" class="w-full h-[120%] object-cover" style="object-position:40% 30%">
+        </div>
+      </div>
+      <img src="assets/google-07.jpg" alt="Kanon in Groenlo" class="absolute right-0 bottom-0 w-[44%] sm:w-[38%] aspect-[4/3] object-cover border-[6px] border-white shadow-xl">
+    </div>
+    <div class="lg:col-span-5">
+      <h2 class="text-4xl lg:text-5xl text-white">Groenlo Experience</h2>
+      <p class="mt-5 text-lg tekst text-white">Een mooie en leerzame rondleiding met gids door het vestingstadje Groenlo. Tijdens de wandeling leert u Groenlo kennen in al haar facetten.</p>
+      <a href="#reserveren" class="btn mt-8 inline-block bg-gras hover:bg-grashover text-navy font-semibold text-lg px-7 py-3.5">Plan een rondleiding</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Op maat + kickbikes -->
+<section id="op-maat" class="bg-mos text-white relative">
+  <div class="pt-[36px] lg:pt-[70px]">
+    <div class="h-[260px] w-full overflow-hidden">
+      <img src="assets/google-08.jpg" alt="De vestinggracht van Groenlo" class="w-full h-full object-cover" style="object-position:center 60%">
+    </div>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 lg:py-20 grid md:grid-cols-2 gap-10 lg:gap-20">
+      <div>
+        <h2 class="text-3xl lg:text-4xl text-white">Een dag(deel) op maat</h2>
+        <p class="mt-4 tekst">Wij stellen graag een heel dag- of dagdeelprogramma voor uw groep samen. Bel of mail, dan denken we mee.</p>
+        <a href="tel:0544463752" class="inline-block mt-4 font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-gras">Bel 0544 463 752</a>
+      </div>
+      <div>
+        <h2 class="text-3xl lg:text-4xl text-white">Kickbike verhuur</h2>
+        <p class="mt-4 tekst">Groenlo verkennen op een kickbike? Vraag naar de mogelijkheden.</p>
+        <a href="#reserveren" class="inline-block mt-4 font-semibold underline underline-offset-4 decoration-2 decoration-gras hover:text-gras">Vraag naar kickbikes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Reviews -->
+<section id="reviews" class="bg-mist py-16 lg:py-24 -mt-px">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4">
+      <p class="kop text-8xl lg:text-9xl leading-none">4,4</p>
+      <p class="text-gras text-2xl tracking-wider mt-2" aria-hidden="true">★★★★☆</p>
+      <p class="font-semibold mt-1">uit 8 Google-reviews</p>
+      <div class="hidden sm:block mt-8 w-56 bastion-hoek"><img src="assets/google-05.jpg" alt="Sfeerbeeld uit Groenlo" class="w-full aspect-[4/3] object-cover bastion-b"></div>
+    </div>
+    <div class="lg:col-span-8">
+      <h2 class="sr-only">Wat gasten zeggen</h2>
+      <figure class="py-7 border-b border-lijn lg:max-w-[88%]">
+        <blockquote class="kop text-2xl lg:text-3xl leading-snug">“Wij hebben mede door groepsuitjesgroenlo een hele mooie middag gehad.”</blockquote>
+        <figcaption class="mt-3 text-sm font-semibold">Tonny Te Brake <span class="font-normal">· 5/5</span></figcaption>
+      </figure>
+      <figure class="py-7 border-b border-lijn lg:max-w-[62%] lg:ml-auto">
+        <blockquote class="kop text-2xl leading-snug">“Mooie prachtige stad met leuke terrasjes”</blockquote>
+        <figcaption class="mt-3 text-sm font-semibold">Rudolf De Bruijn <span class="font-normal">· 5/5</span></figcaption>
+      </figure>
+      <figure class="py-7 border-b border-lijn lg:max-w-[75%]">
+        <blockquote class="kop text-2xl leading-snug">“Leuke promotie VVV over groenlo en historie”</blockquote>
+        <figcaption class="mt-3 text-sm font-semibold">Rob Boudewijn <span class="font-normal">· 5/5</span></figcaption>
+      </figure>
+      <figure class="py-7 lg:max-w-[95%] lg:ml-auto">
+        <blockquote class="text-lg leading-relaxed">“Te kort geweest om een gefundeerd oordeel te kunnen geven.  Wel veelbelovend. Doen we eind januari nog eens over.”</blockquote>
+        <figcaption class="mt-3 text-sm font-semibold">w schep <span class="font-normal">· 4/5</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Reserveren en contact -->
+<section id="reserveren" class="bg-white py-16 lg:py-24">
+  <div id="contact" class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14">
+    <div class="lg:col-span-5 lg:order-2">
+      <div class="bg-navy text-white p-8 lg:p-10 lg:sticky lg:top-28 bastion-hoek">
+        <h2 class="text-3xl lg:text-4xl text-white">Liever even bellen?</h2>
+        <p class="mt-4 text-white/90">Wij denken graag met u mee.</p>
+        <ul class="mt-6 space-y-4">
+          <li><a href="tel:0544463752" class="kop text-3xl text-gras hover:text-white">0544 463 752</a></li>
+          <li><span class="block text-sm text-white/70">Mobiel</span><a href="tel:+31638895840" class="text-xl font-semibold hover:text-gras">06 38 89 58 40</a></li>
+          <li><a href="mailto:info@groepsuitjesgroenlo.nl" class="underline underline-offset-4 decoration-gras decoration-2 hover:text-gras break-all">info@groepsuitjesgroenlo.nl</a></li>
+          <li class="text-white/90">Oude Winterswijkseweg 42,<br>7141 HE Groenlo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="lg:col-span-7 lg:order-1">
+      <h2 class="text-4xl lg:text-5xl">Uitje aanvragen</h2>
+      <form action="mailto:info@groepsuitjesgroenlo.nl" method="post" enctype="text/plain" class="mt-8 grid sm:grid-cols-2 gap-5">
+        <label class="sm:col-span-2"><span>Uitje</span>
+          <select name="Uitje">
+            <option>Get the Picture</option><option>Groenlo Experience</option><option>De DaVinci Code</option><option>Kraak de Code</option><option>Stop de tijd</option><option>Programma op maat</option><option>Kickbike verhuur</option>
+          </select></label>
+        <label><span>Totaal aantal personen</span><input type="number" min="1" name="Aantal personen"></label>
+        <label><span>Datum</span><input type="date" name="Datum"></label>
+        <label><span>Aanvangstijd</span><input type="time" name="Aanvangstijd"></label>
+        <label><span>Soort groep</span><input type="text" name="Soort groep"></label>
+        <label class="sm:col-span-2"><span>Bedrijfs-/groepsnaam</span><input type="text" name="Groepsnaam"></label>
+        <label><span>Naam contactpersoon</span><input type="text" name="Naam" required></label>
+        <label><span>Telefoonnummer</span><input type="tel" name="Telefoon"></label>
+        <label class="sm:col-span-2"><span>E-mailadres</span><input type="email" name="E-mail" required></label>
+        <label class="sm:col-span-2"><span>Opmerkingen</span><textarea name="Opmerkingen" rows="4"></textarea></label>
+        <div class="sm:col-span-2"><button type="submit" class="btn bg-gras hover:bg-grashover text-navy font-semibold text-lg px-8 py-3.5 cursor-pointer">Aanvraag versturen</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. Footer -->
+<footer class="bg-navy text-white py-12 lg:py-14">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row gap-8 md:items-center justify-between">
+    <div class="flex items-center gap-5">
+      <img src="assets/site-08.png" alt="Logo Groepsuitjes Groenlo" class="h-20 w-auto">
+      <p class="max-w-xs">Leuke team-, bedrijfsuitjes, vrijgezellenfeestjes, familiedagen en meer.</p>
+    </div>
+    <div class="space-y-1">
+      <p><a href="tel:0544463752" class="hover:text-gras">0544 463 752</a></p>
+      <p><a href="mailto:info@groepsuitjesgroenlo.nl" class="hover:text-gras">info@groepsuitjesgroenlo.nl</a></p>
+      <p>Oude Winterswijkseweg 42, 7141 HE Groenlo</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele vaste balk -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 shadow-[0_-4px_12px_rgba(20,33,61,.2)]">
+  <a href="tel:0544463752" class="bg-gras text-navy font-semibold text-center py-4">Bel ons</a>
+  <a href="#reserveren" class="bg-navy text-white font-semibold text-center py-4">Aanvragen</a>
+</div>
+
+</body>
+</html>
