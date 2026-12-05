@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TB Events Doetinchem | Een uitje waar nog lang over wordt nagepraat</title>
+<meta name="description" content="Moorddiner, citygame of pubquiz in Doetinchem. TB Events denkt met je mee en neemt de organisatie volledig uit handen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { navy:'#0F2A47', deep:'#0A1E34', logo:'#1E5FA8', orange:'#F08A24', orangeh:'#D9741A', mist:'#EEF3F9', ink:'#1B2B3D', muted:'#5A6B80' },
+  fontFamily: { head:['"Big Shoulders Display"','Impact','sans-serif'], body:['Figtree','system-ui','sans-serif'] }
+}}}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; line-height: 1.6; color: #1B2B3D; padding-bottom: 64px; }
+  @media (min-width:1024px){ body { padding-bottom: 0; } }
+  .head { font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900; letter-spacing: -0.01em; line-height: .95; }
+  .prose-w { max-width: 65ch; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #F08A24; outline-offset: 2px; }
+
+  /* Ticket met halfronde inkepingen links en rechts */
+  .ticket-wrap { filter: drop-shadow(0 22px 28px rgba(5,15,28,.55)); }
+  .ticket {
+    border-radius: 20px; overflow: hidden;
+    -webkit-mask: radial-gradient(circle 16px at 0 70%, #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 16px at 100% 70%, #0000 97%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 16px at 0 70%, #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 16px at 100% 70%, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket-white {
+    background:#fff; border-radius: 20px;
+    -webkit-mask: radial-gradient(circle 18px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 18px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 18px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 18px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .hero-photo { aspect-ratio: 4/3; }
+  @media (min-width:1024px){ .hero-photo { aspect-ratio: 5/4; } }
+  .hero-photo img { object-fit: cover; object-position: 50% 35%; width:100%; height:100%; display:block; }
+
+  .perf { border-top: 2px dashed #1E5FA8; opacity:.55; }
+  .perf-v { border-left: 2px dashed #1E5FA8; opacity:.55; }
+
+  /* Posterwand */
+  .wall { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding: 8px 20px 28px; scrollbar-width:thin; scrollbar-color:#1E5FA8 transparent; }
+  .poster { flex:0 0 46vw; max-width:220px; scroll-snap-align:start; }
+  .poster img { width:100%; height:auto; display:block; border-radius:6px; box-shadow: 0 14px 22px rgba(4,12,24,.6); }
+  @media (min-width:1024px){
+    .wall { display:grid; grid-template-columns: repeat(6, 1fr); overflow:visible; padding:8px 0 0; max-width:1280px; margin:0 auto; }
+    .poster { max-width:none; }
+  }
+  @keyframes slidein { from { transform: translateX(80px); } to { transform: translateX(0); } }
+  html.js .poster { animation: slidein .9s cubic-bezier(.2,.7,.2,1) both; }
+  html.js .poster:nth-child(2){ animation-delay:.07s } html.js .poster:nth-child(3){ animation-delay:.14s }
+  html.js .poster:nth-child(4){ animation-delay:.21s } html.js .poster:nth-child(5){ animation-delay:.28s }
+  html.js .poster:nth-child(6){ animation-delay:.35s }
+  @media (prefers-reduced-motion: reduce){ html.js .poster { animation:none; } html { scroll-behavior:auto; } }
+
+  .btn-or { background:#F08A24; color:#0F2A47; font-weight:600; transition: background .15s; }
+  .btn-or:hover { background:#D9741A; }
+  .row-title { font-family:"Big Shoulders Display",Impact,sans-serif; font-weight:800; font-size:32px; line-height:1; letter-spacing:-.01em; color:#0F2A47; }
+  .field { width:100%; border:1.5px solid #C9D6E5; border-radius:10px; padding:10px 12px; background:#fff; font: inherit; color:#1B2B3D; }
+  .field:focus { border-color:#1E5FA8; }
+  label span { display:block; font-size:14px; font-weight:600; margin-bottom:4px; color:#1B2B3D; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white">
+
+<!-- 0. Demobalk -->
+<div class="bg-deep text-white/80 text-[13px] text-center py-2 px-4">
+  Demo voor TB Events, gemaakt door <a href="https://hagenweb.nl" class="underline text-white hover:text-[#8FB8E6]">Hagenweb</a>
+</div>
+
+<!-- 1. Header -->
+<header class="bg-white">
+  <div class="max-w-[1280px] mx-auto px-5 h-[72px] flex items-center justify-between">
+    <a href="#" aria-label="TB Events, naar boven"><img src="assets/google-02.png" alt="TB Events" width="48" height="48" class="h-12 w-12"></a>
+    <nav class="hidden lg:flex items-center gap-9 text-[15px] font-medium text-ink" aria-label="Hoofdmenu">
+      <a href="#uitjes" class="hover:text-logo">Uitjes</a>
+      <a href="#hoe-het-werkt" class="hover:text-logo">Hoe het werkt</a>
+      <a href="#reviews" class="hover:text-logo">Reviews</a>
+      <a href="#contact" class="hover:text-logo">Contact</a>
+    </nav>
+    <a href="tel:+31314741741" class="hidden lg:inline-flex btn-or rounded-full px-6 py-2.5">Bellen</a>
+    <a href="tel:+31314741741" aria-label="Bel TB Events" class="lg:hidden btn-or rounded-full w-12 h-12 grid place-items-center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- 2. Hero -->
+<section class="bg-navy text-white relative z-10 lg:min-h-[88dvh]">
+  <div class="max-w-[1280px] mx-auto px-5 pt-6 lg:pt-14 pb-0 grid lg:grid-cols-[.95fr_1.05fr] gap-8 lg:gap-16 items-center">
+    <div class="order-2 lg:order-1 pb-16 lg:pb-20">
+      <p class="text-[#8FB8E6] font-medium mb-4">Uitjes en events, vanuit Doetinchem</p>
+      <h1 class="head text-white text-[48px] sm:text-[64px] lg:text-[76px] xl:text-[88px]">Een uitje waar nog lang over wordt nagepraat.</h1>
+      <p class="text-white/80 text-lg mt-6 max-w-[34rem]">Moorddiner, citygame of pubquiz: wij denken vanaf het eerste idee met je mee en nemen de organisatie volledig uit handen. Jij kiest de stad, wij zorgen voor het spel.</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="tel:+31314741741" class="btn-or rounded-full text-xl px-9 py-4 text-center shadow-lg">Bel 0314 741 741</a>
+        <a href="mailto:info@tbevents.nl?subject=Offerte%20uitje" class="text-white underline underline-offset-4 decoration-white/60 hover:decoration-white text-center sm:text-left">Vraag een vrijblijvende offerte aan</a>
+      </div>
+      <p class="text-white/60 text-sm mt-6">Beoordeeld met een 9,2 uit 6500+ reviews</p>
+    </div>
+    <div class="order-1 lg:order-2 ticket-wrap lg:mb-[-48px] relative z-20">
+      <div class="ticket hero-photo">
+        <img src="assets/google-01.jpg" alt="Drie spelers in kostuum tijdens een moorddiner: een kapitein, een kokkin met bebloede schort en mes, en een rechercheur met politiemap" width="1600" height="1068">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Nu op het affiche -->
+<section id="uitjes" class="bg-navy text-white pt-16 lg:pt-24 pb-16 lg:pb-20 relative">
+  <div class="max-w-[1280px] mx-auto px-5">
+    <h2 class="head text-white text-5xl lg:text-7xl">Nu op het affiche</h2>
+    <p class="text-white/70 mt-3 mb-8">Onze spellen, in elke stad te spelen.</p>
+  </div>
+  <div class="wall" tabindex="0" aria-label="Posters van onze spellen">
+    <div class="poster"><img src="assets/google-06.jpg" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+    <div class="poster"><img src="assets/google-03.png" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+    <div class="poster"><img src="assets/google-05.png" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+    <div class="poster"><img src="assets/google-08.png" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+    <div class="poster"><img src="assets/google-04.png" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+    <div class="poster"><img src="assets/google-07.png" alt="Poster van een TB Events spel" width="1131" height="1600"></div>
+  </div>
+</section>
+
+<!-- 4. Populair in Doetinchem -->
+<section class="bg-mist py-16 lg:py-24">
+  <div class="max-w-[1100px] mx-auto px-5">
+    <h2 class="head text-navy text-5xl lg:text-7xl mb-10">Populair in Doetinchem</h2>
+    <div>
+      <!-- rij -->
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">Moorddiner</h3><p class="mt-2 prose-w">Kruip in de huid van een detective en los samen het mysterie op.</p><p class="text-sm text-muted mt-1">1034 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 24,95 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20Moorddiner">Offerte</a></div>
+      </article>
+      <div class="perf"></div>
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">Wie ontdekt de Verrader?</h3><p class="mt-2 prose-w">Speel een spel vol wantrouwen: wie saboteert de groep stiekem?</p><p class="text-sm text-muted mt-1">396 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 22,50 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20Wie%20ontdekt%20de%20Verrader%3F">Offerte</a></div>
+      </article>
+      <div class="perf"></div>
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">Escape in the City</h3><p class="mt-2 prose-w">Ontsnap uit de stad door raadsels en codes op te lossen met je team.</p><p class="text-sm text-muted mt-1">306 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 12,50 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20Escape%20in%20the%20City">Offerte</a></div>
+      </article>
+      <div class="perf"></div>
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">Gek op Holland</h3><p class="mt-2 prose-w">Een supergezellig quizdiner, aan tafel geserveerd.</p><p class="text-sm text-muted mt-1">205 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 24,95 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20Gek%20op%20Holland">Offerte</a></div>
+      </article>
+      <div class="perf"></div>
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">The Wedding Game</h3><p class="mt-2 prose-w">Race door de stad om een bruiloft vanavond nog te redden.</p><p class="text-sm text-muted mt-1">186 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 9,50 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20The%20Wedding%20Game">Offerte</a></div>
+      </article>
+      <div class="perf"></div>
+      <article class="grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-3 py-7 items-center">
+        <div><h3 class="row-title">Jachtseizoen</h3><p class="mt-2 prose-w">Net als op TV: ontsnap en verstop je terwijl de klok tikt.</p><p class="text-sm text-muted mt-1">181 reviews</p></div>
+        <div class="flex md:flex-col md:items-end items-center justify-between gap-2"><p class="font-semibold text-[#C25E00] text-lg">vanaf € 15,00 p.p.</p><a class="text-logo underline underline-offset-4 font-medium" href="mailto:info@tbevents.nl?subject=Offerte%20Jachtseizoen">Offerte</a></div>
+      </article>
+    </div>
+    <p class="mt-8 text-lg">Niets gevonden dat past? We maken een uitje op maat. <a href="tel:+31314741741" class="text-logo font-semibold underline underline-offset-4 whitespace-nowrap">Bel 0314 741 741</a></p>
+  </div>
+</section>
+
+<!-- 5. Voor wie -->
+<section class="bg-white py-16 lg:py-24">
+  <div class="max-w-[1280px] mx-auto px-5 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="grid grid-cols-5 grid-rows-[auto_auto] gap-4 order-2 lg:order-1">
+      <img src="assets/site-03.jpg" alt="Een groep tijdens een TB Events uitje" class="col-span-3 row-span-2 w-full h-full object-cover aspect-square rounded-2xl" width="800" height="800">
+      <img src="assets/site-01.png" alt="Deelnemers aan een uitje" class="col-span-2 w-full aspect-[4/3] object-cover rounded-2xl mt-10" width="800" height="600">
+      <img src="assets/site-02.png" alt="Deelnemers aan een uitje" class="col-span-2 w-full aspect-[4/3] object-cover rounded-2xl -mt-6" width="800" height="600">
+    </div>
+    <div class="order-1 lg:order-2">
+      <h2 class="head text-navy text-5xl lg:text-7xl">Voor collega's, vrienden, familie en vrijgezellen.</h2>
+      <p class="mt-6 text-lg prose-w text-ink">Bedrijfsuitjes, vrijgezellenpartijen, familiefeesten, themaparty's en workshops: we organiseren het in de stad of op eigen locatie. Jij kiest wie er mee gaat, wij regelen de rest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Hoe het werkt -->
+<section id="hoe-het-werkt" class="bg-mist py-16 lg:py-24">
+  <div class="max-w-[1100px] mx-auto px-5">
+    <h2 class="head text-navy text-5xl lg:text-7xl mb-12">Hoe het werkt</h2>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+      <div><p class="head text-navy text-[88px] lg:text-[128px]">5000+</p><p class="font-semibold text-xl text-navy mt-1">uitjes per jaar</p></div>
+      <div><p class="head text-navy text-[88px] lg:text-[128px]">500+</p><p class="font-semibold text-xl text-navy mt-1">steden in Nederland, België en Duitsland</p></div>
+    </div>
+    <div class="perf my-10"></div>
+    <p class="text-lg prose-w">Kies een uitje uit het affiche of stel samen met ons iets op maat samen. Je ontvangt vrijblijvend binnen 24 uur een offerte, en daarna nemen wij de organisatie volledig uit handen.</p>
+  </div>
+</section>
+
+<!-- 7. Reviews -->
+<section id="reviews" class="bg-navy text-white py-16 lg:py-24">
+  <div class="max-w-[1100px] mx-auto px-5 grid lg:grid-cols-[1.6fr_1fr] gap-12 lg:gap-16 items-start">
+    <figure>
+      <blockquote class="font-medium text-2xl leading-snug lg:max-w-[40ch]">
+        <p>&ldquo;Wat een fantastische ervaring. De dosis humor in het spel, wat al begint met ieders een fantastische outfit en een leuke kennismaking met karakters. Ontwikkeld zich in lekker eten, passende biertjes, uitdagende vragen en puzzels. Alles om tot die moordernaar te komen op deze drama boot.&rdquo;</p>
+      </blockquote>
+      <figcaption class="mt-6 text-[#8FB8E6] font-medium">Lou-Anne, Arcadis. Moorddiner Zwolle, cijfer 10</figcaption>
+    </figure>
+    <div class="lg:border-l-2 lg:border-dashed lg:border-logo lg:pl-10">
+      <p class="head text-white text-6xl">4,8</p>
+      <p class="text-white/70 mb-6">Google, uit 5</p>
+      <p class="text-white/90">&ldquo;Zeker ze sinds kort ook de schermsport uitdragen met en door kampioenen&rdquo;</p>
+      <p class="text-[#8FB8E6] text-sm mt-2">Henk Uijting</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Contact -->
+<section id="contact" class="bg-white py-16 lg:py-24">
+  <div class="max-w-[1180px] mx-auto px-5">
+    <div class="ticket-wrap" style="filter: drop-shadow(0 10px 30px rgba(15,42,71,.18));">
+      <div class="ticket-white border border-transparent">
+        <div class="grid lg:grid-cols-[1fr_auto_1.15fr]" style="background:#EEF3F9;">
+          <div class="p-8 lg:p-14">
+            <h2 class="head text-navy text-5xl lg:text-6xl">Vertel ons wat je zoekt.</h2>
+            <ul class="mt-8 space-y-3 text-lg">
+              <li><a href="tel:+31314741741" class="font-semibold text-navy hover:text-logo">0314 741 741</a></li>
+              <li><a href="mailto:info@tbevents.nl" class="text-logo underline underline-offset-4">info@tbevents.nl</a></li>
+              <li class="text-ink">Omdraai 1, 7001 BL Doetinchem</li>
+            </ul>
+            <p class="mt-4 text-muted">Elke dag bereikbaar van 08:30 tot 22:00.</p>
+            <a href="tel:+31314741741" class="btn-or rounded-full inline-block mt-8 px-8 py-3.5 text-lg">Bel 0314 741 741</a>
+          </div>
+          <div class="perf-v hidden lg:block my-10"></div>
+          <div class="perf border-t-2 lg:hidden mx-8"></div>
+          <form class="p-8 lg:p-14 grid sm:grid-cols-2 gap-4" onsubmit="event.preventDefault(); this.querySelector('[data-ok]').hidden=false;">
+            <label><span>Naam</span><input class="field" name="naam" type="text" autocomplete="name" required></label>
+            <label><span>E-mail</span><input class="field" name="email" type="email" autocomplete="email" required></label>
+            <label><span>Telefoon</span><input class="field" name="telefoon" type="tel" autocomplete="tel"></label>
+            <label><span>Datum</span><input class="field" name="datum" type="date"></label>
+            <label class="sm:col-span-2"><span>Aantal personen</span><input class="field" name="personen" type="number" min="1"></label>
+            <label class="sm:col-span-2"><span>Bericht</span><textarea class="field" name="bericht" rows="4"></textarea></label>
+            <div class="sm:col-span-2">
+              <button type="submit" class="btn-or rounded-full px-8 py-3.5 text-lg">Offerte aanvragen</button>
+              <p class="text-sm text-muted mt-3">Binnen 24 uur een vrijblijvende offerte.</p>
+              <p data-ok hidden class="text-sm text-logo font-semibold mt-2">Bedankt! In deze demo wordt het formulier niet verstuurd.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 9. Footer -->
+<footer class="bg-deep text-white/80 py-10">
+  <div class="max-w-[1280px] mx-auto px-5 flex flex-col sm:flex-row sm:items-center gap-5">
+    <img src="assets/google-02.png" alt="TB Events" width="56" height="56" class="h-14 w-14 rounded-full bg-white">
+    <p class="text-sm leading-relaxed">TB Events, Omdraai 1, 7001 BL Doetinchem<br>
+      <a href="tel:+31314741741" class="underline">0314 741 741</a> &middot; <a href="mailto:info@tbevents.nl" class="underline">info@tbevents.nl</a> &middot; Elke dag 08:30 tot 22:00</p>
+  </div>
+</footer>
+
+<!-- Mobiel: vaste belbalk -->
+<a href="tel:+31314741741" class="lg:hidden fixed bottom-0 inset-x-0 z-50 btn-or text-center text-lg py-4 shadow-[0_-6px_18px_rgba(0,0,0,.25)]">Bel 0314 741 741</a>
+
+</body>
+</html>
