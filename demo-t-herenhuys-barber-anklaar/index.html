@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>'t Herenhuys Barber Anklaar | Barbier in Apeldoorn</title>
+<meta name="description" content="Barbier in winkelcentrum Anklaar, Apeldoorn. Eerst luisteren, dan knippen. Zeven dagen per week open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { papier:'#EEF0EA', salie:'#3F5A50', diep:'#1E2C26', koper:'#A8642C', eiken:'#D9B88A' },
+  fontFamily: { kop:['Gloock','serif'], tekst:['Figtree','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family:'Figtree',sans-serif; line-height:1.6; background:#EEF0EA; color:#1E2C26; padding-bottom:64px; }
+  @media (min-width:768px){ body{ padding-bottom:0; } }
+  .kop { font-family:'Gloock',serif; font-weight:400; letter-spacing:-0.01em; line-height:1.05; }
+  .btn { display:inline-block; border-radius:4px; background:#A8642C; color:#fff; font-weight:600; transition:background .15s; }
+  .btn:hover { background:#8A4F20; }
+  .btn:active { transform:translateY(1px); }
+  a:focus-visible, .btn:focus-visible { outline:3px solid #D9B88A; outline-offset:3px; }
+  .boog { border-radius:999px 999px 0 0; }
+  .hero-foto { transform-origin:center; }
+  .anim .hero-foto { animation: inzoom 1.2s ease-out both; }
+  @keyframes inzoom { from { transform:scale(1.03); } to { transform:scale(1); } }
+  .menu-rij { display:flex; align-items:baseline; gap:.5rem; }
+  .menu-rij .stip { flex:1; border-bottom:2px dotted rgba(217,184,138,.55); transform:translateY(-4px); min-width:1rem; }
+  .menu-rij .prijs { font-variant-numeric:tabular-nums; font-weight:600; color:#D9B88A; }
+  .schuin { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+  .tabel td { padding:.45rem 0; border-bottom:1px dotted rgba(63,90,80,.35); font-variant-numeric:tabular-nums; }
+  .tabel tr.vandaag td { font-weight:700; }
+  .rij { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+  .rij > * { scroll-snap-align:start; flex:0 0 72%; }
+  @media (min-width:768px){
+    .rij { display:grid; overflow:visible; grid-template-columns:repeat(12,1fr); gap:16px; align-items:start; }
+    .rij > * { flex:none; }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-diep text-papier text-center text-sm py-2 px-4">
+  Demo voor 't Herenhuys Barber Anklaar, gemaakt door <a href="https://hagenweb.nl" class="underline text-eiken">Hagenweb</a>
+</div>
+
+<header class="max-w-6xl mx-auto px-5 flex items-center justify-between py-3">
+  <a href="#" aria-label="'t Herenhuys Barber"><img src="assets/logo-oud.png" alt="'t Herenhuys Barber" style="height:56px;width:auto;mix-blend-mode:multiply"></a>
+  <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium">
+    <a href="#prijzen" class="hover:text-koper">Prijzen</a>
+    <a href="#reviews" class="hover:text-koper">Reviews</a>
+    <a href="#openingstijden" class="hover:text-koper">Openingstijden</a>
+    <a href="tel:+31687668347" class="btn px-4 py-2 text-[15px]">Bel ons</a>
+  </nav>
+  <a href="tel:+31687668347" class="md:hidden btn p-3" aria-label="Bel ons">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+  </a>
+</header>
+
+<!-- 1. Hero -->
+<section class="max-w-6xl mx-auto px-5 pt-4 pb-14 md:pb-24 grid md:grid-cols-12 gap-8 md:gap-10 items-center">
+  <div class="md:col-span-5 order-2 md:order-1">
+    <p class="font-semibold text-salie text-sm md:text-base mb-3">Barbier in winkelcentrum Anklaar, Apeldoorn</p>
+    <h1 class="kop text-[44px] md:text-[80px]">Eerst luisteren, dan knippen.</h1>
+    <p class="mt-4 text-base md:text-lg">Een strakke fade, een klassieke coupe of je baard weer in model. Je barbier neemt eerst de tijd voor wat jij wilt. Zeven dagen per week open, ook op zondag.</p>
+    <div class="mt-5 md:mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="tel:+31687668347" class="btn text-lg md:text-xl px-7 py-4">Bel 06 87 66 83 47</a>
+      <a href="#prijzen" class="underline underline-offset-4 decoration-eiken decoration-2 font-medium hover:text-koper">Bekijk de prijzen</a>
+    </div>
+    <p class="mt-5 text-sm"><span class="text-koper tracking-widest" aria-hidden="true">★★★★★</span> 4,9 uit 506 Google-reviews</p>
+  </div>
+  <div class="md:col-span-7 order-1 md:order-2 relative">
+    <div class="relative mx-auto w-[78%] md:w-[88%] md:ml-auto">
+      <div class="absolute boog border-2 border-eiken" style="inset:0;transform:translate(-12px,12px)" aria-hidden="true"></div>
+      <div class="relative boog overflow-hidden h-[36vh] md:h-[640px]">
+        <img src="assets/google-02.jpg" alt="Binnenkant van de salon met barberstoel en eiken kasten" class="hero-foto w-full h-full object-cover" style="object-position:center 60%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Prijslijst -->
+<section id="prijzen" class="bg-salie text-papier">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+    <h2 class="kop text-4xl md:text-6xl max-w-[16ch]">Wat we doen, en wat het kost.</h2>
+    <div class="mt-12 grid md:grid-cols-12 gap-10 md:gap-14">
+      <div class="md:col-span-4">
+        <p class="max-w-[40ch]">In Anklaar en Orden kun je voor dezelfde behandelingen terecht. Twijfel je wat bij je haar of gezicht past? Vraag het gerust, je barbier denkt mee.</p>
+        <img src="assets/site-13.webp" alt="Baard en fade, vers geknipt" class="boog mt-8 w-full max-w-[360px] aspect-[4/5] object-cover">
+      </div>
+      <div class="md:col-span-8">
+        <h3 class="kop text-2xl text-eiken mb-4">Haar</h3>
+        <ul class="space-y-5">
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Haar knippen en stijlen</span><span class="stip"></span><span class="prijs text-lg">€28</span></div><p class="text-sm opacity-80">Schaarsnit tot skin fade, ongeveer 30 minuten</p></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Haar en baard</span><span class="stip"></span><span class="prijs text-lg">€40</span></div></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Kinderen en jongeren tot 15 jaar</span><span class="stip"></span><span class="prijs text-lg">€23</span></div></li>
+          <li class="border-l-4 border-eiken pl-4 py-1"><div class="menu-rij"><span class="font-semibold text-lg">Herenhuys VIP</span><span class="stip"></span><span class="prijs text-lg">€60</span></div><p class="text-sm opacity-80">Onze meest uitgebreide behandeling, ongeveer 75 minuten</p></li>
+        </ul>
+        <h3 class="kop text-2xl text-eiken mt-12 mb-4">Baard en gezicht</h3>
+        <ul class="space-y-5">
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Baard trimmen</span><span class="stip"></span><span class="prijs text-lg">€15</span></div></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Baard scheren</span><span class="stip"></span><span class="prijs text-lg">€20</span></div><p class="text-sm opacity-80">Hot towel shave mogelijk</p></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Baard en contouren</span><span class="stip"></span><span class="prijs text-lg">€20</span></div></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Wenkbrauwen epileren</span><span class="stip"></span><span class="prijs text-lg">€20</span></div></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Gezicht harsen</span><span class="stip"></span><span class="prijs text-lg">€25</span></div></li>
+          <li><div class="menu-rij"><span class="font-semibold text-lg">Gezichtshaar epileren met touw</span><span class="stip"></span><span class="prijs text-lg">€25</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Het werk -->
+<section class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <h2 class="kop text-4xl md:text-6xl">Vers uit de stoel.</h2>
+  <div class="rij mt-10 md:max-w-full">
+    <img src="assets/site-11.webp" alt="Fade met baard, profiel" class="rounded-[6px] w-full object-cover md:col-span-6 md:row-span-2 aspect-[4/5] md:aspect-auto md:h-full">
+    <img src="assets/site-05.webp" alt="Taper close-up" class="rounded-[6px] w-full object-cover md:col-span-3 aspect-square">
+    <figure class="md:col-span-3">
+      <img src="assets/site-14.webp" alt="Jongen met blonde crop" class="rounded-[6px] w-full object-cover aspect-square">
+      <figcaption class="text-sm mt-2">Ook jongens zijn welkom, tot 15 jaar voor €23.</figcaption>
+    </figure>
+    <img src="assets/site-04.webp" alt="Achterkant met interieur" class="rounded-[6px] w-full object-cover md:col-span-3 aspect-[4/5]">
+    <img src="assets/site-16.webp" alt="Resultaat van een knipbeurt" class="rounded-[6px] md:rounded-t-full w-full object-cover md:col-span-3 aspect-[4/5]">
+  </div>
+</section>
+
+<!-- 4. Reviews -->
+<section id="reviews" class="bg-white">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="kop text-[96px] md:text-[140px] text-salie">4,9</p>
+      <p class="font-medium">uit 506 Google-reviews</p>
+    </div>
+    <div class="md:col-span-8 text-[18px] divide-y divide-eiken">
+      <figure class="pb-8"><blockquote>“De laatste keer was ik bij een andere kapper. Daar was ik niet zo tevreden over. Arli heeft me echt goed geknipt. Hij nam de tijd en was heel deskundig. Ik loop hier heel tevreden de zaak uit. Bedankt! Jullie hebben er een nieuwe vaste klant bij.”</blockquote><figcaption class="mt-2 text-sm font-semibold text-salie">Marten Becker</figcaption></figure>
+      <figure class="py-8"><blockquote>“Top kapper! Neemt de tijd om naar je wensen te luisteren en advies te geven. Heel blij met het resultaat en ik ben zeker van plan om jullie als mijn vaste kapper te houden.”</blockquote><figcaption class="mt-2 text-sm font-semibold text-salie">Anoniem</figcaption></figure>
+      <figure class="py-8"><blockquote>“Paar x getwijfeld of ik zou switchen, maar toch een x gegaan. Netjes ontvangen met koffie of thee, ze willen zelfs je oren doen, netjes de wenkbrauwen doen en vriendelijk Ik ga morgen weer, als ze altijd zo netjes zijn, heb ik een nieuwe vast kapper gevonden 😃”</blockquote><figcaption class="mt-2 text-sm font-semibold text-salie">Jeroen van de Wal</figcaption></figure>
+      <figure class="pt-8"><blockquote>“Top kappers vriendelijk en kundig . Mijn zoon gaat nu graag”</blockquote><figcaption class="mt-2 text-sm font-semibold text-salie">Jeanette Hendriks</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Langskomen -->
+<section id="openingstijden" class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center">
+  <div class="md:col-span-5">
+    <img src="assets/google-04.jpg" alt="Gevel van de zaak met ballonpilaren" class="schuin w-full aspect-[4/5] object-cover" style="object-position:center">
+  </div>
+  <div class="md:col-span-7 md:pl-6">
+    <h2 class="kop text-4xl md:text-6xl">Langskomen in Anklaar.</h2>
+    <address class="not-italic mt-5">
+      Operaplein 54, 7323 EL Apeldoorn<br>
+      <a href="tel:+31687668347" class="underline decoration-eiken decoration-2 underline-offset-4 hover:text-koper">06 87 66 83 47</a> ·
+      <a href="mailto:info@herenhuysbarber.nl" class="underline decoration-eiken decoration-2 underline-offset-4 hover:text-koper">info@herenhuysbarber.nl</a><br>
+      <a href="https://www.google.com/maps/search/?api=1&query=Operaplein+54+7323+EL+Apeldoorn" class="inline-block mt-2 font-semibold text-koper underline underline-offset-4">Route plannen</a>
+    </address>
+    <table class="tabel mt-6 w-full max-w-md">
+      <tbody>
+        <tr data-dag="1"><td>maandag</td><td class="text-right">10:00 tot 18:00</td></tr>
+        <tr data-dag="2"><td>dinsdag</td><td class="text-right">09:00 tot 20:00</td></tr>
+        <tr data-dag="3"><td>woensdag</td><td class="text-right">09:00 tot 20:00</td></tr>
+        <tr data-dag="4"><td>donderdag</td><td class="text-right">09:00 tot 21:00</td></tr>
+        <tr data-dag="5"><td>vrijdag</td><td class="text-right">09:00 tot 21:00</td></tr>
+        <tr data-dag="6"><td>zaterdag</td><td class="text-right">09:00 tot 18:00</td></tr>
+        <tr data-dag="0"><td>zondag</td><td class="text-right">11:00 tot 18:00</td></tr>
+      </tbody>
+    </table>
+    <p class="mt-5 text-sm">Woon je dichter bij Orden? Je bent ook welkom aan het Ordenplein 52 (Winkelcentrum Orden).</p>
+  </div>
+</section>
+
+<!-- 6. Slot -->
+<footer class="bg-diep text-papier text-center px-5 py-20 md:py-28">
+  <p class="kop text-5xl md:text-8xl">Tot snel in de stoel.</p>
+  <a href="tel:+31687668347" class="btn text-lg md:text-xl px-8 py-4 mt-9">Bel 06 87 66 83 47</a>
+  <p class="mt-12 text-sm opacity-75">Operaplein 54, 7323 EL Apeldoorn · info@herenhuysbarber.nl · © 't Herenhuys Barber</p>
+</footer>
+
+<a href="tel:+31687668347" class="md:hidden fixed bottom-0 inset-x-0 bg-koper text-white text-center font-semibold py-4 z-50">Bel voor een afspraak</a>
+
+<script>
+  document.documentElement.classList.add('anim');
+  var r = document.querySelector('tr[data-dag="' + new Date().getDay() + '"]');
+  if (r) r.classList.add('vandaag');
+</script>
+</body>
+</html>

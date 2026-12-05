@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nijmegen Hovenier | Uw tuin, uw buitenkamer</title>
+<meta name="description" content="Ontwerp, aanleg en onderhoud van één vaste hovenier in Nijmegen en omstreken. Bel 024 669 0421.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bos:#14331F; --blad:#3F7A2B; --lente:#9CCB45; --lente-h:#8BBE34;
+    --dauw:#EEF2E7; --mos:#DFE7D3; --wit:#FAFBF7; --diep:#0F2818;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--dauw);color:var(--bos);font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6}
+  h1,h2,h3,.kop{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-0.02em;line-height:1.05;font-weight:700;margin:0}
+  p{margin:0;max-width:62ch}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .grain{position:relative}
+  .grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.04;z-index:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .grain>*{position:relative;z-index:1}
+
+  /* bovenbalk */
+  .topbalk{background:var(--bos);color:var(--dauw);font-size:13px;text-align:center;padding:7px 16px;line-height:1.3}
+  .topbalk a{text-decoration:underline;text-underline-offset:2px}
+
+  /* knoppen */
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--lente);color:var(--bos);transition:background .15s;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--lente-h)}
+  .btn svg{flex:none}
+  .btn-xl{padding:18px 28px;font-size:20px}
+  .btn-m{padding:10px 16px;font-size:15px}
+  .tlink{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;font-weight:500}
+  .tlink:hover{color:var(--blad)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(238,242,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(20,51,31,.1)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .nav ul{display:none;list-style:none;margin:0;padding:0;gap:28px;font-weight:500;font-size:16px}
+  .nav ul a{text-decoration:none}
+  .nav ul a:hover{color:var(--blad)}
+  @media(min-width:900px){.nav ul{display:flex}}
+  .merk{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:.95}
+  .merk .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;font-size:22px;display:block}
+  .merk .t1{color:var(--bos)} .merk .t2{color:var(--blad)}
+  .merk.licht .t1{color:var(--dauw)} .merk.licht .t2{color:var(--lente)}
+
+  /* hero */
+  .hero{padding:40px 0 0;overflow:visible;position:relative;z-index:2}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+  .hero-tekst{padding-bottom:8px}
+  .eyebrow{font-weight:500;color:var(--blad);font-size:18px;margin-bottom:14px}
+  .hero h1{font-size:clamp(44px,7.2vw,88px);font-weight:800;margin-bottom:22px}
+  .intro{font-size:18px;max-width:36ch;margin-bottom:28px}
+  .hero-cta{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+  .sterren{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:500;font-size:16px}
+  .sterren svg{width:20px;height:20px;fill:var(--blad)}
+  .boogwrap{display:flex;justify-content:flex-end;position:relative;z-index:5;margin-bottom:-26px}
+  .boog{width:62%;aspect-ratio:4/9;border-radius:999px 999px 0 0;overflow:hidden;background:var(--mos);position:relative}
+  .boog img{width:100%;height:100%;object-fit:cover;object-position:0% 50%;display:block}
+  .js .boog{animation:boogin .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes boogin{from{transform:translateY(36px)}to{transform:none}}
+  @media(min-width:900px){
+    .hero{padding-top:48px}
+    .hero-grid{grid-template-columns:7fr 5fr;gap:48px;align-items:end}
+    .hero-tekst{align-self:center;padding-bottom:70px}
+    .hero-cta{flex-direction:row;align-items:center;gap:28px}
+    .boogwrap{justify-content:center}
+    .boog{width:auto;height:min(78vh,640px)}
+    .boogwrap{margin-bottom:-38px}
+  }
+
+  /* haaglijn */
+  .haag{position:relative;background:var(--bos);height:14px;margin-top:0}
+  .haag::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:9px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'><path d='M0 9 L0 0 L9 0 L9 9 Z M9 9 L9 4 L18 4 L18 9Z' fill='%2314331F'/></svg>");
+    background-size:18px 9px;background-repeat:repeat-x}
+  .haag::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'><path d='M0 9V0h8v9z' fill='%2314331F'/></svg>");background-size:16px 9px}
+  /* tandjes: blokjes met gelijke tussenruimte */
+  .haag::before{-webkit-mask:linear-gradient(90deg,#000 0 8px,transparent 8px 16px) 0 0/16px 100% repeat-x;mask:linear-gradient(90deg,#000 0 8px,transparent 8px 16px) 0 0/16px 100% repeat-x;background-image:none;background:var(--bos)}
+
+  /* secties */
+  section{position:relative}
+  .sec{padding:72px 0}
+  @media(min-width:900px){.sec{padding:104px 0}}
+  main h2{font-size:clamp(34px,4.6vw,56px);font-weight:700;line-height:1.05;letter-spacing:-0.02em}
+  .donker{background:var(--bos);color:var(--dauw)}
+
+  /* diensten */
+  .diensten{padding-top:84px}
+  .dl{display:grid;grid-template-columns:1fr;gap:40px;margin-top:48px}
+  @media(min-width:900px){.dl{grid-template-columns:1fr 1fr;gap:72px}}
+  .dl h3{font-size:18px;font-weight:600;font-family:'Figtree',sans-serif;letter-spacing:0;color:var(--lente);margin-bottom:6px}
+  .dl ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--blad)}
+  .dl li{padding:18px 0;border-bottom:1px solid var(--blad)}
+  .dl li b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.01em;line-height:1.2}
+  .dl li span{display:block;opacity:.82;font-size:16px;margin-top:2px}
+  .diensten .tlink{color:var(--lente)}
+  .diensten .tlink:hover{color:var(--dauw)}
+
+  /* werkwijze */
+  .ww-grid{display:grid;gap:40px}
+  @media(min-width:900px){.ww-grid{grid-template-columns:5fr 7fr;gap:80px}.ww-grid h2{position:sticky;top:110px;align-self:start;max-width:12ch}}
+  .stap{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:22px 0;border-top:1px solid rgba(63,122,43,.45);align-items:start}
+  .stap:last-of-type{border-bottom:1px solid rgba(63,122,43,.45)}
+  .stap .nr{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:64px;line-height:.9;color:var(--blad);letter-spacing:-0.03em}
+  .stap h3{font-size:26px;margin-bottom:4px}
+  .ww-slot{margin-top:28px}
+
+  /* reviews */
+  .reviews{background:var(--mos)}
+  .rv-grid{display:grid;gap:36px;margin-top:44px}
+  @media(min-width:900px){.rv-grid{grid-template-columns:4fr 8fr;gap:56px;align-items:start}}
+  .score{background:var(--bos);color:var(--dauw);border-radius:999px 999px 0 0;padding:72px 28px 40px;text-align:center;max-width:340px;width:100%}
+  .score .groot{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:92px;line-height:1;letter-spacing:-0.03em}
+  .score .st{display:flex;justify-content:center;gap:5px;margin:12px 0 10px}
+  .score .st svg{width:24px;height:24px;fill:var(--lente)}
+  .masonry{columns:1;column-gap:20px}
+  @media(min-width:700px){.masonry{columns:2}}
+  .rev{break-inside:avoid;background:var(--wit);border-radius:6px;padding:24px;margin:0 0 20px}
+  .rev .st{display:flex;gap:3px;margin-bottom:12px}
+  .rev .st svg{width:16px;height:16px;fill:var(--blad)}
+  .rev p{font-size:16.5px}
+  .rev footer{margin-top:14px;font-size:15px}
+  .rev footer b{font-weight:600}
+  .rev footer span{opacity:.7}
+
+  /* vragen */
+  .faq{display:grid;gap:0 72px;margin-top:44px}
+  @media(min-width:900px){.faq{grid-template-columns:1fr 1fr}}
+  .faq div{padding:22px 0;border-top:1px solid rgba(63,122,43,.45)}
+  .faq h3{font-size:23px;margin-bottom:6px;line-height:1.15}
+
+  /* offerte */
+  .crop-b{aspect-ratio:8/3;position:relative;overflow:hidden;background:var(--mos)}
+  .crop-b img{position:absolute;width:154%;max-width:none;left:-54%;top:-120%;display:block}
+  .offerte{padding:72px 0 80px}
+  .of-grid{display:grid;gap:44px}
+  @media(min-width:900px){.of-grid{grid-template-columns:5fr 7fr;gap:72px;align-items:start}.offerte{padding:96px 0}}
+  .tel-groot{display:inline-block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);letter-spacing:-0.02em;color:var(--lente);text-decoration:none;line-height:1.1;margin:22px 0 20px}
+  .contact-lijst{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .contact-lijst a{text-decoration:underline;text-underline-offset:3px}
+  form.offerte-form{background:var(--wit);color:var(--bos);border-radius:6px;padding:28px}
+  form.offerte-form fieldset{border:0;margin:0 0 24px;padding:0}
+  form.offerte-form legend{font-weight:600;margin-bottom:10px;padding:0}
+  .checks{display:grid;grid-template-columns:1fr;gap:6px 18px}
+  @media(min-width:520px){.checks{grid-template-columns:1fr 1fr}}
+  .checks label{display:flex;gap:9px;align-items:center;font-size:16px;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--blad);width:18px;height:18px;flex:none}
+  .velden{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:520px){.velden .half{grid-column:span 1}.velden{grid-template-columns:1fr 1fr}.velden .vol{grid-column:1/-1}}
+  .velden label{display:block;font-weight:600;font-size:15px}
+  .velden input,.velden textarea{display:block;width:100%;margin-top:5px;border:1px solid rgba(20,51,31,.3);border-radius:6px;padding:11px 12px;font:inherit;background:#fff;color:var(--bos)}
+  .velden input:focus,.velden textarea:focus{outline:2px solid var(--blad);outline-offset:1px}
+
+  footer.site{background:var(--diep);color:var(--dauw);padding:52px 0 44px;font-size:15.5px}
+  footer.site .fg{display:grid;gap:28px}
+  @media(min-width:800px){footer.site .fg{grid-template-columns:1fr 1fr 1fr}}
+  footer.site a{text-decoration:underline;text-underline-offset:3px}
+  .copy{margin-top:34px;padding-top:18px;border-top:1px solid rgba(238,242,231,.15);opacity:.75;font-size:14px}
+
+  /* mobiel belbalk */
+  .belbalk{display:none}
+  @media(max-width:899px){
+    .belbalk{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--lente);color:var(--bos);align-items:center;justify-content:center;gap:10px;padding:15px 16px;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+    body{padding-bottom:58px}
+    .nav .btn-m{padding:9px 13px;font-size:14.5px}
+  }
+  @media(max-width:420px){.merk .t{font-size:19px}.nav .btn-m span.lang{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="topbalk">Demo voor Nijmegen Hovenier, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="merk" aria-label="Nijmegen Hovenier">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 36C20 36 7 31 7 17C7 10 12 5 19 4C20 12 20 24 20 36Z" fill="#14331F"/><path d="M21 33C21 33 33 29 33 17C33 12 30 9 26 8C23 13 21 22 21 33Z" fill="#3F7A2B"/></svg>
+      <span><span class="t t1">Nijmegen</span><span class="t t2">Hovenier</span></span>
+    </a>
+    <ul>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#werkwijze">Werkwijze</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#offerte">Contact</a></li>
+    </ul>
+    <a class="btn btn-m" href="tel:+31246690421">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      <span><span class="lang">Bel </span>024 669 0421</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. HERO -->
+<section class="hero grain">
+  <div class="wrap hero-grid">
+    <div class="hero-tekst">
+      <p class="eyebrow">Hovenier in Nijmegen en omstreken</p>
+      <h1>Uw tuin, uw buitenkamer.</h1>
+      <p class="intro">Ontwerp, aanleg en onderhoud van één vaste hovenier. Wij luisteren, denken mee en werken netjes, van terras en gazon tot een strak gesnoeide haag.</p>
+      <div class="hero-cta">
+        <a class="btn btn-xl" href="tel:+31246690421">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Bel 024 669 0421
+        </a>
+        <a class="tlink" href="#offerte">Of vraag een gratis offerte aan</a>
+      </div>
+      <div class="sterren">
+        <span style="display:flex;gap:3px" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </span>
+        <span>5,0 uit 6 Google-reviews</span>
+      </div>
+    </div>
+    <div class="boogwrap">
+      <div class="boog"><img src="assets/google-01.png" alt="Een hovenier van Nijmegen Hovenier snoeit een haag" width="400" height="900"></div>
+    </div>
+  </div>
+</section>
+
+<div class="haag" aria-hidden="true"></div>
+
+<!-- 2. DIENSTEN -->
+<section id="diensten" class="donker sec diensten" style="padding-top:72px">
+  <div class="wrap">
+    <h2 style="max-width:18ch">Alles voor buiten, van één vaste hovenier.</h2>
+    <div class="dl">
+      <div>
+        <h3>Ontwerpen en aanleggen</h3>
+        <ul>
+          <li><b>Tuinontwerp</b><span>Een tuinplan dat past bij uw woning en uw leefstijl.</span></li>
+          <li><b>Tuinaanleg</b><span>Van de eerste schep tot de laatste plant.</span></li>
+          <li><b>Bestrating en terrassen</b><span>Tegels, natuursteen of klinkers, op een ondergrond die niet verzakt.</span></li>
+          <li><b>Schuttingen en tuinafscheidingen</b><span>Stevig geplaatst, met een strakke uitlijning en een goede fundering.</span></li>
+          <li><b>Vijvers en waterpartijen</b><span>Water dat past bij de rest van uw tuin.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Groen en onderhoud</h3>
+        <ul>
+          <li><b>Beplanting en gazons</b><span>Planten die passen bij bodem en licht, en een gazon dat sterk blijft.</span></li>
+          <li><b>Tuinonderhoud</b><span>Een eenmalige grote beurt of periodiek onderhoud, het hele jaar door.</span></li>
+          <li><b>Hagen snoeien en onderhoud</b><span>Strak, op het juiste moment gesnoeid, snoeiafval nemen wij mee.</span></li>
+          <li><b>Seizoensonderhoud</b><span>Uw tuin klaar voor elk seizoen.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:40px"><a class="tlink" href="tel:+31246690421">Bespreek uw tuin: 024 669 0421</a></p>
+  </div>
+</section>
+
+<!-- 3. WERKWIJZE -->
+<section id="werkwijze" class="sec grain">
+  <div class="wrap ww-grid">
+    <h2>Stap voor stap, zonder verrassingen.</h2>
+    <div>
+      <div class="stap"><span class="nr">1</span><div><h3>Luisteren</h3><p>Uw wensen en leefstijl in kaart.</p></div></div>
+      <div class="stap"><span class="nr">2</span><div><h3>Ontwerpen</h3><p>Tuinplan met beplanting, bestrating en eventueel een waterpartij.</p></div></div>
+      <div class="stap"><span class="nr">3</span><div><h3>Aanleggen</h3><p>Vakkundig, van eerste schep tot laatste plant.</p></div></div>
+      <div class="stap"><span class="nr">4</span><div><h3>Onderhouden</h3><p>Zodat de tuin mooi blijft groeien.</p></div></div>
+      <p class="ww-slot">Wij werken zo duurzaam mogelijk, met oog voor bodem en biodiversiteit. Heldere afspraken, tuin netjes achtergelaten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. REVIEWS -->
+<section id="reviews" class="reviews sec">
+  <div class="wrap">
+    <h2>Wat klanten in Nijmegen zeggen.</h2>
+    <div class="rv-grid">
+      <div class="score">
+        <div class="groot">5,0</div>
+        <div class="st" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </div>
+        <p style="margin:0 auto;font-weight:500">6 Google-reviews</p>
+      </div>
+      <div class="masonry">
+        <figure class="rev" style="margin:0 0 20px"><div class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <blockquote style="margin:0"><p>&ldquo;beste hovenier in nijmegen, onze drainageproblemen zijn eindelijk opgelost en de tuin ziet er weer fantastisch uit, echt topkwaliteit&rdquo;</p></blockquote>
+          <footer><b>Sandra Eilander</b> <span>· een maand geleden</span></footer></figure>
+        <figure class="rev" style="margin:0 0 20px"><div class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <blockquote style="margin:0"><p>&ldquo;in Nijmegen is een goede hovenier die snel reageerd en netjes werkt zeker handig, vooral wanneer je de achtertuin opnieuw wilt indelen zodat huisdieren veilig kunnen spelen zonder tussen scherpe stenen of gevaarlijke planten terecht te komen&rdquo;</p></blockquote>
+          <footer><b>Hassan Nazari</b> <span>· 2 weken geleden</span></footer></figure>
+        <figure class="rev" style="margin:0 0 20px"><div class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <blockquote style="margin:0"><p>&ldquo;eindelijk een betrouwbare hovenier in nijmegen gevonden, mooie planten geplaatst en de tuin helemaal netjes gemaakt, zeer tevreden&rdquo;</p></blockquote>
+          <footer><b>Bart van der Pol</b> <span>· een maand geleden</span></footer></figure>
+        <figure class="rev" style="margin:0 0 20px"><div class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <blockquote style="margin:0"><p>&ldquo;hovenier nijmegen heeft ons goed geholpe, terras netjes aangelegt en alles volgens afspraak geregel.&rdquo;</p></blockquote>
+          <footer><b>Mats Vermeer</b> <span>· 2 maanden geleden</span></footer></figure>
+        <figure class="rev" style="margin:0 0 20px"><div class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg></div>
+          <blockquote style="margin:0"><p>&ldquo;eindelijk een betrouwbare hovenier gevonden hier in Nijmegen goede service en alles netjes geregeld.&rdquo;</p></blockquote>
+          <footer><b>Ria Khatun</b> <span>· 4 maanden geleden</span></footer></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VRAGEN -->
+<section class="sec grain">
+  <div class="wrap">
+    <h2>Goed om te weten.</h2>
+    <div class="faq">
+      <div><h3>Kunt u alleen het onderhoud doen?</h3><p>Ja, eenmalige grote beurt of periodiek onderhoud.</p></div>
+      <div><h3>Neemt u het snoeiafval mee?</h3><p>Ja, wij ruimen op en voeren af.</p></div>
+      <div><h3>Werkt u duurzaam?</h3><p>Waar het kan met duurzame materialen en waterdoorlatende oplossingen.</p></div>
+      <div><h3>Waar bent u actief?</h3><p>Nijmegen en omstreken, Gelderland.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="haag" aria-hidden="true" style="margin-top:0"></div>
+
+<!-- 6. OFFERTE -->
+<section id="offerte" class="donker">
+  <div class="crop-b" role="img" aria-label="Een bedrijfsbus van Nijmegen Hovenier voor de Waalbrug">
+    <img src="assets/google-01.png" alt="" width="1600" height="900">
+  </div>
+  <div class="wrap offerte">
+    <div class="of-grid">
+      <div>
+        <h2>Vertel ons over uw tuin.</h2>
+        <a class="tel-groot" href="tel:+31246690421">024 669 0421</a>
+        <ul class="contact-lijst">
+          <li><a href="mailto:klantenservice@nijmegenhovenier.com">klantenservice@nijmegenhovenier.com</a></li>
+          <li>Arsenaalgas 8, 6511 PE Nijmegen</li>
+          <li>Elke dag 07:00 tot 22:00</li>
+        </ul>
+      </div>
+      <form class="offerte-form" action="mailto:klantenservice@nijmegenhovenier.com" method="post" enctype="text/plain">
+        <fieldset>
+          <legend>Welke werkzaamheden? (meerdere keuzes mogelijk)</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="werk" value="Bestraten"> Bestraten</label>
+            <label><input type="checkbox" name="werk" value="Boomverzorging of kappen"> Boomverzorging of kappen</label>
+            <label><input type="checkbox" name="werk" value="Grondverzet"> Grondverzet</label>
+            <label><input type="checkbox" name="werk" value="Kunstgras aanleggen"> Kunstgras aanleggen</label>
+            <label><input type="checkbox" name="werk" value="Schutting plaatsen"> Schutting plaatsen</label>
+            <label><input type="checkbox" name="werk" value="Tuin aanleggen"> Tuin aanleggen</label>
+            <label><input type="checkbox" name="werk" value="Tuin onderhoud"> Tuin onderhoud</label>
+            <label><input type="checkbox" name="werk" value="Tuin ontwerp"> Tuin ontwerp</label>
+            <label><input type="checkbox" name="werk" value="Vijver aanleggen"> Vijver aanleggen</label>
+            <label><input type="checkbox" name="werk" value="Vlonder aanleggen"> Vlonder aanleggen</label>
+            <label><input type="checkbox" name="werk" value="Anders"> Anders, zie omschrijving</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Welke tuin(en)?</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="tuin" value="Achtertuin"> Achtertuin</label>
+            <label><input type="checkbox" name="tuin" value="Voortuin"> Voortuin</label>
+            <label><input type="checkbox" name="tuin" value="Zijtuin"> Zijtuin</label>
+            <label><input type="checkbox" name="tuin" value="Dakterras"> Dakterras</label>
+            <label><input type="checkbox" name="tuin" value="Balkon"> Balkon</label>
+          </div>
+        </fieldset>
+        <div class="velden">
+          <label class="half">Naam<input type="text" name="naam" autocomplete="name"></label>
+          <label class="half">Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
+          <label class="vol">E-mail<input type="email" name="email" autocomplete="email"></label>
+          <label class="vol">Omschrijving<textarea name="omschrijving" rows="4"></textarea></label>
+          <div class="vol"><button class="btn btn-xl" type="submit" style="font-size:18px;padding:15px 24px">Offerte aanvragen</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fg">
+      <a href="#top" class="merk licht" aria-label="Nijmegen Hovenier">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 36C20 36 7 31 7 17C7 10 12 5 19 4C20 12 20 24 20 36Z" fill="#EEF2E7"/><path d="M21 33C21 33 33 29 33 17C33 12 30 9 26 8C23 13 21 22 21 33Z" fill="#9CCB45"/></svg>
+        <span><span class="t t1">Nijmegen</span><span class="t t2">Hovenier</span></span>
+      </a>
+      <div>Arsenaalgas 8<br>6511 PE Nijmegen</div>
+      <div><a href="tel:+31246690421">024 669 0421</a><br><a href="mailto:klantenservice@nijmegenhovenier.com">klantenservice@nijmegenhovenier.com</a></div>
+    </div>
+    <div class="copy">© Nijmegen Hovenier</div>
+  </div>
+</footer>
+
+<a class="belbalk" href="tel:+31246690421">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+  Bel 024 669 0421
+</a>
+</body>
+</html>
