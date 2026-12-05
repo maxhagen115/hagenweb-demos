@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWS Hoveniers B.V. | Hovenier in Aalten</title>
+<meta name="description" content="TWS Hoveniers in Aalten: tuinontwerp, tuinaanleg en tuinonderhoud in de Achterhoek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bos:'#123D30', bos2:'#1C5643', zand:'#EFE4D2', zand2:'#F8F3EA', hout:'#E9B57E', schors:'#6E4A2E' },
+  fontFamily: { kop:['"Bricolage Grotesque"','sans-serif'], body:['Figtree','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: Figtree, sans-serif; line-height: 1.65; color:#123D30; background:#F8F3EA; }
+  h1,h2,h3,.kop { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; text-wrap: balance; line-height: 1.05; }
+  p { max-width: 65ch; }
+  .boog { border-radius: 9999px 9999px 0 0; }
+  .boog-s { border-radius: 9999px 9999px 12px 12px; }
+  .ringen { position:absolute; pointer-events:none; }
+  img { display:block; }
+  .btn-hout { background:#E9B57E; color:#123D30; font-weight:600; transition: background .2s, transform .2s; }
+  .btn-hout:hover { background:#f0c595; transform: translateY(-1px); }
+  .blad { list-style:none; padding:0; }
+  .blad li { position:relative; padding-left:30px; margin-bottom:.7rem; }
+  .blad li::before { content:""; position:absolute; left:0; top:.5em; width:16px; height:16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14C2 6 7 2 14 2c0 7-4 12-12 12z' fill='%23E9B57E'/%3E%3Cpath d='M2 14L10 6' stroke='%23123D30' stroke-width='1' fill='none'/%3E%3C/svg%3E") no-repeat center/contain; }
+  .blad-d li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14C2 6 7 2 14 2c0 7-4 12-12 12z' fill='%23123D30'/%3E%3Cpath d='M2 14L10 6' stroke='%23E9B57E' stroke-width='1' fill='none'/%3E%3C/svg%3E"); }
+  .scrollrij { scrollbar-width: thin; }
+  /* entree alleen in hero, via class op html */
+  .js .hero-in { animation: hin .8s ease both; }
+  @keyframes hin { from { opacity:0; transform: translateY(14px);} to { opacity:1; transform:none; } }
+  input, textarea { background:#F8F3EA; border:1.5px solid #6E4A2E55; border-radius:6px; padding:.75rem .9rem; width:100%; font:inherit; color:#123D30; }
+  input:focus, textarea:focus { outline:2px solid #123D30; border-color:#123D30; }
+  label { font-weight:600; font-size:.95rem; display:block; margin-bottom:.3rem; }
+  a:focus-visible, button:focus-visible { outline:2px solid #E9B57E; outline-offset:3px; }
+  @media (max-width: 767px) { body { padding-bottom: 64px; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Demo-balk -->
+<div class="bg-schors text-zand2 text-center text-sm py-1.5 px-3">
+  Demo voor TWS Hoveniers B.V., gemaakt door <a href="https://hagenweb.nl" class="underline font-semibold">Hagenweb</a>
+</div>
+
+<!-- 2. Header -->
+<header class="sticky top-0 z-40 bg-zand2/95 backdrop-blur border-b border-schors/15">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" width="44" height="44" style="height:44px;width:auto">
+      <span class="kop font-extrabold text-lg">TWS Hoveniers</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 font-medium" aria-label="Hoofdmenu">
+      <a href="#werk" class="hover:text-bos2">Werk</a>
+      <a href="#diensten" class="hover:text-bos2">Diensten</a>
+      <a href="#team" class="hover:text-bos2">Team</a>
+      <a href="#showtuin" class="hover:text-bos2">Showtuin</a>
+      <a href="#contact" class="hover:text-bos2">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:0543475611" class="hidden md:inline-block border-2 border-bos rounded-full px-5 py-2 font-semibold hover:bg-bos hover:text-zand transition">0543 475 611</a>
+      <a href="tel:0543475611" class="md:hidden bg-hout rounded-full w-11 h-11 flex items-center justify-center" aria-label="Bel 0543 475 611">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123D30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      </a>
+      <details class="lg:hidden relative">
+        <summary class="list-none cursor-pointer w-11 h-11 flex items-center justify-center rounded-full border-2 border-bos" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="#123D30" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="absolute right-0 mt-3 w-52 bg-zand2 border border-schors/20 rounded-md shadow-lg p-4 flex flex-col gap-3 font-medium">
+          <a href="#werk">Werk</a><a href="#diensten">Diensten</a><a href="#team">Team</a><a href="#showtuin">Showtuin</a><a href="#contact">Contact</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 3. Hero -->
+<section class="relative bg-bos text-zand md:mb-[60px]" style="overflow:visible">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+    <div class="grid md:grid-cols-12 md:min-h-[640px]">
+      <div class="md:col-span-6 md:max-w-[480px] py-12 md:py-20 relative z-10 hero-in flex flex-col justify-center">
+        <p class="text-hout font-semibold mb-4">Hovenier in Aalten</p>
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6">Groen hart, nuchtere handen.</h1>
+        <p class="text-lg md:text-xl mb-8 text-zand/90">Wij ontwerpen, leggen aan en onderhouden tuinen in de Achterhoek. Met kennis, oog voor detail en altijd die stap extra. Afspraak is afspraak.</p>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="tel:0543475611" class="btn-hout rounded-full px-8 py-4 text-xl md:text-2xl inline-block">Bel 0543 475 611</a>
+          <a href="#werk" class="underline underline-offset-4 font-medium hover:text-hout">Bekijk ons werk</a>
+        </div>
+        <p class="mt-8 flex items-center gap-3 text-zand/90">
+          <span class="text-hout tracking-widest text-lg" aria-hidden="true">★★★★★</span>
+          <span>5,0 op Google, 8 reviews</span>
+        </p>
+      </div>
+      <div class="md:col-span-6 md:absolute md:right-0 md:top-0 md:bottom-[-60px] md:w-[55%] md:max-w-none relative pb-0 hero-in" style="">
+                <div class="relative h-[320px] md:h-full md:pl-0 mb-8 md:mb-0">
+          <svg class="ringen hidden md:block" style="left:-9%;top:6%;width:70%;" viewBox="0 0 400 400" fill="none" stroke="#6E4A2E" stroke-opacity=".5" aria-hidden="true">
+            <circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="198"/>
+          </svg>
+          <img src="assets/google-08.jpg" alt="Keramisch terras met buxusbol in een tuin van TWS Hoveniers" class="boog relative w-full h-full object-cover" style="object-position:40% 60%">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Diensten -->
+<section id="diensten" class="bg-zand pt-16 md:pt-32 pb-16 md:pb-24 relative">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="text-4xl md:text-6xl font-extrabold mb-12 md:mb-16 max-w-2xl">Van tekening tot onderhoud</h2>
+    <div class="grid md:grid-cols-3 gap-12 md:gap-10 items-start">
+      <article>
+        <p class="kop text-schors font-bold text-2xl mb-3">1</p>
+        <img src="assets/site-01.jpg" alt="3D-ontwerp van een tuin" class="w-full aspect-[4/3] object-cover rounded-[6px] mb-5">
+        <h3 class="text-2xl font-bold mb-2">Tuinontwerp</h3>
+        <p>Eerst een krachtig ontwerp, op maat van uw woning en uw wensen. Zo ziet u vooraf wat u krijgt.</p>
+      </article>
+      <article class="md:mt-12">
+        <p class="kop text-schors font-bold text-2xl mb-3">2</p>
+        <img src="assets/site-05.jpg" alt="Aangelegde tuin door TWS Hoveniers" class="boog w-full aspect-[3/4] object-cover mb-5">
+        <h3 class="text-2xl font-bold mb-2">Tuinaanleg</h3>
+        <p>Van nieuwe tuin tot renovatie: bestrating, beplanting en alles wat erbij hoort, netjes opgeleverd.</p>
+      </article>
+      <article>
+        <p class="kop text-schors font-bold text-2xl mb-3">3</p>
+        <img src="assets/site-03.jpg" alt="Hovenier snoeit in een tuin" class="rounded-full w-full max-w-[320px] aspect-square object-cover mb-5">
+        <h3 class="text-2xl font-bold mb-2">Tuinonderhoud</h3>
+        <p>Een mooie tuin blijft mooi met aandacht en verzorging. 160 tevreden vaste klanten laten hun tuin door ons onderhouden.</p>
+      </article>
+    </div>
+    <div class="mt-16 md:mt-24 border-t-2 border-schors/40 pt-8 md:flex md:items-baseline md:gap-10">
+      <h3 class="text-2xl md:text-3xl font-bold shrink-0 mb-3 md:mb-0">Alles in eigen beheer</h3>
+      <p class="text-lg">Schutting plaatsen <span class="text-schors mx-1">/</span> overkapping bouwen <span class="text-schors mx-1">/</span> beregeningsinstallatie aanleggen <span class="text-schors mx-1">/</span> verlichtingsplan maken en uitvoeren.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Werk -->
+<section id="werk" class="bg-zand2 py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="text-4xl md:text-6xl font-extrabold mb-10 md:mb-14 max-w-3xl">Projecten waar wij trots op zijn</h2>
+
+    <!-- desktop raster -->
+    <div class="hidden md:grid grid-cols-12 gap-6" style="grid-auto-rows:minmax(0,auto)">
+      <img src="assets/google-07.jpg" alt="Lounge onder een overkapping" class="boog col-span-6 row-span-2 w-full h-full object-cover" style="min-height:720px">
+      <img src="assets/google-03.jpg" alt="Aangelegde tuin" class="col-span-6 w-full aspect-[4/3] object-cover rounded-[6px]">
+      <figure class="col-span-3 flex flex-col">
+        <img src="assets/site-04.jpg" alt="Onderhoudsvriendelijke voor- en achtertuin" class="w-full aspect-[3/4] object-cover rounded-[6px] mb-3">
+        <figcaption>
+          <p class="kop font-bold text-lg leading-tight mb-1">Aanleg onderhoudsvriendelijke voor- en achtertuin</p>
+          <p class="text-sm">Bij deze klant hebben wij zowel de voor- als achtertuin volledig mogen aanleggen.</p>
+        </figcaption>
+      </figure>
+      <img src="assets/site-10.jpg" alt="Tuinproject van TWS Hoveniers" class="col-span-3 w-full aspect-[3/4] object-cover rounded-[6px]">
+      <img src="assets/google-01.jpg" alt="Tuin van TWS Hoveniers" class="col-span-4 w-full aspect-[4/3] object-cover rounded-[6px] mt-6">
+      <p class="kop col-span-8 mt-6 self-center text-5xl font-extrabold pl-6" style="line-height:1.05">Aandacht en verzorging maken elke tuin mooier.</p>
+    </div>
+
+    <!-- mobiel -->
+    <div class="md:hidden scrollrij -mx-5 px-5 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+      <img src="assets/google-07.jpg" alt="Lounge onder een overkapping" class="snap-start shrink-0 w-[80%] aspect-[3/4] object-cover boog">
+      <img src="assets/google-03.jpg" alt="Aangelegde tuin" class="snap-start shrink-0 w-[80%] aspect-[3/4] object-cover rounded-[6px]">
+      <figure class="snap-start shrink-0 w-[80%]">
+        <img src="assets/site-04.jpg" alt="Onderhoudsvriendelijke voor- en achtertuin" class="w-full aspect-[3/4] object-cover rounded-[6px] mb-3">
+        <figcaption>
+          <p class="kop font-bold text-lg leading-tight mb-1">Aanleg onderhoudsvriendelijke voor- en achtertuin</p>
+          <p class="text-sm">Bij deze klant hebben wij zowel de voor- als achtertuin volledig mogen aanleggen.</p>
+        </figcaption>
+      </figure>
+      <img src="assets/site-10.jpg" alt="Tuinproject van TWS Hoveniers" class="snap-start shrink-0 w-[80%] aspect-[3/4] object-cover rounded-[6px]">
+      <img src="assets/google-01.jpg" alt="Tuin van TWS Hoveniers" class="snap-start shrink-0 w-[80%] aspect-[3/4] object-cover rounded-[6px]">
+    </div>
+    <p class="md:hidden kop text-3xl font-extrabold mt-8">Aandacht en verzorging maken elke tuin mooier.</p>
+  </div>
+</section>
+
+<!-- 6. Léon -->
+<section class="bg-bos text-zand py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+      <div class="md:col-span-7">
+        <blockquote>
+          <p class="kop text-3xl md:text-5xl font-bold max-w-none" style="line-height:1.15">&ldquo;Klanten kunnen er honderd procent op vertrouwen dat het goed komt wanneer wij aan de slag gaan.&rdquo;</p>
+          <footer class="mt-6 text-hout font-semibold">Léon te Winkel, eigenaar, sinds 2006</footer>
+        </blockquote>
+      </div>
+      <div class="md:col-span-5">
+        <img src="assets/google-02.jpg" alt="Hovenier aan het werk in een heg" class="boog w-full h-[380px] md:h-[500px] object-cover">
+      </div>
+    </div>
+    <div class="mt-16 md:mt-20 border-t border-zand/25 pt-10">
+      <h3 class="text-3xl font-bold mb-6">Dit kunt u verwachten</h3>
+      <ul class="blad md:columns-2 md:gap-14 text-lg">
+        <li>Betrouwbaarheid: afspraak is afspraak</li>
+        <li>Een Achterhoekse no-nonsense mentaliteit</li>
+        <li>Hoge kwaliteit</li>
+        <li>Oog voor detail</li>
+        <li>Uitgebreide vakkennis</li>
+        <li>Een innovatief karakter</li>
+        <li>Gedreven medewerkers met hart voor buitenwerk</li>
+        <li>Een groot (kennis)netwerk dat onze projecten ten goede komt</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Team -->
+<section id="team" class="bg-zand py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-5">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-8">8 groene vakmensen</h2>
+      <blockquote class="border-l-4 border-hout pl-5">
+        <p class="kop text-xl md:text-2xl font-semibold" style="line-height:1.3">&ldquo;Maar het leukste vind ik toch om vanuit niets een heel nieuwe tuin aan te leggen.&rdquo;</p>
+        <footer class="mt-3 text-schors font-semibold">Dennis Oberink</footer>
+      </blockquote>
+    </div>
+    <ul class="md:col-span-6 md:col-start-7 grid sm:grid-cols-2 gap-x-8 self-start">
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Léon te Winkel</span><span class="text-schors">Eigenaar</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Dennis Oberink</span><span class="text-schors">Voorman-hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Coen Stemerdink</span><span class="text-schors">Voorman-hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Thijs Ebbers</span><span class="text-schors">Hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Daan Jansen</span><span class="text-schors">Assistent-hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Mick Lubbers</span><span class="text-schors">Assistent-hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Sietse Brethouwer</span><span class="text-schors">Assistent-hovenier</span></li>
+      <li class="border-t border-schors/40 py-4"><span class="block kop font-bold text-xl">Thomas Vaags</span><span class="text-schors">Assistent-hovenier</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Reviews -->
+<section class="bg-zand2 py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-3">5,0 op Google uit 8 reviews</h2>
+    <p class="text-hout mb-10 tracking-widest text-xl" style="color:#B8803F" aria-hidden="true">★★★★★</p>
+    <div class="grid md:grid-cols-12 gap-8 md:gap-12">
+      <blockquote class="md:col-span-7">
+        <p class="kop text-2xl md:text-3xl font-semibold max-w-none" style="line-height:1.3">&ldquo;Uitstekend werk, een eerlijke prijs en ongeëvenaarde behulpzaamheid. Alles wat besproken was, is perfect uitgevoerd. De medewerkers zijn ook fantastisch, erg vriendelijk en stipt. Gewoonweg subliem werk; we zijn absoluut enthousiast en zouden zonder aarzeling weer voor dit bedrijf kiezen.&rdquo;</p>
+        <footer class="mt-5 font-semibold text-schors">Sandra Lücke</footer>
+      </blockquote>
+      <div class="md:col-span-5 flex flex-col gap-6">
+        <blockquote class="border-t-2 border-schors/40 pt-4">
+          <p>&ldquo;Schutting vakkundig geplaatst en zeer prettige werknemers.&rdquo;</p>
+          <footer class="mt-1 font-semibold text-schors">Mike Janssen</footer>
+        </blockquote>
+        <blockquote class="border-t-2 border-schors/40 pt-4">
+          <p>&ldquo;De schutting is netjes geplaatst.<br>Fijn personeel.&rdquo;</p>
+          <footer class="mt-1 font-semibold text-schors">Vera Schallenberg</footer>
+        </blockquote>
+        <blockquote class="border-t-2 border-schors/40 pt-4">
+          <p>&ldquo;Het ideale bedrijf voor alles in en rondom de tuin.&rdquo;</p>
+          <footer class="mt-1 font-semibold text-schors">Niels Wevers</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Showtuin -->
+<section id="showtuin" class="bg-bos text-zand py-16 md:py-24 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 items-center relative">
+    <svg class="ringen hidden md:block" style="right:-10%;top:-20%;width:60%" viewBox="0 0 400 400" fill="none" stroke="#E9B57E" stroke-opacity=".18" aria-hidden="true">
+      <circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="198"/>
+    </svg>
+    <div class="md:col-span-5 relative">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-6">Kom kijken in onze showtuin</h2>
+      <p class="text-lg mb-4">In Aalten hebben wij een eigen showtuin van 2000 m². Daar ziet u in het echt welke mogelijkheden er zijn voor uw tuin.</p>
+      <p class="mb-8 text-zand/80">TWS Hoveniers is lid van het initiatief 'van het Groen', waarin duurzaam ondernemerschap centraal staat.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Dinxperlosestraatweg+63+7122+AH+Aalten" target="_blank" rel="noopener" class="btn-hout rounded-full px-7 py-3.5 text-lg inline-block">Routebeschrijving</a>
+    </div>
+    <div class="md:col-span-7 relative">
+      <img src="assets/google-04.jpg" alt="Bord van TWS Hoveniers tussen bloemen in de showtuin" class="boog w-full h-[420px] md:h-[600px] object-cover" style="object-position:center 35%">
+      <img src="assets/google-05.jpg" alt="Bij op een nepeta" class="absolute rounded-full object-cover border-4 border-bos w-32 h-32 md:w-44 md:h-44 left-2 md:-left-10 bottom-4 md:bottom-10">
+    </div>
+  </div>
+</section>
+
+<!-- 10. Werken bij -->
+<section class="bg-hout text-bos py-8">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 md:flex md:items-center md:justify-between gap-6">
+    <p class="max-w-none"><span class="kop font-extrabold text-xl">#groenevakmensen.</span> Word onderdeel van een kleinschalig, jong en flexibel team.</p>
+    <a href="mailto:info@twshoveniers.nl" class="inline-block mt-3 md:mt-0 font-semibold underline underline-offset-4 shrink-0">info@twshoveniers.nl</a>
+  </div>
+</section>
+
+<!-- 11. Contact -->
+<section id="contact" class="bg-zand py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-6">
+      <h2 class="text-4xl md:text-6xl font-extrabold mb-8">Vertel ons over uw tuin</h2>
+      <a href="tel:0543475611" class="kop text-4xl md:text-5xl font-extrabold block mb-3 hover:text-bos2">0543 475 611</a>
+      <a href="mailto:info@twshoveniers.nl" class="text-xl font-semibold underline underline-offset-4 block mb-8">info@twshoveniers.nl</a>
+      <address class="not-italic mb-6">TWS Hoveniers B.V.<br>Dinxperlosestraatweg 63<br>7122 AH Aalten</address>
+      <p><span class="font-semibold">Openingstijden</span><br>Maandag t/m vrijdag 08:00 tot 17:00<br>Zaterdag en zondag gesloten</p>
+    </div>
+    <form class="md:col-span-6 bg-zand2 rounded-[6px] p-6 md:p-8 space-y-4" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Bedankt, wij nemen contact op';">
+      <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" required></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" autocomplete="tel"></div>
+        <div><label for="mail">E-mail</label><input id="mail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="5"></textarea></div>
+      <button type="submit" class="btn-hout rounded-full px-8 py-3.5 text-lg">Verstuur</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 12. Footer -->
+<footer class="bg-bos text-zand py-12">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 md:flex md:justify-between gap-8 items-start">
+    <div class="flex items-center gap-3 mb-6 md:mb-0">
+      <img src="assets/logo-oud.png" alt="" style="height:44px;width:auto">
+      <span class="kop font-extrabold text-xl">TWS Hoveniers</span>
+    </div>
+    <address class="not-italic mb-6 md:mb-0">Dinxperlosestraatweg 63<br>7122 AH Aalten</address>
+    <p>
+      <a href="tel:0543475611" class="underline underline-offset-4">0543 475 611</a><br>
+      <a href="mailto:info@twshoveniers.nl" class="underline underline-offset-4">info@twshoveniers.nl</a>
+    </p>
+    <p class="mt-6 md:mt-0 text-zand/70">©2026 TWS Hoveniers</p>
+  </div>
+</footer>
+
+<!-- Mobiele onderbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-bos p-2 flex gap-2 border-t border-zand/20">
+  <a href="tel:0543475611" class="btn-hout flex-1 text-center rounded-full py-3">Bel ons</a>
+  <a href="mailto:info@twshoveniers.nl" class="flex-1 text-center rounded-full py-3 border-2 border-zand text-zand font-semibold">Mail</a>
+</div>
+
+</body>
+</html>
