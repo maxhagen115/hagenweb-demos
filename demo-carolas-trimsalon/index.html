@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carola’s trimsalon | Trimsalon voor hond en kat in Barneveld</title>
+<meta name="description" content="Trimsalon voor hond en kat in het centrum van Barneveld. Alleen op afspraak. Bel 06 37474458.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ink:#2A1F24;--rose:#D63A5E;--rose-h:#B92E4F;--blush:#F8DCE2;--bg:#FFF8F9;--mute:#8A7378;--shadow:0 18px 40px -20px rgba(214,58,94,.35)}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.kop{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+p{margin:0;max-width:65ch}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 40px}}
+.dots{background-color:var(--blush);background-image:radial-gradient(circle,rgba(214,58,94,.12) 2px,transparent 2.5px);background-size:14px 14px}
+.boog{border-radius:999px 999px 24px 24px;overflow:hidden}
+.boog img,.rond img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s;font-family:'Figtree',sans-serif}
+.btn-roze{background:var(--rose);color:#fff;box-shadow:var(--shadow)}
+.btn-roze:hover{background:var(--rose-h)}
+.btn-lijn{border:2px solid var(--rose);color:var(--rose);background:transparent}
+.btn-lijn:hover{background:var(--rose);color:#fff}
+.btn-groot{padding:20px 34px;font-size:20px}
+.tlink{color:var(--rose);font-weight:600;text-underline-offset:4px}
+.tlink:hover{color:var(--rose-h)}
+.mute{color:var(--mute)}
+.ap{color:var(--rose)}
+main h2{font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1}
+/* demobalk */
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 12px;line-height:1.3}
+.demo a{text-decoration:underline;text-underline-offset:3px}
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,248,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(138,115,120,.2)}
+.wm{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+nav.hoofd a{text-decoration:none;font-weight:500;white-space:nowrap}
+nav.hoofd a:hover{color:var(--rose)}
+.navrij{display:flex;gap:22px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
+.navrij::-webkit-scrollbar{display:none}
+@media(min-width:900px){.navrij{padding:0;overflow:visible;gap:34px}}
+/* hero */
+.hero-foto{position:relative}
+.hero-foto .boog{aspect-ratio:4/5;width:100%;box-shadow:var(--shadow)}
+.hero-foto .boog img{object-position:45% 55%}
+.hero-dots{display:none}
+@media(min-width:900px){
+ .hero{display:grid;grid-template-columns:55fr 45fr;align-items:center;min-height:640px}
+ .hero-tekst{padding:40px 40px 40px max(40px,calc((100vw - 1200px)/2 + 40px))}
+ .hero-foto{align-self:stretch;display:flex;align-items:center;padding:56px 0}
+ .hero-dots{display:block;position:absolute;top:20px;bottom:20px;left:-30px;right:0;z-index:0;border-radius:24px 0 0 24px}
+ .hero-foto .boog{position:relative;z-index:1;width:min(460px,88%);aspect-ratio:4/5;max-height:none;margin-left:20px}
+ .hero h1{font-size:clamp(64px,6.4vw,88px)}
+}
+.hero h1{font-size:44px}
+@media(min-width:900px){.hero h1{font-size:clamp(64px,6.4vw,88px)}}
+/* stappen */
+.stap{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:18px 0;border-top:1px solid rgba(138,115,120,.3)}
+.stap .nr{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:.9;color:var(--rose);letter-spacing:-.02em}
+.stap b{font-weight:600}
+/* lijst */
+.lijst{display:grid;gap:0 48px}
+@media(min-width:700px){.lijst{grid-template-columns:1fr 1fr}}
+.lijst div{padding:14px 0;border-top:1px solid rgba(138,115,120,.3)}
+.lijst b{display:block;font-weight:600;font-size:18px}
+.lijst span{color:#5c4a50}
+.blok{background:var(--blush);border-radius:20px;padding:28px}
+.blok .groot{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;font-size:30px;color:var(--rose);margin:6px 0 10px}
+/* galerij */
+.galerij{columns:2;column-gap:12px}
+@media(min-width:900px){.galerij{columns:4;column-gap:16px}}
+.galerij img{width:100%;display:block;border-radius:16px;margin-bottom:12px;break-inside:avoid}
+@media(min-width:900px){.galerij img{margin-bottom:16px}}
+/* tarieven */
+.prijs{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-variant-numeric:tabular-nums}
+.prijs i{flex:1;border-bottom:2px dotted rgba(138,115,120,.55);transform:translateY(-4px);min-width:16px}
+.prijs b{font-weight:600;white-space:nowrap}
+.prijs span{max-width:70%}
+.tk{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:26px;margin:28px 0 6px;line-height:1.1}
+.tk:first-child{margin-top:0}
+/* citaat */
+.cit{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.naam{font-family:'Figtree';font-weight:600;font-size:15px;color:var(--mute);letter-spacing:0;display:block;margin-top:12px}
+.ster{color:var(--rose);letter-spacing:2px}
+/* contact */
+.tijden{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tijden td{padding:7px 0;border-bottom:1px solid rgba(138,115,120,.3)}
+.tijden td:last-child{text-align:right}
+footer{background:var(--ink);color:#e8dde0}
+/* vaste onderbalk mobiel */
+.onder{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,248,249,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(138,115,120,.25)}
+.onder .btn{flex:1;padding:14px 10px;font-size:17px}
+@media(min-width:900px){.onder{display:none}}
+body{padding-bottom:78px}
+@media(min-width:900px){body{padding-bottom:0}}
+/* hero-entree: alleen via JS-class */
+.js .hero-tekst>*{animation:op .7s ease both}
+.js .hero-tekst>*:nth-child(2){animation-delay:.08s}
+.js .hero-tekst>*:nth-child(3){animation-delay:.16s}
+.js .hero-tekst>*:nth-child(4){animation-delay:.24s}
+@keyframes op{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .hero-tekst>*{animation:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="demo">Demo voor Carola’s trimsalon, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="site">
+  <div class="wrap flex items-center justify-between py-3">
+    <a class="wm" href="#top">Carola<span class="ap">’</span>s trimsalon</a>
+    <nav class="hoofd hidden min-[900px]:block" aria-label="Hoofdmenu">
+      <div class="navrij" style="padding:0">
+        <a href="#honden">Honden</a><a href="#katten">Katten</a><a href="#tarieven">Tarieven</a><a href="#workshops">Workshops</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <a class="btn btn-roze hidden min-[900px]:inline-flex" style="padding:11px 20px" href="tel:+31637474458">Bel 06 37474458</a>
+    <a class="btn btn-roze min-[900px]:hidden" style="padding:9px 14px;font-size:15px" href="tel:+31637474458" aria-label="Bel 06 37474458">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span style="margin-left:8px">Bel</span>
+    </a>
+  </div>
+  <nav class="hoofd min-[900px]:hidden" aria-label="Menu">
+    <div class="navrij"><a href="#honden">Honden</a><a href="#katten">Katten</a><a href="#tarieven">Tarieven</a><a href="#workshops">Workshops</a><a href="#contact">Contact</a></div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tekst wrap" style="padding-top:28px;padding-bottom:28px">
+    <p class="mute" style="font-weight:500;margin-bottom:14px;font-size:16px">Trimsalon voor hond en kat in Barneveld</p>
+    <h1>Kwispelend de deur weer uit.</h1>
+    <p style="margin-top:20px;font-size:18px;max-width:34ch">Samen kijken we naar de vacht en jouw wensen. De meeste honden lopen hier gewoon los, en zodra jouw hond klaar is krijg je een appje. Alleen op afspraak.</p>
+    <div style="margin-top:26px">
+      <a class="btn btn-roze btn-groot" href="tel:+31637474458">Bel 06 37474458</a>
+      <div style="margin-top:14px"><a class="tlink" href="https://wa.me/31637474458">Of stuur een WhatsApp</a></div>
+    </div>
+    <p style="margin-top:22px;font-weight:500"><span class="ster">★</span> 4,6 op Google, 41 reviews</p>
+  </div>
+  <div class="hero-foto" style="padding:8px 20px 30px">
+    <div class="hero-dots dots" aria-hidden="true"></div>
+    <div class="boog" style="max-height:60vh;margin:0 auto;max-width:340px"><img src="assets/google-02.jpg" alt="Een zojuist getrimde hond op de roze trimtafel"></div>
+  </div>
+</section>
+
+<!-- TRIMBEURT -->
+<section class="wrap" style="padding-top:64px;padding-bottom:64px">
+  <div class="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-16 items-start">
+    <div class="boog" style="aspect-ratio:3/4;max-width:460px;width:100%;box-shadow:var(--shadow)"><img src="assets/google-01.jpg" alt="Poot, kam en schaar tijdens het trimmen" style="object-position:50% 50%"></div>
+    <div>
+      <h2 style="margin-bottom:24px">Zo gaat een trimbeurt</h2>
+      <div class="stap"><span class="nr">1</span><p><b>Je maakt een afspraak.</b> Online, via WhatsApp of even bellen.</p></div>
+      <div class="stap"><span class="nr">2</span><p><b>We bekijken samen de vacht en jouw wensen.</b></p></div>
+      <div class="stap"><span class="nr">3</span><p><b>Je hond wordt minstens 2x gewassen</b> met natuurlijke shampoo, passend bij de vachtsoort.</p></div>
+      <div class="stap"><span class="nr">4</span><p><b>Je krijgt een appje als je hond klaar is.</b> Loopt je hond niet goed met andere honden? Zeg het gerust, dan houden we daar rekening mee.</p></div>
+    </div>
+  </div>
+  <blockquote class="cit" style="margin:56px 0 0;font-size:clamp(24px,3.4vw,40px);max-width:24em">
+    “Ondertussen met een fijn gevoel door het centrum van Barneveld neuzen wachten tot je hond klaar is. Ze doet een appje zodra je hond weer opgehaald kan worden.”
+    <span class="naam">Naomi Gerritsen, Google</span>
+  </blockquote>
+</section>
+
+<!-- HONDEN -->
+<section id="honden" class="wrap" style="padding-bottom:72px">
+  <div class="grid gap-10 min-[900px]:grid-cols-[1.3fr_1fr] min-[900px]:gap-16">
+    <div>
+      <h2 style="margin-bottom:28px">Honden</h2>
+      <div class="lijst">
+        <div><b>Knippen</b><span>Met een rechte schaar ingekort en in model gezet, mits de hond klitvrij is.</span></div>
+        <div><b>Scheren</b><span>Met de tondeuse, van 1 tot en met 50 mm, afhankelijk van scheerkop of opzetkam.</span></div>
+        <div><b>Effileren</b><span>Met een eenzijdig getande schaar in model, voor een natuurlijk resultaat.</span></div>
+        <div><b>Plukken</b><span>Bij ruwharige honden gaat de bovenste laag met de hand. Is de vacht plukrijp, dan voelt je hond er niks van.</span></div>
+        <div><b>Wassen</b><span>Geen badkamer vol haar. Je krijgt een schone, lekker ruikende hond terug.</span></div>
+        <div><b>Tussenbeurtje</b><span>Wassen, föhnen, uitkammen, kopje en pootjes bijwerken en een sanitaire trim.</span></div>
+        <div><b>Nagels knippen</b><span>Zit bij elke trimbeurt inbegrepen, en kan ook los.</span></div>
+      </div>
+      <div class="grid gap-4 mt-10 min-[700px]:grid-cols-[1.5fr_1fr]">
+        <div class="blok">
+          <b style="font-weight:600">Anti-rui behandeling / ontwollen</b>
+          <div class="groot">Tot wel 80% minder verharen</div>
+          <p style="font-size:16px">Een lang intrekbad en een waterblazer halen losse haren en onderwol eruit. Geschikt voor poolhonden, herders, golden retriever, labrador, beagle, sheltie en jack russel.</p>
+        </div>
+        <div class="blok" style="background:#f3c9d2">
+          <b style="font-weight:600">Puppy wenbehandeling</b>
+          <div class="groot">Gratis t/m 16 weken</div>
+          <p style="font-size:16px">Kennismaken met geuren en geluiden, zodat de eerste echte trimbeurt prettig is.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 self-start min-[900px]:grid-cols-1">
+      <div class="boog" style="aspect-ratio:4/5"><img src="assets/google-04.jpg" alt="Getrimde hond bij Carola’s trimsalon"></div>
+      <img src="assets/site-14.jpg" alt="Hond na de trimbeurt" style="border-radius:20px;width:100%;aspect-ratio:1/1;object-fit:cover;display:block;align-self:end">
+    </div>
+  </div>
+</section>
+
+<!-- KATTEN -->
+<section id="katten" style="background:var(--blush)">
+  <div class="wrap grid gap-10 items-center min-[900px]:grid-cols-2 min-[900px]:gap-16" style="padding-top:64px;padding-bottom:64px">
+    <img src="assets/site-12.jpg" alt="Kat die ligt te rusten" style="border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:30% 60%;display:block;box-shadow:var(--shadow)">
+    <div>
+      <h2 style="margin-bottom:22px">Katten</h2>
+      <p><b style="font-weight:600">Uitdunnen.</b> Elke 3 maanden, ook bij kortharige katten. Zo blijft de vacht luchtig en klitvrij.</p>
+      <p style="margin-top:10px"><b style="font-weight:600">Scheren.</b> Alleen als noodoplossing bij vervilting. Er blijft zoveel mogelijk vacht behouden.</p>
+      <p style="margin-top:10px"><b style="font-weight:600">Wassen.</b> Alleen als je kat het gewend is of heel rustig is.</p>
+      <p style="margin-top:10px"><b style="font-weight:600">Nagels knippen.</b> Zit bij de trimbeurt inbegrepen.</p>
+      <p style="margin-top:10px">Bij katten blijft de eigenaar graag erbij, want soms is een extra handje nodig.</p>
+      <blockquote style="margin:26px 0 0;padding-left:18px;border-left:4px solid var(--rose)">
+        <p class="cit" style="font-size:20px;line-height:1.3">“Super goed! Ik had een oude kat die last had van klitten. Ik belde op vrijdag en kon direct na het weekend terecht. Het team heeft de kat met veel liefde en zorg geholpen, ik ben echt onder de indruk van de snelle en vriendelijke service. Zeker aanbevolen!”</p>
+        <span class="naam">Kevin Broekema, Google</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIJ -->
+<section class="wrap" style="padding-top:72px;padding-bottom:56px">
+  <h2 style="margin-bottom:28px">Vers van de tafel</h2>
+  <div class="galerij">
+    <img src="assets/site-04.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-09.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/google-07.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-07.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-06.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-13.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/google-06.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-08.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-16.jpg" alt="Getrimde hond" loading="lazy">
+    <img src="assets/site-10.jpg" alt="Getrimde hond" loading="lazy">
+  </div>
+</section>
+
+<!-- TARIEVEN -->
+<section id="tarieven" class="wrap" style="padding-top:40px;padding-bottom:72px">
+  <h2 style="margin-bottom:14px">Tarieven</h2>
+  <p style="margin-bottom:36px;font-size:19px">Elke vacht is anders, dit zijn indicaties. Vraag gerust wat het voor jouw hond of kat wordt.</p>
+  <div class="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-20">
+    <div>
+      <div class="tk">Hond: scheren, knippen, effileren, ontwollen</div>
+      <div class="prijs"><span>Boomer, shih tzu, maltezer, toypoedel</span><i></i><b>€70</b></div>
+      <div class="prijs"><span>Labradoodle mini / medium / groot</span><i></i><b>v.a. €90 / €100 / €105</b></div>
+      <div class="prijs"><span>Middelgrote ontwolhond</span><i></i><b>v.a. €85</b></div>
+      <div class="prijs"><span>Grote ontwolhond</span><i></i><b>v.a. €100</b></div>
+      <div class="tk">Hond: plukken</div>
+      <div class="prijs"><span>Kleine honden (bijv. jack russel)</span><i></i><b>v.a. €85</b></div>
+      <div class="prijs"><span>Middelgrote honden (bijv. engelse cocker)</span><i></i><b>v.a. €95</b></div>
+      <div class="prijs"><span>Grote honden (bijv. airedale terrier)</span><i></i><b>v.a. €120</b></div>
+    </div>
+    <div>
+      <div class="tk">Hond: wassen</div>
+      <div class="prijs"><span>Kleine honden</span><i></i><b>v.a. €40</b></div>
+      <div class="prijs"><span>Middelgrote honden</span><i></i><b>v.a. €50</b></div>
+      <div class="prijs"><span>Grote honden</span><i></i><b>v.a. €60</b></div>
+      <div class="prijs"><span>Wenbeurtje puppy t/m 16 weken</span><i></i><b>€40</b></div>
+      <div class="tk">Kat</div>
+      <div class="prijs"><span>Ontwollen</span><i></i><b>v.a. €40</b></div>
+      <div class="prijs"><span>Scheren</span><i></i><b>v.a. €50</b></div>
+      <div class="prijs"><span>Wassen</span><i></i><b>+ €15</b></div>
+      <div class="prijs"><span>Nagels knippen los</span><i></i><b>€12,50</b></div>
+    </div>
+  </div>
+  <div class="mute" style="margin-top:36px;font-size:15px;display:grid;gap:6px;max-width:70ch">
+    <p>Een trimbeurt is inclusief 2x wassen, nagels knippen en oren schoonmaken. Voor vaste klanten zijn nagels en oogjes tussendoor vrij knippen gratis.</p>
+    <p>Bij vervilting komt er € 15 bij. Alle prijzen zijn inclusief 21% btw.</p>
+    <p>Afzeggen kan tot 24 uur vooraf. Bij te laat afzeggen of vergeten wordt 50% van de geplande kosten in rekening gebracht.</p>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section id="workshops" class="dots" style="padding:64px 0">
+  <div class="wrap grid gap-10 items-center min-[900px]:grid-cols-[0.8fr_1.4fr] min-[900px]:gap-16">
+    <div class="boog" style="aspect-ratio:4/5;max-width:380px;width:100%;box-shadow:var(--shadow)"><img src="assets/site-15.jpg" alt="Drie hondjes bij de workshop"></div>
+    <div>
+      <h2 style="margin-bottom:12px">Workshops</h2>
+      <p style="margin-bottom:28px">Leer je eigen hond thuis verzorgen, samen met Carola in de salon.</p>
+      <div class="grid gap-4 min-[700px]:grid-cols-[1fr_1.35fr]">
+        <div class="blok" style="background:var(--bg)">
+          <b style="font-weight:600;font-size:18px">Vachtverzorging</b>
+          <div class="groot">€95</div>
+          <p class="mute" style="font-size:15px;margin-bottom:8px">ca. 1,5 uur</p>
+          <p style="font-size:16px">Wassen, drogen met de waterblazer, borstelen, klitten verwijderen, voetjes, ogen, sanitaire trim, oren en nagels.</p>
+        </div>
+        <div class="blok" style="background:var(--bg);padding:34px 30px">
+          <b style="font-weight:600;font-size:18px">Trim je eigen hond</b>
+          <div class="groot" style="font-size:44px">€220</div>
+          <p class="mute" style="font-size:15px;margin-bottom:8px">ca. 3 uur</p>
+          <p style="font-size:16px">Alles van de vachtverzorging, plus het gebruik van tondeuse en opzetkammen en het in model knippen van poten, staart en kop. Eigen scharen meenemen is verplicht.</p>
+        </div>
+      </div>
+      <p style="margin-top:22px;font-size:16px">Iemand mee? Dat kost € 25 extra, inclusief koffie, thee en wat lekkers. Maximaal twee combinaties per workshop, in overleg gepland.</p>
+      <a class="btn btn-lijn" style="margin-top:22px;padding:14px 24px" href="mailto:carolastrimsalon@hotmail.com?subject=Workshop">Workshop aanvragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+  <h2 style="margin-bottom:36px"><span class="ap">★</span> 4,6 op Google uit 41 reviews</h2>
+  <div class="grid gap-10 min-[900px]:grid-cols-[1.4fr_1fr] min-[900px]:gap-16 items-start">
+    <blockquote style="margin:0">
+      <p class="cit" style="font-size:clamp(22px,2.6vw,30px);max-width:none">“Wat een ontzettend fijne trimsalon! We konden snel terecht met ons hondje, wat al heel prettig was. Voor ons was het best spannend, omdat Josje een herplaatst hondje is en we van tevoren niet goed wisten hoe ze het zou vinden.”</p>
+      <span class="naam">Rinske van hunnik, Google</span>
+    </blockquote>
+    <blockquote style="margin:0;background:var(--blush);border-radius:20px;padding:28px">
+      <p class="cit" style="font-size:20px;max-width:none">“Kortom een fijne trimmer met genoeg passie en aandacht voor de dieren ❤️”</p>
+      <span class="naam">Naomi Gerritsen, Google</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap" style="padding-bottom:72px">
+  <div class="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-20">
+    <div>
+      <img src="assets/site-01.png" alt="Logo Carola’s trimsalon en shop" style="max-width:240px;width:60%;display:block;border-radius:20px;margin-bottom:24px">
+      <h2 style="margin-bottom:16px">Kom gerust rondsnuffelen</h2>
+      <p>In de winkel vind je shampoo, tuigjes, koekjes en speelgoed voor hond en kat.</p>
+    </div>
+    <div>
+      <div style="display:grid;gap:6px;font-size:18px">
+        <a href="https://www.google.com/maps/search/?api=1&query=Langstraat+104+3771+BJ+Barneveld" style="text-underline-offset:4px;font-weight:600">Langstraat 104, 3771 BJ Barneveld</a>
+        <a href="tel:+31637474458" style="text-underline-offset:4px">06 37474458</a>
+        <a href="mailto:carolastrimsalon@hotmail.com" style="text-underline-offset:4px;overflow-wrap:anywhere">carolastrimsalon@hotmail.com</a>
+      </div>
+      <table class="tijden" style="margin:26px 0">
+        <tr><td>Maandag</td><td>09:00 tot 17:00</td></tr>
+        <tr><td>Dinsdag</td><td>12:00 tot 17:00</td></tr>
+        <tr><td>Woensdag</td><td>09:00 tot 17:00</td></tr>
+        <tr><td>Donderdag</td><td>09:00 tot 17:00</td></tr>
+        <tr><td>Vrijdag</td><td>09:00 tot 20:00</td></tr>
+        <tr><td>Zaterdag</td><td class="mute">Gesloten</td></tr>
+        <tr><td>Zondag</td><td class="mute">Gesloten</td></tr>
+      </table>
+      <p class="mute" style="font-size:15px;margin-bottom:18px">Alleen op afspraak.</p>
+      <a class="btn btn-roze btn-groot" style="display:flex" href="tel:+31637474458">Bel 06 37474458</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="padding-top:36px;padding-bottom:36px">
+    <div class="wm" style="color:#fff;font-size:22px">Carola<span class="ap">’</span>s trimsalon</div>
+    <p style="margin-top:6px;font-size:15px">Langstraat 104, 3771 BJ Barneveld</p>
+    <p style="margin-top:14px;font-size:13px;color:#b9a8ad">Demo voor Carola’s trimsalon, gemaakt door <a href="https://hagenweb.nl" style="text-decoration:underline">Hagenweb</a></p>
+  </div>
+</footer>
+
+<div class="onder">
+  <a class="btn btn-roze" href="tel:+31637474458">Bel Carola</a>
+  <a class="btn btn-lijn" href="https://wa.me/31637474458">WhatsApp</a>
+</div>
+
+</body>
+</html>
