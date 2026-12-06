@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Shootable | Portretstudio in Culemborg</title>
+<meta name="description" content="Portretstudio van Sabine in Culemborg: 2-in-1 portret, generatieportret, familiefotoshoot en zakelijke profielfoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { studio:'#141615', papier:'#EEF1ED', salie:'#A7BFB2', saliehover:'#BDD1C6', saliediep:'#4E6B5E', inkt:'#1C201E', grijs:'#5F6862', grijsd:'#A9B0AB' },
+    fontFamily: { kop:['Fraunces','Georgia','serif'], brood:['Outfit','system-ui','sans-serif'] }
+  } }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: 'Outfit', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color:#1C201E; background:#EEF1ED; }
+  h1,h2,h3,.kop { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  .tekst { max-width: 62ch; }
+  .naad { background:#A7BFB2; width:1px; }
+  .naad-h { background:#A7BFB2; height:1px; }
+  .licht .naad, .licht .naad-h { background:#4E6B5E; opacity:.45; }
+  a:focus-visible, button:focus-visible { outline:2px solid #A7BFB2; outline-offset:3px; }
+  .licht a:focus-visible { outline-color:#4E6B5E; }
+  /* verrijking: hero-foto schuift omhoog en vervaagt in, alleen als JS de class zet */
+  .js-anim .hero-foto { opacity:0; transform: translateY(12px); }
+  .js-anim.geladen .hero-foto { opacity:1; transform:none; transition: opacity .9s ease, transform .9s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .js-anim .hero-foto { opacity:1 !important; transform:none !important; transition:none !important; }
+    html { scroll-behavior:auto; }
+  }
+  .strook { scrollbar-width: none; }
+  .strook::-webkit-scrollbar { display:none; }
+  .wissel img { transition: opacity .5s ease; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 md:pb-0">
+
+<!-- Demobalk -->
+<div class="bg-inkt text-papier text-[13px] leading-none py-2.5 px-4 text-center font-brood">
+  Demo voor Studio Shootable, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 text-salie hover:text-saliehover">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="licht bg-papier sticky top-0 z-40 border-b border-inkt/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#top" aria-label="Studio Shootable, naar boven"><img src="assets/site-09.png" alt="Studio Shootable" class="h-7 md:h-8 w-auto"></a>
+    <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-inkt" aria-label="Hoofdmenu">
+      <a href="#twee-in-een" class="hover:text-saliediep">2-in-1</a>
+      <a href="#shoots" class="hover:text-saliediep">Shoots</a>
+      <a href="#over-mij" class="hover:text-saliediep">Over mij</a>
+      <a href="#contact" class="hover:text-saliediep">Contact</a>
+    </nav>
+    <a href="tel:+31641994658" class="font-medium text-saliediep hover:text-inkt whitespace-nowrap text-[15px] md:text-base">06 41 99 46 58</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="bg-studio text-papier relative overflow-hidden md:pt-0 md:min-h-[calc(100dvh-100px)]">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 md:grid md:grid-cols-12 md:min-h-[calc(100dvh-100px)]">
+    <div class="md:col-span-5 flex flex-col justify-center py-10 md:py-16 md:pr-10 relative">
+      <p class="text-salie font-medium text-[15px] mb-4">Portretstudio van Sabine in Culemborg</p>
+      <h1 class="text-[2.6rem] leading-[1.05] md:text-6xl md:leading-[1.03] font-normal">Je lijkt meer op elkaar dan je denkt.</h1>
+      <p class="mt-6 text-grijsd tekst">Een 2-in-1 portret, een familiefoto of een zakelijke profielfoto. Ik fotografeer je in mijn studio aan de Pascalweg en help je met houding en blik. Je hoeft niets te oefenen.</p>
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <a href="tel:+31641994658" class="inline-flex items-center justify-center bg-salie hover:bg-saliehover text-studio font-medium text-lg md:text-xl px-8 py-4 rounded-full transition-colors w-full sm:w-auto">Bel 06 41 99 46 58</a>
+        <a href="mailto:info@shootable.nl" class="text-grijsd hover:text-papier underline underline-offset-4 decoration-salie/60 text-[15px]">Of mail info@shootable.nl</a>
+        <p class="text-grijsd text-sm"><span class="text-salie">★</span> 4,9 op Google (13 reviews)</p>
+      </div>
+    </div>
+    <!-- naad -->
+    <div class="hidden md:block absolute left-[41.666%] top-10 bottom-0 naad z-10" aria-hidden="true"></div>
+    <div class="md:col-span-7 md:pl-14 flex items-end justify-center md:justify-end pb-0">
+      <div class="hero-foto w-full max-w-[420px] md:max-w-[560px] h-[60vh] md:h-[calc(100dvh-100px-3rem)] md:-mb-10 rounded-t-full overflow-hidden">
+        <img src="assets/site-10.jpg" alt="2-in-1 portret van twee vrouwen, samengevoegd tot één gezicht" class="w-full h-full object-cover" style="object-position:center 30%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 2-IN-1 -->
+<section id="twee-in-een" class="bg-studio text-papier pb-20 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="naad h-14 md:h-20 mx-auto mb-10 md:mb-14" aria-hidden="true"></div>
+    <h2 class="text-4xl md:text-6xl text-center md:text-left max-w-3xl">Twee gezichten, één portret.</h2>
+
+    <div class="mt-10 md:mt-14 strook flex md:grid md:grid-cols-12 md:grid-rows-2 gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 md:overflow-visible md:h-[640px]">
+      <img src="assets/site-04.jpg" alt="2-in-1 portret" class="snap-center shrink-0 w-[78%] md:w-auto md:col-span-7 md:row-span-2 h-[420px] md:h-full object-cover">
+      <img src="assets/site-03.jpg" alt="Nog een 2-in-1 portret" class="snap-center shrink-0 w-[60%] md:w-auto md:col-span-5 md:row-span-1 h-[420px] md:h-full object-cover" style="object-position:center 30%">
+      <img src="assets/site-11.jpg" alt="2-in-1 portret van een ouder en kind" class="snap-center shrink-0 w-[60%] md:w-auto md:col-span-5 md:row-span-1 h-[420px] md:h-full object-cover" style="object-position:center 30%">
+    </div>
+
+    <div class="mt-16 md:mt-24 grid md:grid-cols-12 gap-12 md:gap-8">
+      <ol class="md:col-span-7 space-y-8">
+        <li class="flex gap-5"><span class="kop text-3xl text-salie w-10 shrink-0">1</span><p class="tekst"><span class="text-papier font-medium">Jullie komen apart voor de camera.</span> <span class="text-grijsd">Zelfde achtergrond, zelfde licht. Niemand hoeft naast de ander te zitten.</span></p></li>
+        <li class="flex gap-5"><span class="kop text-3xl text-salie w-10 shrink-0">2</span><p class="tekst"><span class="text-papier font-medium">Ik kies het best passende paar.</span> <span class="text-grijsd">Ooghoogte, schouderlijn en blikrichting moeten op elkaar aansluiten.</span></p></li>
+        <li class="flex gap-5"><span class="kop text-3xl text-salie w-10 shrink-0">3</span><p class="tekst"><span class="text-papier font-medium">De helften worden samengevoegd.</span> <span class="text-grijsd">Ik werk de naad in het midden weg.</span></p></li>
+        <li class="flex gap-5"><span class="kop text-3xl text-salie w-10 shrink-0">4</span><p class="tekst"><span class="text-papier font-medium">Je krijgt drie foto's plus een afdruk van 20 bij 30 cm.</span></p></li>
+      </ol>
+      <div class="md:col-span-5 md:pl-10 flex flex-col md:items-start">
+        <p class="kop text-3xl md:text-4xl">€189 voor twee personen</p>
+        <div class="naad-h w-14 my-5" aria-hidden="true"></div>
+        <p class="kop text-3xl md:text-4xl">Twintig minuten</p>
+        <div class="naad-h w-14 my-5" aria-hidden="true"></div>
+        <p class="kop text-3xl md:text-4xl">Vanaf ongeveer vier jaar</p>
+      </div>
+    </div>
+
+    <figure class="mt-16 md:mt-24 max-w-3xl">
+      <blockquote class="kop text-2xl md:text-3xl leading-snug">"Voor de 2e keer een shoot gehad bij Sabine. Ze heeft veel gevoel voor kinderen en heeft ook deze keer prachtige foto's gemaakt.De 2 in 1 foto hangt in de hal en we krijgen zoveel complimenten over deze bijzondere foto."</blockquote>
+      <figcaption class="mt-4 text-grijsd text-[15px]"><span class="text-salie">★★★★★</span> Chantall Dings, Google</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. GENERATIEPORTRET -->
+<section class="licht bg-papier py-16 md:py-24">
+  <div class="max-w-[1280px] mx-auto px-5 md:px-8">
+    <img src="assets/site-05.jpg" alt="Generatieportret: meerdere generaties op één rij" class="w-full aspect-[4/3] md:aspect-[16/9] object-cover" style="object-position:center 35%">
+    <div class="mt-8 md:mt-12 max-w-2xl">
+      <h2 class="text-4xl md:text-5xl">Van oma tot kleindochter, op één rij.</h2>
+      <p class="mt-5 text-grijs tekst">Verschillende generaties samen in één portret, om te bewaren. Alle gezichten naast elkaar, van oudste tot jongste.</p>
+      <p class="mt-3 font-medium text-saliediep">Vanaf €225</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ANDERE SHOOTS -->
+<section id="shoots" class="licht bg-papier pb-16 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="naad-h w-full mb-12 md:mb-16" aria-hidden="true"></div>
+    <h2 class="text-4xl md:text-5xl mb-10 md:mb-14">Andere shoots</h2>
+    <div class="md:grid md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-7">
+        <article class="py-8 border-t border-inkt/15" data-foto="0">
+          <img src="assets/site-12.jpg" alt="Familiefotoshoot" class="md:hidden w-full aspect-[4/5] object-cover mb-6" style="object-position:center 30%">
+          <div class="md:flex md:justify-between md:gap-10 md:items-baseline">
+            <h3 class="text-3xl md:text-4xl">Familiefotoshoot</h3>
+            <p class="mt-2 md:mt-0 md:text-right md:max-w-xs text-grijs">Ook met tieners of opa en oma. Ongeveer een uur. <span class="text-inkt font-medium">Vanaf €225</span></p>
+          </div>
+        </article>
+        <article class="py-8 border-t border-inkt/15" data-foto="0">
+          <div class="md:flex md:justify-between md:gap-10 md:items-baseline">
+            <h3 class="text-3xl md:text-4xl">Studioportret</h3>
+            <p class="mt-2 md:mt-0 md:text-right md:max-w-xs text-grijs">Jezelf, samen of met vriendinnen, tot 10 personen. <span class="text-inkt font-medium">€225, €375 of €475</span></p>
+          </div>
+        </article>
+        <article class="py-8 border-t border-inkt/15" data-foto="1">
+          <img src="assets/site-02.jpg" alt="Zakelijke profielfoto" class="md:hidden w-full aspect-[4/5] object-cover mb-6" style="object-position:center 25%">
+          <div class="md:flex md:justify-between md:gap-10 md:items-baseline">
+            <h3 class="text-3xl md:text-4xl">Zakelijke profielfoto</h3>
+            <p class="mt-2 md:mt-0 md:text-right md:max-w-xs text-grijs">Voor LinkedIn, je cv of website. <span class="text-inkt font-medium">Vanaf €149</span></p>
+          </div>
+        </article>
+        <article class="py-8 border-t border-b border-inkt/15" data-foto="1">
+          <div class="md:flex md:justify-between md:gap-10 md:items-baseline">
+            <h3 class="text-3xl md:text-4xl">Teamfotografie</h3>
+            <p class="mt-2 md:mt-0 md:text-right md:max-w-xs text-grijs">Iedereen in dezelfde stijl, bij jullie op kantoor. <span class="text-inkt font-medium">Offerte op maat</span></p>
+          </div>
+        </article>
+        <p class="mt-8 text-sm text-grijs tekst">Een cadeaubon kan ook. Newborn of kinderen? Kijk bij <span class="text-inkt">22 Eendjes</span>. Voor scholen: <span class="text-inkt">Schoolfoto Mevrouw</span>.</p>
+      </div>
+      <div class="hidden md:block md:col-span-5">
+        <div class="wissel sticky top-24 aspect-[4/5] w-full max-w-md ml-auto relative bg-inkt/5">
+          <img id="foto-0" src="assets/site-12.jpg" alt="Familiefotoshoot" class="absolute inset-0 w-full h-full object-cover" style="object-position:center 30%">
+          <img id="foto-1" src="assets/site-02.jpg" alt="Zakelijke profielfoto" class="absolute inset-0 w-full h-full object-cover opacity-0" style="object-position:center 25%">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ZO GAAT HET -->
+<section class="licht bg-papier pb-16 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="naad-h w-full mb-12 md:mb-16" aria-hidden="true"></div>
+    <h2 class="text-4xl md:text-5xl mb-10 md:mb-14">Zo gaat het</h2>
+    <ol class="grid md:grid-cols-3 gap-10 md:gap-12">
+      <li><span class="kop text-6xl text-saliediep">1</span><h3 class="text-2xl mt-3">Je kiest een dag</h3><p class="mt-3 text-grijs">Je kiest zelf een moment dat je uitkomt.</p></li>
+      <li><span class="kop text-6xl text-saliediep">2</span><h3 class="text-2xl mt-3">De shoot</h3><p class="mt-3 text-grijs">Ik help je met houding en blik. Je hoeft niets voor te bereiden.</p></li>
+      <li><span class="kop text-6xl text-saliediep">3</span><h3 class="text-2xl mt-3">Je online galerij</h3><p class="mt-3 text-grijs">Binnen twee weken staat je galerij klaar.</p></li>
+    </ol>
+    <p class="mt-12 text-inkt tekst">Je betaalt op de dag zelf. Lukt het onverwacht niet, dan verzetten we gewoon.</p>
+  </div>
+</section>
+
+<!-- 5. OVER MIJ -->
+<section id="over-mij" class="licht bg-papier pb-16 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="naad-h w-full mb-12 md:mb-16" aria-hidden="true"></div>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-20 items-center">
+      <div class="aspect-[4/5] w-full max-w-md mx-auto md:mx-0 rounded-t-full overflow-hidden">
+        <img src="assets/site-06.jpg" alt="Sabine, fotograaf van Studio Shootable" class="w-full h-full object-cover" style="object-position:center 20%">
+      </div>
+      <div>
+        <h2 class="text-4xl md:text-6xl">Ik ben Sabine.</h2>
+        <p class="mt-6 tekst">Al ruim vijftien jaar fotografeer ik mensen. Ik zoek in een portret naar wat iemand eigen maakt, of dat nu een blik is, een karaktertrek of een opvallende gelijkenis.</p>
+        <p class="mt-4 tekst">Bijna iedereen zegt dat hij niet fotogeniek is. Dat valt altijd mee. In mijn studio in Culemborg neem ik de tijd om te vinden wat bij jou past.</p>
+        <img src="assets/site-07.png" alt="Handtekening van Sabine" class="mt-8 w-[220px] h-auto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. REVIEWS -->
+<section class="licht bg-papier pb-16 md:pb-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="naad-h w-full mb-12 md:mb-16" aria-hidden="true"></div>
+    <div class="md:flex md:items-end md:justify-between mb-10 md:mb-14 gap-8">
+      <h2 class="text-4xl md:text-5xl max-w-xl">Wat mensen na hun shoot zeggen.</h2>
+      <p class="mt-4 md:mt-0 text-grijs"><span class="text-saliediep">★</span> 4,9 uit 13 reviews op Google</p>
+    </div>
+    <div class="md:columns-2 md:gap-12 space-y-10 md:space-y-0">
+      <figure class="md:mb-10 break-inside-avoid">
+        <p class="text-saliediep tracking-wide" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="kop text-xl md:text-2xl leading-snug mt-2">"Wat een leuke ervaring bij Studio Shootable Ik vind het heel spannend om foto's te maken en terug te zien. Maar dit was een ontspannen en gezellige ervaring. Ik ben heel blij met het eindresultaat. Eindelijk mooie zakelijke foto's die ik met goed gevoel durf te delen. Bedankt!"</blockquote>
+        <figcaption class="mt-3 text-grijs text-[15px]">Desiree Roubos</figcaption>
+      </figure>
+      <figure class="md:mb-10 break-inside-avoid">
+        <p class="text-saliediep tracking-wide" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="kop text-xl md:text-2xl leading-snug mt-2">"Wij hebben twee jaar geleden en vorige maand een newbornshoot gedaan bij Shootable. Sabine - de fotograaf - is erg lief en rustig en dat is belangrijk bij een newbornshoot. De baby moet zich vooral op zijn/haar gemak voelen en het liefste tijdens de shoot slapen. Er is ook volop ruimte om even te voeden of te verschone..."</blockquote>
+        <figcaption class="mt-3 text-grijs text-[15px]">Mark Rotteveel</figcaption>
+      </figure>
+      <figure class="md:mb-10 break-inside-avoid">
+        <p class="text-saliediep tracking-wide" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="kop text-xl md:text-2xl leading-snug mt-2">"Wij zijn al 2 keer bij Sabine geweest voor een familie fotoshoot. Het is echt heel lastig om jonge kinderen ( 1 en 3 jaar )op de foto te krijgen. Toch lukt het Sabine elke keer weer om prachtige professionele foto's van ons te nemen. Ze neemt de tijd, komt met initiatieven  en heeft leuke accessoires waardoor de foto's..."</blockquote>
+        <figcaption class="mt-3 text-grijs text-[15px]">Dagmar Verweij</figcaption>
+      </figure>
+      <figure class="md:mb-10 break-inside-avoid">
+        <p class="text-saliediep tracking-wide" aria-label="4 van 5 sterren">★★★★<span class="opacity-30">★</span></p>
+        <blockquote class="kop text-xl md:text-2xl leading-snug mt-2">"Wat een fijne ervaring bij Sabine! Haar prachtige studio is goed bereikbaar en vanaf het eerste moment voelde iedereen zich op zijn gemak. Voor onze 2-in-1 foto van de kinderen werkte ze vlot, waardoor de fotosessie zo voorbij was. Het resultaat was prachtig en kiezen viel nog niet mee! De foto werd daarna snel gelever..."</blockquote>
+        <figcaption class="mt-3 text-grijs text-[15px]">Cecile Nissen</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CONTACT -->
+<section id="contact" class="bg-studio text-papier py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12 md:gap-16">
+    <div class="md:col-span-6">
+      <h2 class="text-5xl md:text-7xl">Plan je shoot.</h2>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+        <a href="tel:+31641994658" class="inline-flex justify-center bg-salie hover:bg-saliehover text-studio font-medium text-lg md:text-xl px-8 py-4 rounded-full transition-colors">Bel 06 41 99 46 58</a>
+        <a href="mailto:info@shootable.nl" class="inline-flex justify-center border border-salie text-salie hover:bg-salie hover:text-studio font-medium px-8 py-4 rounded-full transition-colors">Mail info@shootable.nl</a>
+      </div>
+      <address class="not-italic mt-10 text-grijsd">
+        Pascalweg 5-05<br>4104 BE Culemborg<br>
+        <span class="text-papier">Gratis parkeren voor de deur.</span>
+      </address>
+      <p class="mt-6 text-grijsd tekst">Een kwartier vanaf Geldermalsen, Vianen, Houten en Beusichem.</p>
+    </div>
+    <div class="hidden md:block md:col-span-1 justify-self-center"><div class="naad h-full" aria-hidden="true"></div></div>
+    <div class="md:col-span-5">
+      <h3 class="text-2xl mb-5">Openingstijden</h3>
+      <dl class="divide-y divide-papier/10 border-y border-papier/10">
+        <div class="flex justify-between gap-6 py-3"><dt class="text-grijsd">Maandag t/m woensdag</dt><dd class="text-right">09:30-17:00<br>18:30-20:30</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt class="text-grijsd">Donderdag en vrijdag</dt><dd>09:30-17:00</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt class="text-grijsd">Zaterdag</dt><dd>09:30-15:00</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt class="text-grijsd">Zondag</dt><dd>09:30-13:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8. FOOTER -->
+<footer class="bg-studio text-grijsd border-t border-papier/10 py-10 text-sm">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+    <span class="font-brood font-bold text-papier text-2xl tracking-tight" style="font-family:'Outfit',sans-serif;font-weight:700">shoot<span class="text-salie">a</span>ble</span>
+    <p>Pascalweg 5-05, 4104 BE Culemborg</p>
+    <p><a href="tel:+31641994658" class="hover:text-papier">06 41 99 46 58</a> &nbsp; <a href="mailto:info@shootable.nl" class="hover:text-papier">info@shootable.nl</a></p>
+  </div>
+</footer>
+
+<!-- Vaste belknop mobiel -->
+<a href="tel:+31641994658" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-salie text-studio text-center font-medium text-lg py-4 shadow-[0_-4px_20px_rgba(0,0,0,.25)]">Bel Sabine</a>
+
+<script>
+(function () {
+  var h = document.documentElement;
+  h.classList.add('js-anim');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add('geladen'); }); });
+  // foto bij de shoot-lijst wisselt per blok (desktop)
+  var fotos = [document.getElementById('foto-0'), document.getElementById('foto-1')];
+  function toon(i) { fotos.forEach(function (f, n) { if (f) f.style.opacity = n === i ? 1 : 0; }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) { if (it.isIntersecting) toon(+it.target.dataset.foto); });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    document.querySelectorAll('[data-foto]').forEach(function (a) { io.observe(a); });
+  }
+})();
+</script>
+</body>
+</html>
