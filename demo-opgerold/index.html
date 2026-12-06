@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opgerold | Foodtruck en catering uit Arnhem</title>
+<meta name="description" content="Twee zelf verbouwde Adria-caravans, een mobiele bar en veel opgerolde gerechten. Voor je bruiloft, bedrijfsfeest of festival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Rammetto+One&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { wit:'#F4EFE3', zwart:'#1E211D', tegel:'#2C5A42', avond:'#17291F', geel:'#F2B33D', salie:'#DDE6D5', tekst:'#3A3D37' },
+  fontFamily: { kop:['"Rammetto One"','cursive'], body:['Figtree','system-ui','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Figtree, system-ui, sans-serif; line-height: 1.6; color: #3A3D37; background: #F4EFE3; }
+  .kop { font-family: "Rammetto One", cursive; letter-spacing: -0.01em; line-height: 1.0; color: #2C5A42; font-weight: 400; }
+  p.tekst { max-width: 62ch; }
+  .caravan { border-radius: 45% 45% 12px 12px / 36% 36% 12px 12px; overflow: hidden; }
+  .caravan-hoog { border-radius: 45% 45% 12px 12px / 26% 26% 12px 12px; overflow: hidden; }
+  .foto { display:block; width:100%; height:100%; object-fit:cover; }
+  .slinger { height: 28px; width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 4 Q28 22 56 4' fill='none' stroke='%231E211D' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='13' r='4' fill='%23F2B33D'/%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-size: 56px 28px; }
+  .slinger.licht { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 4 Q28 22 56 4' fill='none' stroke='%23F4EFE3' stroke-opacity='.6' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='13' r='4' fill='%23F2B33D'/%3E%3C/svg%3E"); }
+  .knop-geel { background:#F2B33D; color:#1E211D; font-weight:600; border-radius:999px; transition: transform .15s, box-shadow .15s; }
+  .knop-geel:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #1E211D; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #1E211D; outline-offset: 3px; }
+  .lijst li { padding: .55rem 0; border-bottom: 1px solid rgba(44,90,66,.25); font-weight:500; color:#1E211D; }
+  .js .lampje-aan .slinger { animation: gloed 1.4s ease-out 1; }
+  @keyframes gloed { from { filter: brightness(.6);} to { filter:none; } }
+  @media (prefers-reduced-motion: reduce) { .js .lampje-aan .slinger { animation:none; } html{scroll-behavior:auto;} }
+  input, textarea { background:#fff; border:1.5px solid #2C5A42; border-radius:10px; padding:.7rem .9rem; width:100%; color:#1E211D; font: inherit; }
+  label { font-weight:600; color:#1E211D; font-size:.95rem; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 md:pb-0">
+<script>document.documentElement.classList.add('js');requestAnimationFrame(function(){document.documentElement.classList.add('lampje-aan')});</script>
+
+<div class="bg-zwart text-white text-[13px] text-center py-1.5 px-3">Demo voor Opgerold, gemaakt door <a href="https://hagenweb.nl" class="underline">Hagenweb</a></div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-wit/95 backdrop-blur border-b border-tegel/15">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-2 kop text-2xl" aria-label="Opgerold">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#2C5A42" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 20 C20 17 23 16.5 24.5 18.5 C26.5 21.5 23.5 25.5 19.5 25 C14.5 24.3 13.5 18 17 14.5 C21 10.5 28.5 12 30.5 18 C32.5 25 27 32 19.5 32 C10.5 32 6 23 9 16"/></svg>
+      Opgerold
+    </a>
+    <nav class="hidden lg:flex gap-8 text-[15px] font-semibold text-zwart" aria-label="Hoofdmenu">
+      <a href="#eten" class="hover:text-tegel">Eten</a>
+      <a href="#bar" class="hover:text-tegel">Bar</a>
+      <a href="#caravans" class="hover:text-tegel">Caravans</a>
+      <a href="#reviews" class="hover:text-tegel">Reviews</a>
+      <a href="#contact" class="hover:text-tegel">Contact</a>
+    </nav>
+    <a href="tel:+31629416149" class="knop-geel px-5 py-2.5 text-[15px]">Bel ons</a>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-10 pb-12 md:py-0 grid md:grid-cols-12 gap-8 md:gap-10 items-center md:min-h-[640px]">
+    <div class="md:col-span-5 md:py-16 order-1">
+      <p class="font-semibold text-tegel mb-4">Foodtruck en catering uit Arnhem</p>
+      <h1 class="kop text-[44px] md:text-[72px] xl:text-[84px]">Wij rollen, jij feest.</h1>
+      <p class="tekst mt-6 text-lg">Twee zelf verbouwde Adria-caravans, een mobiele bar en veel opgerolde gerechten. Voor je bruiloft, bedrijfsfeest of festival. Wij regelen het van A tot Z, jij geniet.</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <a href="tel:+31629416149" class="knop-geel inline-block text-center px-8 py-4 text-xl">Bel 06 29416149</a>
+        <a href="mailto:info@opgerold.nl" class="underline underline-offset-4 font-semibold text-zwart">Of mail voor een offerte</a>
+      </div>
+      <p class="mt-7 flex items-center gap-3 text-[15px] font-medium text-zwart">
+        <span class="text-geel text-xl tracking-[2px]" aria-hidden="true">★★★★★</span>
+        5 sterren op Google, 13 reviews
+      </p>
+    </div>
+    <div class="md:col-span-7 order-2 md:-mr-8 lg:-mr-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <div class="slinger licht" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 4 Q28 22 56 4' fill='none' stroke='%231E211D' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='13' r='4' fill='%23F2B33D'/%3E%3C/svg%3E&quot;)" aria-hidden="true"></div>
+      <div class="caravan aspect-[5/4] mt-2 md:rounded-r-none">
+        <img src="assets/google-03.jpg" alt="Opgerold-caravan met bord FALAFEL en lampjes" class="foto" style="object-position:58% 50%" width="1600" height="900">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Caravans -->
+<section id="caravans" class="py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-7 relative pb-16 md:pb-0">
+      <div class="caravan aspect-[4/3]">
+        <img src="assets/google-01.jpg" alt="Een van de omgebouwde Adria-caravans van Opgerold" class="foto" style="object-position:50% 40%" width="1600" height="1197">
+      </div>
+      <div class="absolute right-3 bottom-0 md:-right-10 md:-bottom-12 w-36 md:w-52 aspect-square rounded-[12px] overflow-hidden border-4 border-wit shadow-lg">
+        <img src="assets/google-08.jpg" alt="Gerechten uit de Opgerold-caravan" class="foto" style="object-position:40% 50%" width="1600" height="1067">
+      </div>
+    </div>
+    <div class="md:col-span-5">
+      <h2 class="kop text-4xl md:text-5xl">Geen karretje van AliExpress.</h2>
+      <p class="tekst mt-6 text-lg">Twee omgebouwde Adria-caravans, één uit 1985 en één uit 1986, eigenhandig verbouwd. Ze komen naar je toe: voor een lunch, diner of borrel.</p>
+      <p class="tekst mt-4 text-lg">Van complete catering tot verhuur van materialen. Wij ontzorgen je volledig, zodat jij alleen nog maar hoeft te genieten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Eten -->
+<section id="eten" class="bg-salie py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-7 order-2 md:order-1">
+      <h2 class="kop text-4xl md:text-5xl">Wat er uit de caravan komt.</h2>
+      <div class="mt-10 grid sm:grid-cols-2 gap-10">
+        <div>
+          <h3 class="font-semibold text-tegel text-lg mb-2">Menu's</h3>
+          <ul class="lijst">
+            <li>Borrelmenu warm en koud 1</li>
+            <li>Borrelmenu warm en koud 2</li>
+            <li>Burger- en falafelmenu</li>
+            <li>Opgerold menu</li>
+            <li>Barbecuemenu</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-tegel text-lg mb-2">Losse gerechten</h3>
+          <ul class="lijst">
+            <li>Broodjes en wraps</li>
+            <li>Loempia's en verse springrolls</li>
+            <li>Extra streetfood</li>
+            <li>Soepen en salades</li>
+            <li>Desserts</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tekst mt-8 text-lg text-zwart">Staat je favoriet er niet tussen, of houd je rekening met allergieën of vega? <a href="tel:+31629416149" class="underline underline-offset-4 font-semibold">Bel even</a>, dan denken we mee.</p>
+    </div>
+    <div class="md:col-span-5 order-1 md:order-2 max-w-sm mx-auto md:max-w-none w-full">
+      <div class="caravan-hoog aspect-[3/4]">
+        <img src="assets/site-02.jpg" alt="Falafelwrap uit de caravan" class="foto" style="object-position:45% 50%" width="800" height="560">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bar -->
+<section id="bar" class="bg-avond text-white pt-0 pb-16 md:pb-24">
+  <div class="slinger licht" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-12 md:pt-16">
+    <h2 class="kop text-4xl md:text-6xl !text-white">Dorst? Wij hebben een bar.</h2>
+    <div class="caravan aspect-[4/3] md:aspect-[16/9] mt-10" style="border-radius:45% 45% 12px 12px / 40% 40% 12px 12px">
+      <img src="assets/google-05.png" alt="De mobiele bar van Opgerold in een fabriekshal" class="foto" style="object-position:50% 55%" width="1184" height="864">
+    </div>
+    <div class="mt-14 grid md:grid-cols-2 gap-12 md:gap-16 text-white/90">
+      <div>
+        <h3 class="kop !text-geel text-2xl">De bar</h3>
+        <p class="tekst mt-4 text-lg">1,6 meter lang en 320 liter koeling. Je huurt de bar met of zonder barpersoneel, met of zonder drank. Glaswerk is apart te huur.</p>
+        <ul class="mt-5 space-y-2 text-lg">
+          <li class="flex gap-3"><span class="text-geel">•</span>Drankarrangement 2 uur</li>
+          <li class="flex gap-3"><span class="text-geel">•</span>Bar met koeling</li>
+          <li class="flex gap-3"><span class="text-geel">•</span>Drank op nacalculatie (met personeel)</li>
+          <li class="flex gap-3"><span class="text-geel">•</span>Drank op nacalculatie (zonder personeel)</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-5 gap-6 items-start">
+        <div class="col-span-3">
+          <h3 class="kop !text-geel text-2xl">Verhuur</h3>
+          <ul class="mt-4 space-y-2 text-lg">
+            <li class="flex gap-3"><span class="text-geel">•</span>Statafels</li>
+            <li class="flex gap-3"><span class="text-geel">•</span>Partytent</li>
+            <li class="flex gap-3"><span class="text-geel">•</span>Lampjes</li>
+            <li class="flex gap-3"><span class="text-geel">•</span>Geluid</li>
+          </ul>
+          <p class="mt-4 text-lg">Iets anders nodig? Vraag het.</p>
+          <a href="mailto:info@opgerold.nl?subject=Offerte%20aanvragen" class="inline-block mt-5 text-geel font-semibold underline underline-offset-4 text-lg">Vraag een offerte aan</a>
+        </div>
+        <div class="col-span-2 aspect-[4/5] rounded-[12px] overflow-hidden">
+          <img src="assets/google-06.jpg" alt="Feest met de Opgerold-bar" class="foto" style="object-position:40% 50%" width="1600" height="1197">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Waar we staan -->
+<section class="py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="kop text-4xl md:text-5xl max-w-2xl">Van tuinfeest tot festivalweide.</h2>
+    <div class="mt-10 grid md:grid-cols-[60fr_40fr] gap-8 items-end">
+      <figure>
+        <div class="caravan aspect-[3/2]" style="border-radius:45% 45% 12px 12px / 40% 40% 12px 12px">
+          <img src="assets/google-02.jpg" alt="Tuinfeest met Opgerold" class="foto" style="object-position:50% 60%" width="1600" height="893">
+        </div>
+        <figcaption class="mt-3 font-semibold text-zwart">Tuinfeest</figcaption>
+      </figure>
+      <figure class="max-w-sm md:max-w-none">
+        <div class="caravan-hoog aspect-[4/5]">
+          <img src="assets/google-04.jpg" alt="Opgerold op een festival" class="foto" style="object-position:30% 50%" width="1600" height="893">
+        </div>
+        <figcaption class="mt-3 font-semibold text-zwart">Festival</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="pb-16 md:pb-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+      <h2 class="kop text-4xl md:text-5xl">Wat gasten zeggen</h2>
+      <p class="font-semibold text-zwart flex items-center gap-3"><span class="text-geel text-xl tracking-[2px]" aria-hidden="true">★★★★★</span>5 sterren op Google, 13 reviews</p>
+    </div>
+    <div class="mt-10 md:columns-2 lg:columns-3 gap-6 [&>*]:mb-6 [&>*]:break-inside-avoid">
+      <blockquote class="bg-geel rounded-[20px] p-7 md:p-8 md:[column-span:all] md:max-w-3xl">
+        <p class="font-kop text-2xl text-zwart" style="font-family:'Rammetto One';line-height:1.25">“Heel blij dat Opgerold het eten voor ons feest verzorgd heeft! Iedereen vond het eten heerlijk en zowel de caravan als het stel wat het eten bereidde en uitgaf zorgde voor gezelligheid en een fijne sfeer op het feest, dank daarvoor!”</p>
+        <footer class="mt-5 font-semibold text-zwart">Mirjam Visser</footer>
+      </blockquote>
+      <blockquote class="bg-salie rounded-[20px] p-6">
+        <p class="text-zwart">“Opgerold was een goede aanvulling voor ons bruiloft-event. Prima rekening gehouden met allergieën, meegedacht met het menu maar het allerbelangrijkste: Overheerlijk eten en een grote glimlach! Dank voor jullie bijdrage aan onze onvergetelijke dag.”</p>
+        <footer class="mt-4 font-semibold text-zwart">Sebastiaan Winter</footer>
+      </blockquote>
+      <blockquote class="bg-salie rounded-[20px] p-6">
+        <p class="text-zwart">“Deze cateraar levert eerste klasse producten ik kan hem iedereen aanraden die een goed en geslaagd feest wil hebben”</p>
+        <footer class="mt-4 font-semibold text-zwart">Jan van Petegem</footer>
+      </blockquote>
+      <blockquote class="bg-salie rounded-[20px] p-6">
+        <p class="text-zwart">“Op onze bruiloft hebben zij het buffet geregeld met Mexicaans thema incl leuke aankleding. Later op de avond de lekkere hapjes en mogelijkheid om buiten bij hun caravan lekkers te halen. Grote aanrader!!!”</p>
+        <footer class="mt-4 font-semibold text-zwart">Esther van Aalst</footer>
+      </blockquote>
+      <blockquote class="bg-salie rounded-[20px] p-6">
+        <p class="text-zwart">“Voor ons zakelijke kerstfeest Opgerold ingehuurd. Heel gezellig, leuke aankleding en erg lekker eten. We hadden soep, loempia's en wraps, zowel vlees als vega. Top!”</p>
+        <footer class="mt-4 font-semibold text-zwart">Steven L.</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-salie py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <h2 class="kop text-4xl md:text-5xl">Plan je feest met ons.</h2>
+    <div class="mt-10 grid md:grid-cols-2 gap-12 md:gap-16">
+      <div>
+        <a href="tel:+31629416149" class="kop text-4xl md:text-5xl !text-zwart hover:!text-tegel block">06 29416149</a>
+        <p class="mt-5 text-lg"><a href="mailto:info@opgerold.nl" class="underline underline-offset-4 font-semibold text-zwart">info@opgerold.nl</a></p>
+        <address class="not-italic mt-2 text-lg text-zwart">Snelliusweg 30 32<br>6827 DH Arnhem</address>
+        <table class="mt-8 w-full max-w-sm text-lg">
+          <caption class="text-left font-semibold text-tegel mb-2">Openingstijden</caption>
+          <tbody class="text-zwart">
+            <tr class="border-b border-tegel/25"><th scope="row" class="text-left font-medium py-2">Maandag</th><td class="text-right">11:00 tot 22:00</td></tr>
+            <tr class="border-b border-tegel/25"><th scope="row" class="text-left font-medium py-2">Dinsdag</th><td class="text-right">Gesloten</td></tr>
+            <tr><th scope="row" class="text-left font-medium py-2">Woensdag t/m zondag</th><td class="text-right">11:00 tot 22:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form class="bg-wit rounded-[20px] p-6 md:p-8 space-y-5" action="mailto:info@opgerold.nl" method="post" enctype="text/plain">
+        <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" required autocomplete="name"></div>
+        <div><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label for="datum">Datum feest</label><input id="datum" name="datum" type="date"></div>
+          <div><label for="gasten">Aantal gasten</label><input id="gasten" name="gasten" type="number" min="1" inputmode="numeric"></div>
+        </div>
+        <div><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="4"></textarea></div>
+        <button type="submit" class="knop-geel w-full sm:w-auto px-8 py-4 text-lg cursor-pointer">Verstuur aanvraag</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-zwart text-white/85 py-12">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-8 items-start">
+    <div>
+      <div class="flex items-center gap-2 kop text-2xl !text-white">
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 20 C20 17 23 16.5 24.5 18.5 C26.5 21.5 23.5 25.5 19.5 25 C14.5 24.3 13.5 18 17 14.5 C21 10.5 28.5 12 30.5 18 C32.5 25 27 32 19.5 32 C10.5 32 6 23 9 16"/></svg>
+        Opgerold
+      </div>
+      <p class="mt-4">Snelliusweg 30 32, 6827 DH Arnhem</p>
+      <p><a href="tel:+31629416149" class="underline underline-offset-4">06 29416149</a></p>
+      <p><a href="mailto:info@opgerold.nl" class="underline underline-offset-4">info@opgerold.nl</a></p>
+    </div>
+    <p class="md:text-right text-sm">Gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-4">Hagenweb</a></p>
+  </div>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-zwart p-3">
+  <a href="tel:+31629416149" class="knop-geel block text-center py-3.5 text-lg">Bel 06 29416149</a>
+</div>
+</body>
+</html>
