@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muziekcafé De Lantaern Zevenaar | Elke zaterdag livemuziek</title>
+<meta name="description" content="Livemuziek elke zaterdagavond in Zevenaar, van september t/m juni. Reserveer: 06 40 54 24 23.">
+<link rel="icon" href="assets/logo-oud.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{nacht:'#0F1A30',inkt:'#18284A',blauw:'#2E64B0',lamp:'#F4B731',lamphover:'#FFC94D',creme:'#F3EBDD',gedempt:'#A9B4CA'},fontFamily:{kop:['"Bricolage Grotesque"','sans-serif'],sans:['Figtree','sans-serif']}}}};
+document.documentElement.classList.add('js');
+</script>
+<style type="text/tailwindcss">
+@layer base{
+ html{scroll-behavior:smooth;scroll-padding-top:5rem}
+ body{@apply bg-nacht text-creme font-sans text-[17px] leading-[1.6]}
+ h1,h2,h3{@apply font-kop font-extrabold;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+ h2{@apply text-4xl md:text-6xl}
+ h3{@apply text-2xl md:text-3xl}
+ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #FFC94D;outline-offset:3px}
+}
+@layer components{
+ .knop{@apply inline-flex items-center justify-center rounded-md bg-lamp text-nacht font-semibold px-7 py-4 text-lg hover:bg-lamphover transition-colors}
+ .link{@apply underline decoration-blauw decoration-2 underline-offset-4 hover:decoration-lamp}
+ .wrap{@apply max-w-6xl mx-auto px-5 md:px-8}
+ .cijfer{@apply font-kop font-bold tabular-nums text-lamp;line-height:1}
+ .boog{border-radius:999px 999px 12px 12px}
+ .heroboog{border-radius:50% 50% 12px 12px / 16% 16% 12px 12px}
+}
+</style>
+<style>
+.gloed{position:absolute;inset:-14% -12%;background:radial-gradient(closest-side,rgba(244,183,49,.25),transparent);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.js .gloed{animation:aan 2.2s ease-out}}
+@keyframes aan{from{opacity:0}to{opacity:1}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-20 lg:pb-0 overflow-x-hidden">
+
+<div class="bg-inkt text-center text-xs sm:text-sm text-gedempt px-3 py-1.5">Demo voor Stichting Muziekcafé De Lantaern, gemaakt door <a class="link text-creme" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="sticky top-0 z-50 bg-nacht/95 backdrop-blur border-b border-blauw/40">
+ <div class="wrap !max-w-7xl flex items-center justify-between h-16 lg:h-20">
+  <a href="#top" class="flex items-center gap-3">
+   <span class="grid place-items-center w-11 h-11 rounded-full bg-creme"><img src="assets/logo-oud.png" alt="" class="w-9 h-9"></span>
+   <span class="font-kop font-bold text-lg leading-tight">Muziekcafé De Lantaern</span>
+  </a>
+  <nav class="hidden lg:flex items-center gap-7 text-base font-medium">
+   <a class="hover:text-lamp" href="#agenda">Agenda</a><a class="hover:text-lamp" href="#avond">Een avond</a><a class="hover:text-lamp" href="#spelen">Zelf spelen</a><a class="hover:text-lamp" href="#over">Over ons</a><a class="hover:text-lamp" href="#bezoek">Bezoek</a>
+   <a class="knop !text-base !px-5 !py-2.5" href="tel:+31640542423">Bel 06 40 54 24 23</a>
+  </nav>
+  <details class="lg:hidden" id="menu">
+   <summary class="list-none [&::-webkit-details-marker]:hidden p-2 cursor-pointer" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 8h20M4 14h20M4 20h20"/></svg></summary>
+   <nav class="absolute left-0 right-0 top-full bg-inkt border-b border-blauw px-5 py-3 flex flex-col text-lg">
+    <a class="py-2" href="#agenda">Agenda</a><a class="py-2" href="#avond">Een avond</a><a class="py-2" href="#spelen">Zelf spelen</a><a class="py-2" href="#over">Over ons</a><a class="py-2" href="#bezoek">Bezoek</a>
+   </nav>
+  </details>
+ </div>
+</header>
+
+<main id="top">
+<section class="relative overflow-hidden">
+ <div class="max-w-7xl mx-auto px-5 md:px-8 pt-4 pb-14 lg:pt-8 lg:pb-20 grid lg:grid-cols-12 gap-6 lg:gap-12">
+  <div class="relative min-w-0 lg:col-span-7 lg:order-2">
+   <div class="gloed"></div>
+   <img src="assets/site-09.jpg" alt="Zangeres met gitaar op het podium van De Lantaern, voor het rode gordijn" class="heroboog relative w-full h-[34vh] min-h-[240px] sm:h-[55vh] lg:h-[700px] object-cover object-[45%_30%]">
+  </div>
+  <div class="relative min-w-0 lg:col-span-5 lg:order-1 flex flex-col items-start lg:pt-16">
+   <p class="text-lamp font-medium mb-2 lg:mb-4">Muziekcafé in Zevenaar</p>
+   <h1 class="text-[2.6rem] sm:text-6xl xl:text-7xl">Elke zaterdag gaat het licht aan.</h1>
+   <p class="order-2 lg:order-none mt-5 lg:mt-7 text-gedempt max-w-md">Livemuziek van artiesten uit binnen- en buitenland, van bekende namen tot lokaal talent. Gerund door vrijwilligers, gezellig als thuis. Deuren open om 20:00 uur, muziek vanaf 20:30 uur.</p>
+   <div class="order-1 lg:order-none mt-5 lg:mt-8 w-full flex flex-wrap items-center gap-x-6 gap-y-3">
+    <a class="knop w-full sm:w-auto" href="tel:+31640542423">Reserveer: 06 40 54 24 23</a>
+    <a class="link font-medium hidden sm:inline" href="#agenda">Bekijk de agenda</a>
+   </div>
+   <a class="order-3 sm:hidden link font-medium mt-4" href="#agenda">Bekijk de agenda</a>
+   <p class="order-4 mt-5 lg:mt-10 text-base"><span class="text-lamp">★</span> 4,3 op Google, 101 reviews</p>
+  </div>
+ </div>
+</section>
+
+<section id="agenda" class="wrap py-16 md:py-24">
+ <h2 class="mb-10">Binnenkort op het podium</h2>
+ <ul class="border-t border-blauw">
+  <li class="border-b border-blauw py-8 grid md:grid-cols-[190px_1fr_220px] gap-4 md:gap-8 items-center">
+   <time datetime="2026-12-12" class="cijfer text-4xl md:text-5xl">za 12 dec</time>
+   <div><h3>Open Podium</h3><p class="mt-2 text-gedempt">Met Zelden Zien, De As en PTCH. Gratis, reserveren niet nodig.</p></div>
+   <img src="assets/site-02.jpg" alt="Aankondiging Open Podium op 12 december" class="w-full max-w-sm md:w-[220px] aspect-[3/2] object-cover rounded-md">
+  </li>
+  <li class="border-b border-blauw py-8 grid md:grid-cols-[190px_1fr_220px] gap-4 md:gap-8 items-center">
+   <time datetime="2026-12-19" class="cijfer text-4xl md:text-5xl">za 19 dec</time>
+   <div><h3>Colonel Hammond's Five Christmas Country</h3></div>
+   <img src="assets/site-03.jpg" alt="De vijf muzikanten van Colonel Hammond's Five" class="w-full max-w-sm md:w-[220px] aspect-[3/2] object-cover rounded-md">
+  </li>
+ </ul>
+ <p class="mt-8">Plekje zeker weten? Bel <a class="link whitespace-nowrap" href="tel:+31640542423">06 40 54 24 23</a> of mail <a class="link" href="mailto:reserveren@delantaern.nl">reserveren@delantaern.nl</a></p>
+</section>
+
+<section id="avond" class="bg-inkt py-16 md:py-24">
+ <div class="wrap">
+  <h2 class="mb-12">Een avond bij De Lantaern</h2>
+  <ol class="grid md:grid-cols-4 border-l md:border-l-0 md:border-t border-blauw">
+   <li class="relative pl-6 pb-8 md:pl-0 md:pt-7 md:pr-6 md:pb-0"><i class="absolute w-3 h-3 rounded-full bg-lamp -left-[6.5px] top-2 md:left-0 md:-top-[6.5px]"></i><p class="cijfer text-4xl">20:00</p><p class="mt-2">Deuren open</p></li>
+   <li class="relative pl-6 pb-8 md:pl-0 md:pt-7 md:pr-6 md:pb-0"><i class="absolute w-3 h-3 rounded-full bg-lamp -left-[6.5px] top-2 md:left-0 md:-top-[6.5px]"></i><p class="cijfer text-4xl">20:30</p><p class="mt-2">Eerste set</p></li>
+   <li class="relative pl-6 pb-8 md:pl-0 md:pt-7 md:pr-6 md:pb-0"><i class="absolute w-3 h-3 rounded-full bg-lamp -left-[6.5px] top-2 md:left-0 md:-top-[6.5px]"></i><p class="cijfer text-4xl">3 sets</p><p class="mt-2">van 35 tot 40 minuten</p></li>
+   <li class="relative pl-6 md:pl-0 md:pt-7"><i class="absolute w-3 h-3 rounded-full bg-lamp -left-[6.5px] top-2 md:left-0 md:-top-[6.5px]"></i><p class="cijfer text-4xl">2 pauzes</p><p class="mt-2">van 15 tot 20 minuten: tijd voor een drankje</p></li>
+  </ol>
+  <div class="mt-14 flex flex-col md:flex-row md:items-end">
+   <img src="assets/site-07.jpg" alt="Band speelt terwijl de geluidstechnicus achter het mengpaneel staat" class="w-full md:w-[72%] rounded-md">
+   <img src="assets/site-05.jpg" alt="Tafel met twee glazen bier en een borrelplankje" class="relative z-10 self-end w-2/3 md:w-[42%] -mt-8 md:mt-0 md:-ml-[14%] md:translate-y-12 aspect-[4/3] object-cover object-[45%_65%] rounded-md border-[6px] border-inkt">
+  </div>
+  <div class="md:h-12"></div>
+ </div>
+</section>
+
+<section id="spelen" class="wrap py-16 md:py-24">
+ <h2 class="mb-10">Zelf spelen?</h2>
+ <img src="assets/site-08.jpg" alt="Vierkoppige band vol overgave op het podium van De Lantaern" class="w-full h-64 md:h-[500px] object-cover object-[50%_45%] rounded-md">
+ <div class="mt-10 grid md:grid-cols-[7fr_5fr] gap-10 md:gap-16">
+  <div><h3 class="mb-4">Open Podium</h3><p>Voor iedereen, van jong tot oud. Kom met je band, doe cabaret, draag poëzie of een verhaal voor, of laat je dance moves zien. Onze geluidstechnicus versterkt via onze eigen installatie. Je begeleiding lever je aan op USB-stick, cd of mp3-speler. De toegang is gratis.</p></div>
+  <div class="md:border-l border-blauw md:pl-10"><h3 class="mb-4">Concertavond</h3><p>1 artiest speelt 3 sets van 35 tot 40 minuten en wordt daarvoor betaald. Het publiek betaalt entree. Je kunt een fotoreportage krijgen en een geluidsopname laten maken. De locatie is beschikbaar vanaf 18:30 uur, onze opbouwgroep zet het podium klaar.</p></div>
+ </div>
+ <a href="mailto:contact@delantaern.nl?subject=Aanmelding%20optreden" class="mt-10 inline-block rounded-md border-2 border-lamp text-lamp font-semibold px-7 py-3 hover:bg-lamp hover:text-nacht transition-colors">Meld je aan</a>
+</section>
+
+<section id="over" class="bg-inkt py-16 md:py-24">
+ <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+  <div>
+   <h2 class="mb-6">Begonnen in een kippenhok</h2>
+   <p class="max-w-prose">We zijn ooit begonnen als folkcafé in een oud kippenhok aan de voet van een windmolen, aan de Babberichseweg in Oud-Zevenaar. Al snel groeiden we uit tot een van de bekendste muziekcafés van Zevenaar, ook bekend buiten Nederland. Alles wordt gerund door vrijwilligers.</p>
+   <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-blauw pt-6">
+    <div><dt class="cijfer text-5xl md:text-6xl">1978</dt><dd class="mt-2 text-gedempt">Sindsdien een stichting</dd></div>
+    <div><dt class="cijfer text-5xl md:text-6xl">2009</dt><dd class="mt-2 text-gedempt">Verhuisd naar De Hooge Bongert, aan de rand van het centrum</dd></div>
+   </dl>
+   <p class="mt-10">Vrijwilliger of donateur worden? Mail <a class="link" href="mailto:contact@delantaern.nl">contact@delantaern.nl</a>.</p>
+  </div>
+  <div>
+   <img src="assets/google-01.jpg" alt="Akoestische band op het podium, in zwart-wit" class="boog w-full aspect-square object-cover object-[32%_50%]">
+   <figure class="mt-5 flex items-center gap-4">
+    <img src="assets/site-10.jpg" alt="Drie vrijwilligers achter het mengpaneel" class="w-48 sm:w-64 aspect-[3/2] object-cover rounded-md">
+    <figcaption class="text-base text-gedempt">Achter de knoppen: onze vrijwilligers</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="wrap py-16 md:py-24">
+ <h2 class="!text-2xl md:!text-3xl text-gedempt mb-8">Wat bezoekers zeggen</h2>
+ <figure>
+  <blockquote class="font-kop font-bold text-3xl md:text-6xl leading-[1.08] tracking-tight max-w-5xl">“Leuk ongedwongen muziek cafe, aardige mensen, mooie prijzen, goede muziek”</blockquote>
+  <figcaption class="mt-5 text-lamp">Henny JaJu</figcaption>
+ </figure>
+ <div class="mt-12 pt-8 border-t border-blauw grid md:grid-cols-3 gap-8">
+  <figure><blockquote>“Een gezellige plek om te spelen en te bezoeken”</blockquote><figcaption class="mt-2 text-gedempt">Sietse Terpstra</figcaption></figure>
+  <figure><blockquote>“Gezellig plekje om leuke bands te bekijken!!”</blockquote><figcaption class="mt-2 text-gedempt">Martijn van Dijk</figcaption></figure>
+  <figure><blockquote>“Leuk en een gezellige muziekcafé met leuke artiesten top”</blockquote><figcaption class="mt-2 text-gedempt">Guus elfring</figcaption></figure>
+ </div>
+ <p class="mt-10"><span class="text-lamp">★</span> 4,3 op Google, 101 reviews</p>
+</section>
+
+<section id="bezoek" class="bg-inkt py-16 md:py-24">
+ <div class="wrap grid lg:grid-cols-[7fr_5fr] gap-10 lg:gap-14 items-center">
+  <img src="assets/site-06.jpg" alt="De voorgevel van Muziekcafé De Lantaern aan De Hooge Bongert" class="w-full rounded-md">
+  <div>
+   <h2 class="mb-8">Kom langs</h2>
+   <p><a class="link" href="https://www.google.com/maps/search/?api=1&query=De+Hooge+Bongert+3,+6903+DA+Zevenaar">De Hooge Bongert 3, 6903 DA Zevenaar</a></p>
+   <p class="mt-5">Zaterdag van 20:00 tot 00:00 uur, livemuziek vanaf 20:30 uur.</p>
+   <p class="mt-5 text-gedempt">Seizoen september t/m juni. Gesloten in juli en augustus en van kerstavond t/m oud en nieuw.</p>
+   <p class="mt-5"><a class="link" href="tel:+31640542423">06 40 54 24 23</a><br><a class="link" href="mailto:contact@delantaern.nl">contact@delantaern.nl</a></p>
+   <a class="knop mt-8" href="tel:+31640542423">Bel om te reserveren</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="wrap py-10 text-base text-gedempt">
+ <p class="font-kop font-bold text-2xl text-creme">Muziekcafé De Lantaern</p>
+ <p class="mt-3">De Hooge Bongert 3, 6903 DA Zevenaar<br><a class="link" href="tel:+31640542423">06 40 54 24 23</a><br><a class="link" href="mailto:contact@delantaern.nl">contact@delantaern.nl</a></p>
+ <p class="mt-6 text-sm">Met steun van Gemeente Zevenaar</p>
+</footer>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-nacht border-t border-blauw p-3"><a class="knop w-full !py-3" href="tel:+31640542423">Bel om te reserveren</a></div>
+<script>document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').open=false)</script>
+</body>
+</html>
