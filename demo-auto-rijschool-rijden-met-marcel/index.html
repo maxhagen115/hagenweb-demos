@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijden met Marcel | Autorijschool in Zelhem en de Achterhoek</title>
+<meta name="description" content="Met geduld naar je rijbewijs. Individueel les in schakel of automaat, een les is een vol uur, betalen per les. Bel 06 22750728.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { blauw:'#0E5AA7', geel:'#F5BE00', asfalt:'#1C2127', licht:'#F4F6F7', lichtblauw:'#DDEAF5', lijn:'#C9D1D8' },
+  fontFamily: { kop:['Overpass','sans-serif'], brood:['"Source Serif 4"','Georgia','serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family:'Source Serif 4',Georgia,serif; font-size:18px; line-height:1.65; color:#1C2127; background:#F4F6F7; }
+  .kop { font-family:'Overpass',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.02; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .streep { height:3px; background-image:repeating-linear-gradient(90deg,#C9D1D8 0 24px,transparent 24px 40px); }
+  .streep-geel { background-image:repeating-linear-gradient(90deg,#F5BE00 0 24px,transparent 24px 40px); }
+  .lbord { display:inline-flex; align-items:center; justify-content:center; background:#0E5AA7; color:#fff; font-family:'Overpass',sans-serif; font-weight:900; border-radius:6px; line-height:1; flex:none; }
+  .kenteken { display:inline-flex; align-items:stretch; background:#F5BE00; color:#1C2127; border:2px solid #1C2127; border-radius:6px; overflow:hidden; font-family:'Overpass',sans-serif; font-weight:900; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; }
+  .kenteken .nl { background:#0E5AA7; color:#fff; font-size:.55em; padding:0 .55em; display:flex; align-items:flex-end; justify-content:center; padding-bottom:.35em; letter-spacing:0; }
+  .kenteken .nr { padding:.45em .9em; white-space:nowrap; }
+  .kenteken-klein { font-size:14px; }
+  .kenteken-klein .nr { padding:.3em .7em; }
+  .kenteken-groot { font-size:clamp(22px,4.6vw,34px); }
+  a.kenteken:hover { filter:brightness(1.05); }
+  .lijst li { display:flex; gap:14px; align-items:flex-start; padding:18px 0; }
+  .lijst{margin-top:2rem}
+  .rij + .rij { position:relative; }
+  .tekst { max-width:65ch; }
+  .hero-foto { position:relative; overflow:hidden; }
+  .hero-foto img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-streep { position:absolute; left:0; right:0; bottom:0; height:3px; }
+  .hero-streep { background-image:repeating-linear-gradient(90deg,#F5BE00 0 24px,transparent 24px 40px); }
+  html.js .hero-streep.m-only { animation: intekenen 1.2s ease-out both; }
+  @keyframes intekenen { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  @media (max-width:767px){
+    .hero-foto { aspect-ratio:4/3; border-top-right-radius:80px; }
+    .hero-foto img { object-position:88% 50%; }
+    body { padding-bottom:84px; }
+  }
+  @media (min-width:768px){
+    .hero-foto { aspect-ratio:3.2/1; border-top-right-radius:160px; clip-path:polygon(0 0,100% 0,100% 88%,0 100%); }
+  }
+  .hero-streep-wrap { position:relative; }
+  @media (max-width:767px){ .d-only{display:none} }
+  @media (min-width:768px){ .m-only{display:none} .d-only{ top:0; height:auto; clip-path:polygon(0 calc(100% - 4px),100% calc(88% - 4px),100% 88%,0 100%); background-image:repeating-linear-gradient(90deg,#F5BE00 0 24px,transparent 24px 40px); } }
+  td.kop{white-space:nowrap}
+  th, td { text-align:left; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- 0. Demobalk -->
+<div class="bg-asfalt text-white text-center py-2 px-4" style="font-size:13px;line-height:1.4;font-family:'Source Serif 4',serif">
+  Demo voor Auto Rijschool Rijden met Marcel, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<!-- 1. Header -->
+<header class="bg-licht">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Rijden met Marcel">
+      <span class="lbord" style="width:34px;height:34px;font-size:22px">L</span>
+      <span class="kop text-[19px] md:text-[22px]">Rijden met Marcel</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 kop" style="font-size:16px;letter-spacing:0" aria-label="Hoofdmenu">
+      <a href="#lessen" class="hover:text-blauw">Lessen</a>
+      <a href="#prijzen" class="hover:text-blauw">Prijzen</a>
+      <a href="#instructeurs" class="hover:text-blauw">Instructeurs</a>
+      <a href="#contact" class="hover:text-blauw">Contact</a>
+      <a href="tel:0622750728" class="kenteken kenteken-klein"><span class="nl">NL</span><span class="nr">06 22750728</span></a>
+    </nav>
+    <a href="tel:0622750728" class="md:hidden flex items-center justify-center bg-geel border-2 border-asfalt rounded-md" style="width:44px;height:44px" aria-label="Bel Marcel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C2127" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 2. Hero -->
+<section class="bg-licht">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 pt-6 md:pt-14 pb-8 md:pb-12">
+    <p class="kop text-blauw" style="font-size:16px;letter-spacing:0;font-weight:800">Autorijschool in Zelhem en de Achterhoek</p>
+    <div class="md:grid md:grid-cols-12 md:gap-12 md:items-end mt-3">
+      <h1 class="kop md:col-span-7 text-[44px] md:text-[76px]" style="font-weight:900">Met geduld naar je rijbewijs.</h1>
+      <div class="md:col-span-5 mt-5 md:mt-0">
+        <p class="tekst">Marcel en Jos geven je individueel les, in een schakelauto of automaat. Een les duurt bij ons een vol uur, je betaalt per les en je zit nergens aan vast.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <a href="tel:0622750728" class="kenteken" style="font-size:clamp(20px,5vw,26px)"><span class="nl">NL</span><span class="nr">Bel 06 22750728</span></a>
+          <a href="https://wa.me/31622750728" class="kop border-2 border-blauw text-blauw rounded-md px-5 py-3 hover:bg-blauw hover:text-white" style="font-size:17px;letter-spacing:0">WhatsApp</a>
+        </div>
+        <p class="mt-4 text-[15px]"><span class="text-blauw" aria-hidden="true">★★★★★</span> 5,0 op Google (4 reviews)</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-streep-wrap">
+    <div class="hero-foto">
+      <img src="assets/site-01.jpg" alt="Jos en Marcel naast de twee lesauto's van Rijden met Marcel" width="1700" height="485">
+      <div class="hero-streep m-only" aria-hidden="true"></div>
+    </div>
+    <div class="hero-streep d-only" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 3. Het uur -->
+<section class="bg-licht py-16 md:py-28">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-8 md:gap-14 items-start">
+      <div class="md:col-span-5">
+        <div class="kop text-blauw tab" style="font-weight:900;font-size:clamp(120px,22vw,220px);line-height:.85">60</div>
+        <div class="kop text-asfalt text-[28px] md:text-[36px] mt-2">minuten</div>
+      </div>
+      <div class="md:col-span-7">
+        <h2 class="kop text-[32px] md:text-[44px]">Een les is bij ons echt een uur.</h2>
+        <p class="tekst mt-4">Veel rijscholen rekenen een lesuur van 50 of soms zelfs 45 minuten, voor een goedkoper lijkende prijs. Bij ons is een uur gewoon zestig minuten, en die zijn helemaal voor jou.</p>
+      </div>
+    </div>
+    <ul class="lijst mt-4 md:-mt-10 max-w-3xl md:ml-auto md:w-[58.33%] md:max-w-none">
+      <li class="streep-boven"><span class="lbord mt-1" style="width:22px;height:22px;font-size:14px">L</span><span>Geen contract, geen inschrijfgeld, geen pakket verplicht.</span></li>
+      <li><span class="lbord mt-1" style="width:22px;height:22px;font-size:14px">L</span><span>Betalen per les in de auto, met pin, contactloos of telefoon.</span></li>
+      <li><span class="lbord mt-1" style="width:22px;height:22px;font-size:14px">L</span><span>Individueel les vanaf een vaste ophaalplek, meestal bij een OV-punt. (Bijna) nooit taxi rijden.</span></li>
+      <li><span class="lbord mt-1" style="width:22px;height:22px;font-size:14px">L</span><span>Korte wachtlijst, je kunt snel beginnen. Ook als je rijschool gestopt of failliet is.</span></li>
+    </ul>
+  </div>
+</section>
+<style>
+  .lijst li:not(:last-child)::after { content:none; }
+  .lijst li { position:relative; }
+  .lijst li:not(:first-child)::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background-image:repeating-linear-gradient(90deg,#C9D1D8 0 24px,transparent 24px 40px); }
+</style>
+
+<!-- 4. Spannend -->
+<section class="bg-lichtblauw py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16">
+    <div>
+      <h2 class="kop text-[36px] md:text-[52px]">Spannend? Dat mag.</h2>
+      <p class="tekst mt-5">Wij hebben veel ervaring met het lesgeven aan mensen met ADHD, ADD, autisme (ASS), HSP, faalangst of zwakbegaafdheid. Ieder mens is anders, dus passen we de les aan: je krijgt rijles op de manier die bij jou past.</p>
+      <p class="tekst mt-4">Ook voor een opfrisles bij rij-angst of voorbereiding op een medische rijtest bij het CBR kun je bij ons terecht.</p>
+    </div>
+    <figure class="md:border-l-[3px] md:border-lijn md:pl-12 self-center">
+      <blockquote class="italic text-[22px] md:text-[24px] leading-[1.5]">
+        &ldquo;Marcel is een ervaren instructeur die de leerling centraal stelt. Rijden met Marcel biedt maatwerk en kijkt welke benadering de leerling nodig heeft. [...] Het is een zeer geschikte rijschool voor leerlingen die bijvoorbeeld faalangst ervaren.&rdquo;
+      </blockquote>
+      <figcaption class="kop mt-5 text-[17px]" style="letter-spacing:0">Bijles in de Achterhoek</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5. Lessen -->
+<section id="lessen" class="bg-licht py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <h2 class="kop text-[36px] md:text-[52px] mb-8 md:mb-12">Lessen</h2>
+    <div class="lessen">
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Losse rijlessen</h3><p class="md:col-span-8 tekst">Schakel of automaat, 60 minuten per les. Een proefles is gewoon een les, op jouw niveau.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Pakketten</h3><p class="md:col-span-8 tekst">Van 10 tot 45 uur, met examen en iTheorie. Geen tussentijdse prijsverhoging en betalen in termijnen kan.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Spoedcursus</h3><p class="md:col-span-8 tekst">Drie varianten. Na een intake van 2 uur plannen we samen je examen en lesblokken van 2 uur, zodat je binnen 2,5 maand je examen kunt doen.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Opfrisles en medische rijtest</h3><p class="md:col-span-8 tekst">Opfrisles bij onzekerheid of rij-angst, en voorbereiding op een medische rijtest bij het CBR.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Jonger dan 18</h3><p class="md:col-span-8 tekst">Wij doen mee met 2toDrive. Je kunt beginnen vanaf 16,5 jaar en vanaf 17 jaar examen doen.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">Theorie</h3><p class="md:col-span-8 tekst tab">iTheorie online pakket € 50, Verjo-theorieboek € 22,50, 500 online oefenvragen € 13,50.</p></div>
+      <div class="rij grid md:grid-cols-12 gap-2 md:gap-10 py-6"><h3 class="kop text-[22px] md:col-span-4">De lesauto</h3><p class="md:col-span-8 tekst">Een Nissan Qashqai mild hybrid: overzichtelijk en handig, met airco, navigatie en achteruitrijcamera.</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .lessen .rij { position:relative; }
+  .lessen .rij:first-child { padding-top:1.5rem; }
+  .lessen .rij::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background-image:repeating-linear-gradient(90deg,#C9D1D8 0 24px,transparent 24px 40px); }
+  .lessen .rij:last-child::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background-image:repeating-linear-gradient(90deg,#C9D1D8 0 24px,transparent 24px 40px); }
+</style>
+
+<!-- 6. Prijzen -->
+<section id="prijzen" class="bg-licht pb-16 md:pb-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <h2 class="kop text-[36px] md:text-[52px] mb-8">Prijzen</h2>
+    <div class="overflow-x-auto">
+    <table class="w-full border-collapse tab" style="min-width:300px">
+      <thead>
+        <tr class="kop border-b-2 border-asfalt" style="letter-spacing:0">
+          <th class="py-3 pr-4 font-extrabold">Onderdeel</th>
+          <th class="py-3 px-3 font-extrabold">Schakel</th>
+          <th class="py-3 pl-3 font-extrabold">Automaat</th>
+        </tr>
+      </thead>
+      <tbody class="[&_tr]:border-b [&_tr]:border-lijn [&_td]:py-3.5 text-[17px] md:text-[18px]">
+        <tr><td class="pr-4">Rijles 60 min</td><td class="kop px-3" style="letter-spacing:0">€ 72,50</td><td class="kop pl-3" style="letter-spacing:0">€ 76,50</td></tr>
+        <tr><td class="pr-4">Intake 2 uur</td><td class="kop px-3" style="letter-spacing:0">€ 150,00</td><td class="kop pl-3" style="letter-spacing:0">€ 160,00</td></tr>
+        <tr><td class="pr-4">Pakket 1, 10 uur</td><td class="kop px-3" style="letter-spacing:0">€ 725,00</td><td class="kop pl-3" style="letter-spacing:0">€ 765,00</td></tr>
+        <tr><td class="pr-4">Spoed 1, 20 uur + examen</td><td class="kop px-3" style="letter-spacing:0">€ 1914,00</td><td class="kop pl-3" style="letter-spacing:0">€ 2020,00</td></tr>
+        <tr><td class="pr-4">Praktijkexamen</td><td class="kop px-3" style="letter-spacing:0">€ 294,00</td><td class="kop pl-3" style="letter-spacing:0">€ 300,00</td></tr>
+        <tr><td class="pr-4">Faalangstexamen</td><td class="kop px-3" style="letter-spacing:0">€ 353,00</td><td class="kop pl-3" style="letter-spacing:0">€ 360,00</td></tr>
+        <tr><td class="pr-4">TTT</td><td class="kop px-3" style="letter-spacing:0">€ 265,00</td><td class="kop pl-3" style="letter-spacing:0">€ 271,00</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mt-5 text-[15px]">Overige pakketten en spoedcursussen: vraag Marcel. Prijswijzigingen voorbehouden.</p>
+  </div>
+</section>
+
+<!-- 7. Instructeurs -->
+<section id="instructeurs" class="bg-licht pb-16 md:pb-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="streep mb-12"></div>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+      <div>
+        <h2 class="kop text-[36px] md:text-[52px]">Instructeurs</h2>
+        <p class="tekst mt-4">Vaker per week les of twee uur achter elkaar kan in overleg, afhankelijk van de beschikbare tijden. Bespreek het met je instructeur.</p>
+      </div>
+      <ul class="flex flex-col justify-center gap-5">
+        <li class="flex items-center gap-4"><span class="lbord" style="width:44px;height:44px;font-size:28px">L</span><span class="kop text-[32px] md:text-[40px]">Marcel</span></li>
+        <li class="flex items-center gap-4"><span class="lbord" style="width:44px;height:44px;font-size:28px">L</span><span class="kop text-[32px] md:text-[40px]">Jos</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Reviews -->
+<section class="bg-licht pb-16 md:pb-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <p class="kop text-[18px] mb-8" style="letter-spacing:0"><span class="text-blauw" aria-hidden="true">★★★★★</span> 5,0 op Google, 4 reviews</p>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+      <figure>
+        <div class="kop text-blauw" style="font-size:96px;line-height:.6;font-weight:900" aria-hidden="true">&ldquo;</div>
+        <blockquote class="text-[22px] leading-[1.5] mt-2">Goede begeleiding gehad van Marcel. Hij heeft veel geduld voor zijn leerlingen!</blockquote>
+        <figcaption class="kop mt-4" style="letter-spacing:0">Joel Luesink</figcaption>
+      </figure>
+      <figure>
+        <div class="kop text-blauw" style="font-size:96px;line-height:.6;font-weight:900" aria-hidden="true">&ldquo;</div>
+        <blockquote class="text-[22px] leading-[1.5] mt-2">Zeer goede Rijschool. Neemt goed en rustig de tijd voor zijn leerlingen. Een aanrader.</blockquote>
+        <figcaption class="kop mt-4" style="letter-spacing:0">Maarten</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contact -->
+<section id="contact" class="bg-blauw text-white py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <h2 class="kop text-[38px] md:text-[64px] max-w-3xl">Zin om te beginnen? Bel Marcel.</h2>
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+      <a href="tel:0622750728" class="kenteken kenteken-groot"><span class="nl">NL</span><span class="nr">06 22750728</span></a>
+      <a href="https://wa.me/31622750728" class="kop underline underline-offset-4 text-[19px]" style="letter-spacing:0">WhatsApp</a>
+      <a href="mailto:marcel@rijdenmetmarcel.nl" class="kop underline underline-offset-4 text-[19px] break-all" style="letter-spacing:0">marcel@rijdenmetmarcel.nl</a>
+    </div>
+    <p class="mt-5 tekst">Mail je? Zet je telefoonnummer erbij, antwoorden belanden soms in de spam.</p>
+    <div class="mt-12 grid md:grid-cols-2 gap-8 border-t-[3px] border-white/40 pt-8">
+      <div>
+        <h3 class="kop text-[20px]" style="letter-spacing:0">Adres</h3>
+        <p class="mt-2">Pluimersdijk 13 a<br>7021 HW Zelhem</p>
+      </div>
+      <div>
+        <h3 class="kop text-[20px]" style="letter-spacing:0">Bereikbaar</h3>
+        <p class="mt-2 tab">Ma t/m vr 07:45 tot 21:15<br>Za 07:45 tot 15:00<br>Zo gesloten</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="bg-asfalt text-white py-10">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <span class="lbord" style="width:30px;height:30px;font-size:20px">L</span>
+      <span class="kop text-[19px]">Rijden met Marcel</span>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 kop" style="font-size:15px;letter-spacing:0" aria-label="Footer">
+      <a href="#lessen" class="hover:underline">Lessen</a>
+      <a href="#prijzen" class="hover:underline">Prijzen</a>
+      <a href="#instructeurs" class="hover:underline">Instructeurs</a>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </nav>
+    <p class="text-[15px] text-white/80">Algemene voorwaarden op aanvraag</p>
+  </div>
+</footer>
+
+<!-- Mobiele onderbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-licht border-t-2 border-asfalt p-3 flex gap-3 items-center">
+  <a href="tel:0622750728" class="flex-1 text-center bg-geel text-asfalt border-2 border-asfalt rounded-md kop py-3" style="font-size:20px;letter-spacing:0">Bel Marcel</a>
+  <a href="https://wa.me/31622750728" aria-label="WhatsApp" class="flex items-center justify-center border-2 border-blauw rounded-md" style="width:52px;height:52px">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#0E5AA7" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.7-.8-.22-.08-.4-.12-.56.12-.17.25-.64.8-.78.97-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.66.3c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.6.18 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
+</div>
+
+<script>document.documentElement.classList.add('js')</script>
+</body>
+</html>
