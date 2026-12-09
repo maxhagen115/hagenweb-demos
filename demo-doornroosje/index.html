@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doornroosje: poppodium aan het Stationsplein, Nijmegen</title>
+<meta name="description" content="Al bijna zestig jaar dé plek voor je eerste concert, voor nieuwe artiesten die een zaal stil krijgen en voor de hele nacht doordansen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --inkt:#0B2A35; --inkt-diep:#071E26; --neon:#00F57A; --zand:#D5C8AD; --room:#FDF8EE; --groen-d:#00A653;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;overflow-x:clip;background:var(--inkt);color:var(--room);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+  @media(min-width:768px){body{padding-bottom:0}}
+  .kop{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-0.01em;line-height:.9}
+  .data{font-family:'Archivo',sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+  .tekst{max-width:62ch}
+  .grain{position:relative;isolation:isolate}
+  .grain::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  .dvorm{border-radius:0 999px 999px 0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+  .btn{display:inline-block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:700;padding:1.05rem 1.9rem;text-decoration:none;border:2px solid transparent;line-height:1.1}
+  .btn-neon{background:var(--neon);color:var(--inkt)}
+  .btn-neon:hover{background:#fff}
+  .btn-outline{border-color:currentColor}
+  .btn-outline:hover{background:var(--room);color:var(--inkt)}
+  .btn-outline-ink:hover{background:var(--inkt);color:var(--room)}
+  .wm{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;line-height:.86;letter-spacing:-0.01em;color:var(--neon);text-decoration:none;display:block}
+
+  /* hero foto beweging */
+  @keyframes inschuiven{from{transform:translateX(24px)}to{transform:none}}
+  .js-ready .hero-foto{animation:inschuiven .9s cubic-bezier(.2,.7,.2,1) both}
+  @media(prefers-reduced-motion:reduce){.js-ready .hero-foto{animation:none}}
+
+  /* hero */
+  .hero{min-height:88dvh}
+  .hero-kop{font-size:52px}
+  .hero-tekst{padding:2rem 1.25rem}
+  @media(min-width:1024px){
+    .hero-kop{font-size:88px}
+    .hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;min-height:88dvh}
+    .hero-tekst{padding-right:1rem}
+    .hero-tekst{grid-column:1 / span 5;padding-left:max(1.5rem,calc((100vw - 1280px)/2 + 1.5rem));padding-right:1rem;padding-block:3rem}
+    .hero-foto-wrap{grid-column:6 / span 7;align-self:stretch;padding:2rem 0 5rem}
+    .hero-foto{height:100%;min-height:520px}
+  }
+  .hero-foto-wrap{padding:.5rem 1.25rem 2rem 0}
+  .hero-foto{width:100%;object-fit:cover;object-position:center 40%;display:block}
+  @media(max-width:1023px){.hero-foto{aspect-ratio:4/3}}
+
+  /* tegels */
+  .tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+  @media(max-width:767px){
+    .tegels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem}
+    .tegel{flex:0 0 80%;scroll-snap-align:start}
+  }
+  .tegel img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--inkt-diep)}
+  .net{position:relative;padding-bottom:7rem}
+  .net::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:72px;background:var(--zand);clip-path:polygon(0 100%,100% 0,100% 100%)}
+
+  /* programma */
+  .dag{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding-block:2rem;border-top:2px solid var(--inkt)}
+  @media(min-width:768px){.dag{grid-template-columns:9rem 1fr;gap:2rem}}
+  .datum{position:sticky;top:1rem;align-self:start;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;line-height:.9;color:var(--inkt)}
+  @media(max-width:767px){.datum{position:static}}
+  .show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 1.5rem;padding-block:1rem;align-items:start}
+  .show + .show{border-top:1px solid rgba(11,42,53,.25)}
+  .show-naam{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-0.01em;font-size:26px;color:var(--inkt);margin:0}
+  @media(max-width:767px){.show{grid-template-columns:minmax(0,1fr)}.show-naam{overflow-wrap:anywhere}}
+  @media(min-width:768px){.show-naam{font-size:40px}}
+  .tickets{font-weight:600;color:var(--inkt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap;padding-top:.3rem}
+  .tickets:hover{color:var(--groen-d)}
+  .status{color:var(--groen-d);font-weight:600}
+
+  /* review */
+  .citaat{font-family:'Archivo',sans-serif;font-stretch:100%;font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.25;margin:0}
+
+  /* vriend */
+  .vriend-vorm{border-radius:0 999px 999px 0}
+  @media(max-width:767px){.vriend-vorm{border-radius:0 120px 120px 0}}
+
+  /* mobiele balk */
+  .mbalk{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--inkt-diep);display:flex;gap:.75rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom))}
+  .mbalk a{flex:1;text-align:center;padding:.95rem 1rem}
+  @media(min-width:768px){.mbalk{display:none}}
+  td,th{padding:.35rem 0;text-align:left;font-weight:400}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Demobalk -->
+<div style="background:var(--inkt-diep);color:var(--room)" class="text-center text-sm py-2 px-4">
+  Demo voor Doornroosje, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-4" style="color:var(--room)">Hagenweb</a>
+</div>
+
+<!-- 2. Header -->
+<header class="grain" style="background:var(--inkt)">
+  <div class="max-w-[1280px] mx-auto px-5 md:px-6 py-4 flex items-center justify-between gap-6">
+    <a href="#top" class="wm text-[26px] md:text-[30px]" aria-label="Doornroosje">DOORN<br>ROOSJE</a>
+    <nav class="hidden md:flex gap-8 font-medium" aria-label="Hoofdmenu">
+      <a href="#programma" class="hover:underline underline-offset-4">Programma</a>
+      <a href="#bezoeken" class="hover:underline underline-offset-4">Bezoeken</a>
+      <a href="#steun" class="hover:underline underline-offset-4">Steun Roosje</a>
+      <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+    </nav>
+    <a href="tel:0243554243" class="btn btn-outline hidden md:inline-block" style="padding:.7rem 1.3rem">Bel 024 355 4243</a>
+    <a href="tel:0243554243" class="md:hidden p-3 -mr-2" aria-label="Bel 024 355 4243" style="color:var(--neon)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 3. Hero -->
+<section class="hero grain" style="background:var(--inkt)">
+  <div class="hero-grid">
+    <div class="hero-tekst">
+      <p class="mb-5" style="color:rgba(253,248,238,.7)">Poppodium aan het Stationsplein, Nijmegen</p>
+      <h1 class="kop hero-kop m-0" style="color:var(--room)">Hier klinkt de stad.</h1>
+      <p class="mt-6 tekst" style="font-size:19px;max-width:34ch">Al bijna zestig jaar dé plek voor je eerste concert, voor nieuwe artiesten die een zaal stil krijgen en voor de hele nacht doordansen.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="#programma" class="btn btn-neon" style="font-size:20px;padding:1.2rem 2.2rem">Bekijk het programma</a>
+        <a href="tel:0243554243" class="underline underline-offset-4 decoration-2">of bel de kassa: 024 355 4243</a>
+      </div>
+      <p class="mt-7 text-[15px] flex items-center gap-3" style="color:rgba(253,248,238,.85)">
+        <span aria-hidden="true" style="color:var(--neon);letter-spacing:.15em">★★★★★</span>
+        <span>4,6 uit 3.833 Google-reviews</span>
+      </p>
+    </div>
+    <div class="hero-foto-wrap">
+      <img src="assets/google-02.jpg" alt="Volle zaal bij Doornroosje onder blauw podiumlicht" class="hero-foto dvorm" width="1600" height="1100">
+    </div>
+  </div>
+</section>
+
+<!-- 4. Net bevestigd -->
+<section class="net grain" style="background:var(--inkt)">
+  <div class="max-w-[1280px] mx-auto px-5 md:px-6 pt-10 md:pt-4">
+    <h2 class="kop text-[34px] md:text-[48px] mb-8" style="color:var(--room)">Net bevestigd</h2>
+    <div class="tegels">
+      <a href="https://www.doornroosje.nl/" class="tegel block no-underline">
+        <img src="assets/site-12.webp" alt="Level 42" style="object-position:center top" width="300" height="375">
+        <p class="kop mt-3 mb-0 text-[34px]" style="color:var(--neon)">LEVEL 42</p>
+        <p class="data m-0">MA 08.11.27</p>
+      </a>
+      <a href="https://www.doornroosje.nl/" class="tegel block no-underline">
+        <img src="assets/site-13.webp" alt="Sex Mask" style="object-position:center" width="300" height="375">
+        <p class="kop mt-3 mb-0 text-[34px]" style="color:var(--neon)">SEX MASK</p>
+        <p class="data m-0">VR 05.03.27</p>
+      </a>
+      <a href="https://www.doornroosje.nl/" class="tegel block no-underline">
+        <img src="assets/site-14.webp" alt="Max Cooper" style="object-position:center" width="300" height="375">
+        <p class="kop mt-3 mb-0 text-[34px]" style="color:var(--neon)">MAX COOPER</p>
+        <p class="data m-0">VR 16.04.27</p>
+      </a>
+      <a href="https://www.doornroosje.nl/" class="tegel block no-underline">
+        <img src="assets/site-15.webp" alt="Sunn O)))" style="object-position:center 30%" width="300" height="375">
+        <p class="kop mt-3 mb-0 text-[34px]" style="color:var(--neon)">SUNN O)))</p>
+        <p class="data m-0">ZA 22.05.27</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Programma -->
+<section id="programma" style="background:var(--zand);color:var(--inkt)">
+  <div class="max-w-[1100px] mx-auto px-5 md:px-6 py-16 md:py-24">
+    <h2 class="kop text-[44px] md:text-[72px] m-0">Programma</h2>
+    <p class="data text-xl mt-3 mb-10">December 2026</p>
+
+    <div>
+      <!-- 10 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">DO</div><div class="text-[44px] md:text-[56px]">10</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">L.A. Sagne x Femme Fugazi</h3><p class="m-0">Double bill in Waalhalla!</p><p class="m-0 text-[15px] opacity-80">Waalhalla</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Gotu Jim</h3><p class="m-0 text-[15px] opacity-80">+ Igor</p><p class="m-0">Extatische highs en introspectieve lows, verpakt in bitterzoete liedjes van house, trap en emo</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">State Power</h3><p class="m-0 text-[15px] opacity-80">+ Dad Magic</p><p class="m-0">Bloedhete hardcore met een thrash bite</p><p class="m-0 text-[15px]"><span class="opacity-80">Merleyn</span> &nbsp;<span class="status">Laatste kaarten</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 11 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">VR</div><div class="text-[44px] md:text-[56px]">11</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">J. Bernardt</h3><p class="m-0 text-[15px] opacity-80">+ Noonzy</p><p class="m-0">Nieuw album onderweg met een speelser en roekelozer geluid</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Jack and the Weatherman</h3><p class="m-0 text-[15px] opacity-80">+ Neon Dreams</p><p class="m-0">Internationale folkpopband met een snufje reggae</p><p class="m-0 text-[15px]"><span class="status">Laatste kaarten</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 12 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">ZA</div><div class="text-[44px] md:text-[56px]">12</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Gallowstreet</h3><p class="m-0 text-[15px] opacity-80">+ Fata Morgana</p><p class="m-0">Achtkoppige Amsterdamse instrumentale brassband-machine</p><p class="m-0 text-[15px]"><span class="status">Laatste kaarten</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Iconic</h3><p class="m-0 text-[15px] opacity-80">Queer pop party</p><p class="m-0">Een nacht vol queer pop, hyperpop en club bangers</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 13 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">ZO</div><div class="text-[44px] md:text-[56px]">13</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Rikas</h3><p class="m-0 text-[15px] opacity-80">+ Yasmin Hass</p><p class="m-0">Zonnige mix van indiepop, jangle surf, funk en Latin-invloeden</p><p class="m-0 text-[15px]"><span class="status">Uitverkocht, resale tickets</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 18 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">VR</div><div class="text-[44px] md:text-[56px]">18</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Thijs Boontjes</h3><p class="m-0">Karakteristieke mix van Nederpophumor en maatschappijkritische muziek</p><p class="m-0 text-[15px]"><span class="status">Uitverkocht, resale tickets</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">La Pegatina</h3><p class="m-0">Explosieve mix van rumba catalana, ska, punk, cumbia en música mestiza</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Fiber</h3><p class="m-0 text-[15px] opacity-80">Metrik b2b Grafix + Lens + Fred V &amp; meer</p><p class="m-0">30 jaar Hospital Records</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 19 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">ZA</div><div class="text-[44px] md:text-[56px]">19</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Clean Pete’s Kerstshow</h3><p class="m-0 text-[15px] opacity-80">+ Elmer + Joost Oomen + Remy van Kesteren + Jeanne Rouwendaal + Mart Martinus</p><p class="m-0">Het jaarlijkse kerstfestijn is terug!</p><p class="m-0 text-[15px]"><span class="status">Uitverkocht, resale tickets</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Bertolf</h3><p class="m-0 text-[15px] opacity-80">+ Woolf</p><p class="m-0">Met nieuw bluegrassalbum ‘Bluefinger Vol. 2’</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 22 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">DI</div><div class="text-[44px] md:text-[56px]">22</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Jungle by Night</h3><p class="m-0">Energieke liveshow met analoge dansmuziek, nu-disco, krautrock, jaren 70-funk en jaren 80-electro</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 23 dec -->
+      <div class="dag">
+        <div class="datum"><div class="text-[22px]">WO</div><div class="text-[44px] md:text-[56px]">23</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">De Jukebox</h3><p class="m-0">Muzikale middag voor senioren</p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+      <!-- 31 dec -->
+      <div class="dag" style="border-bottom:2px solid var(--inkt)">
+        <div class="datum"><div class="text-[22px]">DO</div><div class="text-[44px] md:text-[56px]">31</div><div class="text-[22px]">DEC</div></div>
+        <div>
+          <article class="show"><div><h3 class="show-naam">Parasol NYE</h3><p class="m-0">Dansend het nieuwe jaar in!</p><p class="m-0 text-[15px]"><span class="status">Uitverkocht, resale tickets</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+          <article class="show"><div><h3 class="show-naam">Groeten uit Zingelong</h3><p class="m-0">Het nieuwe jaar inluiden met jouw zelf aangevraagde hits!</p><p class="m-0 text-[15px]"><span class="opacity-80">Merleyn</span> &nbsp;<span class="status">Uitverkocht, resale tickets</span></p></div><a class="tickets" href="https://www.doornroosje.nl/">Tickets</a></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10"><a href="https://www.doornroosje.nl/" class="btn btn-outline btn-outline-ink">Volledig programma</a></div>
+  </div>
+</section>
+
+<!-- 6. Een beetje van iedereen -->
+<section style="background:var(--room);color:var(--inkt)">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10 md:gap-14">
+    <div class="md:col-span-6">
+      <div class="relative pb-16 md:pb-20">
+        <img src="assets/google-01.jpg" alt="Sfeer bij Doornroosje" class="w-full block object-cover" style="aspect-ratio:4/3">
+        <img src="assets/google-04.jpg" alt="Publiek bij een optreden in Doornroosje" class="absolute block object-cover" style="right:-4%;bottom:0;width:48%;aspect-ratio:1/1;border:6px solid var(--room)">
+      </div>
+      <img src="assets/google-07.jpg" alt="Doornroosje in beeld" class="w-full block object-cover" style="aspect-ratio:3/1">
+    </div>
+    <div class="md:col-span-6 md:pl-4">
+      <h2 class="kop text-[40px] md:text-[56px] m-0">Een beetje van iedereen</h2>
+      <p class="mt-6 tekst">Al bijna zestig jaar brengt muziek hier mensen samen. Je beleeft er je eerste concert, je ziet nieuwe artiesten voor het eerst een zaal stil krijgen, ontmoet je elkaar in de moshpit en je danst de hele nacht door. Doornroosje leeft dankzij artiesten, makers, medewerkers en publiek.</p>
+      <p class="mt-4 tekst font-semibold">Eigenlijk is Doornroosje een beetje van iedereen.</p>
+      <figure class="mt-12 m-0">
+        <blockquote class="citaat">“Een van de mooiste poppodia in Nederland. Goeie faciliteiten (gratis garderobe!), uitstekende ligging, voldoende mogelijkheden om iets te drinken, vriendelijke medewerkers, uitstekend geluid.”</blockquote>
+        <figcaption class="mt-3 font-semibold" style="color:var(--groen-d)">Marc Bogman</figcaption>
+      </figure>
+      <figure class="mt-10 m-0">
+        <blockquote class="citaat">“Wat een mooie zaal, ik was naar Fear Factory. En dat was uitverkocht en zelfs toen was het redelijk normaal aan de bar omdat ze slim geplaatst zijn.”</blockquote>
+        <figcaption class="mt-3 font-semibold" style="color:var(--groen-d)">William Witte</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Bezoeken -->
+<section id="bezoeken" class="grain" style="background:var(--inkt)">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+    <div class="md:col-span-5">
+      <img src="assets/google-03.jpg" alt="Doornroosje aan het Stationsplein" class="w-full block object-cover" style="aspect-ratio:4/5;object-position:center">
+    </div>
+    <div class="md:col-span-7" id="contact">
+      <h2 class="kop text-[44px] md:text-[72px] m-0" style="color:var(--room)">Naast het station.</h2>
+      <address class="not-italic mt-8 text-[19px]">
+        <a href="https://www.google.com/maps/search/?api=1&query=Doornroosje+Stationsplein+11+6512+AB+Nijmegen" class="underline underline-offset-4 decoration-2">Stationsplein 11<br>6512 AB Nijmegen</a>
+      </address>
+      <p class="mt-5 mb-0 text-[19px]">
+        <a href="tel:0243554243" class="data underline underline-offset-4 decoration-2" style="color:var(--neon)">024 355 4243</a><br>
+        <a href="mailto:info@doornroosje.nl" class="underline underline-offset-4 decoration-2">info@doornroosje.nl</a>
+      </p>
+      <h3 class="mt-10 mb-2 font-semibold text-lg">Telefonisch bereikbaar</h3>
+      <table class="data" style="min-width:260px">
+        <tbody>
+          <tr><th scope="row" class="pr-8">Ma t/m vr</th><td>12:00 tot 15:00</td></tr>
+          <tr><th scope="row">Za en zo</th><td>Gesloten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Vriend van Roosje -->
+<section id="steun" style="background:var(--inkt)">
+  <div class="vriend-vorm" style="background:var(--neon);color:var(--inkt);margin-right:min(4vw,3rem)">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-6 py-16 md:py-24 pr-10 md:pr-24 lg:pr-40">
+      <h2 class="kop text-[40px] md:text-[64px] m-0" style="max-width:14ch">Word vriend van Roosje</h2>
+      <p class="mt-5 text-[19px] tekst">Met jouw steun is er ruimte voor shows die nog niet uitverkopen, maar die je nooit vergeet.</p>
+      <ul class="list-none p-0 mt-8 mb-0 tekst" style="max-width:52ch">
+        <li class="py-4 border-t-2 border-[#0B2A35]"><strong class="kop text-[22px] md:text-[26px] block" style="line-height:1.1">Vriend, vanaf €6 per maand</strong>Een uitnodiging voor de jaarlijkse vriendenbijeenkomst, inclusief show van een lokaal talent.</li>
+        <li class="py-4 border-t-2 border-[#0B2A35]"><strong class="kop text-[22px] md:text-[26px] block" style="line-height:1.1">Grote vriend, vanaf €500 per jaar</strong>Jaarlijks een limited edition verzamelbaar cadeau, ontworpen door onze designers.</li>
+        <li class="py-4 border-y-2 border-[#0B2A35]"><strong class="kop text-[22px] md:text-[26px] block" style="line-height:1.1">Beste vriend, vanaf €1.000 per jaar</strong>Je kiest zelf je geefdoel.</li>
+      </ul>
+      <a href="mailto:frankie@doornroosje.nl" class="btn mt-8" style="background:var(--inkt);color:var(--room)">Mail Frankie</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Nieuwsbrief -->
+<section style="background:var(--zand);color:var(--inkt)">
+  <div class="max-w-[1000px] mx-auto px-5 md:px-6 py-16 md:py-20">
+    <h2 class="kop text-[36px] md:text-[56px] m-0">Nieuwe shows in je mailbox?</h2>
+    <p class="mt-4 mb-6">Elke week nieuwe bevestigingen en tips.</p>
+    <form onsubmit="return false" class="flex flex-col sm:flex-row gap-3 max-w-xl">
+      <label for="mail" class="sr-only">E-mailadres</label>
+      <input id="mail" type="email" required placeholder="E-mailadres" class="flex-1 px-4 py-4 border-2 text-[17px]" style="background:var(--room);border-color:var(--inkt);border-radius:0">
+      <button type="submit" class="btn" style="background:var(--inkt);color:var(--room);cursor:pointer">Zet me op de lijst</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="grain" style="background:var(--inkt)">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-6 py-14 md:py-20 grid md:grid-cols-2 gap-12 items-end">
+    <a href="#top" class="wm text-[84px] md:text-[150px]" aria-label="Doornroosje, naar boven">DO<br>ORN<br>RO<br>OSJE</a>
+    <div>
+      <p class="m-0 text-[19px]">Stationsplein 11<br>6512 AB Nijmegen</p>
+      <p class="mt-4 text-[19px]"><a href="tel:0243554243" class="underline underline-offset-4">024 355 4243</a><br><a href="mailto:info@doornroosje.nl" class="underline underline-offset-4">info@doornroosje.nl</a></p>
+      <p class="mt-8 mb-0 flex flex-wrap gap-x-6 gap-y-2">
+        <a href="https://www.doornroosje.nl/privacy-policy/" class="underline underline-offset-4">Privacy</a>
+        <a href="https://www.doornroosje.nl/" class="underline underline-offset-4">Voorwaarden</a>
+        <a href="https://www.doornroosje.nl/" class="underline underline-offset-4">Huisregels</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele balk -->
+<div class="mbalk">
+  <a href="#programma" class="btn btn-neon">Programma</a>
+  <a href="tel:0243554243" class="btn" style="background:var(--room);color:var(--inkt)">Bel</a>
+</div>
+
+<script>document.documentElement.classList.add('js-ready');</script>
+</body>
+</html>
