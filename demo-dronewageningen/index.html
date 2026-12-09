@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DroneWageningen | Dronefotografie en dronecursussen in Wageningen</title>
+<meta name="description" content="Ties maakt luchtfoto's en video's voor bedrijven, gemeenten en particulieren, en geeft dronecursussen en workshops in Wageningen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { mist:'#E9EEEC', ink:'#12232A', water:'#1C3A42', slate2:'#4E6670', line:'#C9D3D1', glow:'#F2A65A' },
+  fontFamily: { head:['"Big Shoulders Display"','sans-serif'], body:['"Public Sans"','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family:'Public Sans',sans-serif; font-size:17px; line-height:1.65; color:#12232A; background:#E9EEEC; }
+  h1,h2,h3,.head { font-family:'Big Shoulders Display',sans-serif; letter-spacing:-0.01em; line-height:0.95; font-weight:800; }
+  p { max-width:65ch; }
+  img { display:block; }
+  :focus-visible { outline:3px solid #F2A65A; outline-offset:3px; }
+  .btn { display:inline-block; background:#F2A65A; color:#12232A; font-weight:600; border-radius:6px; padding:1rem 1.75rem; transition:filter .15s; }
+  .btn:hover { filter:brightness(1.07); }
+  .btn-o { display:inline-block; white-space:nowrap; border:1.5px solid #12232A; border-radius:6px; padding:.4rem .9rem; font-size:15px; font-weight:600; }
+  .btn-o:hover { background:#12232A; color:#fff; }
+  .photo { border-radius:4px; overflow:hidden; position:relative; }
+  .photo img { width:100%; height:100%; object-fit:cover; }
+  /* zoekerhoeken */
+  .vf::after { content:""; position:absolute; inset:14px; pointer-events:none;
+    --c:#fff; --l:22px; --t:2px;
+    background:
+      linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t),
+      linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l),
+      linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t),
+      linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l),
+      linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t),
+      linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l),
+      linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t),
+      linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l);
+    background-repeat:no-repeat; }
+  .cap { font-size:12px; color:#4E6670; line-height:1.4; margin-top:.5rem; }
+  .hero-photo { clip-path:polygon(0 0,100% 0,100% 100%,0 88%); aspect-ratio:4/3; }
+  @media (min-width:1024px){
+    .hero-photo { clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); aspect-ratio:auto; height:78vh; min-height:560px; border-radius:0; }
+    .hero-photo.vf::after { inset:24px 24px 24px 15%; }
+  }
+  .rule { border-top:1px solid #C9D3D1; }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:.3rem; }
+  .field { width:100%; background:#fff1; border:1px solid #4E6670; border-radius:4px; padding:.65rem .8rem; color:#fff; font:inherit; }
+  .field option { color:#12232A; }
+  .field:focus { outline:3px solid #F2A65A; outline-offset:1px; }
+  .stars { color:#F2A65A; letter-spacing:2px; }
+  @media (max-width:1023px){ body { padding-bottom:76px; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-ink text-white text-[13px] text-center py-1.5 px-3">
+  Demo voor DroneWageningen, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="relative z-20">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-4 flex items-center justify-between gap-4">
+    <a href="#top" class="head text-[26px] lg:text-[30px] text-ink">DroneWageningen</a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium">
+      <a href="#werk" class="hover:underline underline-offset-4">Werk</a>
+      <a href="#ties" class="hover:underline underline-offset-4">Wat Ties doet</a>
+      <a href="#reviews" class="hover:underline underline-offset-4">Reviews</a>
+      <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+      <a href="mailto:dronewageningen@gmail.com" class="btn-o">Mail ons</a>
+    </nav>
+    <div class="lg:hidden flex items-center gap-3">
+      <a href="mailto:dronewageningen@gmail.com" class="btn-o">Mail ons</a>
+      <details class="relative">
+        <summary class="list-none cursor-pointer btn-o" aria-label="Menu">Menu</summary>
+        <div class="absolute right-0 mt-2 bg-white border border-line rounded-md p-4 w-48 flex flex-col gap-3 text-[16px]">
+          <a href="#werk">Werk</a><a href="#ties">Wat Ties doet</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-[1320px] mx-auto lg:grid lg:grid-cols-12 lg:items-center">
+    <div class="order-2 lg:col-span-5 px-5 lg:pl-10 lg:pr-6 py-8 lg:py-16 relative z-10">
+      <p class="text-slate2 text-[16px] mb-3">Dronefotografie en dronecursussen in Wageningen</p>
+      <h1 class="text-[58px] sm:text-[72px] lg:text-[92px] text-ink">Even omhoog, dan ziet u het pas.</h1>
+      <p class="mt-6 text-[17px]">Ties maakt luchtfoto's en video's voor bedrijven, gemeenten en particulieren. Wilt u zelf leren vliegen? Dan volgt u een cursus of workshop bij iemand die er alles van weet.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="mailto:dronewageningen@gmail.com?subject=Vraag%20via%20de%20website" class="btn text-[18px] px-8 py-4">Mail Ties uw vraag</a>
+        <a href="#werk" class="underline underline-offset-4 font-medium">Bekijk het werk</a>
+      </div>
+      <p class="mt-8 flex items-center gap-3 text-[15px] text-slate2"><span class="stars text-[20px]" aria-hidden="true">★★★★★</span> 5,0 op Google, 20 reviews</p>
+    </div>
+    <div class="order-1 lg:order-2 lg:col-span-7 lg:-mr-[calc((100vw-1320px)/2)]">
+      <div class="photo vf hero-photo">
+        <img src="assets/google-08.jpg" alt="Zonsondergang boven de uiterwaarden, gezien vanuit de lucht" style="object-position:center 40%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERK -->
+<section id="werk" class="rule mt-8 lg:mt-12">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+    <h2 class="text-[52px] lg:text-[72px]">Uit de lucht</h2>
+    <p class="mt-3 text-slate2">Een greep uit het werk van Ties, van herfst tot hoogwater.</p>
+
+    <div class="mt-10 grid grid-cols-2 lg:grid-cols-12 gap-x-4 lg:gap-x-6 gap-y-8 lg:gap-y-12 items-start">
+      <figure class="col-span-2 lg:col-span-7 rv">
+        <div class="photo vf aspect-[4/3]"><img src="assets/google-07.jpg" alt="Hoogwater in de winter, luchtfoto"></div>
+        <figcaption class="cap">Hoogwater in de winter</figcaption>
+      </figure>
+      <figure class="col-span-2 lg:col-span-5 lg:mt-24 rv">
+        <div class="photo vf aspect-[4/5]"><img src="assets/google-02.jpg" alt="Herfstkleur, luchtfoto"></div>
+        <figcaption class="cap">Herfstkleur</figcaption>
+      </figure>
+
+      <figure class="col-span-2 lg:col-span-4 rv">
+        <div class="photo aspect-[10/7]"><img src="assets/google-01.jpg" alt="Bloesem van bovenaf"></div>
+        <figcaption class="cap">Bloesem van bovenaf</figcaption>
+      </figure>
+      <figure class="col-span-1 lg:col-span-4 lg:mt-14 rv">
+        <div class="photo aspect-[4/5]"><img src="assets/site-01.jpg" alt="Avond boven de stad"></div>
+        <figcaption class="cap">Avond boven de stad</figcaption>
+      </figure>
+      <figure class="col-span-1 lg:col-span-4 rv">
+        <div class="photo aspect-[4/5]"><img src="assets/google-06.jpg" alt="Bevroren polder"></div>
+        <figcaption class="cap">Bevroren polder</figcaption>
+      </figure>
+
+      <figure class="col-span-1 lg:col-span-5 rv">
+        <div class="photo vf aspect-[4/5]"><img src="assets/site-04.jpg" alt="Voorjaar in de wijk"></div>
+        <figcaption class="cap">Voorjaar in de wijk</figcaption>
+      </figure>
+      <figure class="col-span-1 lg:col-span-7 lg:mt-20 rv">
+        <div class="photo aspect-[4/5] lg:aspect-[16/10]"><img src="assets/google-05.jpg" alt="Bouwproject in uitvoering"></div>
+        <figcaption class="cap">Bouwproject in uitvoering</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- WAT TIES DOET -->
+<section id="ties" class="rule">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+    <h2 class="text-[52px] lg:text-[72px]">Waar u Ties voor vraagt</h2>
+
+    <div class="mt-12 lg:mt-16 space-y-16 lg:space-y-24">
+      <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center rv">
+        <div class="lg:col-span-5">
+          <div class="photo vf aspect-square"><img src="assets/google-03.jpg" alt="Gebouw uit de lucht met witte contourlijn"></div>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 mt-6 lg:mt-0">
+          <h3 class="text-[40px] lg:text-[56px]">Foto en video voor organisaties</h3>
+          <p class="mt-4">Projecten, vastgoed, beleidsstukken of presentaties: Ties maakt het beeld dat u nodig heeft. Hij denkt mee over de opzet en levert snel.</p>
+          <blockquote class="mt-5 border-l-2 border-glow pl-4 text-slate2">"leverde snel met heel hoge kwaliteit"<br><span class="text-[14px] font-semibold text-ink">Belinda Bonting</span></blockquote>
+          <a href="mailto:dronewageningen@gmail.com?subject=Foto%20en%20video%20voor%20mijn%20organisatie" class="inline-block mt-5 font-semibold underline underline-offset-4">Mail over foto en video</a>
+        </div>
+      </div>
+
+      <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center rv">
+        <div class="lg:col-span-4 lg:col-start-8 lg:order-2">
+          <div class="photo vf aspect-[4/5]"><img src="assets/site-05.jpg" alt="Luchtfoto als kalender"></div>
+        </div>
+        <div class="lg:col-span-6 lg:order-1 mt-6 lg:mt-0">
+          <h3 class="text-[40px] lg:text-[56px]">Een luchtfoto als cadeau of aan de muur</h3>
+          <p class="mt-4">Uw straat, uw dorp, uw uitzicht. Samen bespreekt u vooraf de wensen, zodat de foto precies laat zien wat u wilt bewaren.</p>
+          <blockquote class="mt-5 border-l-2 border-glow pl-4 text-slate2">"Hij is er speciaal voor ons op uit gegaan"<br><span class="text-[14px] font-semibold text-ink">Friso Heeg</span></blockquote>
+          <a href="mailto:dronewageningen@gmail.com?subject=Een%20luchtfoto%20als%20cadeau" class="inline-block mt-5 font-semibold underline underline-offset-4">Mail over een luchtfoto</a>
+        </div>
+      </div>
+
+      <div class="lg:grid lg:grid-cols-12 lg:gap-12 items-center rv">
+        <div class="lg:col-span-4">
+          <div class="photo vf aspect-[4/5]"><img src="assets/site-03.jpg" alt="Dronecursus" style="object-position:40% 60%"></div>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-6 mt-6 lg:mt-0">
+          <h3 class="text-[40px] lg:text-[56px]">Zelf leren vliegen</h3>
+          <p class="mt-4">Dronecursus en workshops, ook voor groepen en personeelsverenigingen. U leert over regelgeving, techniek, fotografie en bewerking.</p>
+          <blockquote class="mt-5 border-l-2 border-glow pl-4 text-slate2">"Hij anticipeert super op dat waarvan je meer wil leren"<br><span class="text-[14px] font-semibold text-ink">Sander de Knegt</span></blockquote>
+          <a href="mailto:dronewageningen@gmail.com?subject=Dronecursus%20of%20workshop" class="inline-block mt-5 font-semibold underline underline-offset-4">Mail over een cursus of workshop</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-water text-white">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-16 lg:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+      <h2 class="text-[52px] lg:text-[72px]">Wat opdrachtgevers zeggen</h2>
+      <p class="flex items-center gap-3"><span class="stars text-[22px]" aria-hidden="true">★★★★★</span> 5,0 op Google uit 20 reviews</p>
+    </div>
+    <figure class="mt-12 max-w-4xl">
+      <blockquote class="head text-[30px] lg:text-[40px] leading-[1.1] font-bold">"Ties van DroneWageningen heeft voor onze personeelsvereniging korte workshops verzorgd om kennis te maken met dronevliegen en dronefotografie. Hij heeft goed meegedacht in de opzet en de deelnemers waren enthousiast. En een aantal mooie foto's als resultaat natuurlijk."</blockquote>
+      <figcaption class="mt-4 font-semibold">Rolf Heling</figcaption>
+    </figure>
+    <div class="mt-14 lg:columns-2 lg:gap-12 text-[16px]">
+      <figure class="break-inside-avoid border-t border-slate2 pt-5 mb-10">
+        <blockquote>"Ik heb in de zomer van 2023 een dronecursus gedaan bij Ties en het was echt heel leerzaam. Hij is heel enthousiast en weet ongelofelijk veel van alles. Zowel van de regelgeving , de techniek, de fotografie en beeld bewerking . hij anticipeert super op dat waarvan je meer wil leren."</blockquote>
+        <figcaption class="mt-3 font-semibold">Sander de Knegt (SCHETSontwerp)</figcaption>
+      </figure>
+      <figure class="break-inside-avoid border-t border-slate2 pt-5 mb-10">
+        <blockquote>"Voor het afscheid van mijn werk mocht ik een leuk cadeau uitzoeken en heb ik gekozen voor een dronefoto waarop een stuk van Rhenen te zien is waar we wonen met op de achtergrond de Grebbeberg. Van tevoren met Ties overleg gehad over onze wensen voor de foto. Hij is er speciaal voor ons op uit gegaan en kwam met een rui…"</blockquote>
+        <figcaption class="mt-3 font-semibold">Friso Heeg</figcaption>
+      </figure>
+      <figure class="break-inside-avoid border-t border-slate2 pt-5 mb-10">
+        <blockquote>"Vanuit een groot beleidsproject voor gemeente Wageningen (visie bebouwde kom) hebben we een opdracht bij Drone Wageningen uitgezet. Ties heeft geweldig werk geleverd, en dat in zeer korte tijd. Hij heeft meegedacht, stond steeds weer klaar en leverde snel met heel hoge kwaliteit. Dankzij hem is de visie heel aanspreken…"</blockquote>
+        <figcaption class="mt-3 font-semibold">Belinda Bonting</figcaption>
+      </figure>
+      <figure class="break-inside-avoid border-t border-slate2 pt-5 mb-10">
+        <blockquote>"Ties heeft voor Idealis een prachtige video gemaakt van een groot aantal van onze studentencomplexen in Wageningen. We zijn heel blij met het resultaat! Het was prettig samenwerken met Ties, Hij snapte snel wat onze wensen waren en dacht goed mee en was flexibel als we tussendoor nog iets aan wilde passen."</blockquote>
+        <figcaption class="mt-3 font-semibold">WageningenIdealis</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FOTOBAND -->
+<section aria-label="Foto">
+  <div class="photo vf rounded-none aspect-[4/3] sm:aspect-[21/9] w-full">
+    <img src="assets/google-04.jpg" alt="Luchtfoto over het landschap rond Wageningen" style="object-position:center 55%">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-ink text-white">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-16 lg:py-24 lg:grid lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <h2 class="text-[52px] lg:text-[80px]">Vertel wat u wilt zien.</h2>
+      <a href="mailto:dronewageningen@gmail.com" class="head block mt-8 text-[30px] sm:text-[40px] lg:text-[46px] text-glow underline underline-offset-8 break-all">dronewageningen@gmail.com</a>
+      <address class="not-italic mt-8 text-line">
+        Wilhelminaweg 2F<br>6703 AT Wageningen<br>
+        <span class="block mt-3">Elke dag van 09:00 tot 17:00</span>
+      </address>
+      <a href="https://www.google.com/maps/search/?api=1&query=Wilhelminaweg+2F+6703+AT+Wageningen" target="_blank" rel="noopener" class="inline-block mt-4 font-semibold underline underline-offset-4">Route in Google Maps</a>
+    </div>
+    <form class="lg:col-span-6 mt-12 lg:mt-0 space-y-5" action="mailto:dronewageningen@gmail.com" method="post" enctype="text/plain">
+      <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" class="field" autocomplete="name"></div>
+      <div><label for="mail">E-mailadres</label><input id="mail" name="email" type="email" class="field" autocomplete="email"></div>
+      <div><label for="keuze">Waar gaat het over?</label>
+        <select id="keuze" name="onderwerp" class="field">
+          <option>Foto of video</option><option>Luchtfoto als cadeau</option><option>Cursus of workshop</option>
+        </select></div>
+      <div><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="5" class="field"></textarea></div>
+      <button type="submit" class="btn text-[17px]">Verstuur uw vraag</button>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-ink text-line border-t border-water">
+  <div class="max-w-[1320px] mx-auto px-5 lg:px-10 py-6 text-[14px] flex flex-wrap gap-x-4 gap-y-1 items-center">
+    <span class="head text-[20px] text-white">DroneWageningen</span>
+    <span>Wilhelminaweg 2F, 6703 AT Wageningen</span>
+    <a href="mailto:dronewageningen@gmail.com" class="underline">dronewageningen@gmail.com</a>
+    <span class="lg:ml-auto">Demo door <a href="https://hagenweb.nl" class="underline">Hagenweb</a></span>
+  </div>
+</footer>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-ink p-3">
+  <a href="mailto:dronewageningen@gmail.com?subject=Vraag%20via%20de%20website" class="btn block text-center w-full">Mail Ties</a>
+</div>
+
+</body>
+</html>

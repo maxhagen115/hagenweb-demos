@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Kroescontrol | Rijlessen auto en motor in Culemborg</title>
+<meta name="description" content="Rijschool Kroescontrol in Culemborg: autorijbewijs B en motorrijbewijs A bij Hans Kroes. Rustig, persoonlijk en zonder commercieel gedoe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --geel:#FADB14; --geel-hover:#EFCB00; --asfalt:#23262A; --beton:#EEF0EE; --grijs:#5E646A; --lijn:#D5D9D6;
+  }
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  body{font-family:'Figtree',system-ui,sans-serif; font-size:17px; line-height:1.6; color:var(--asfalt); background:var(--beton); overflow-x:hidden}
+  .kop{font-family:'Archivo',sans-serif; font-weight:800; font-stretch:125%; letter-spacing:-0.02em; line-height:.95}
+  .kop-normaal{font-family:'Archivo',sans-serif; font-weight:600; font-stretch:100%; letter-spacing:-0.01em; line-height:1.25}
+  .tekst{max-width:62ch}
+  .num{font-variant-numeric:tabular-nums}
+  .streep{display:block;height:4px;width:112px;margin-top:20px;
+    background:repeating-linear-gradient(90deg,var(--geel) 0 28px,transparent 28px 46px)}
+  .boog{border-radius:120px 16px 16px 16px; overflow:hidden}
+  @media(min-width:1024px){.boog{border-radius:220px 20px 20px 20px}}
+  .knop{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700;padding:.95rem 1.6rem;transition:background .15s,color .15s;text-align:center}
+  .knop-geel{background:var(--geel);color:var(--asfalt)}
+  .knop-geel:hover{background:var(--geel-hover)}
+  .knop-asfalt{background:var(--asfalt);color:#fff}
+  .knop-asfalt:hover{background:#000}
+  .knop-lijn{border:2px solid var(--asfalt);color:var(--asfalt)}
+  .knop-lijn:hover{background:var(--asfalt);color:#fff}
+  .vlak{border-radius:20px}
+  .tarief{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0}
+  .tarief i{flex:1;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-4px)}
+  .tarief b{font-weight:700}
+  .bullet{position:relative;padding-left:2rem}
+  .bullet:before{content:"";position:absolute;left:0;top:.8em;width:18px;height:4px;background:var(--geel);border-radius:2px}
+  .lnk{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-weight:600}
+  .lnk:hover{text-decoration-color:var(--geel)}
+  .paneel img{transition:transform .5s}
+  .paneel:hover img{transform:scale(1.03)}
+  input,select,textarea{width:100%;border:1.5px solid var(--lijn);border-radius:10px;padding:.8rem 1rem;background:#fff;font:inherit}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--geel);border-color:var(--asfalt)}
+  label{font-weight:600;font-size:15px;display:block;margin-bottom:.3rem}
+  summary{list-style:none} summary::-webkit-details-marker{display:none}
+  @media(max-width:767px){ body{padding-bottom:76px} .kop-hero{font-size:44px} }
+  @media(min-width:768px){ .kop-hero{font-size:clamp(52px,4.6vw,66px)} }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- 0. Demobalk -->
+<div class="text-white text-center py-2 px-4" style="background:var(--asfalt);font-size:13px;line-height:1.4">
+  Demo voor Rijschool Kroescontrol, gemaakt door <a class="underline underline-offset-2 font-semibold" style="color:var(--geel)" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<!-- 1. Header -->
+<header class="sticky top-0 z-40 bg-white border-b" style="border-color:var(--lijn)">
+  <div class="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <a href="#" aria-label="Rijschool Kroescontrol"><img src="assets/site-01.png" alt="Kroescontrol" style="height:26px;width:auto"></a>
+    <nav class="hidden md:flex items-center gap-8 font-semibold" aria-label="Hoofdmenu">
+      <a href="#auto" class="hover:underline underline-offset-8 decoration-[3px]" style="text-decoration-color:var(--geel)">Auto</a>
+      <a href="#motor" class="hover:underline underline-offset-8 decoration-[3px]" style="text-decoration-color:var(--geel)">Motor</a>
+      <a href="#proefles" class="hover:underline underline-offset-8 decoration-[3px]" style="text-decoration-color:var(--geel)">Proefles</a>
+      <a href="#over" class="hover:underline underline-offset-8 decoration-[3px]" style="text-decoration-color:var(--geel)">Over Hans</a>
+      <a href="#contact" class="hover:underline underline-offset-8 decoration-[3px]" style="text-decoration-color:var(--geel)">Contact</a>
+    </nav>
+    <a href="tel:+31683636232" class="knop knop-geel hidden md:inline-flex" style="padding:.6rem 1.2rem">Bel 06 83636232</a>
+    <div class="flex md:hidden items-center gap-1">
+      <a href="tel:+31683636232" aria-label="Bel Hans" class="w-11 h-11 rounded-[10px] flex items-center justify-center" style="background:var(--geel)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23262A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      </a>
+      <details class="relative">
+        <summary class="w-11 h-11 flex items-center justify-center cursor-pointer" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23262A" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav class="absolute right-0 top-12 w-56 bg-white vlak shadow-xl border p-3 flex flex-col font-semibold" style="border-color:var(--lijn)">
+          <a class="py-2 px-3" href="#auto">Auto</a><a class="py-2 px-3" href="#motor">Motor</a><a class="py-2 px-3" href="#proefles">Proefles</a><a class="py-2 px-3" href="#over">Over Hans</a><a class="py-2 px-3" href="#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. Hero -->
+<section class="pt-10 md:pt-16 pb-16 md:pb-24">
+  <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-12 gap-x-10 gap-y-10 items-center">
+    <div class="md:col-span-5">
+      <p class="font-semibold" style="color:var(--grijs)">Rijschool in Culemborg, voor auto en motor</p>
+      <h1 class="kop kop-hero mt-4">Ontspannen de weg op.</h1>
+      <p class="mt-6 tekst">Bij Hans leer je autorijden in de Volvo of motorrijden op de Kawasaki. In een rustige, prettige sfeer en zonder commercieel gedoe. Begin met een proefles en ervaar het zelf.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="tel:+31683636232" class="knop knop-geel text-lg" style="padding:1.1rem 1.9rem">Bel Hans: 06 83636232</a>
+        <a href="#proefles" class="lnk">Proefles aanvragen</a>
+      </div>
+      <div class="mt-8 flex items-center gap-3">
+        <span class="flex gap-0.5" aria-hidden="true" style="color:var(--geel)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </span>
+        <span class="text-[15px]" style="color:var(--grijs)"><b class="num" style="color:var(--asfalt)">5,0</b> op Google, 5 reviews</span>
+      </div>
+    </div>
+    <div class="md:col-span-7 relative hero-foto">
+      <div class="boog w-full h-[340px] md:h-[620px]">
+        <img src="assets/site-02.jpg" alt="Hans Kroes bij de Volvo met de rivier op de achtergrond" class="w-full h-full object-cover" style="object-position:60% 40%">
+      </div>
+      <div class="hidden md:flex absolute -left-8 -bottom-10 bg-white vlak shadow-lg p-3">
+        <img src="assets/logo-oud.png" alt="Logo Rijschool Kroescontrol" style="width:120px;height:auto">
+      </div>
+    </div>
+  </div>
+  <style>
+    @media(min-width:768px){.hero-foto{margin-right:calc(-1 * max(24px, (100vw - 1280px)/2 + 24px))}.hero-foto .boog{border-top-right-radius:0;border-bottom-right-radius:0}}
+  </style>
+</section>
+
+<!-- 3. Kies -->
+<section class="pb-20 md:pb-28">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <h2 class="kop text-[34px] md:text-[48px]">Waar wil je mee de weg op?</h2>
+    <span class="streep"></span>
+    <div class="mt-10 grid md:grid-cols-12 gap-8 items-start">
+      <a href="#auto" class="paneel md:col-span-7 block group">
+        <div class="boog" style="aspect-ratio:4/3"><img src="assets/site-04.jpg" alt="De Volvo lesauto bij de rivier" class="w-full h-full object-cover" style="object-position:40% 60%"></div>
+        <h3 class="kop text-[30px] mt-5">Auto B</h3>
+        <p class="mt-2 tekst">Vanaf 16 jaar. Reguliere opleiding of 2toDrive.</p>
+        <span class="lnk inline-block mt-3">Bekijk de pakketten</span>
+      </a>
+      <a href="#motor" class="paneel md:col-span-5 block group">
+        <div class="boog" style="aspect-ratio:1/1"><img src="assets/site-06.jpg" alt="De Kawasaki Z650 lesmotor" class="w-full h-full object-cover" style="object-position:42% 50%"></div>
+        <h3 class="kop text-[30px] mt-5">Motor A2/A</h3>
+        <p class="mt-2 tekst">A2 vanaf 20 jaar, A vanaf 21 jaar. Altijd op de Kawasaki Z650.</p>
+        <span class="lnk inline-block mt-3">Bekijk de lessen</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Over Hans -->
+<section id="over" class="bg-white py-20 md:py-28">
+  <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-12 gap-x-14 gap-y-10 items-start">
+    <div class="md:col-span-5">
+      <div class="boog" style="aspect-ratio:4/5"><img src="assets/site-05.jpg" alt="Hans Kroes naast de lesauto" class="w-full h-full object-cover" style="object-position:70% 30%"></div>
+    </div>
+    <div class="md:col-span-7">
+      <h2 class="kop text-[34px] md:text-[48px]">Hans Kroes, je instructeur</h2>
+      <span class="streep"></span>
+      <div class="mt-8 space-y-4 tekst">
+        <p>Na jaren in de financiële sector werd ik in 2022 rijinstructeur. Ik wilde weer met (jonge) mensen werken, met een resultaat dat je kunt vasthouden: je rijbewijs.</p>
+        <p>Ik heb de reguliere rijopleiding gevolgd volgens de laatste vereisten. In mijn vrije tijd voetbal en tennis ik graag, en ik houd van muziek. In de auto zorg ik voor een ontspannen en prettige sfeer, want daar leer je het beste.</p>
+      </div>
+      <div class="mt-10 space-y-8">
+        <figure class="border-l-4 pl-6" style="border-color:var(--geel)">
+          <blockquote class="kop-normaal text-[24px]">&ldquo;Super rijschool! Op een vlotte manier mijn motorrijbewijs gehaald zonder commercieel gedoe. Hans is een prettige instructeur, kalm en hanteert een rustige manier van les geven. Ik zou iedereen dit aanraden!&rdquo;</blockquote>
+          <figcaption class="mt-3 font-semibold" style="color:var(--grijs)">Imme Thomas</figcaption>
+        </figure>
+        <figure class="border-l-4 pl-6" style="border-color:var(--geel)">
+          <blockquote class="kop-normaal text-[24px]">&ldquo;Toeren in de Volvo met Hans naast je is de ultieme manier om dopamine aan te maken!&rdquo;</blockquote>
+          <figcaption class="mt-3 font-semibold" style="color:var(--grijs)">Arnold Njits</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Auto -->
+<section id="auto" class="py-20 md:py-28">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <h2 class="kop text-[34px] md:text-[56px]">Autorijbewijs B</h2>
+    <span class="streep"></span>
+    <p class="mt-6 tekst" style="color:var(--grijs)">Alle pakketten zijn inclusief praktijkexamen en de PlanGo theorie-app. De proefles is gratis bij een pakket.</p>
+
+    <div class="mt-10 space-y-4">
+      <div class="bg-white vlak p-6 md:p-8 grid md:grid-cols-12 gap-x-6 gap-y-4 items-center">
+        <div class="md:col-span-5"><h3 class="kop text-[28px]">Basis</h3><p class="mt-2">Voor de snelle leerling.</p></div>
+        <p class="md:col-span-2 num font-semibold" style="color:var(--grijs)">21 uur praktijkles</p>
+        <p class="md:col-span-2 kop-normaal text-[32px] num font-bold md:text-right">&euro;1.950</p>
+        <div class="md:col-span-3 md:text-right"><a href="#proefles" class="knop knop-lijn">Proefles aanvragen</a></div>
+      </div>
+      <div class="bg-white vlak p-6 md:p-8 grid md:grid-cols-12 gap-x-6 gap-y-4 items-center">
+        <div class="md:col-span-5"><h3 class="kop text-[28px]">Standaard</h3><p class="mt-2">Veilig de weg op.</p></div>
+        <p class="md:col-span-2 num font-semibold" style="color:var(--grijs)">30 uur praktijkles</p>
+        <p class="md:col-span-2 kop-normaal text-[32px] num font-bold md:text-right">&euro;2.615</p>
+        <div class="md:col-span-3 md:text-right"><a href="#proefles" class="knop knop-lijn">Proefles aanvragen</a></div>
+      </div>
+      <div class="bg-white vlak p-6 md:p-8 grid md:grid-cols-12 gap-x-6 gap-y-4 items-center">
+        <div class="md:col-span-5"><h3 class="kop text-[28px]">Uitgebreid</h3><p class="mt-2">Ik neem uitgebreid de tijd voor je.</p></div>
+        <p class="md:col-span-2 num font-semibold" style="color:var(--grijs)">40,5 uur praktijkles</p>
+        <p class="md:col-span-2 kop-normaal text-[32px] num font-bold md:text-right">&euro;3.395</p>
+        <div class="md:col-span-3 md:text-right"><a href="#proefles" class="knop knop-lijn">Proefles aanvragen</a></div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-3 tekst" style="max-width:none">
+      <p>Je voortgang en lesvoorbereiding staan in de app On Your Way, ook met filmpjes.</p>
+      <p>We rijden in blokken van 1,5 uur, en vaker per week kan.</p>
+    </div>
+
+    <div class="mt-12 bg-white vlak p-7 md:p-10 border-l-[8px]" style="border-color:var(--geel)">
+      <h3 class="kop text-[28px] md:text-[34px]">2toDrive: met 17 je rijbewijs</h3>
+      <p class="mt-4 tekst">Op je 17e een rijbewijs op zak kan, maar volgens een aantal regels. Je haalt je theorie al op je 16e, maar pas op 16,5 stap je voor het eerst in de auto.</p>
+      <ul class="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-2">
+        <li class="bullet">Examen wanneer je 17 bent</li>
+        <li class="bullet">Tot je 18e met een coach de weg op</li>
+        <li class="bullet">De coach is je aanspreekpunt</li>
+        <li class="bullet">Hulp bij het inschatten van verkeerssituaties</li>
+      </ul>
+    </div>
+
+    <div class="mt-14">
+      <h3 class="kop text-[26px]">Losse tarieven</h3>
+      <div class="mt-4 grid md:grid-cols-2 md:gap-x-14">
+        <div>
+          <p class="tarief"><span>Rijles (60 minuten)</span><i></i><b class="num">&euro;75</b></p>
+          <p class="tarief"><span>Proefles</span><i></i><b class="num">&euro;60</b></p>
+          <p class="tarief"><span>Praktijkboek</span><i></i><b class="num">&euro;30</b></p>
+          <p class="tarief"><span>Tussentijdse toets</span><i></i><b class="num">&euro;300</b></p>
+        </div>
+        <div>
+          <p class="tarief"><span>Praktijkexamen</span><i></i><b class="num">&euro;315</b></p>
+          <p class="tarief"><span>Faalangstexamen</span><i></i><b class="num">&euro;380</b></p>
+          <p class="tarief"><span>PlanGo</span><i></i><b class="num">&euro;65</b></p>
+          <p class="tarief"><span>Theorieboek</span><i></i><b class="num">&euro;30</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Motor -->
+<section id="motor" class="py-20 md:py-28 text-white" style="background:var(--asfalt)">
+  <div class="max-w-[1280px] mx-auto px-6 grid md:grid-cols-12 gap-x-14 gap-y-12 items-start">
+    <div class="md:col-span-6">
+      <h2 class="kop text-[34px] md:text-[52px]">Het gevoel van vrijheid, op de motor.</h2>
+      <span class="streep"></span>
+      <p class="mt-6 tekst" style="color:#D5D9D6">Je krijgt les van een zeer ervaren motorrijder. Je kiest losse lessen of een pakket, en ik maak je op een leuke manier klaar voor het praktijkexamen.</p>
+      <ul class="mt-8 space-y-3">
+        <li class="bullet">Maximaal 2 leerlingen per les</li>
+        <li class="bullet">Altijd dezelfde Kawasaki Z650, ook op het examen</li>
+        <li class="bullet">Helm, jas, broek en handschoenen in bruikleen</li>
+        <li class="bullet">A2 (tot 35 kW) vanaf 20 jaar, A vanaf 21 jaar</li>
+        <li class="bullet">Blokken van 1,5 uur, vaker per week kan</li>
+      </ul>
+      <h3 class="kop text-[24px] mt-12">Losse tarieven motor</h3>
+      <div class="mt-3">
+        <p class="tarief"><span>Rijles</span><i></i><b class="num">&euro;70</b></p>
+        <p class="tarief"><span>Proefles</span><i></i><b class="num">&euro;60</b></p>
+        <p class="tarief"><span>Examen AVB</span><i></i><b class="num">&euro;240</b></p>
+        <p class="tarief"><span>Examen AVD</span><i></i><b class="num">&euro;305</b></p>
+        <p class="tarief"><span>PlanGo</span><i></i><b class="num">&euro;65</b></p>
+        <p class="tarief"><span>Theorieboek motor</span><i></i><b class="num">&euro;30</b></p>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <p class="font-semibold">Vraag naar de motorpakketten.</p>
+        <a href="tel:+31683636232" class="knop knop-geel">Bel 06 83636232</a>
+      </div>
+    </div>
+    <div class="md:col-span-6">
+      <div class="boog" style="aspect-ratio:4/5"><img src="assets/site-03.jpg" alt="Twee Kawasaki Z650 lesmotoren" class="w-full h-full object-cover" style="object-position:65% 55%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Proefles -->
+<section id="proefles" class="py-20 md:py-28" style="background:var(--geel)">
+  <div class="max-w-[1000px] mx-auto px-6">
+    <h2 class="kop text-[36px] md:text-[60px]">Eerst kennismaken? Doe een proefles.</h2>
+    <p class="mt-6 tekst text-[19px]">Een uur kennismaken met Hans en de auto of motor. Daarna kijken we samen welk pakket bij je past.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="tel:+31683636232" class="knop knop-asfalt">Bel 06 83636232</a>
+      <a href="mailto:info@rijschoolkroescontrol.nl?subject=Proefles" class="knop knop-asfalt">Mail Hans</a>
+    </div>
+    <p class="mt-6 text-[15px] font-medium">De proefles is gratis als je daarna een pakket afneemt. Anders kost hij &euro;60.</p>
+  </div>
+</section>
+
+<!-- 8. Theorie -->
+<section class="py-20 md:py-28">
+  <div class="max-w-[1100px] mx-auto px-6 grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="kop text-[32px] md:text-[44px]">Theorie</h2>
+      <span class="streep"></span>
+      <p class="mt-6 tekst">Eerst haal je je theoriecertificaat. Oefenen kan met de app PlanGo en/of met een theorieboek, in je eigen tempo. De app bevat <b class="num">200</b> hoofdstukken, <b class="num">100</b> introductievideo&rsquo;s, <b class="num">334</b> deeltoetsen en <b class="num">50</b> CBR-oefenexamens, voor auto en motor.</p>
+      <p class="mt-4 tekst">Denk je dat je de stof beheerst? Dan vraag je het theorie-examen zelf aan via <a class="lnk" href="https://www.cbr.nl">cbr.nl</a>.</p>
+    </div>
+    <div class="bg-white vlak p-7 md:p-9">
+      <h3 class="kop text-[26px]">Zelf te regelen</h3>
+      <ul class="mt-5 space-y-3">
+        <li class="bullet">Gezondheidsverklaring invullen op de CBR-site</li>
+        <li class="bullet">Rijschool machtigen voor de aanvraag van het praktijkexamen</li>
+        <li class="bullet">Theorie-examen aanvragen</li>
+        <li class="bullet">Je ID meenemen naar elke rijles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contact -->
+<section id="contact" class="pb-20 md:pb-28">
+  <div class="max-w-[1100px] mx-auto px-6">
+    <h2 class="kop text-[34px] md:text-[48px]">Neem contact op</h2>
+    <span class="streep"></span>
+    <div class="mt-10 grid md:grid-cols-2 gap-10">
+      <form class="bg-white vlak p-7 md:p-9 space-y-4" action="#" onsubmit="return false">
+        <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name"></div>
+        <div><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="tel">Telefoonnummer</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div><label for="voertuig">Waar gaat het om?</label><select id="voertuig" name="voertuig"><option>Auto</option><option>Motor</option></select></div>
+        <div><label for="bericht">Je bericht</label><textarea id="bericht" name="bericht" rows="4"></textarea></div>
+        <button class="knop knop-geel w-full" type="submit">Verstuur</button>
+      </form>
+      <div>
+        <a href="tel:+31683636232" class="kop-normaal font-bold text-[34px] md:text-[44px] num block">06 83636232</a>
+        <a href="mailto:info@rijschoolkroescontrol.nl" class="lnk mt-2 inline-block">info@rijschoolkroescontrol.nl</a>
+        <address class="not-italic mt-8">Argus-vlinderlaan 11<br>4105 TA Culemborg</address>
+        <div class="mt-8">
+          <p class="font-semibold">Openingstijden</p>
+          <p class="mt-1">Maandag t/m zaterdag <span class="num">08:00</span> tot <span class="num">18:00</span><br>Zondag gesloten</p>
+        </div>
+        <p class="mt-8 text-[15px]" style="color:var(--grijs)">KvK <span class="num">85878006</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="text-white py-10" style="background:var(--asfalt)">
+  <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <p class="font-semibold">Snel en veilig de weg op met gezellige rijlessen.</p>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[15px]" style="color:#D5D9D6">
+      <a href="#auto">Auto</a><a href="#motor">Motor</a><a href="#proefles">Proefles</a><a href="#over">Over Hans</a><a href="#contact">Contact</a>
+      <a href="#">Algemene voorwaarden</a><a href="#">Privacyverklaring</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Mobiele onderbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t p-3 flex gap-3" style="border-color:var(--lijn)">
+  <a href="tel:+31683636232" class="knop knop-geel" style="flex:7;padding:.8rem 1rem">Bel Hans</a>
+  <a href="#proefles" class="knop knop-lijn" style="flex:3;padding:.8rem .5rem">Proefles</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Café 'De Markt' | Hartje Zevenaar</title>
+<meta name="description" content="Grand café aan de Markt in Zevenaar. Zeven dagen per week open voor koffie, lunch, diner, borrel en cocktails. Bel 0316 343 800 voor een tafel.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { fles:'#0F3B2E', logo:'#0C6B48', mahonie:'#5B2418', messing:'#C8A04F', messinglicht:'#D9B566', melk:'#F2EBDD', inkt:'#1E1A16' },
+  fontFamily: { kop:['Gloock','serif'], tekst:['Figtree','system-ui','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #1E1A16; background:#F2EBDD; }
+  h1,h2,h3,.kop { font-family: 'Gloock', serif; font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
+  .prijs { font-variant-numeric: tabular-nums; }
+  .boog { border-radius: 999px 999px 0 0; }
+  .boogkader { position: relative; }
+  .boogkader::before { content:''; position:absolute; inset:-10px -10px 0 -10px; border:1px solid #C8A04F; border-bottom:0; border-radius:999px 999px 0 0; pointer-events:none; }
+  .boogkader > img { position:relative; display:block; }
+  .tegel { height:14px; background-color:#0F3B2E;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Crect width='28' height='14' fill='%230F3B2E'/%3E%3Cpath d='M7 0l7 7-7 7-7-7z' fill='%235B2418'/%3E%3Cpath d='M21 0l7 7-7 7-7-7z' fill='%230C6B48'/%3E%3Cpath d='M7 4l3 3-3 3-3-3z' fill='%23C8A04F'/%3E%3Cpath d='M21 4l3 3-3 3-3-3z' fill='%23C8A04F'/%3E%3C/svg%3E");
+    background-size: 28px 14px; }
+  .knop { display:inline-flex; align-items:center; justify-content:center; background:#C8A04F; color:#1E1A16; font-weight:600; border-radius:6px; transition:background .2s; }
+  .knop:hover { background:#D9B566; }
+  .lijn-onder > * + * { border-top:1px solid rgba(200,160,79,.55); }
+  .puntjes { display:flex; align-items:baseline; gap:8px; }
+  .puntjes::after { content:''; order:1; flex:1; border-bottom:2px dotted rgba(242,235,221,.45); }
+  .puntjes > :last-child { order:2; }
+  .dag::-webkit-scrollbar { display:none; }
+  .dag { scrollbar-width:none; }
+  .js .rv { transition: transform .7s ease; }
+  .js .rv.klaar { transform:none; }
+  .js .rv:not(.klaar) { transform: translateY(14px); }
+  a:focus-visible, button:focus-visible { outline:2px solid #C8A04F; outline-offset:3px; }
+  @media (max-width:1023px){ body{ padding-bottom:56px; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- Demobalk -->
+<div class="bg-inkt text-melk text-[13px] text-center py-2 px-4">
+  Demo voor Grand Café 'De Markt', gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 hover:text-messing">Hagenweb</a>
+</div>
+
+<!-- Nav -->
+<header class="sticky top-0 z-40 bg-fles border-b border-messing/30">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[68px] flex items-center justify-between gap-6">
+    <a href="#top" aria-label="Grand Café De Markt"><img src="assets/site-12.png" alt="Grand Café De Markt" class="h-11 w-auto"></a>
+    <nav class="hidden lg:flex items-center gap-8 text-melk font-medium text-[16px]" aria-label="Hoofdmenu">
+      <a href="#dag" class="hover:text-messing">De dag door</a>
+      <a href="#kaart" class="hover:text-messing">Kaart</a>
+      <a href="#terras" class="hover:text-messing">Terras</a>
+      <a href="#vieren" class="hover:text-messing">Iets te vieren</a>
+      <a href="#contact" class="hover:text-messing">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+31316343800" class="knop px-3 lg:px-5 py-2 text-[14px] lg:text-[15px] whitespace-nowrap">Bel 0316 343 800</a>
+      <details class="lg:hidden relative">
+        <summary class="list-none cursor-pointer text-melk font-medium px-2 py-2 select-none">Menu</summary>
+        <div class="absolute right-0 top-full mt-3 w-56 bg-fles border border-messing/40 rounded-md p-2 flex flex-col text-melk">
+          <a href="#dag" class="px-3 py-2">De dag door</a>
+          <a href="#kaart" class="px-3 py-2">Kaart</a>
+          <a href="#terras" class="px-3 py-2">Terras</a>
+          <a href="#vieren" class="px-3 py-2">Iets te vieren</a>
+          <a href="#contact" class="px-3 py-2">Contact</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="bg-fles text-melk overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 pt-10 lg:pt-0 items-end">
+    <div class="lg:col-span-5 lg:self-center pb-2 lg:py-20">
+      <p class="text-messing font-medium text-[17px] mb-5">Grand café aan de Markt in Zevenaar</p>
+      <h1 class="text-[44px] sm:text-6xl lg:text-[76px]">Van de eerste koffie tot de laatste ronde.</h1>
+      <p class="mt-6 text-[18px] text-melk/85 max-w-[34ch] sm:max-w-[48ch]">Koffie met appeltaart op het terras, lunch bij de open haard, uitgebreid dineren en daarna gewoon blijven hangen. Zeven dagen per week, midden in hartje Zevenaar.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31316343800" class="knop text-[19px] px-8 py-4 w-full sm:w-auto">Bel voor een tafel</a>
+        <a href="#kaart" class="text-melk underline underline-offset-4 decoration-messing hover:text-messing font-medium">Bekijk de kaart</a>
+      </div>
+      <p class="mt-7 flex items-center gap-3 text-[15px] text-melk/80">
+        <span class="text-messing text-lg tracking-[3px]" aria-hidden="true">★★★★</span>
+        <span>4,1 op Google uit 563 reviews</span>
+      </p>
+    </div>
+    <div class="lg:col-span-7 lg:pl-6 pb-0 px-3">
+      <div class="boogkader">
+        <img src="assets/google-01.jpg" alt="Het interieur van Grand Café De Markt met kroonluchters en de bar" class="boog w-full h-[420px] sm:h-[520px] lg:h-[640px] object-cover" style="object-position:center 40%">
+      </div>
+    </div>
+  </div>
+  <div class="tegel"></div>
+</section>
+
+<!-- De dag door -->
+<section id="dag" class="bg-melk py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="text-4xl lg:text-6xl text-fles mb-12 lg:mb-16">Een dag in De Markt</h2>
+    <div class="dag flex lg:grid lg:grid-cols-5 gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 relative">
+      <!-- 1 -->
+      <article class="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto rv">
+        <p class="kop text-5xl lg:text-6xl text-fles prijs">10:00</p>
+        <div class="h-px bg-messing my-4 relative"><span class="absolute -top-[4px] left-0 w-[9px] h-[9px] rounded-full bg-messing"></span></div>
+        <div class="aspect-[3/4] overflow-hidden mb-4 boog"><img src="assets/google-08.jpg" alt="Koffie en gebak bij De Markt" class="w-full h-full object-cover"></div>
+        <h3 class="text-2xl text-logo mb-1">Koffie</h3>
+        <p class="text-[16px]">Cappuccino, appeltaart of gebak van de maand.</p>
+      </article>
+      <!-- 2 -->
+      <article class="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto rv">
+        <p class="kop text-5xl lg:text-6xl text-fles prijs">11:30</p>
+        <div class="h-px bg-messing my-4 relative"><span class="absolute -top-[4px] left-0 w-[9px] h-[9px] rounded-full bg-messing"></span></div>
+        <div class="aspect-[3/4] overflow-hidden mb-4 rounded-md"><img src="assets/google-07.jpg" alt="Lunch bij De Markt" class="w-full h-full object-cover" style="object-position:center 60%"></div>
+        <h3 class="text-2xl text-logo mb-1">Lunch</h3>
+        <p class="text-[16px]">De keuken gaat open.</p>
+      </article>
+      <!-- 3 -->
+      <article class="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto rv">
+        <p class="kop text-5xl lg:text-6xl text-fles prijs">17:00</p>
+        <div class="h-px bg-messing my-4 relative"><span class="absolute -top-[4px] left-0 w-[9px] h-[9px] rounded-full bg-messing"></span></div>
+        <div class="aspect-[3/4] overflow-hidden mb-4 rounded-md"><img src="assets/google-02.jpg" alt="Diner bij De Markt" class="w-full h-full object-cover" style="object-position:center 55%"></div>
+        <h3 class="text-2xl text-logo mb-1">Diner</h3>
+        <p class="text-[16px]">Dinerkaart tot 21:00, vrijdag en zaterdag tot 21:30.</p>
+      </article>
+      <!-- 4 -->
+      <article class="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto rv">
+        <p class="kop text-5xl lg:text-6xl text-fles prijs">21:00</p>
+        <div class="h-px bg-messing my-4 relative"><span class="absolute -top-[4px] left-0 w-[9px] h-[9px] rounded-full bg-messing"></span></div>
+        <div class="aspect-[3/4] overflow-hidden mb-4 rounded-md"><img src="assets/site-08.jpg" alt="Cocktails aan de bar" class="w-full h-full object-cover"></div>
+        <h3 class="text-2xl text-logo mb-1">Cocktails</h3>
+        <p class="text-[16px]">Gratis bitterballen en loempia's erbij.</p>
+      </article>
+      <!-- 5 -->
+      <article class="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto rv">
+        <p class="kop text-5xl lg:text-6xl text-fles prijs">01:00</p>
+        <div class="h-px bg-messing my-4 relative"><span class="absolute -top-[4px] left-0 w-[9px] h-[9px] rounded-full bg-messing"></span></div>
+        <div class="aspect-[3/4] overflow-hidden mb-4 rounded-md"><img src="assets/site-10.jpg" alt="De laatste ronde" class="w-full h-full object-cover" style="object-position:75% 50%"></div>
+        <h3 class="text-2xl text-logo mb-1">Laatste ronde</h3>
+        <p class="text-[16px]">Vrijdag en zaterdag tot 02:00.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Kaart -->
+<section id="kaart" class="bg-mahonie text-melk pt-20 lg:pt-28 pb-24 lg:pb-40 relative">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 class="text-4xl lg:text-6xl mb-6">Wat mag het zijn?</h2>
+      <p class="text-melk/90 max-w-[58ch]">Onze lunchkaart en dinerkaart zijn ook beschikbaar in het Duits en Engels. Heeft u een allergie, intolerantie of een dieetwens? Vraag onze bediening gerust naar de allergenenkaart, dan kijken we samen wat er mogelijk is.</p>
+
+      <div class="mt-12 max-w-md">
+        <h3 class="text-2xl text-messing mb-5">Een greep uit de cocktailkaart</h3>
+        <ul class="space-y-3 prijs">
+          <li class="puntjes"><span>Aperol Spritz</span><span>9,90</span></li>
+          <li class="puntjes"><span>Espresso Martini</span><span>15,10</span></li>
+          <li class="puntjes"><span>Pornstar Martini</span><span>15,00</span></li>
+          <li class="puntjes"><span>Mojito 0.0</span><span>9,90</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <ul class="lijn-onder border-y border-messing/55">
+        <li><a href="http://grandcafedemarkt.nl/lunchkaart" class="kop block py-5 lg:py-6 text-4xl lg:text-5xl hover:text-messing transition-colors">Lunchkaart</a></li>
+        <li><a href="http://grandcafedemarkt.nl/dinerkaart" class="kop block py-5 lg:py-6 text-4xl lg:text-5xl hover:text-messing transition-colors">Dinerkaart</a></li>
+        <li><a href="http://grandcafedemarkt.nl/drankenkaart" class="kop block py-5 lg:py-6 text-4xl lg:text-5xl hover:text-messing transition-colors">Drankenkaart</a></li>
+        <li><a href="http://grandcafedemarkt.nl/cocktailkaart" class="kop block py-5 lg:py-6 text-4xl lg:text-5xl hover:text-messing transition-colors">Cocktailkaart</a></li>
+      </ul>
+      <div class="mt-10 lg:mt-12 lg:ml-auto lg:w-[78%] lg:absolute lg:right-8 lg:bottom-0 lg:translate-y-1/3 lg:max-w-[460px] lg:z-10">
+        <img src="assets/site-06.jpg" alt="De tapper achter de bar" class="w-full aspect-[4/3] object-cover rounded-md">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Terras -->
+<section id="terras" class="bg-melk pt-24 lg:pt-44 pb-20 lg:pb-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="text-4xl lg:text-6xl text-fles mb-10 lg:mb-14 max-w-[14ch]">Buiten zitten op de Markt</h2>
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div class="lg:col-span-7">
+        <img src="assets/site-04.jpg" alt="Het terras van De Markt" class="w-full aspect-[4/3] object-cover rounded-md">
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8">
+        <div class="boog overflow-hidden aspect-[4/5] lg:aspect-[16/11]"><img src="assets/google-04.jpg" alt="Terras aan de Markt" class="w-full h-full object-cover" style="object-position:center 60%"></div>
+        <img src="assets/site-05.jpg" alt="Gasten op het terras" class="w-full h-full lg:h-auto aspect-[4/5] lg:aspect-[3/2] object-cover rounded-md">
+      </div>
+    </div>
+    <p class="mt-10 max-w-[60ch] text-[18px]">Ons terras ligt midden op de Markt. Kom er lekker in de zon zitten, met een biertje van de tap binnen handbereik.</p>
+
+    <div class="relative mt-14 rounded-md overflow-hidden">
+      <img src="assets/site-02.jpg" alt="De Markt op een winteravond met lichtjes" class="w-full h-[260px] sm:h-[320px] lg:aspect-[21/7] lg:h-auto object-cover" style="object-position:center">
+      <div class="absolute inset-0 bg-inkt/55"></div>
+      <p class="kop absolute inset-0 flex items-center px-6 lg:px-14 text-melk text-3xl lg:text-5xl max-w-[22ch]">Ook in de winter gezellig: binnen bij de open haard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gasten -->
+<section class="bg-fles text-melk py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+    <div class="lg:col-span-4 px-3 lg:px-0">
+      <div class="boogkader"><img src="assets/site-07.jpg" alt="De bediening van De Markt" class="boog w-full aspect-[4/5] object-cover"></div>
+    </div>
+    <div class="lg:col-span-8">
+      <h2 class="text-4xl lg:text-5xl mb-8">Gasten aan het woord</h2>
+      <figure>
+        <p class="text-messing tracking-[3px] mb-3" aria-label="5 van 5 sterren">★★★★★</p>
+        <blockquote class="kop text-2xl lg:text-[32px] leading-[1.25]">“De Markt is een sfeervolle locatie om lekker een fors aantal uren door te brengen met vrienden. Het eten is puik en de ambiance relaxed en prettig. Robin verdient een medaille "for achievements beyond the call of duty".”</blockquote>
+        <figcaption class="mt-4 font-semibold">Gerrit Mesker</figcaption>
+      </figure>
+      <div class="grid sm:grid-cols-3 gap-8 mt-12 pt-10 border-t border-messing/55">
+        <figure>
+          <p class="text-messing tracking-[2px] text-sm mb-2" aria-label="4 van 5 sterren">★★★★</p>
+          <blockquote class="text-[16px] text-melk/90">“Fijne bediening lekker gegeten en gedronken. Mooie inrichting en prima sfeer”</blockquote>
+          <figcaption class="mt-3 font-semibold text-[15px]">Frank Heerholtz</figcaption>
+        </figure>
+        <figure>
+          <p class="text-messing tracking-[2px] text-sm mb-2" aria-label="5 van 5 sterren">★★★★★</p>
+          <blockquote class="text-[16px] text-melk/90">“Vriendelijk attent personeel en een gezellige sfeer ondanks dat het rustig was”</blockquote>
+          <figcaption class="mt-3 font-semibold text-[15px]">Hans van Bon</figcaption>
+        </figure>
+        <figure>
+          <p class="text-messing tracking-[2px] text-sm mb-2" aria-label="5 van 5 sterren">★★★★★</p>
+          <blockquote class="text-[16px] text-melk/90">“Gezellige sfeer voelde mij er direct thuis lekker lunchen en heerlijk lunchen aardig en behulpzaam personeel vlotte bediening.”</blockquote>
+          <figcaption class="mt-3 font-semibold text-[15px]">Martin Kwant</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Iets te vieren -->
+<section id="vieren" class="bg-melk py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <img src="assets/site-11.jpg" alt="De zaal met open haard" class="w-full aspect-[4/3] object-cover rounded-md">
+    <div>
+      <h2 class="text-4xl lg:text-6xl text-fles mb-6">Iets te vieren?</h2>
+      <p class="max-w-[52ch]">Een verjaardag, een borrel of een zakelijke bijeenkomst: bel of mail ons, dan denken we graag met u mee.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="tel:+31316343800" class="knop px-7 py-3.5 text-[18px]">Bel 0316 343 800</a>
+        <a href="mailto:info@grandcafedemarkt.nl" class="text-logo font-medium underline underline-offset-4">Mail info@grandcafedemarkt.nl</a>
+      </div>
+      <div class="mt-10 pt-8 border-t border-messing/70 grid grid-cols-[120px_1fr] sm:grid-cols-[170px_1fr] gap-5 items-center">
+        <img src="assets/site-09.jpg" alt="Cadeaubon van De Markt" class="w-full aspect-[3/2] object-cover rounded-md">
+        <p class="kop text-xl sm:text-2xl text-fles leading-tight">Cadeaubon van De Markt: vraag ernaar aan de bar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-fles text-melk">
+  <div class="tegel"></div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-24">
+    <div class="grid lg:grid-cols-3 gap-10 lg:gap-0">
+      <div class="lg:pr-10">
+        <h2 class="text-3xl text-messing mb-4">Open</h2>
+        <dl class="space-y-2 prijs">
+          <div class="flex justify-between gap-4"><dt>Maandag t/m donderdag</dt><dd>10:00 tot 01:00</dd></div>
+          <div class="flex justify-between gap-4"><dt>Vrijdag en zaterdag</dt><dd>10:00 tot 02:00</dd></div>
+          <div class="flex justify-between gap-4"><dt>Zondag</dt><dd>11:00 tot 01:00</dd></div>
+        </dl>
+      </div>
+      <div class="lg:px-10 lg:border-l lg:border-messing/55 border-t border-messing/55 pt-10 lg:pt-0 lg:border-t-0">
+        <h2 class="text-3xl text-messing mb-4">Keuken</h2>
+        <p class="prijs">Dagelijks 11:30 tot 21:00, vrijdag en zaterdag tot 21:30.</p>
+      </div>
+      <div class="lg:pl-10 lg:border-l lg:border-messing/55 border-t border-messing/55 pt-10 lg:pt-0 lg:border-t-0">
+        <h2 class="text-3xl text-messing mb-4">Adres</h2>
+        <address class="not-italic space-y-1">
+          <p>Markt 3, 6901 AE Zevenaar</p>
+          <p><a class="underline underline-offset-4 decoration-messing hover:text-messing" href="https://www.google.com/maps/search/?api=1&query=Grand+Caf%C3%A9+De+Markt+Markt+3+Zevenaar">Route</a></p>
+          <p><a href="tel:+31316343800" class="hover:text-messing">0316 343 800</a></p>
+          <p><a href="mailto:info@grandcafedemarkt.nl" class="hover:text-messing break-all">info@grandcafedemarkt.nl</a></p>
+        </address>
+      </div>
+    </div>
+    <p class="mt-16 lg:mt-20 pt-10 border-t border-messing/55 kop text-4xl lg:text-7xl">Tafel reserveren? <a href="tel:+31316343800" class="text-messing hover:text-messinglicht whitespace-nowrap">Bel 0316 343 800</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="bg-inkt text-melk/80 text-[15px]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:justify-between">
+    <div class="flex items-center gap-5">
+      <img src="assets/site-12.png" alt="Grand Café De Markt" class="h-9 w-auto">
+      <p class="kop text-xl text-melk">Van de eerste koffie tot de laatste ronde.</p>
+    </div>
+    <p>KVK 09100092 &middot; BTW NL1627.51.217BO1 &middot; &copy; 2026 Grand Café De Markt</p>
+  </div>
+</footer>
+
+<!-- Vaste belbalk mobiel -->
+<a href="tel:+31316343800" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-messing text-inkt font-semibold text-center py-4 text-[16px]">Tafel reserveren: bel 0316 343 800</a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('klaar')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('klaar');io.unobserve(x.target);}})},{threshold:.1});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
