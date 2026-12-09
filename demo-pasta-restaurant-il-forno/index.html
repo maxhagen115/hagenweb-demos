@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasta restaurant il forno | Afhalen en bezorgen in Harderwijk</title>
+<meta name="description" content="Pasta, pizza uit de oven, spareribs en belegde broodjes. Afhalen aan de Tesselschadelaan of thuisbezorgd in Harderwijk. Bel 0341 786 627.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --zwart:#1E1916; --wit:#FFFFFF; --meel:#F6F2EC; --oranje:#D35400;
+    --steen:#9A3412; --geel:#F4B740; --grijs:#5C534D;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--zwart);background:var(--wit);overflow-x:clip}
+  h1,h2,h3,.kop{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-0.02em;line-height:1.0}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+  /* knoppen */
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-weight:500;background:var(--oranje);color:#fff;transition:background .15s,transform .05s;text-decoration:none}
+  .btn:hover{background:var(--steen)}
+  .btn:active{transform:translateY(1px)}
+  .btn-groot{padding:18px 32px;font-size:20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-0.01em}
+  .btn-outline{background:transparent;color:var(--zwart);box-shadow:inset 0 0 0 2px var(--zwart)}
+  .btn-outline:hover{background:var(--zwart);color:#fff}
+
+  /* hero */
+  .hero{background:var(--zwart);color:#fff;position:relative}
+  .hero-grid{display:grid;gap:40px;grid-template-columns:1fr;padding-top:48px}
+  .hero h1{font-size:clamp(56px,7.2vw,88px);font-weight:800;color:#fff;margin:14px 0 22px}
+  .hero .intro{color:rgba(255,255,255,.8);max-width:34ch;margin-bottom:30px}
+  .boogwrap{position:relative;width:288px;margin:30px auto 0}
+  .boog{width:100%;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;position:relative;z-index:2;margin-bottom:-64px}
+  .boog img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;transform:scale(1.18);transform-origin:50% 45%}
+  .ring{position:absolute;left:-26px;top:-26px;width:calc(100% + 52px);aspect-ratio:1/1;padding:14px;border-radius:50%;
+    background:repeating-conic-gradient(from 270deg at 50% 50%, var(--oranje) 0 6deg, var(--zwart) 6deg 12deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    clip-path:inset(0 0 50% 0);transform-origin:50% 50%;z-index:1}
+  @keyframes ringin{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
+  .js .ring{animation:ringin 700ms cubic-bezier(.2,.7,.2,1) both}
+  @media (prefers-reduced-motion:reduce){.js .ring{animation:none}html{scroll-behavior:auto}}
+
+  @media (min-width:1024px){
+    .hero-grid{grid-template-columns:5fr 7fr;align-items:end;gap:48px;padding-top:80px}
+    .hero-tekst{padding-bottom:96px;align-self:center}
+    .boogwrap{width:min(100%,460px);margin:0 auto 0 auto}
+  }
+
+  /* menu */
+  .menu-sectie{padding-top:112px;padding-bottom:88px}
+  .grid-menu{display:grid;gap:28px 20px;grid-template-columns:1fr 1fr}
+  .grid-menu figure{margin:0;display:flex;flex-direction:column;min-height:0}
+  .grid-menu .foto{border-radius:6px;overflow:hidden;position:relative;aspect-ratio:1/1}
+  .grid-menu img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid-menu figcaption{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em;line-height:1.2;margin-top:10px;text-align:left}
+  .g-pasta{grid-column:1/-1}.g-pasta .foto{aspect-ratio:4/3}
+  .g-pasta img{object-position:50% 65%}
+  .g-pizza img{object-position:50% 50%}
+  .g-ribs img{object-position:50% 40%}
+  .g-broodje img{object-position:50% 50%;transform:scale(1.1);transform-origin:50% 0}
+  .g-salade img{object-position:50% 45%}
+  @media (min-width:1024px){
+    .menu-sectie{padding-top:152px;padding-bottom:120px}
+    .grid-menu{grid-template-columns:repeat(12,1fr);grid-template-rows:330px 330px;gap:0 24px;row-gap:48px;grid-auto-rows:auto}
+    .grid-menu .foto{aspect-ratio:auto;flex:1;min-height:0}
+    .g-pasta{grid-column:1/6;grid-row:1/3}
+    .g-pasta .foto{aspect-ratio:auto}
+    .g-pizza{grid-column:6/9;grid-row:1}
+    .g-ribs{grid-column:9/13;grid-row:1}
+    .g-broodje{grid-column:6/10;grid-row:2}
+    .g-salade{grid-column:10/13;grid-row:2}
+  }
+
+  /* bestellen */
+  .tweekol{display:grid;grid-template-columns:1fr}
+  .tweekol > div + div{border-top:1px solid var(--steen);padding-top:32px;margin-top:32px}
+  @media (min-width:768px){
+    .tweekol{grid-template-columns:1fr 1fr}
+    .tweekol > div{padding:0 48px}
+    .tweekol > div:first-child{padding-left:0}
+    .tweekol > div + div{border-top:0;border-left:1px solid var(--steen);margin-top:0;padding-top:0}
+  }
+  .tekstlink{color:var(--steen);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+  .tekstlink:hover{color:var(--oranje)}
+
+  /* tijden */
+  .tijden{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tijden td{padding:14px 0 14px 18px;border-bottom:1px solid rgba(30,25,22,.12);font-size:19px}
+  .tijden td:last-child{text-align:right;padding-right:6px}
+  .tijden tr{box-shadow:inset 4px 0 0 transparent}
+  .tijden tr.vandaag{box-shadow:inset 4px 0 0 var(--geel);font-weight:700}
+
+  /* footer */
+  .tel-groot{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:48px;letter-spacing:-0.02em;line-height:1;color:#fff;text-decoration:none;border-bottom:3px solid var(--oranje);padding-bottom:4px}
+  .tel-groot:hover{color:var(--geel)}
+  footer a{text-underline-offset:4px}
+
+  /* mobiele balk */
+  .mobbalk{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--zwart);display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12)}
+  @media (min-width:768px){.mobbalk{display:none}}
+  @media (max-width:767px){body{padding-bottom:76px}.tel-groot{font-size:40px}}
+  a:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- Demo-balk -->
+<div style="background:var(--meel);color:var(--zwart);font-size:13px;line-height:1.2;text-align:center;padding:8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+  Demo voor Pasta restaurant il forno, gemaakt door <a href="https://hagenweb.nl" class="underline" style="text-underline-offset:2px">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between" style="height:76px">
+    <a href="#top" aria-label="Pasta restaurant il forno, naar boven"><img src="assets/site-02.jpg" alt="Il Forno, lunch en diner" class="h-[34px] md:h-[44px] w-auto block"></a>
+    <nav class="hidden md:flex items-center gap-8" style="font-weight:500" aria-label="Hoofdmenu">
+      <a href="#menu" class="hover:underline underline-offset-4">Menu</a>
+      <a href="#bestellen" class="hover:underline underline-offset-4">Afhalen &amp; bezorgen</a>
+      <a href="#openingstijden" class="hover:underline underline-offset-4">Openingstijden</a>
+      <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+    </nav>
+    <a href="tel:+31341786627" class="btn hidden md:inline-flex" style="padding:12px 20px">Bel 0341 786 627</a>
+    <a href="tel:+31341786627" class="btn md:hidden" style="width:44px;height:44px" aria-label="Bel 0341 786 627">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-tekst">
+      <p style="color:var(--geel);font-weight:500;margin:0">Afhalen en bezorgen in Harderwijk</p>
+      <h1>Vanavond niet koken.</h1>
+      <p class="intro">Pasta, pizza uit de oven, spareribs en belegde broodjes. Haal het op aan de Tesselschadelaan of laat het thuisbezorgen. Elke dag open vanaf de middag.</p>
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href="tel:+31341786627" class="btn btn-groot">Bel 0341 786 627</a>
+        <a href="https://www.ilfornoharderwijk.nl/" class="text-white underline underline-offset-4 font-medium">Online bestellen</a>
+      </div>
+      <div class="flex items-center gap-3 mt-7" style="font-size:15px;color:rgba(255,255,255,.8)">
+        <span class="flex gap-1" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4B740"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4B740"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4B740"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4B740"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+        </span>
+        <span>4 sterren op Google, 152 reviews</span>
+      </div>
+    </div>
+    <div class="boogwrap">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="boog"><img src="assets/google-07.jpg" alt="Pasta met garnalen op een wit bord"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Menu -->
+<section id="menu" class="menu-sectie">
+  <div class="wrap">
+    <div class="mb-10 md:mb-14 md:flex md:items-end md:justify-between md:gap-12">
+      <h2 style="font-size:clamp(40px,5vw,60px);font-weight:800;max-width:12ch">Wat er uit de keuken komt</h2>
+      <p class="mt-5 md:mt-0" style="color:var(--grijs);max-width:36ch">Bekijk de volledige kaart en prijzen in onze bestelomgeving. <a href="https://www.ilfornoharderwijk.nl/" class="tekstlink">Naar de kaart</a></p>
+    </div>
+    <div class="grid-menu">
+      <figure class="g-pasta"><div class="foto"><img src="assets/google-02.jpg" alt="Pasta met zalm en parmezaan" loading="lazy"></div><figcaption>Pasta</figcaption></figure>
+      <figure class="g-pizza"><div class="foto"><img src="assets/google-04.jpg" alt="Pizza met tonijn en olijven" loading="lazy"></div><figcaption>Pizza</figcaption></figure>
+      <figure class="g-ribs"><div class="foto"><img src="assets/google-03.jpg" alt="Spareribs met aardappelwedges en salade" loading="lazy"></div><figcaption>Spareribs</figcaption></figure>
+      <figure class="g-broodje"><div class="foto"><img src="assets/google-01.jpg" alt="Belegd broodje met rosbief" loading="lazy"></div><figcaption>Broodjes</figcaption></figure>
+      <figure class="g-salade"><div class="foto"><img src="assets/google-05.jpg" alt="Salade met kip en saus" loading="lazy"></div><figcaption>Salades</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Afhalen of bezorgen -->
+<section id="bestellen" style="background:var(--meel)" class="py-16 md:py-24">
+  <div class="wrap">
+    <h2 style="font-size:clamp(36px,4.5vw,52px);font-weight:800;margin-bottom:40px">Afhalen of bezorgen</h2>
+    <div class="tweekol">
+      <div>
+        <h3 style="font-size:28px;font-weight:700;margin-bottom:12px">Afhalen</h3>
+        <p style="max-width:34ch">Bestel en haal op bij Tesselschadelaan 4, 3842 EH Harderwijk.</p>
+        <p class="mt-3"><a class="tekstlink" href="https://www.google.com/maps/search/?api=1&amp;query=Tesselschadelaan+4+3842+EH+Harderwijk" target="_blank" rel="noopener">Route plannen</a></p>
+      </div>
+      <div>
+        <h3 style="font-size:28px;font-weight:700;margin-bottom:12px">Bezorgen</h3>
+        <p style="max-width:34ch">Wij brengen het bij u thuis. Bestel online of bel ons.</p>
+      </div>
+    </div>
+    <p class="mt-12" style="font-size:19px;max-width:62ch">Online bestellen kan voor dezelfde dag. Wilt u voor een andere dag bestellen? Bel ons op <a href="tel:+31341786627" class="tekstlink">0341 786 627</a>.</p>
+    <div class="flex flex-wrap gap-4 mt-8">
+      <a href="https://www.ilfornoharderwijk.nl/" class="btn" style="padding:14px 26px">Online bestellen</a>
+      <a href="tel:+31341786627" class="btn btn-outline" style="padding:14px 26px">Bel 0341 786 627</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Openingstijden -->
+<section id="openingstijden" class="py-16 md:py-28">
+  <div class="wrap grid gap-12 md:grid-cols-12 md:items-center">
+    <div class="md:col-span-7">
+      <h2 style="font-size:clamp(36px,4.5vw,52px);font-weight:800;margin-bottom:32px">Wanneer we open zijn</h2>
+      <table class="tijden" style="max-width:560px">
+        <tbody>
+          <tr data-dag="1"><td>maandag</td><td>15:00 tot 22:00</td></tr>
+          <tr data-dag="2"><td>dinsdag</td><td>15:00 tot 22:00</td></tr>
+          <tr data-dag="3"><td>woensdag</td><td>14:00 tot 23:00</td></tr>
+          <tr data-dag="4"><td>donderdag</td><td>15:00 tot 22:00</td></tr>
+          <tr data-dag="5"><td>vrijdag</td><td>14:30 tot 23:30</td></tr>
+          <tr data-dag="6"><td>zaterdag</td><td>14:30 tot 23:30</td></tr>
+          <tr data-dag="0"><td>zondag</td><td>14:00 tot 23:30</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-6" style="color:var(--grijs)">Tesselschadelaan 4, 3842 EH Harderwijk</p>
+    </div>
+    <div class="md:col-span-5">
+      <img src="assets/google-06.jpg" alt="Verse salade in een wit schaaltje" loading="lazy" style="aspect-ratio:3/4;width:100%;max-width:440px;object-fit:cover;object-position:50% 55%;border-radius:6px;margin-left:auto;display:block">
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 4. Contact / footer -->
+<footer id="contact" style="background:var(--zwart);color:#fff" class="pt-20 pb-16 md:pt-28">
+  <div class="wrap">
+    <h2 style="font-size:clamp(48px,7vw,96px);font-weight:800;color:#fff;margin-bottom:36px">Trek gekregen?</h2>
+    <a href="tel:+31341786627" class="tel-groot">0341 786 627</a>
+    <div class="mt-10 space-y-1" style="color:rgba(255,255,255,.85)">
+      <p><a href="mailto:info@ilfornoharderwijk.nl" class="underline">info@ilfornoharderwijk.nl</a></p>
+      <p>Tesselschadelaan 4, 3842 EH Harderwijk</p>
+    </div>
+    <div class="mt-16 pt-8 flex flex-wrap items-end justify-between gap-6" style="border-top:1px solid rgba(255,255,255,.15)">
+      <div>
+        <p class="kop" style="font-weight:800;font-size:32px;color:#fff">IL FORNO</p>
+        <p style="font-size:15px;color:rgba(255,255,255,.7);margin-top:6px">Lunch &amp; diner in Harderwijk</p>
+      </div>
+      <a href="https://www.ilfornoharderwijk.nl/" class="underline" style="font-size:15px;color:rgba(255,255,255,.7)">Algemene voorwaarden</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele balk -->
+<div class="mobbalk">
+  <a href="tel:+31341786627" class="btn" style="flex:2;padding:14px 0;font-size:18px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">Bellen</a>
+  <a href="https://www.ilfornoharderwijk.nl/" style="flex:1;text-align:center;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px">Bestellen</a>
+</div>
+
+<script>
+  document.documentElement.classList.add('js');
+  var d = new Date().getDay();
+  var r = document.querySelector('.tijden tr[data-dag="' + d + '"]');
+  if (r) r.classList.add('vandaag');
+</script>
+</body>
+</html>
