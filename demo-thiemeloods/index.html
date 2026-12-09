@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiemeloods | Podium en evenementenlocatie in Nijmegen</title>
+<meta name="description" content="Concerten, comedy, quiz en jazz op maandag. Vier karakteristieke ruimtes te huur voor feest, borrel of vergadering, aan de Leemptstraat in Nijmegen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --petrol:#14302E; --diep:#0E2523; --vuren:#E6D3B5; --oker:#E2B43A;
+    --licht:#F3ECE0; --gedempt:#A9BDB8;
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--petrol);color:var(--licht);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip;padding-bottom:64px}
+  @media(min-width:768px){body{padding-bottom:0}}
+  h1,h2,h3,.kop{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.95;margin:0}
+  p{margin:0;max-width:62ch}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  @media(min-width:768px){.wrap{padding:0 32px}}
+  .num{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* knoppen */
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--oker);color:var(--petrol);font-weight:600;border-radius:4px;padding:14px 22px;text-decoration:none;transition:background .15s}
+  .btn:hover{background:#efc659}
+  .btn-groot{font-size:19px;padding:18px 28px}
+  .link{color:var(--licht);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--oker);font-weight:500}
+  .link:hover{text-decoration-color:var(--licht)}
+  .vuren .link{color:var(--petrol)}
+
+  /* balk-scheiding */
+  .balk{height:6px;background:var(--diep)}
+  .vuren .balk, .balk.op-vuren{background:var(--diep)}
+
+  /* demo-balk */
+  .demo{background:var(--diep);font-size:13px;line-height:1;padding:9px 20px;text-align:center;color:var(--gedempt)}
+  .demo a{color:var(--licht);text-decoration:underline;text-underline-offset:3px}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:30;background:var(--petrol);border-bottom:1px solid rgba(243,236,224,.12)}
+  header.top .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{height:44px;width:auto;filter:invert(1);mix-blend-mode:screen}
+  nav.hoofd{display:none;gap:30px;align-items:center}
+  nav.hoofd a{text-decoration:none;font-weight:500;font-size:16px}
+  nav.hoofd a:hover{color:var(--oker)}
+  @media(min-width:768px){nav.hoofd{display:flex}.belicoon{display:none!important}}
+  .belicoon{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;background:var(--oker);color:var(--petrol);border-radius:4px}
+  .desk-bel{display:none}
+  @media(min-width:768px){.desk-bel{display:inline-flex;padding:10px 18px}}
+
+  /* vaste belbalk mobiel */
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--oker);color:var(--petrol);text-align:center;font-weight:600;font-size:18px;padding:16px;text-decoration:none;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+  @media(min-width:768px){.belbalk{display:none}}
+
+  /* hero */
+  .hero{padding:0 0 56px}
+  .hero-grid{display:grid;gap:28px}
+  .hero-foto{order:-1;height:240px;margin:0 -20px;overflow:hidden;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%)}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+  .hero .regel{color:var(--oker);font-weight:600;font-size:16px;margin-bottom:14px}
+  .hero h1{font-size:clamp(52px,14vw,76px)}
+  .hero .intro{margin-top:22px;font-size:17px}
+  .hero .acties{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+  .hero .vertrouwen{margin-top:22px;color:var(--gedempt);font-size:15px}
+  .hero .vertrouwen b{color:var(--licht);font-weight:600}
+  .hero .vertrouwen .ster{color:var(--oker)}
+  @media(min-width:900px){
+    .hero{padding:48px 0 72px}
+    .hero-grid{grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+    .hero-foto{order:0;height:620px;margin:0}
+    .hero h1{font-size:clamp(76px,8vw,112px)}
+    .hero .intro{font-size:18px}
+  }
+
+  /* sectie basis */
+  section{position:relative}
+  .sec{padding:64px 0}
+  @media(min-width:768px){.sec{padding:96px 0}}
+  .sec h2{font-size:clamp(40px,7vw,68px);margin-bottom:34px}
+  .diep{background:var(--diep)}
+  .vuren{background:var(--vuren);color:var(--petrol)}
+
+  /* agenda */
+  .agenda-grid{display:grid;gap:36px}
+  @media(min-width:900px){.agenda-grid{grid-template-columns:7fr 5fr;gap:64px}}
+  .rij{display:grid;grid-template-columns:78px 1fr auto;gap:2px 16px;padding:18px 0;border-top:1px solid rgba(243,236,224,.16);align-items:baseline}
+  .rij:last-of-type{border-bottom:1px solid rgba(243,236,224,.16)}
+  .rij .dag{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--oker);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rij .titel{font-weight:600;font-size:18px;line-height:1.35}
+  .rij .tijd{color:var(--gedempt);font-size:15px;grid-column:2}
+  .rij .prijs{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:26px;grid-column:3;grid-row:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rij .uit{color:var(--gedempt);font-family:'Instrument Sans',sans-serif;font-weight:500;font-size:15px}
+  .rij.gedempt .titel{color:var(--gedempt)}
+  .rij .extra{grid-column:2/4;font-size:15px;color:var(--gedempt)}
+  .rij .extra b{color:var(--licht);font-weight:600}
+  .agenda-foto{margin-top:0}
+  .agenda-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% center}
+  @media(min-width:900px){.agenda-foto{position:sticky;top:96px;align-self:start}}
+
+  /* vaste avonden */
+  .vast{display:grid;gap:8px 40px;padding:30px 0;border-top:1px solid rgba(243,236,224,.16)}
+  .vast:last-child{border-bottom:1px solid rgba(243,236,224,.16)}
+  .vast .dagnaam{font-size:clamp(48px,9vw,92px);color:var(--oker)}
+  .vast h3{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:21px;letter-spacing:0;line-height:1.3;margin-bottom:6px}
+  .vast .meta{color:var(--gedempt);margin-top:6px;font-size:16px}
+  @media(min-width:768px){.vast{grid-template-columns:5fr 7fr;align-items:center}}
+
+  /* ruimtes */
+  .intro-ruimte{max-width:62ch;margin-bottom:56px}
+  .ruimte{display:grid;gap:26px;margin-bottom:72px;align-items:center}
+  @media(min-width:900px){
+    .ruimte{grid-template-columns:1fr 1fr;gap:72px;margin-bottom:96px}
+    .ruimte.om .tekst{order:2}
+  }
+  .cap{display:flex;align-items:baseline;gap:12px;margin:2px 0 12px}
+  .cap .num{font-size:clamp(84px,14vw,132px);line-height:.85;position:relative}
+  .cap .num::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:6px;background:var(--oker)}
+  .cap .eenheid{font-weight:600;font-size:17px}
+  .ruimte h3{font-size:clamp(36px,5vw,52px);margin:20px 0 10px}
+  .ruimte .tekst p+p{margin-top:12px}
+  .ruimte .spec{font-size:15px;opacity:.82;margin-top:14px}
+  .foto-punt{clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%)}
+  .foto-punt img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 55%}
+  .foto-foyer{aspect-ratio:1.2/1;overflow:hidden}
+  .foto-foyer img{width:100%;height:100%;object-fit:cover;object-position:100% center}
+  .foto-proef{aspect-ratio:4/5;overflow:hidden}
+  .foto-proef img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  @media(min-width:900px){.foto-proef{max-width:440px}.foto-punt{max-width:460px}}
+  .samen{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(28px,4.5vw,46px);line-height:1;margin:-32px 0 64px;padding:18px 0;border-top:6px solid var(--diep);border-bottom:6px solid var(--diep)}
+  @media(min-width:900px){.samen{margin:-48px 0 88px}}
+
+  /* balkverbinding-kader */
+  .kader{position:relative}
+  .kader::before,.kader::after{content:"";position:absolute;pointer-events:none}
+  .kader::before{inset:0 -12px;border-top:2px solid var(--kc,var(--oker));border-bottom:2px solid var(--kc,var(--oker))}
+  .kader::after{inset:-12px 0;border-left:2px solid var(--kc,var(--oker));border-right:2px solid var(--kc,var(--oker))}
+  .kader.op-vuren{--kc:var(--petrol)}
+  .salon{display:grid;gap:18px;padding:36px 28px;margin:12px}
+  @media(min-width:768px){.salon{grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:48px 56px;margin:12px 0 0}}
+  .salon .cap{margin:0}
+  .salon h3{font-size:clamp(36px,5vw,52px);margin:0 0 10px}
+
+  /* eten */
+  .eten-grid{display:grid;gap:28px;align-items:start}
+  .eten-grid .groot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .eten-grid .klein{width:62%;margin-left:auto;margin-top:-56px;border:6px solid var(--vuren);position:relative}
+  .eten-grid .klein img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  @media(min-width:900px){
+    .eten-grid{grid-template-columns:7fr 4fr;gap:0}
+    .eten-grid .klein{width:100%;margin:40px 0 0 -48px}
+    .eten-tekst{grid-column:1/-1;margin-top:-190px;position:relative;max-width:520px}
+  }
+  .eten-tekst{margin-top:8px}
+
+  /* zakelijk */
+  .zak>*{max-width:820px}
+  .zak table{width:100%;border-collapse:collapse;margin-top:32px;font-size:17px}
+  .zak th,.zak td{text-align:left;padding:14px 12px 14px 0;border-top:1px solid rgba(20,48,46,.28);vertical-align:baseline}
+  .zak tr:last-child th,.zak tr:last-child td{border-bottom:1px solid rgba(20,48,46,.28)}
+  .zak th{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em}
+  .zak td b{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+
+  /* reviews */
+  .score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+  .score h2{margin:0}
+  .reviews{columns:1;column-gap:48px}
+  @media(min-width:768px){.reviews{columns:2}}
+  .rev{break-inside:avoid;margin:0 0 36px;padding-top:20px;border-top:2px solid var(--oker)}
+  .rev .sterren{color:var(--oker);letter-spacing:2px;font-size:18px}
+  .rev .sterren span{color:rgba(243,236,224,.25)}
+  .rev blockquote{margin:8px 0 10px;font-size:17px}
+  .rev.groot blockquote{font-size:22px;line-height:1.45;font-weight:500}
+  .rev cite{font-style:normal;font-weight:600}
+  .rev .wanneer{color:var(--gedempt);font-size:14px}
+
+  /* contact */
+  .contact-grid{display:grid;gap:56px}
+  @media(min-width:900px){.contact-grid{grid-template-columns:5fr 6fr;gap:80px;align-items:start}}
+  .contact-foto{aspect-ratio:1.7/1;overflow:hidden}
+  .contact-foto img{width:100%;height:100%;object-fit:cover;object-position:50% center}
+  .gegevens{padding:32px 26px;margin:12px}
+  @media(min-width:768px){.gegevens{padding:44px 44px;margin:12px 0}}
+  .gegevens dl{margin:0 0 28px;display:grid;gap:14px}
+  .gegevens dt{color:var(--gedempt);font-size:14px}
+  .gegevens dd{margin:0;font-size:18px;font-weight:500}
+  .gegevens dd a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--oker);text-decoration-thickness:2px}
+  .gegevens .tel{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:36px;line-height:1;text-decoration:none!important}
+  form{display:grid;gap:14px;grid-template-columns:1fr 1fr;border-top:1px solid rgba(243,236,224,.16);padding-top:26px}
+  form h3{grid-column:1/-1;font-size:34px}
+  form label{display:grid;gap:5px;font-size:14px;color:var(--gedempt)}
+  form .vol{grid-column:1/-1}
+  form input,form select,form textarea{font:inherit;font-size:16px;color:var(--licht);background:var(--petrol);border:1px solid rgba(243,236,224,.3);border-radius:4px;padding:11px 12px;width:100%}
+  form select option{color:#14302E;background:#E6D3B5}
+  form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--oker);outline-offset:1px}
+  form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;grid-column:1/-1;justify-self:start}
+  @media(max-width:520px){form{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{background:var(--diep);padding:44px 0;color:var(--gedempt);font-size:15px;border-top:6px solid var(--petrol)}
+  footer .in{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center}
+  footer .logo{height:52px}
+  footer a{color:var(--licht)}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="demo">Demo voor Thiemeloods, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="top">
+  <div class="wrap in">
+    <a href="#top" aria-label="Thiemeloods, naar boven"><img class="logo" src="assets/site-05.png" alt="Thiemeloods"></a>
+    <nav class="hoofd" aria-label="Hoofdmenu">
+      <a href="#agenda">Agenda</a>
+      <a href="#huren">Ruimte huren</a>
+      <a href="#zakelijk">Zakelijk</a>
+      <a href="#contact">Contact</a>
+      <a class="btn desk-bel" href="tel:+31653433963">Bel ons</a>
+    </nav>
+    <a class="belicoon" href="tel:+31653433963" aria-label="Bel Thiemeloods">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="regel">Podium en evenementenlocatie in Nijmegen</p>
+      <h1>Een loods vol goede avonden.</h1>
+      <p class="intro">Concerten, comedy, quiz en jazz op maandag. En vier karakteristieke ruimtes voor jouw feest, borrel of vergadering, met huisgemaakte catering uit eigen keuken. Aan de Leemptstraat, tegenover het Thiemepark.</p>
+      <div class="acties">
+        <a class="btn btn-groot" href="tel:+31653433963">Ruimte huren? Bel 06 53433963</a>
+        <a class="link" href="#agenda">Bekijk de agenda</a>
+      </div>
+      <p class="vertrouwen"><span class="ster">★</span> <b>4,4 op Google</b> uit 290 reviews</p>
+    </div>
+    <div class="hero-foto">
+      <img src="assets/google-03.jpg" alt="Bezoekers aan statafels onder de houten balken van de Thiemeloods">
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- AGENDA -->
+<section class="sec" id="agenda">
+  <div class="wrap agenda-grid">
+    <div>
+      <h2>Binnenkort in de loods</h2>
+      <div class="rij gedempt">
+        <span class="dag">wo 9</span>
+        <span class="titel">De Bezieling: eerbetoon aan Leonard Cohen</span>
+        <span class="prijs uit">Uitverkocht</span>
+        <span class="tijd">20:00</span>
+      </div>
+      <div class="rij">
+        <span class="dag">wo 9</span>
+        <span class="titel">The Wednesday Quiz</span>
+        <span class="prijs">€3</span>
+        <span class="tijd">21:00</span>
+      </div>
+      <div class="rij">
+        <span class="dag">do 10</span>
+        <span class="titel">Comedy Corner Nijmegen</span>
+        <span class="prijs">€15</span>
+        <span class="tijd">20:00</span>
+      </div>
+      <div class="rij">
+        <span class="dag">vr 11</span>
+        <span class="titel">Thieme's feestelijke kerstboomspecial</span>
+        <span class="prijs"></span>
+        <span class="tijd">11 t/m 13 december</span>
+      </div>
+      <div class="rij">
+        <span class="dag">vr 11</span>
+        <span class="titel">Thieme's ultieme kerstboombingo</span>
+        <span class="prijs">Gratis</span>
+        <span class="tijd">16:00</span>
+      </div>
+      <div class="rij">
+        <span class="dag">zo 13</span>
+        <span class="titel">Dayna Kurtz &amp; Robert Maché</span>
+        <span class="prijs">€25,79</span>
+        <span class="tijd">16:00 uitverkocht</span>
+        <span class="extra"><b>Extra show om 20:00</b></span>
+      </div>
+      <div class="rij">
+        <span class="dag">do 17</span>
+        <span class="titel">Dylan LeBlanc</span>
+        <span class="prijs">€23,29</span>
+        <span class="tijd">20:00</span>
+      </div>
+      <p style="margin-top:28px"><a class="link" href="https://thiemeloods.nl/index.php/events/">Volledige agenda en tickets</a></p>
+    </div>
+    <div class="agenda-foto">
+      <img src="assets/site-12.jpg" alt="Duo op het podium van de Thiemeloods">
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- VASTE AVONDEN -->
+<section class="sec diep" id="vast">
+  <div class="wrap">
+    <h2>Elke week, elke maand</h2>
+    <div class="vast">
+      <div class="dagnaam kop">Maandag</div>
+      <div>
+        <h3>JOM, Jazz Op Maandag</h3>
+        <p>Live jazz en sessie in het Proeflokaal, een open podium voor de liefhebber van livemuziek.</p>
+        <p class="meta">Deur 20:00, aanvang 20:30, <span class="num">€5</span></p>
+      </div>
+    </div>
+    <div class="vast">
+      <div class="dagnaam kop">Woensdag</div>
+      <div>
+        <h3>The Wednesday Quiz</h3>
+        <p>Local or international, iedereen is welkom bij de leukste quizavond van Nijmegen.</p>
+        <p class="meta">21:00, <span class="num">€3</span></p>
+      </div>
+    </div>
+    <div class="vast">
+      <div class="dagnaam kop">Elke 2e zondag</div>
+      <div>
+        <h3>Vinylcafé</h3>
+        <p>Samen luisteren naar favoriete lp's en singles. Jos Veenker draait jouw meegebrachte platen.</p>
+        <p class="meta">14:30 tot 18:00, gratis</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- RUIMTE HUREN -->
+<section class="sec vuren" id="huren">
+  <div class="wrap">
+    <h2>De plek voor jouw event</h2>
+    <p class="intro-ruimte">Vier ruimtes, los of samen te huren. Voor feesten, borrels, lezingen, presentaties en meer. Voor een prijsopgave bel je ons op <a class="link" href="tel:+31653433963">06 53433963</a>.</p>
+
+    <!-- Bovenzaal -->
+    <div class="ruimte">
+      <div class="foto-punt"><img src="assets/google-02.jpg" alt="De Bovenzaal met podium onder het hoge houten dak"></div>
+      <div class="tekst">
+        <div class="cap"><span class="num">120</span><span class="eenheid">personen</span></div>
+        <h3>Bovenzaal</h3>
+        <p>Theaterzaal onder karakteristieke balken van Noors hout, met een eigen artiesteningang. Podium van 4 x 3 meter met vleugel, theaterlicht en professioneel geluid. Ook een bar, beamer met scherm en microfoons.</p>
+        <p>Bereikbaar per trap en per lift.</p>
+        <p class="spec">160 m², gemiddelde hoogte 5 m</p>
+      </div>
+    </div>
+
+    <!-- Foyer -->
+    <div class="ruimte om">
+      <div class="foto-foyer"><img src="assets/site-02.jpg" alt="De Foyer met houten wanden en balken"></div>
+      <div class="tekst">
+        <div class="cap"><span class="num">90</span><span class="eenheid">personen</span></div>
+        <h3>Foyer</h3>
+        <p>Retro, met houten wanden, robuuste balken en een klein podium. De bar en het terras tegenover het Thiemepark maken de Foyer ideaal voor borrels, recepties en feesten.</p>
+        <p class="spec">100 m², hoogte 2,60 m</p>
+      </div>
+    </div>
+
+    <!-- Proeflokaal -->
+    <div class="ruimte">
+      <div class="foto-proef"><img src="assets/google-01.jpg" alt="Een biertje aan de bar van het Proeflokaal"></div>
+      <div class="tekst">
+        <div class="cap"><span class="num">60</span><span class="eenheid">personen</span></div>
+        <h3>Proeflokaal</h3>
+        <p>Robuust, met een klein podium. Voor besloten feesten en borrels, kleinere bijeenkomsten en optredens. Ook proeverijen en table d'hôtes vinden hier plaats.</p>
+        <p class="spec">100 m², hoogte 2,40 m en 5 m</p>
+      </div>
+    </div>
+
+    <p class="samen">Foyer en Proeflokaal samen: tot 150 personen.</p>
+
+    <!-- Salon -->
+    <div class="kader op-vuren salon">
+      <div class="cap"><span class="num">15</span><span class="eenheid">personen</span></div>
+      <div>
+        <h3>Salon</h3>
+        <p>Frisse ruimte met de voor de loods zo kenmerkende balken en een inspiration wall. Een grote balkhouten tafel (0,90 x 3,60 m) met LCD-scherm, voor kleinere meetings, workshops en presentaties.</p>
+        <p class="spec">30 m², gemiddelde hoogte 4 m</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- ETEN EN TERRAS -->
+<section class="sec vuren" id="eten" style="padding-bottom:72px">
+  <div class="wrap">
+    <h2 style="margin-bottom:40px">Eten en terras</h2>
+    <div class="eten-grid">
+      <div class="groot"><img src="assets/google-05.jpg" alt="Warm buffet met rijst, vlees, kip en geroosterde groenten"></div>
+      <div class="klein"><img src="assets/google-06.jpg" alt="Het terras met uitzicht op het Thiemepark"></div>
+      <div class="eten-tekst">
+        <p>Van koffie en thee met iets zoets en hartige borrelhapjes tot een uitgebreide lunch of een verzorgd dinerbuffet. Alles is huisgemaakt en met zorg bereid door ons eigen keukenteam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- ZAKELIJK -->
+<section class="sec vuren" id="zakelijk">
+  <div class="wrap zak">
+    <h2>Een plek met karakter</h2>
+    <p>Een inspirerend alternatief voor standaard vergadercentra en feestzalen, voor organisaties, bedrijven en particulieren. Vergadering, presentatie of workshop, maar ook lunch, borrel of diner. Geluid, beamer, scherm, microfoons en flip-overs zijn aanwezig en voor elk evenement leveren we maatwerk.</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Bovenzaal</th><td>theater <b>±100</b></td><td>aan tafels <b>±60</b></td></tr>
+        <tr><th scope="row">Foyer</th><td>zittend <b>35</b></td><td>staand <b>90</b></td></tr>
+        <tr><th scope="row">Proeflokaal</th><td>zittend <b>25</b></td><td>staand <b>60</b></td></tr>
+        <tr><th scope="row">Salon</th><td>tot <b>15</b></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="score"><h2>4,4 op Google, 290 reviews</h2></div>
+    <div class="reviews">
+      <figure class="rev groot">
+        <div class="sterren" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote>"Leuk, authentiek podium. Uitstekend verzorgde horeca met verrassende keuzes aan eten en drinken. Wij hebben hier een concert van Anneke van Giersbergen bijgewoond. Geweldig!! Zeer intieme setting, het zaaltje " op zolder" zorgt voor een heel bijzondere sfeer. Zeker voor herhaling vatbaar!!"</blockquote>
+        <cite>Ruud Bout</cite> <span class="wanneer">7 jaar geleden</span>
+      </figure>
+      <figure class="rev">
+        <div class="sterren" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote>"Wat hebben we een leuke avond gehad! Noor en Vincent hebben fijn meegedacht en alles verliep op rolletjes. Superleuke locatie voor feestjes!"</blockquote>
+        <cite>Mayke Oakes</cite> <span class="wanneer">5 maanden geleden</span>
+      </figure>
+      <figure class="rev">
+        <div class="sterren" aria-label="4 van 5 sterren">★★★★<span>★</span></div>
+        <blockquote>"Gisteravond naar een akoestisch roots/folk optreden geweest. De Thiemeloods was perfect voor dit intieme optreden. Sfeer was geweldig, fijne mensen. Het optreden was fantastisch btw."</blockquote>
+        <cite>Bert Alexander</cite> <span class="wanneer">7 maanden geleden</span>
+      </figure>
+      <figure class="rev">
+        <div class="sterren" aria-label="4 van 5 sterren">★★★★<span>★</span></div>
+        <blockquote>"Gezellige tent waar je lekker een feestje kunt bouwen. Goed bier en leuke bediening."</blockquote>
+        <cite>Arnoud Boonstra</cite> <span class="wanneer">6 maanden geleden</span>
+      </figure>
+      <figure class="rev">
+        <div class="sterren" aria-label="5 van 5 sterren">★★★★★</div>
+        <blockquote>"Super fijne locatie, heerlijk eten en mooie intieme optredens."</blockquote>
+        <cite>Arjan H</cite> <span class="wanneer">een jaar geleden</span>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="balk"></div>
+
+<!-- CONTACT -->
+<section class="sec diep" id="contact">
+  <div class="wrap">
+    <h2>Kom langs, of bel</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-foto"><img src="assets/site-02.jpg" alt="De gevel van de Thiemeloods met gele luifel"></div>
+      </div>
+      <div class="kader gegevens">
+        <dl>
+          <div><dt>Adres</dt><dd>Leemptstraat 34<br>6512 EN Nijmegen</dd></div>
+          <div><dt>Telefoon</dt><dd><a class="tel" href="tel:+31653433963">06 53433963</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:info@thiemeloods.nl">info@thiemeloods.nl</a></dd></div>
+          <div><dt>Openingstijden (Google)</dt><dd>Ma t/m zo 18:00 tot 22:00</dd></div>
+        </dl>
+        <form action="mailto:info@thiemeloods.nl" method="post" enctype="text/plain">
+          <h3>Vraag een prijsopgave aan</h3>
+          <label>Naam<input type="text" name="naam" required autocomplete="name"></label>
+          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+          <label>Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
+          <label>Datum<input type="date" name="datum"></label>
+          <label>Aantal personen<input type="number" name="aantal" min="1" inputmode="numeric"></label>
+          <label>Ruimte
+            <select name="ruimte">
+              <option>Weet ik nog niet</option>
+              <option>Bovenzaal</option>
+              <option>Foyer</option>
+              <option>Proeflokaal</option>
+              <option>Foyer en Proeflokaal samen</option>
+              <option>Salon</option>
+            </select>
+          </label>
+          <label class="vol">Bericht<textarea name="bericht" rows="4"></textarea></label>
+          <button class="btn" type="submit">Verstuur aanvraag</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap in">
+    <img class="logo" src="assets/site-05.png" alt="Thiemeloods">
+    <p>Leemptstraat 34<br>6512 EN Nijmegen</p>
+    <p><a href="tel:+31653433963">06 53433963</a><br><a href="mailto:info@thiemeloods.nl">info@thiemeloods.nl</a></p>
+  </div>
+</footer>
+
+<a class="belbalk" href="tel:+31653433963">Bel 06 53433963</a>
+
+</body>
+</html>
