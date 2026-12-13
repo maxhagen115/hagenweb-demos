@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smook en Smaak | BBQ-traiteur uit Ede</title>
+<meta name="description" content="Smook en Smaak is een BBQ-traiteur uit Ede. Michiel en Dirk-Jan koken bij u op locatie, van burgers tot low 'n slow van de barbecue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --rook:#1E1512; --kool:#2A1D18; --bordeaux:#6B1D21; --goud:#D9A21B; --goud-licht:#E8B83A;
+    --as:#F2E6D0; --gedempt:#B8A48C;
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--rook);color:var(--as);font-family:'Karla',sans-serif;font-size:17px;line-height:1.65;padding-bottom:64px;-webkit-font-smoothing:antialiased}
+  @media(min-width:768px){body{font-size:18px;padding-bottom:0}}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.04;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  h1,h2,h3,.slab{font-family:'Alfa Slab One',serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+  p{margin:0}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--goud);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  @media(min-width:768px){.wrap{padding:0 32px}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;text-decoration:none;transition:background .15s,transform .15s}
+  .btn-gold{background:var(--goud);color:var(--rook)}
+  .btn-gold:hover{background:var(--goud-licht);transform:translateY(-1px)}
+  .btn-gold:active{transform:scale(.98)}
+  .btn-outline{border:1.5px solid var(--goud);color:var(--goud);padding:8px 20px;font-size:16px}
+  .btn-outline:hover{background:var(--goud);color:var(--rook);transform:translateY(-1px)}
+  .btn-lg{padding:16px 30px;font-size:19px}
+
+  /* demobalk + header */
+  .demo{background:var(--bordeaux);color:var(--as);font-size:13px;text-align:center;padding:6px 12px;line-height:1.4}
+  .demo a{text-decoration:underline;text-underline-offset:2px}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(30,21,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,162,27,.15)}
+  header .in{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:block;width:102px;height:44px;overflow:hidden;position:relative;flex:none}
+  .logo img{position:absolute;max-width:none;width:116.4px;height:68.6px;left:-4px;top:-8.3px}
+  nav.desk{display:none;align-items:center;gap:32px;font-weight:500}
+  nav.desk a.l{text-decoration:none;color:var(--as)}
+  nav.desk a.l:hover{color:var(--goud)}
+  @media(min-width:768px){nav.desk{display:flex}.callicon{display:none!important}}
+  .callicon{width:44px;height:44px;padding:0}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden}
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-photo{position:relative;order:-1;height:46vh;min-height:300px;margin:18px 20px 0}
+  .hero-photo .glow{position:absolute;inset:-12% -10% -4%;background:radial-gradient(closest-side,rgba(217,162,27,.25),transparent 75%);pointer-events:none}
+  .hero-photo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:55% 60%;border-radius:999px 999px 0 0}
+  .hero-text{padding:26px 20px 40px}
+  .hero-text .eyebrow{color:var(--goud);font-weight:500;font-size:16px;margin-bottom:8px}
+  .hero-text h1{font-size:clamp(44px,12.5vw,88px)}
+  @media(min-width:900px){.hero-text h1{font-size:clamp(56px,6vw,88px)}}
+  .hero-text .intro{margin-top:14px;color:var(--as);font-size:16.5px;line-height:1.55;max-width:34ch}
+  .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+  .hero-cta .link{text-decoration:underline;text-underline-offset:4px;font-weight:500}
+  .hero-cta .link:hover{color:var(--goud)}
+  .trust{margin-top:18px;display:flex;align-items:center;gap:10px;color:var(--gedempt);font-size:16px}
+  .stars{display:flex;gap:2px;color:var(--goud)}
+  .stars svg{width:18px;height:18px}
+  @media(min-width:900px){
+    .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;min-height:calc(100vh - 100px);max-height:820px}
+    .hero-text{grid-column:1 / span 5;padding:56px 0 56px 32px;margin-left:auto;width:100%;max-width:560px}
+    .hero-text .intro{font-size:18px;line-height:1.6;max-width:36ch}
+    .hero-photo{order:0;grid-column:6 / span 7;margin:0;height:min(680px,calc(100vh - 130px));align-self:end}
+  }
+  @media(min-width:1300px){.hero-text{padding-left:calc((100vw - 1200px)/2 + 32px - 0px);max-width:none;padding-right:20px}}
+  .js .hero-photo .glow{animation:flicker 3.2s ease-out 1}
+  @keyframes flicker{0%{opacity:.2}12%{opacity:.9}20%{opacity:.5}34%{opacity:1}46%{opacity:.75}100%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.js .hero-photo .glow{animation:none}html{scroll-behavior:auto}}
+
+  /* sections */
+  section{padding:64px 0}
+  @media(min-width:768px){section{padding:104px 0}}
+  main h2{font-size:clamp(32px,5vw,52px);line-height:1.1}
+  .hero-text h1 span{display:block;white-space:nowrap}
+  .lead{color:var(--gedempt);max-width:48ch;margin-top:16px}
+  .ph{border-radius:6px;overflow:hidden;position:relative;background:var(--kool)}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  figcaption{font-size:15px;color:var(--gedempt);margin-top:8px;line-height:1.4}
+
+  /* mozaiek */
+  .mozaiek{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 14px}
+  .mozaiek figure{margin:0;flex:none;width:68vw;scroll-snap-align:start}
+  .mozaiek figure:first-child{width:84vw}
+  .mozaiek .ph{aspect-ratio:3/4}
+  .mozaiek figure:first-child .ph,.mozaiek figure:nth-child(2) .ph{aspect-ratio:4/3}
+  @media(min-width:900px){
+    .mozaiek{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;overflow:visible;margin:48px 0 0;padding:0}
+    .mozaiek figure,.mozaiek figure:first-child{width:auto}
+    .mozaiek figure:nth-child(1){grid-column:span 7}
+    .mozaiek figure:nth-child(2){grid-column:span 5;display:flex;flex-direction:column}
+    .mozaiek figure:nth-child(2) .ph{flex:1;aspect-ratio:auto}
+    .mozaiek figure:nth-child(n+3){grid-column:span 4}
+    .mozaiek figure:nth-child(n+3) .ph{aspect-ratio:3/4}
+    .mozaiek figure:nth-child(1) .ph{aspect-ratio:4/3}
+  }
+  .mozaiek .ph img{position:absolute;inset:0}
+
+  /* stappen */
+  .steps-grid{display:grid;gap:36px;margin-top:40px}
+  @media(min-width:900px){.steps-grid{grid-template-columns:5fr 6fr;gap:72px;align-items:center}}
+  .slant{clip-path:polygon(0 0,100% 0,100% 88%,0 100%);aspect-ratio:4/3.3;border-radius:0}
+  .slant img{position:absolute;inset:0;object-position:40% 60%}
+  .step{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;padding:24px 0}
+  .step+.step{border-top:1px solid rgba(217,162,27,.3)}
+  .step .n{font-family:'Alfa Slab One',serif;font-size:56px;line-height:1;color:var(--goud)}
+  .step h3{font-size:26px;margin-bottom:6px}
+  .step p{color:var(--gedempt)}
+
+  /* over ons */
+  .about-photo{aspect-ratio:16/9;margin-top:36px}
+  .about-photo img{position:absolute;inset:0;object-position:center 45%}
+  .about-cols{display:grid;gap:22px;margin-top:40px}
+  @media(min-width:900px){.about-cols{grid-template-columns:5fr 6fr;gap:72px}}
+  .about-strip{aspect-ratio:21/9;margin-top:48px;border-radius:24px 6px 6px 6px}
+  .about-strip img{position:absolute;inset:0}
+  @media(max-width:700px){.about-strip{aspect-ratio:16/9}}
+
+  /* reviews */
+  .reviews{background:var(--bordeaux)}
+  .bigq{font-family:'Alfa Slab One',serif;font-size:clamp(24px,3.6vw,34px);line-height:1.3;letter-spacing:-.01em;margin:36px 0 0;max-width:30em}
+  .who{margin-top:14px;font-size:16px;color:var(--as);opacity:.85}
+  .masonry{columns:1;column-gap:24px;margin-top:48px}
+  @media(min-width:768px){.masonry{columns:2}}
+  .masonry blockquote{break-inside:avoid;margin:0 0 24px;padding:22px 24px;background:rgba(30,21,18,.32);border-radius:6px}
+  .masonry blockquote:nth-child(2){border-radius:24px 6px 6px 6px}
+  .masonry p{font-size:17px}
+
+  /* contact */
+  .contact-grid{display:grid;gap:44px}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+  .contact-info dl{margin:30px 0 0;display:grid;gap:14px}
+  .contact-info dt{color:var(--goud);font-weight:700;font-size:16px}
+  .contact-info dd{margin:0}
+  .contact-info .mail{text-decoration:underline;text-underline-offset:4px}
+  .form-wrap{display:grid;gap:26px}
+  @media(min-width:1100px){.form-wrap{grid-template-columns:1fr 220px}}
+  form{display:grid;gap:16px}
+  label{display:block;font-weight:500;font-size:16px;margin-bottom:4px}
+  input,textarea{width:100%;box-sizing:border-box;background:var(--kool);border:1px solid rgba(242,230,208,.25);border-radius:6px;color:var(--as);font:inherit;padding:12px 14px}
+  input:focus,textarea:focus{outline:2px solid var(--goud);outline-offset:1px;border-color:var(--goud)}
+  .two{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  form button{border:0;cursor:pointer;font-family:inherit;justify-self:start;padding:14px 28px;font-size:17px}
+  .arch{display:none;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  @media(min-width:1100px){.arch{display:block}}
+
+  footer{background:var(--bordeaux);padding:32px 0}
+  footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:16px}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--goud);color:var(--rook);text-align:center;font-weight:700;font-size:18px;padding:16px;text-decoration:none;box-shadow:0 -4px 18px rgba(0,0,0,.35)}
+  @media(min-width:768px){.callbar{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="demo">Demo voor Smook en Smaak, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="site">
+  <div class="wrap in">
+    <a href="#top" class="logo" aria-label="Smook en Smaak"><img src="assets/logo-oud.png" alt="Smook en Smaak"></a>
+    <nav class="desk" aria-label="Hoofdmenu">
+      <a class="l" href="#wat">Wat we doen</a>
+      <a class="l" href="#over">Over ons</a>
+      <a class="l" href="#contact">Contact</a>
+      <a class="btn btn-outline" href="tel:+31629359760">Bel ons</a>
+    </nav>
+    <a class="btn btn-gold callicon" href="tel:+31629359760" aria-label="Bel 06 29 35 97 60">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. Hero -->
+<section class="hero" style="padding:0">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">BBQ-traiteur uit Ede</p>
+      <h1><span>Uw feest.</span> <span>Ons vuur.</span></h1>
+      <p class="intro">Michiel en Dirk-Jan koken bij u op locatie, van burgers tot low 'n slow van de barbecue. Zij denken vooraf mee en regelen alles, u geniet met uw gasten.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="tel:+31629359760">Bel 06 29 35 97 60</a>
+        <a class="link" href="mailto:info@smookensmaak.nl?subject=Mijn%20feestdatum">Mail uw datum</a>
+      </div>
+      <div class="trust">
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+        </span>
+        <span>4,7 uit 32 Google-reviews</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="glow"></div>
+      <img src="assets/site-06.jpg" alt="Onder de tent met lichtsnoeren staat de kok bij de barbecue" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- 2. Wat er op het vuur gaat -->
+<section id="wat" style="background:var(--kool)">
+  <div class="wrap">
+    <h2>Van het rooster, recht de hand in.</h2>
+    <p class="lead">Alles wordt ter plekke gekookt, met zorg bereid. Ook voor gasten met dieetwensen is er iets lekkers.</p>
+    <div class="mozaiek">
+      <figure><div class="ph"><img src="assets/site-04.jpg" alt="Gevulde puntpaprika's van het vuur" loading="lazy"></div><figcaption>Gevulde puntpaprika's</figcaption></figure>
+      <figure><div class="ph"><img src="assets/google-02.jpg" alt="Burgers op een schaal" loading="lazy"></div><figcaption>Burgers op de schaal</figcaption></figure>
+      <figure><div class="ph"><img src="assets/google-05.jpg" alt="Paprika's op de kamado" loading="lazy"></div><figcaption>Paprika's op de kamado</figcaption></figure>
+      <figure><div class="ph"><img src="assets/google-06.jpg" alt="Dessert bij het vuur" loading="lazy"></div><figcaption>Dessert bij het vuur</figcaption></figure>
+      <figure><div class="ph"><img src="assets/google-03.jpg" alt="Burger bij de vuurschaal" loading="lazy"></div><figcaption>Burger bij de vuurschaal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Hoe het gaat -->
+<section id="hoe">
+  <div class="wrap">
+    <h2>Hoe het gaat</h2>
+    <div class="steps-grid">
+      <div class="ph slant"><img src="assets/site-01.jpg" alt="Opstelling met tent, vuurschaal en kratten" loading="lazy"></div>
+      <div>
+        <div class="step"><span class="n">1</span><div><h3>Vooraf meedenken</h3><p>Wij bepalen samen met u de gerechten en de keuze. Vragen over dieetwensen? Bespreek ze gerust.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Op uw feest</h3><p>Tent, vuur en koken ter plekke. Uw gasten zien en ruiken het eten ontstaan.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Uitserveren</h3><p>In overleg over het tijdstip. U hoeft niets te doen, behalve genieten.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Over ons -->
+<section id="over" style="background:var(--kool)">
+  <div class="wrap">
+    <div class="ph about-photo"><img src="assets/site-05.jpg" alt="Michiel en Dirk-Jan van Smook en Smaak" loading="lazy"></div>
+    <div class="about-cols">
+      <h2>De jongens van Smook en Smaak</h2>
+      <div>
+        <p>Michiel en Dirk-Jan zijn Smook en Smaak, een traiteur uit Ede. Zij koken op vuur en houtskool, bij u op locatie.</p>
+        <p style="margin-top:14px">Catering en beleving horen bij elkaar: de tent, de vuurschalen en de lichtsnoeren maken van uw feest een avond om van te genieten. Eerst denken zij met u mee over wat er op het vuur gaat, daarna regelen zij de rest.</p>
+      </div>
+    </div>
+    <div class="ph about-strip"><img src="assets/site-03.jpg" alt="Tent op een bosterrein" loading="lazy" style="object-position:center 55%"></div>
+  </div>
+</section>
+
+<!-- 5. Reviews -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2>Wat gasten zeggen</h2>
+    <div class="trust" style="color:var(--as);margin-top:12px">
+      <span class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.200l7.100-.6z"/></svg>
+      </span>
+      <span>4,7 uit 32 Google-reviews</span>
+    </div>
+    <figure style="margin:0">
+      <blockquote class="bigq" style="margin-top:36px">&ldquo;Fantastisch ! Alle verwachtingen overtroffen. Michiel en Dirk-Jan nemen je alles uit handen, komen alle afspraken na en denken goed mee. Alle gasten waren lyrisch over het eten! Een gouden zet voor op je feest!&rdquo;</blockquote>
+      <figcaption class="who" style="font-size:16px;color:var(--as)">Lenneke Kapitein, Google, 5 sterren</figcaption>
+    </figure>
+    <div class="masonry">
+      <blockquote>
+        <p>&ldquo;We hebben de jongens van Smook en Smaak voor ons feest ingehuurd. Zij hebben ons enorm geholpen met de voorbereidingen. Tijdens het feest hebben zij heerlijke hapjes voor ons en onze gasten klaargemaakt. Iedereen heeft genoten en heerlijk gegeten.&rdquo;</p>
+        <p class="who">Christine van Donselaar, Google, 5 sterren</p>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;Lekker gegeten en alles met zorg bereid, ook voor degenen met de dieetwensen.<br>Alles volgens alle afspraken die we gemaakt hebben. Prettig aanwezig en het paste helemaal binnen ons gezellige feestje.&rdquo;</p>
+        <p class="who">Christine Van Ginkel, Google, 5 sterren</p>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;Tijdens ons bouwfeest hebben we de heren van Smook en Smaak uitgenodigd om voor onze gasten een heerlijke maaltijd te bereiden. Er werd vooraf goed meegedacht in de gerechten en hierin was ook veel keus. De communicatie liep soepel en ook tijdens het feest werd er goed overlegd m.b.t. het tijdstip van uitserveren en de...&rdquo;</p>
+        <p class="who">Rolinda van Ee, Google, 5 sterren</p>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;Een heerlijke herfstBBQ met 12 personen. Lekker warm in de tent met gezellige heaters. Heerlijk eten. Iedereen likte zijn vingers erbij af. Deze mannen kunnen echt lekker koken. Aanrader!&rdquo;</p>
+        <p class="who">Daan van Veldhuizen, Google, 5 sterren</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Contact -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2>Plan uw feest</h2>
+      <p class="lead">Bel of mail ons met uw datum, dan denken wij met u mee.</p>
+      <p style="margin-top:26px"><a class="btn btn-gold btn-lg" href="tel:+31629359760">Bel 06 29 35 97 60</a></p>
+      <dl>
+        <div><dt>E-mail</dt><dd><a class="mail" href="mailto:info@smookensmaak.nl">info@smookensmaak.nl</a></dd></div>
+        <div><dt>Adres</dt><dd>Hertzstraat 4C, 6716 BT Ede</dd></div>
+        <div><dt>Openingstijden</dt><dd>Vrijdag en zaterdag 09:00 tot 17:00, overige dagen gesloten</dd></div>
+      </dl>
+    </div>
+    <div class="form-wrap">
+      <form action="mailto:info@smookensmaak.nl" method="post" enctype="text/plain">
+        <div><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" required></div>
+        <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="two">
+          <div><label for="datum">Datum feest</label><input id="datum" name="datum" type="date"></div>
+          <div><label for="gasten">Aantal gasten</label><input id="gasten" name="gasten" type="number" min="1" inputmode="numeric"></div>
+        </div>
+        <div><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="4"></textarea></div>
+        <button class="btn btn-gold" type="submit">Verstuur uw aanvraag</button>
+      </form>
+      <div class="arch"><img src="assets/google-01.jpg" alt="Stand met tent en vuurschaal" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <span class="logo" style="width:102px"><img src="assets/logo-oud.png" alt="Smook en Smaak"></span>
+    <span>Smook en Smaak, Ede</span>
+    <span>Hertzstraat 4C, 6716 BT Ede</span>
+    <a href="tel:+31629359760">06 29 35 97 60</a>
+    <a href="mailto:info@smookensmaak.nl">info@smookensmaak.nl</a>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+31629359760">Bel 06 29 35 97 60</a>
+</body>
+</html>
