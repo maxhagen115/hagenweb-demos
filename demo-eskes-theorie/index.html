@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eskes theorie | Online theorieles in Zevenaar</title>
+<meta name="description" content="Persoonlijke online theorieles voor auto, motor en brommer via videobellen. 1-op-1 of in een kleine groep. Jij hebt voorrang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='18' height='18' transform='rotate(45 16 16)' fill='%23F6C31C' stroke='%2324272B' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { geel:'#F6C31C', asfalt:'#24272B', asfaltl:'#3A3E44', wegdek:'#EEF0F1', grijs:'#5E646B' },
+  fontFamily: { kop:['Overpass','sans-serif'], tekst:['"Atkinson Hyperlegible"','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior:smooth; overflow-x:clip; }
+  body { font-family:'Atkinson Hyperlegible',sans-serif; font-size:17px; line-height:1.6; color:#24272B; overflow-x:clip; padding-bottom:76px; }
+  @media (min-width:768px){ body{ font-size:18px; padding-bottom:0; } }
+  h1,h2,h3,.kop { font-family:'Overpass',sans-serif; letter-spacing:-0.02em; line-height:1.0; }
+  main h2 { font-weight:900; font-size:clamp(34px,5vw,56px); }
+  .prijs { font-family:'Overpass',sans-serif; font-weight:800; font-variant-numeric:tabular-nums; }
+  .streep { height:6px; background:repeating-linear-gradient(90deg,var(--c,#fff) 0 40px,transparent 40px 68px); }
+  .ruit { background:#F6C31C; border:10px solid #fff; outline:6px solid #24272B; transform:rotate(45deg); aspect-ratio:1; }
+  .mini { display:inline-block; width:12px; height:12px; background:#F6C31C; border:2px solid #24272B; transform:rotate(45deg); flex:none; }
+  .code { display:inline-flex; align-items:center; justify-content:center; border:2px solid #24272B; font-family:'Overpass',sans-serif; font-weight:800; min-width:84px; height:64px; font-size:32px; letter-spacing:0; flex:none; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:6px; font-weight:700; padding:14px 22px; }
+  .btn-geel { background:#F6C31C; color:#24272B; }
+  .btn-geel:hover { background:#fff; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #F6C31C; outline-offset:3px; }
+  .hero-ruit { position:absolute; z-index:3; width:75vw; right:-42vw; top:-4vw; }
+  @media (min-width:768px){ .hero-ruit { width:620px; right:-290px; top:130px; } }
+  .js .hero-ruit { animation:inschuif 1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes inschuif { from { transform:translateX(40px) rotate(40deg); } to { transform:translateX(0) rotate(45deg); } }
+  @media (prefers-reduced-motion:reduce){ .js .hero-ruit { animation:none; } html{scroll-behavior:auto;} }
+  /* stappen */
+  .weg { position:absolute; background:#24272B; }
+  .stop { width:56px; height:56px; background:#F6C31C; border:5px solid #fff; outline:2px solid #24272B; transform:rotate(45deg); display:flex; align-items:center; justify-content:center; }
+  .stop span { transform:rotate(-45deg); font-family:'Overpass',sans-serif; font-weight:900; font-size:22px; }
+  .rij { border-top:1px solid #24272B33; }
+  .veld { width:100%; border:2px solid #24272B; border-radius:4px; padding:11px 12px; background:#fff; font:inherit; }
+  label { font-weight:700; font-size:15px; display:block; margin-bottom:4px; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- 0 Demobalk -->
+<div class="bg-asfaltl text-white text-center text-[13px] py-2 px-3">
+  Demo voor Eskes theorie, gemaakt door <a href="https://hagenweb.nl" class="underline font-bold">Hagenweb</a>
+</div>
+
+<!-- 1 Nav -->
+<header class="bg-asfalt text-white relative z-10">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 h-[72px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 font-kop font-extrabold text-xl">
+      <span class="mini" style="width:16px;height:16px;border-color:#fff"></span>Eskes theorie
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#lessen" class="hover:text-geel">Lessen</a>
+      <a href="#prijzen" class="hover:text-geel">Prijzen</a>
+      <a href="#rijscholen" class="hover:text-geel">Rijscholen</a>
+      <a href="#contact" class="hover:text-geel">Contact</a>
+      <a href="https://wa.me/31625498487" class="btn btn-geel !py-2.5">App ons</a>
+    </nav>
+    <a href="#contact" class="md:hidden text-sm font-bold underline">Contact</a>
+  </div>
+</header>
+
+<main>
+<!-- 2 Hero -->
+<section class="bg-asfalt text-white relative md:min-h-[88dvh] min-h-[620px] flex flex-col">
+  <div class="hero-ruit ruit" aria-hidden="true"></div>
+  <div class="relative z-[4] max-w-7xl mx-auto px-5 md:px-10 w-full flex-1 flex flex-col justify-center py-14 md:py-20">
+    <p class="text-geel text-base md:text-[16px] font-bold mb-5 max-w-[16ch] md:max-w-none">Online theorieles voor auto, motor en brommer</p>
+    <h1 class="font-black text-white" style="font-size:clamp(56px,10vw,120px)">Jij hebt<br>voorrang.</h1>
+    <p class="mt-8 max-w-[34ch] text-white/90">Persoonlijke theorieles via videobellen, 1-op-1 of in een kleine groep. Rustig uitgelegd, op momenten die jou uitkomen, vanaf je eigen bank. Zo ben je klaar voor je CBR-examen.</p>
+    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a href="https://wa.me/31625498487" class="btn btn-geel text-lg md:text-xl !px-7 !py-5">App 06 25 49 84 87</a>
+      <a href="tel:+31625498487" class="underline underline-offset-4 font-bold text-white">of bel ons</a>
+    </div>
+  </div>
+  <div class="streep" style="--c:#fff"></div>
+</section>
+
+<!-- 3 Lessen -->
+<section id="lessen" class="bg-white relative z-[1] pt-24 md:pt-32 pb-20 md:pb-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <h2 class="max-w-[14ch] md:max-w-none">Theorieles die bij jou past</h2>
+    <div class="mt-12 grid md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-7">
+        <div class="rij py-7 flex gap-5 md:gap-7 items-start">
+          <span class="code">B</span>
+          <div><h3 class="font-extrabold text-2xl md:text-3xl">Auto</h3><p class="mt-2 text-grijs max-w-[44ch]">Volledige voorbereiding op het CBR-theorie-examen voor je autorijbewijs.</p></div>
+        </div>
+        <div class="rij py-7 flex gap-5 md:gap-7 items-start">
+          <span class="code">A</span>
+          <div><h3 class="font-extrabold text-2xl md:text-3xl">Motor</h3><p class="mt-2 text-grijs max-w-[44ch]">Gerichte theorietraining met extra aandacht voor motorspecifieke regels.</p></div>
+        </div>
+        <div class="rij py-7 border-b border-asfalt/20 flex gap-5 md:gap-7 items-start">
+          <span class="code">AM</span>
+          <div><h3 class="font-extrabold text-2xl md:text-3xl">Brommer</h3><p class="mt-2 text-grijs max-w-[44ch]">Snel en duidelijk klaargestoomd voor je bromfietstheorie, al vanaf 16 jaar.</p></div>
+        </div>
+      </div>
+      <aside class="md:col-span-5 bg-wegdek p-7 md:p-10 self-start">
+        <h3 class="font-extrabold text-2xl">Bij elke les</h3>
+        <ul class="mt-6 space-y-4">
+          <li class="flex gap-4 items-center"><span class="mini"></span>1-op-1 via videobellen</li>
+          <li class="flex gap-4 items-center"><span class="mini"></span>Of in een kleine groep (max. 4)</li>
+          <li class="flex gap-4 items-center"><span class="mini"></span>Oefenexamens</li>
+          <li class="flex gap-4 items-center"><span class="mini"></span>Avond- en weekendlessen</li>
+          <li class="flex gap-4 items-center"><span class="mini"></span>Korte, duidelijke uitleg</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Zo werkt het -->
+<section class="bg-wegdek py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <h2 class="max-w-[16ch]">Van aanmelding tot geslaagd</h2>
+    <div class="relative mt-14 md:mt-20">
+      <!-- weg desktop -->
+      <div class="weg hidden md:block left-0 right-0 top-0 h-[96px]"></div>
+      <div class="hidden md:block absolute left-0 right-0 top-[45px] h-[6px]" style="background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 68px)"></div>
+      <!-- weg mobiel -->
+      <div class="weg md:hidden left-0 top-0 bottom-0 w-[80px]"></div>
+      <div class="md:hidden absolute left-[37px] top-0 bottom-0 w-[6px]" style="background:repeating-linear-gradient(180deg,#fff 0 40px,transparent 40px 68px)"></div>
+      <ol class="relative grid md:grid-cols-3 gap-10 md:gap-12 list-none">
+        <li class="flex md:block gap-6 md:pl-8">
+          <div class="w-[80px] md:w-auto md:h-[96px] flex items-center justify-center md:justify-start flex-none"><div class="stop"><span>1</span></div></div>
+          <div class="md:mt-8"><h3 class="font-extrabold text-2xl">Meld je aan</h3><p class="mt-3 text-grijs max-w-[36ch]">Kies je pakket en meld je aan. We plannen direct je eerste les, vaak kun je binnen een paar dagen beginnen.</p></div>
+        </li>
+        <li class="flex md:block gap-6 md:pl-8">
+          <div class="w-[80px] md:w-auto md:h-[96px] flex items-center justify-center md:justify-start flex-none"><div class="stop"><span>2</span></div></div>
+          <div class="md:mt-8"><h3 class="font-extrabold text-2xl">Leer op je eigen tempo</h3><p class="mt-3 text-grijs max-w-[36ch]">1-op-1 of in een kleine groep, wanneer het jou uitkomt. Met oefenvragen en hulp via WhatsApp.</p></div>
+        </li>
+        <li class="flex md:block gap-6 md:pl-8">
+          <div class="w-[80px] md:w-auto md:h-[96px] flex items-center justify-center md:justify-start flex-none"><div class="stop"><span>3</span></div></div>
+          <div class="md:mt-8"><h3 class="font-extrabold text-2xl">Examentraining</h3><p class="mt-3 text-grijs max-w-[36ch]">Vlak voor je CBR-examen oefenen we gericht met proefexamens. Daarna: knallen.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Review -->
+<section class="bg-geel text-asfalt py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <blockquote class="kop font-bold max-w-[30ch] md:max-w-[34ch]" style="font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-0.01em">
+      &ldquo;Ik heb les gehad voor mijn auto theorie. Het waren fijne lessen. Stijn nam de tijd en ging rustig en duidelijk door de lesstof heen en ik heb veel aan zijn tips en uitleg gehad met als resultaat dat ik nu eindelijk ben geslaagd en verder kan met rijlessen. Stijn bij deze heel erg bedankt.&rdquo;
+    </blockquote>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <span class="font-bold">Jeanette de Vries, Google-review</span>
+      <span class="flex gap-1" role="img" aria-label="5 van 5 sterren">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#24272B"><path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.700-5L9 9z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#24272B"><path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.700-5L9 9z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#24272B"><path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.700-5L9 9z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#24272B"><path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.700-5L9 9z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#24272B"><path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.700-5L9 9z"/></svg>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Prijzen -->
+<section id="prijzen" class="bg-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <h2>Kies jouw route</h2>
+    <div class="mt-12 border-b border-asfalt/20">
+      <div class="rij grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-0 md:px-4">
+        <div><h3 class="font-extrabold text-2xl">Losse les</h3><p class="mt-2 text-grijs max-w-[52ch]">1-op-1, ervaren instructeur, flexibel in te plannen, CBR-examentraining.</p></div>
+        <div class="flex items-center justify-between md:justify-end gap-8"><div class="md:text-right"><span class="prijs text-5xl md:text-6xl">€30</span><span class="block text-grijs text-sm">per uur</span></div><a href="#contact" class="underline underline-offset-4 font-bold w-24 text-right">Aanmelden</a></div>
+      </div>
+      <div class="rij grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-0 md:px-4">
+        <div><h3 class="font-extrabold text-2xl">Pakket 5 lessen</h3><p class="mt-2 text-grijs max-w-[52ch]">5 × 1-op-1, digitaal leermateriaal, WhatsApp-support, examentraining.</p></div>
+        <div class="flex items-center justify-between md:justify-end gap-8"><div class="md:text-right"><span class="prijs text-5xl md:text-6xl">€150</span><span class="block text-grijs text-sm">€30 per les</span></div><a href="#contact" class="underline underline-offset-4 font-bold w-24 text-right">Aanmelden</a></div>
+      </div>
+      <div class="rij bg-geel grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-4 md:px-4 -mx-4 md:mx-0">
+        <div><h3 class="font-extrabold text-2xl">Pakket 10 lessen <span class="text-sm font-bold ml-2 border-2 border-asfalt px-2 py-0.5 align-middle inline-block">Meest gekozen</span></h3><p class="mt-2 max-w-[52ch]">10 × 1-op-1, examentraining, onbeperkt oefenexamens, WhatsApp-support.</p></div>
+        <div class="flex items-center justify-between md:justify-end gap-8"><div class="md:text-right"><span class="prijs text-5xl md:text-6xl">€300</span><span class="block text-sm">€30 per les</span></div><a href="#contact" class="underline underline-offset-4 font-bold w-24 text-right">Aanmelden</a></div>
+      </div>
+      <div class="rij grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-0 md:px-4">
+        <div><h3 class="font-extrabold text-2xl">Groepsles</h3><p class="mt-2 text-grijs max-w-[52ch]">Maximaal 4 personen, start bij minimaal 4 personen. De voordeligste optie.</p></div>
+        <div class="flex items-center justify-between md:justify-end gap-8"><div class="md:text-right"><span class="prijs text-5xl md:text-6xl">€20</span><span class="block text-grijs text-sm">per les per persoon</span></div><a href="#contact" class="underline underline-offset-4 font-bold w-24 text-right">Aanmelden</a></div>
+      </div>
+    </div>
+    <div class="mt-12 bg-wegdek p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div><h3 class="font-extrabold text-2xl">Test jezelf</h3><p class="mt-2 max-w-[52ch]">10 gratis theorievragen, geen account nodig. Direct je score en uitleg per vraag.</p></div>
+      <a href="https://eskestheorie.nl/gratis-proefexamen/" class="btn border-2 border-asfalt hover:bg-asfalt hover:text-white self-start md:self-auto flex-none">Start gratis proefexamen</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Voor rijscholen -->
+<section id="rijscholen" class="bg-asfalt text-white py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+    <div>
+      <h2 class="max-w-[16ch]">Besteed je theorie uit, focus op de weg</h2>
+      <p class="mt-6 max-w-[50ch] text-white/90">Jij geeft de rijlessen, wij zorgen dat jouw leerlingen hun theorie halen. Onder jouw naam als je wilt.</p>
+      <ul class="mt-6 space-y-3">
+        <li class="flex gap-4 items-center"><span class="mini" style="border-color:#fff"></span>Volledig uitbesteed</li>
+        <li class="flex gap-4 items-center"><span class="mini" style="border-color:#fff"></span>Jouw branding, onze lessen</li>
+        <li class="flex gap-4 items-center"><span class="mini" style="border-color:#fff"></span>Samenwerking met acties</li>
+      </ul>
+      <a href="mailto:info@eskestheorie.nl?subject=Kennismaking%20partnerrijschool" class="btn btn-geel mt-9">Plan een kennismaking</a>
+    </div>
+    <div class="bg-white text-asfalt p-7 md:p-10" style="border-radius:2px">
+      <h3 class="font-extrabold text-2xl">Staffelkorting voor partners</h3>
+      <dl class="mt-6">
+        <div class="rij flex justify-between gap-4 py-4"><dt>Tot 20 leerlingen per jaar</dt><dd class="font-bold text-right">standaardtarief</dd></div>
+        <div class="rij flex justify-between gap-4 py-4"><dt>20 tot 30 leerlingen</dt><dd class="prijs text-2xl">10% korting</dd></div>
+        <div class="rij flex justify-between gap-4 py-4"><dt>30 tot 50 leerlingen</dt><dd class="prijs text-2xl">15% korting</dd></div>
+        <div class="rij flex justify-between gap-4 py-4"><dt>50+ leerlingen</dt><dd class="prijs text-2xl">20% korting</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Weetjes -->
+<section class="bg-white py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <h2>Theorie-weetjes</h2>
+    <ul class="mt-8 max-w-3xl">
+      <li class="rij py-5 flex flex-col md:flex-row md:gap-10"><span class="text-grijs text-sm md:text-base md:w-44 flex-none">11 december 2026</span><a href="https://eskestheorie.nl/blog/" class="font-bold hover:underline">Wat kost het theorie-examen? Zo houd je de kosten laag</a></li>
+      <li class="rij py-5 flex flex-col md:flex-row md:gap-10 border-b border-asfalt/20"><span class="text-grijs text-sm md:text-base md:w-44 flex-none">25 november 2026</span><a href="https://eskestheorie.nl/blog/" class="font-bold hover:underline">Je theorie gehaald: hoe lang blijft je uitslag geldig?</a></li>
+    </ul>
+    <a href="https://eskestheorie.nl/blog/" class="inline-block mt-6 font-bold underline underline-offset-4">Alle weetjes</a>
+  </div>
+</section>
+
+<!-- 9 Contact -->
+<section id="contact" class="bg-wegdek py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid md:grid-cols-2 gap-12 md:gap-20">
+    <div>
+      <h2 class="max-w-[14ch]">Vandaag aanmelden, deze week starten</h2>
+      <a href="https://wa.me/31625498487" class="kop font-black block mt-8 hover:underline" style="font-size:clamp(34px,5vw,52px)">06 25 49 84 87</a>
+      <p class="text-grijs text-sm">App of bel ons</p>
+      <div class="mt-8 space-y-1">
+        <p><a href="mailto:info@eskestheorie.nl" class="underline underline-offset-4 font-bold">info@eskestheorie.nl</a></p>
+        <p>Ringbaan Zuid 8, Kantoor 115<br>6905 DB Zevenaar</p>
+        <p class="pt-3">Maandag t/m vrijdag 08:00 tot 17:00<br>Weekend gesloten</p>
+        <p class="pt-3 text-grijs">De lessen zijn online, je hoeft dus nergens naartoe.</p>
+      </div>
+    </div>
+    <form class="bg-white p-7 md:p-10 space-y-5" action="mailto:info@eskestheorie.nl" method="post" enctype="text/plain" style="border-radius:2px">
+      <div><label for="naam">Naam</label><input class="veld" id="naam" name="naam" type="text" required></div>
+      <div><label for="mail">E-mail</label><input class="veld" id="mail" name="email" type="email" required></div>
+      <div><label for="tel">Telefoon</label><input class="veld" id="tel" name="telefoon" type="tel"></div>
+      <div><label for="rb">Rijbewijs</label>
+        <select class="veld" id="rb" name="rijbewijs"><option>B, auto</option><option>A, motor</option><option>AM, brommer</option></select></div>
+      <div><label for="bericht">Bericht</label><textarea class="veld" id="bericht" name="bericht" rows="4"></textarea></div>
+      <button type="submit" class="btn btn-geel w-full text-lg hover:!bg-asfalt hover:!text-white">Verstuur aanmelding</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 10 Footer -->
+<footer class="bg-asfalt text-white">
+  <div class="streep" style="--c:#fff"></div>
+  <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 grid md:grid-cols-2 gap-8">
+    <div>
+      <span class="flex items-center gap-3 font-kop font-extrabold text-xl"><span class="mini" style="width:16px;height:16px;border-color:#fff"></span>Eskes theorie</span>
+      <p class="mt-3 text-white/70">Jij hebt voorrang.</p>
+    </div>
+    <div class="md:text-right text-white/90 space-y-1">
+      <p>Ringbaan Zuid 8, Kantoor 115, 6905 DB Zevenaar</p>
+      <p><a href="tel:+31625498487" class="underline underline-offset-4">06 25 49 84 87</a></p>
+      <p><a href="mailto:info@eskestheorie.nl" class="underline underline-offset-4">info@eskestheorie.nl</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobiele onderbalk -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-asfalt p-3 flex gap-3">
+  <a href="https://wa.me/31625498487" class="btn btn-geel flex-1">App ons</a>
+  <a href="tel:+31625498487" class="btn flex-1 border-2 border-white text-white">Bel</a>
+</div>
+</body>
+</html>
