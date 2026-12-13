@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schildersbedrijf Jacobs in Didam | Vakwerk met vaste gezichten</title>
+<meta name="description" content="Schildersbedrijf Jacobs in Didam: familiebedrijf sinds 1998 met eigen schilders voor woningen, bedrijfspanden en monumenten. Bel 0316 531 466.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --navy:#14284B; --navy-deep:#0E1D38; --orange:#E8862A; --orange-dark:#B8621A;
+    --light:#F3F5F7; --grey:#4A5568; --shadow:rgba(20,40,75,.18);
+  }
+  html{scroll-behavior:smooth; scroll-padding-top:72px}
+  body{font-family:'Public Sans',system-ui,sans-serif; font-size:17px; line-height:1.65; color:var(--navy); background:#fff; padding-bottom:76px}
+  @media (min-width:1024px){ body{padding-bottom:0} }
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',system-ui,sans-serif; letter-spacing:-0.02em; line-height:1.05}
+  p{max-width:65ch}
+  .grey{color:var(--grey)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; background:var(--orange); color:var(--navy); font-weight:600; border-radius:4px; padding:.85rem 1.4rem; box-shadow:0 8px 20px -8px var(--shadow); transition:background .15s, transform .15s}
+  .btn:hover{background:#F2B36B}
+  .btn-lg{font-size:1.2rem; padding:1.05rem 1.9rem; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-0.01em}
+  .tlink{color:var(--navy); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; font-weight:500}
+  .tlink:hover{color:var(--orange-dark)}
+  .label{color:var(--orange-dark); font-weight:600; font-size:1rem}
+  .streak{display:block; width:64px; height:6px; background:var(--orange); transform:rotate(-1.5deg); border-radius:2px}
+
+  /* woordmerk */
+  .wm{display:inline-flex; flex-direction:column; line-height:1; position:relative; padding-bottom:7px}
+  .wm small{font-family:'Public Sans',sans-serif; font-weight:600; font-size:.78rem; letter-spacing:0; color:var(--navy)}
+  .wm b{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.75rem; letter-spacing:-0.02em; color:var(--navy); margin-top:2px}
+  .wm::after{content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--orange); transform:skewX(-30deg)}
+  .wm.on-dark small,.wm.on-dark b{color:#fff}
+
+  /* hero */
+  .hero-photo{position:relative; height:60vh; min-height:340px; clip-path:polygon(0 8%,100% 0,100% 100%,0 100%); margin-top:-1px}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:60% 40%}
+  @media (min-width:1024px){
+    .hero{min-height:calc(85vh)}
+    .hero-photo{position:absolute; top:0; right:0; bottom:0; width:58.333%; height:auto; min-height:0; clip-path:polygon(12% 0,100% 0,100% 100%,0 100%); margin:0}
+  }
+  .intro-in{animation:none}
+  html.js .intro-in{animation:introIn .7s ease both}
+  @keyframes introIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+  /* schuine randen */
+  .slant-top{clip-path:polygon(0 56px,100% 0,100% 100%,0 100%); padding-top:calc(56px + 4.5rem)}
+  @media (max-width:767px){ .slant-top{clip-path:polygon(0 28px,100% 0,100% 100%,0 100%); padding-top:calc(28px + 3.5rem)} }
+
+  /* diensten */
+  .dienst-photo{aspect-ratio:4/5; position:relative; clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 44px))}
+  .dienst-photo img{width:100%; height:100%; object-fit:cover; object-position:40% 50%}
+  .stalen{display:flex; background:#fff; box-shadow:0 14px 30px -14px var(--shadow); border-radius:4px; overflow:hidden}
+  .stalen .tab{width:30px; flex:none}
+  @media (min-width:768px){ .stalen .tab{width:44px} }
+  .stalen .body{padding:1.35rem 1.5rem 1.4rem}
+  .stalen h3{font-size:1.55rem; font-weight:700}
+  .indent-0{margin-left:0}
+  @media (min-width:768px){ .indent-1{margin-left:12px} .indent-2{margin-left:24px} }
+
+  /* familie */
+  .fam-photo{aspect-ratio:4/3; clip-path:polygon(9% 0,100% 0,100% 100%,0 100%); box-shadow:none}
+  .fam-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 35%}
+  @media (min-width:1024px){ .fam-photo-wrap{margin-top:-60px; position:relative; z-index:2; filter:drop-shadow(0 20px 24px var(--shadow))} }
+  .dash li{position:relative; padding-left:2rem}
+  .dash li::before{content:""; position:absolute; left:0; top:.8em; width:18px; height:4px; background:var(--orange); transform:rotate(-8deg); border-radius:2px}
+
+  /* werkwijze */
+  .steps{position:relative; display:grid; gap:2rem; padding-left:2.25rem}
+  .steps::before{content:""; position:absolute; left:0; top:0; bottom:0; width:12px; background:var(--orange); border-radius:3px; transform:rotate(.6deg)}
+  .step .num{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:4.5rem; line-height:1; letter-spacing:-0.03em; color:var(--navy)}
+  @media (min-width:900px){
+    .steps{grid-template-columns:repeat(4,1fr); gap:2.5rem; padding-left:0; padding-top:0}
+    .steps::before{left:0; right:0; top:5.2rem; bottom:auto; width:auto; height:12px; transform:rotate(-.5deg)}
+    .step .num{margin-bottom:1.6rem}
+  }
+
+  /* reviews */
+  .q{border-top:6px solid var(--orange); padding-top:1.1rem}
+  .q p.t{font-family:'Bricolage Grotesque',sans-serif; font-weight:600; letter-spacing:-0.01em; line-height:1.2}
+  .q .n{margin-top:.8rem; font-weight:600; color:var(--grey)}
+
+  /* formulier */
+  .field label{display:block; font-weight:600; font-size:.95rem; margin-bottom:.3rem}
+  .field input,.field textarea{width:100%; border:1.5px solid #C9D3DF; border-radius:4px; padding:.7rem .85rem; font:inherit; color:var(--navy); background:#fff}
+  .field input:focus,.field textarea:focus{outline:3px solid #F2B36B; border-color:var(--orange)}
+
+  .mobilebar{position:fixed; left:0; right:0; bottom:0; z-index:50; padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom)); background:#fff; box-shadow:0 -8px 24px -10px var(--shadow)}
+  @media (min-width:1024px){ .mobilebar{display:none} }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<!-- Demobalk -->
+<div style="background:var(--navy)" class="text-white text-[13px] leading-snug text-center py-2 px-3">
+  Demo voor Schilderbedrijf Jacobs B.V., gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<!-- Header -->
+<header class="bg-white sticky top-0 z-40 shadow-[0_1px_0_rgba(20,40,75,.08)]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[68px] flex items-center justify-between gap-6">
+    <a href="#" aria-label="Schildersbedrijf Jacobs, naar boven" class="wm"><small>Schildersbedrijf</small><b>Jacobs</b></a>
+    <nav class="hidden lg:flex items-center gap-8 font-medium" aria-label="Hoofdmenu">
+      <a href="#diensten" class="hover:text-[color:var(--orange-dark)]">Diensten</a>
+      <a href="#over-ons" class="hover:text-[color:var(--orange-dark)]">Over ons</a>
+      <a href="#werkwijze" class="hover:text-[color:var(--orange-dark)]">Werkwijze</a>
+      <a href="#offerte" class="hover:text-[color:var(--orange-dark)]">Contact</a>
+    </nav>
+    <a href="tel:+31316531466" class="btn !py-2.5 !px-4 text-[15px] sm:text-base">0316 531 466</a>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero relative bg-white overflow-hidden lg:overflow-visible">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 lg:min-h-[inherit] relative z-10">
+    <div class="lg:w-5/12 py-10 md:py-14 lg:py-0 lg:min-h-[calc(85vh)] flex flex-col justify-center intro-in">
+      <p class="label mb-3">Schildersbedrijf in Didam</p>
+      <h1 class="text-[2.6rem] sm:text-6xl lg:text-[4.1rem] font-extrabold">Vakwerk met vaste gezichten.</h1>
+      <p class="mt-5 text-[1.05rem] grey">Al ruim 28 jaar schilderen Albert en Jeroen Jacobs met hun eigen vakmensen aan woningen, bedrijfspanden en monumenten. U krijgt vooraf een duidelijke offerte en achteraf een nette afwerking.</p>
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <a href="tel:+31316531466" class="btn btn-lg">Bel 0316 531 466</a>
+        <a href="#offerte" class="tlink">Of vraag een offerte aan</a>
+      </div>
+      <div class="mt-7 flex items-center gap-3">
+        <span class="flex gap-0.5" role="img" aria-label="5 sterren">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8862A"><path id="star" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6L7 14.5 1.7 9.5l7.2-.9z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg>
+        </span>
+        <span class="text-[15px] font-medium">5,0 op Google, 9 reviews</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="assets/google-04.jpg" alt="Een schilder in de hoogwerker van Schildersbedrijf Jacobs bij een bedrijfspand in Didam">
+  </div>
+</section>
+
+<!-- Uitgelichte review -->
+<section class="slant-top pb-16 md:pb-24 text-white" style="background:var(--navy)">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <blockquote>
+      <p class="display text-[1.65rem] sm:text-4xl lg:text-[2.6rem] font-semibold !leading-[1.15] max-w-none">&ldquo;Zelden zo&rsquo;n servicegericht bedrijf meegemaakt. Naast het leveren van vakwerk, denken ze voortdurend met je mee. Een prachtig familiebedrijf! Ben je op zoek naar een uitstekend schildersbedrijf? Zoek dan niet verder!&rdquo;</p>
+      <footer class="mt-7 flex items-center gap-4">
+        <span class="streak"></span>
+        <span class="font-semibold">Leen Winter, Google-review</span>
+        <span class="flex gap-0.5" role="img" aria-label="5 sterren">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#E8862A"><use href="#star"/></svg>
+        </span>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- Diensten -->
+<section id="diensten" class="bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <figure class="lg:col-span-5 lg:sticky lg:top-24">
+      <div class="dienst-photo"><img src="assets/google-02.jpg" alt="Oranje gelakte panelen op schragen in de werkplaats van Jacobs"></div>
+      <figcaption class="mt-3 grey text-[15px]">Lakwerk, glad tot aan de rand.</figcaption>
+    </figure>
+    <div class="lg:col-span-7">
+      <span class="streak mb-5"></span>
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Wat we voor u schilderen</h2>
+      <div class="grid gap-4">
+        <article class="stalen indent-0"><div class="tab" style="background:#14284B"></div><div class="body"><h3>Binnenschilderwerk</h3><p class="grey mt-1">Muren, plafonds, kozijnen en deuren, strak afgewerkt.</p></div></article>
+        <article class="stalen indent-1"><div class="tab" style="background:#2F4F7F"></div><div class="body"><h3>Buitenschilderwerk</h3><p class="grey mt-1">Kozijnen, luiken, gevels en houtwerk beschermd en weer als nieuw.</p></div></article>
+        <article class="stalen indent-2"><div class="tab" style="background:#E8862A"></div><div class="body"><h3>Monumenten</h3><p class="grey mt-1">Zorgvuldig schilderwerk voor monumentale panden.</p></div></article>
+        <article class="stalen indent-1"><div class="tab" style="background:#F2B36B"></div><div class="body"><h3>Nieuwbouw</h3><p class="grey mt-1">Woningen en bedrijfspanden.</p></div></article>
+        <article class="stalen indent-0"><div class="tab" style="background:#C9D3DF"></div><div class="body"><h3>Behangen</h3><p class="grey mt-1">Netjes aangebracht, tot in de hoeken.</p></div></article>
+      </div>
+      <p class="mt-8 pl-5 border-l-[6px] border-[color:var(--orange)] font-medium">Schilderwerk aan uw woning? Vaak geldt het lage btw-tarief. Wij leggen het u graag uit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Familiebedrijf -->
+<section id="over-ons" class="py-16 md:py-24" style="background:var(--light)">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="lg:col-span-6">
+      <h2 class="text-4xl md:text-5xl font-extrabold">Een familiebedrijf met eigen vakmensen</h2>
+      <p class="mt-6 grey">Sinds 1998 werken Albert en Jeroen Jacobs vanuit Didam, samen met twaalf ervaren schilders. Dat merkt u: korte lijnen, vaste gezichten en aandacht voor de afwerking.</p>
+      <ul class="dash mt-6 grid gap-2 font-medium">
+        <li>Vaste, ervaren schilders in plaats van wisselende krachten</li>
+        <li>Een duidelijke offerte vooraf</li>
+        <li>We werken met Sigma verf</li>
+      </ul>
+    </div>
+    <div class="lg:col-span-6 fam-photo-wrap">
+      <div class="fam-photo"><img src="assets/google-03.jpg" alt="Hoogwerker van Schildersbedrijf Jacobs bij het bedrijfspand in Didam"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Werkwijze -->
+<section id="werkwijze" class="bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12">Zo werken wij</h2>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><h3 class="text-2xl font-bold">Aanvraag</h3><p class="grey mt-2">U vertelt wat u wilt laten schilderen, telefonisch of via het formulier.</p></li>
+      <li class="step"><div class="num">2</div><h3 class="text-2xl font-bold">Opname en offerte</h3><p class="grey mt-2">We bekijken de klus en sturen een duidelijke offerte.</p></li>
+      <li class="step"><div class="num">3</div><h3 class="text-2xl font-bold">Uitvoering</h3><p class="grey mt-2">Onze schilders pakken het netjes en volgens afspraak aan.</p></li>
+      <li class="step"><div class="num">4</div><h3 class="text-2xl font-bold">Oplevering</h3><p class="grey mt-2">Samen lopen we het resultaat na. Pas als het klopt, is het klaar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="pb-16 md:pb-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="text-4xl md:text-5xl font-extrabold">Wat klanten zeggen</h2>
+    <p class="grey mt-2 mb-10">5,0 uit 9 Google-reviews</p>
+    <div class="grid md:grid-cols-2 gap-x-16 gap-y-12">
+      <div class="grid gap-12 content-start">
+        <figure class="q"><p class="t text-2xl">&ldquo;Hele vriendelijke mensen<br>Leveren goed werk<br>Vakkundig&rdquo;</p><figcaption class="n">Wendy Hulkenberg</figcaption></figure>
+        <figure class="q"><p class="t text-6xl md:text-7xl font-extrabold">&ldquo;Vakwerk&rdquo;</p><figcaption class="n">Henk Roelofse</figcaption></figure>
+      </div>
+      <div class="grid gap-12 content-start md:pt-14">
+        <figure class="q"><p class="t text-6xl md:text-7xl font-extrabold">&ldquo;Vakmensen&rdquo;</p><figcaption class="n">Henny</figcaption></figure>
+        <figure class="q"><p class="t text-2xl">&ldquo;Prima bedrijf waar je goed geholpen wordt.&rdquo;</p><figcaption class="n">Willy Steenkamp. fotografie</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offerte en contact -->
+<section id="offerte" class="slant-top pb-16 md:pb-24 text-white" style="background:var(--navy)">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-6">
+      <h2 class="text-4xl md:text-5xl font-extrabold">Een offerte aanvragen?</h2>
+      <p class="mt-4 text-white/85">Vraag vrijblijvend een offerte aan of bel ons gewoon even.</p>
+      <a href="tel:+31316531466" class="display block mt-8 text-5xl sm:text-6xl font-extrabold hover:text-[#F2B36B]">0316 531 466</a>
+      <ul class="mt-6 grid gap-2 text-white/90">
+        <li>Mobiel: <a href="tel:+31651783422" class="underline underline-offset-4 font-semibold">06 51 78 34 22</a></li>
+        <li>E-mail: <a href="mailto:info@schildersbedrijfjacobs.nl" class="underline underline-offset-4 font-semibold break-all">info@schildersbedrijfjacobs.nl</a></li>
+        <li>Kollenburg, Aalsbergen 8, 6942 SE Didam</li>
+      </ul>
+      <p class="mt-6 text-white/75 text-[15px]">We werken vooral in Didam, Montferland, Arnhem, Nijmegen, Ede en Wageningen.</p>
+    </div>
+    <form class="lg:col-span-6 bg-white text-[color:var(--navy)] rounded-[4px] p-6 md:p-8 grid gap-4 shadow-[0_24px_50px_-20px_rgba(0,0,0,.5)]" action="mailto:info@schildersbedrijfjacobs.nl" method="post" enctype="text/plain">
+      <div class="field"><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" required></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="field"><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="mail">E-mail</label><input id="mail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="klus">Wat wilt u laten schilderen?</label><textarea id="klus" name="bericht" rows="4"></textarea></div>
+      <button type="submit" class="btn btn-lg w-full cursor-pointer">Offerte aanvragen</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--navy-deep)" class="text-white/85 py-8">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 text-[15px]">
+    <span class="wm on-dark"><small>Schildersbedrijf</small><b>Jacobs</b></span>
+    <span class="lg:ml-auto">&copy; Schilderbedrijf Jacobs B.V., KvK 09098546</span>
+    <a href="tel:+31316531466" class="underline underline-offset-4">0316 531 466</a>
+    <a href="mailto:info@schildersbedrijfjacobs.nl" class="underline underline-offset-4 break-all">info@schildersbedrijfjacobs.nl</a>
+  </div>
+</footer>
+
+<div class="mobilebar"><a href="tel:+31316531466" class="btn btn-lg w-full">Bel 0316 531 466</a></div>
+
+</body>
+</html>
