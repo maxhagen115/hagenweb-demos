@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool B-wise | Rijlessen in Zevenaar en omgeving</title>
+<meta name="description" content="Rijles van Sebastiaan Flohr in Zevenaar en omgeving. Veel geduld, duidelijke uitleg, zelf plannen via de app. Bel 06 46065686.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { beton: '#EEEEEA', inkt: '#1D1E20', asfalt: '#2B2C30', geel: '#E3CF3A', geeld: '#D4BF25', lblauw: '#1F66C8' },
+  fontFamily: { kop: ['"Big Shoulders Display"', 'Impact', 'sans-serif'], merk: ['"Big Shoulders Stencil Display"', 'Impact', 'sans-serif'], sans: ['Figtree', 'system-ui', 'sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  body { @apply font-sans text-inkt bg-beton; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3, .kopfont { font-family: "Big Shoulders Display", Impact, sans-serif; letter-spacing: -0.01em; line-height: .95; }
+  h1, h2, h3 { font-weight: 900; text-wrap: balance; }
+  h2 { font-size: clamp(42px, 5.4vw, 68px); }
+  section[id] { scroll-margin-top: 80px; }
+  .wrap { @apply mx-auto max-w-[1180px] px-5 sm:px-8; }
+  .knop { @apply inline-flex items-center justify-center gap-3 rounded-[6px] bg-geel font-semibold text-inkt transition-colors hover:bg-geeld; }
+  .streep { height: 6px; background: repeating-linear-gradient(90deg, #E3CF3A 0 28px, transparent 28px 46px); }
+  .veld { @apply mt-1 block w-full rounded-[4px] border border-inkt/40 bg-white px-3 py-2.5 text-[17px] font-normal; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .veld:focus-visible { outline: 3px solid #1F66C8; outline-offset: 2px; }
+  .hero-foto { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
+  @media (min-width: 1024px) { .hero-foto { clip-path: polygon(8vh 0, 100% 0, 100% 100%, 0 100%); } }
+  @media (max-width: 1023px) and (max-height: 740px) { .hero-foto { height: 21vh; } }
+  .schuin-boven { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+  .schuin-beide { clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%); }
+  /* Traject: gele wegmarkering */
+  .weg { position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: repeating-linear-gradient(180deg, #E3CF3A 0 28px, transparent 28px 46px); }
+  @media (min-width: 768px) { .weg { left: calc(50% - 3px); } }
+  .js .weg { clip-path: inset(0 0 100% 0); transition: clip-path 1.8s ease-out; }
+  .js .weg.rijdt { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .js .weg { clip-path: none; transition: none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] lg:pb-0">
+
+<div class="bg-inkt px-4 py-1.5 text-center text-[13px] text-white">
+  Demo voor Rijschool B-wise, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-inkt/10 bg-beton">
+  <div class="flex h-[68px] items-center justify-between gap-4 px-5 sm:px-8">
+    <a href="#top" class="flex items-center gap-2" aria-label="Rijschool B-wise">
+      <span class="font-merk text-[36px] font-black leading-none">B-wise</span>
+      <span class="grid h-6 w-6 place-items-center bg-lblauw font-kop text-[18px] font-black leading-none text-white">L</span>
+    </a>
+    <nav class="hidden gap-8 font-semibold lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:underline" href="#traject">Traject</a>
+      <a class="hover:underline" href="#prijzen">Prijzen</a>
+      <a class="hover:underline" href="#sebastiaan">Sebastiaan</a>
+      <a class="hover:underline" href="#reviews">Reviews</a>
+      <a class="hover:underline" href="#aanmelden">Contact</a>
+    </nav>
+    <div class="hidden lg:block"><a href="tel:+31646065686" class="knop px-5 py-2.5 tabular-nums">06 46065686</a></div>
+    <div class="flex items-center gap-2 lg:hidden">
+      <a href="tel:+31646065686" class="knop h-11 w-11" aria-label="Bel 06 46065686">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      </a>
+      <details id="menu">
+        <summary class="grid h-11 cursor-pointer list-none place-items-center rounded-[6px] border-2 border-inkt px-3 font-semibold [&::-webkit-details-marker]:hidden">Menu</summary>
+        <nav class="absolute inset-x-0 top-full flex flex-col border-b-4 border-geel bg-white px-5 py-2 font-semibold" aria-label="Mobiel menu">
+          <a class="py-3" href="#traject">Traject</a>
+          <a class="py-3" href="#prijzen">Prijzen</a>
+          <a class="py-3" href="#sebastiaan">Sebastiaan</a>
+          <a class="py-3" href="#reviews">Reviews</a>
+          <a class="py-3" href="#aanmelden">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section>
+  <div class="flex flex-col lg:grid lg:min-h-[max(600px,78vh)] lg:grid-cols-12">
+    <div class="order-2 px-5 pb-8 pt-1 sm:px-8 lg:order-1 lg:col-span-5 lg:self-center lg:py-12 lg:pl-[max(2rem,calc((100vw-1180px)/2+2rem))] lg:pr-2">
+      <p class="text-[15px] font-semibold">Rijschool in Zevenaar en omgeving</p>
+      <h1 class="mt-2 text-[clamp(46px,13.8vw,56px)] lg:text-[clamp(64px,6.7vw,104px)]">Wees wijs.<br> Haal je <br class="hidden lg:inline">rijbewijs.</h1>
+      <p class="mt-3 max-w-[30rem] lg:mt-4">Les van Sebastiaan, met veel geduld, duidelijke uitleg en ruimte voor een grap. Je plant je lessen zelf via de app en koopt alleen wat je nodig hebt.</p>
+      <div class="mt-4 flex flex-col items-start gap-4 lg:mt-6">
+        <a href="tel:+31646065686" class="knop w-full px-9 py-4 text-[20px] tabular-nums sm:w-auto">Bel 06 46065686</a>
+        <a href="#aanmelden" class="font-semibold underline decoration-2 underline-offset-4">Zet je vrijblijvend op de wachtlijst</a>
+      </div>
+      <a href="#reviews" class="mt-6 flex items-center gap-3">
+        <span class="flex text-geel" aria-hidden="true">
+          <svg width="112" height="22" viewBox="0 0 112 22" fill="currentColor" stroke="#1D1E20" stroke-width=".8"><path id="s" d="M11 1.5l2.8 6 6.5.8-4.8 4.5 1.3 6.5L11 16l-5.8 3.3 1.3-6.5L1.7 8.3l6.5-.8z"/><use href="#s" x="22.5"/><use href="#s" x="45"/><use href="#s" x="67.5"/><use href="#s" x="90"/></svg>
+        </span>
+        <span class="text-[15px] font-semibold">4,8 uit 23 Google-reviews</span>
+      </a>
+    </div>
+    <div class="relative order-1 lg:order-2 lg:col-span-7">
+      <img src="assets/google-04.jpg" alt="De lesauto van Rijschool B-wise wacht bij een spoorwegovergang" class="hero-foto h-[30vh] w-full sm:h-[46vh] object-cover object-[45%_60%] lg:absolute lg:inset-0 lg:h-full lg:object-[55%_60%]">
+    </div>
+  </div>
+  <div class="streep" aria-hidden="true"></div>
+</section>
+
+<!-- Sebastiaan -->
+<section id="sebastiaan" class="bg-white py-20 lg:py-28">
+  <div class="wrap grid items-start gap-10 lg:grid-cols-[400px_1fr] lg:gap-20">
+    <img src="assets/site-06.jpg" width="400" height="300" alt="Sebastiaan legt een rotonde uit met een tekenbord in de lesauto" class="w-full max-w-[400px] [clip-path:polygon(0_0,100%_10%,100%_100%,0_100%)] lg:sticky lg:top-28 lg:mt-2">
+    <div>
+      <h2>Je instructeur: Sebastiaan Flohr</h2>
+      <p class="mt-6 max-w-[38rem]">B-wise is een jonge rijschool. Sebastiaan geeft zelf alle lessen, van maandag tot en met zaterdag, dus er is altijd wel een moment dat jou uitkomt. Elke les duurt 2 uur.</p>
+      <p class="mt-4 max-w-[38rem]">Je krijgt huiswerk mee voor de volgende keer, zodat de les zelf om rijden draait. En het gaat niet alleen om je examen: je leert ook veilig en verantwoord de weg op te gaan als je je rijbewijs hebt.</p>
+      <figure class="mt-12 border-l-[6px] border-geel pl-6">
+        <blockquote class="kopfont text-[26px] font-extrabold !leading-[1.15] sm:text-[32px]">“Sebastiaan is een hele chille en leuke rijinstructeur die goede en duidelijke uitleg geeft (mbv zijn prachtige tekenkunsten) waardoor ik in 1x geslaagd ben. Ik ben altijd met veel plezier in de auto gestapt en heb ook veel gelachen tijdens de rijlessen. Dus ik zou rijschool b-wise zeker aanraden!”</blockquote>
+        <figcaption class="mt-4 font-semibold">Carlijn Bielderman, Google-review</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Traject -->
+<section id="traject" class="bg-asfalt py-20 text-white lg:py-28">
+  <div class="wrap">
+    <h2 class="md:text-center">Van eerste les tot zelf de weg op</h2>
+    <div class="relative mt-14">
+      <div class="weg" aria-hidden="true"></div>
+      <ol class="space-y-12 md:space-y-0 md:[&>li+li]:-mt-12">
+        <li class="pl-8 md:w-1/2 md:pl-0 md:pr-14 md:text-right">
+          <p class="kopfont text-[80px] font-black tabular-nums text-geel">16</p>
+          <h3 class="text-[30px]">Theorie-examen</h3>
+          <p class="mt-2 text-white/85">Lessen mag je al eerder volgen dan je theorie halen, maar doe het liever snel: het maakt de praktijk makkelijker. Geslaagd? Dan blijft je theorie 1,5 jaar geldig.</p>
+        </li>
+        <li class="pl-8 md:ml-auto md:w-1/2 md:pl-14">
+          <p class="kopfont text-[80px] font-black tabular-nums text-geel">16,5</p>
+          <h3 class="text-[30px]">Rijlessen</h3>
+          <p class="mt-2 text-white/85">Met 2toDrive begin je met lessen en vraag je alvast je begeleiderspas aan.</p>
+        </li>
+        <li class="pl-8 md:w-1/2 md:pl-0 md:pr-14 md:text-right">
+          <h3 class="text-[30px]">Tussentijdse toets</h3>
+          <p class="mt-2 text-white/85">Lijkt heel veel op het echte examen. De examinator vertelt wat je nog moet oefenen, en je kunt vrijstelling verdienen voor de bijzondere verrichtingen.</p>
+        </li>
+        <li class="pl-8 md:ml-auto md:w-1/2 md:pl-14">
+          <p class="kopfont text-[80px] font-black tabular-nums text-geel">17</p>
+          <h3 class="text-[30px]">Praktijkexamen</h3>
+          <p class="mt-2 text-white/85">Vanaf je zeventiende mag je afrijden.</p>
+        </li>
+        <li class="pl-8 md:w-1/2 md:pl-0 md:pr-14 md:text-right">
+          <p class="kopfont text-[80px] font-black tabular-nums text-geel">17 tot 18</p>
+          <h3 class="text-[30px]">Rijden met je eigen coach</h3>
+          <p class="mt-2 text-white/85">Geslaagd? Dan rijd je al, met een coach die je zelf kiest naast je. Bijvoorbeeld je vader of moeder.</p>
+        </li>
+        <li class="pl-8 md:ml-auto md:w-1/2 md:pl-14">
+          <p class="kopfont text-[80px] font-black tabular-nums text-geel">18</p>
+          <h3 class="text-[30px]">Zelfstandig de weg op</h3>
+          <p class="mt-2 text-white/85">Geen coach meer nodig. Jij zit achter het stuur.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="mt-16 rounded-[6px] bg-geel p-6 text-inkt sm:p-8 md:mx-auto md:max-w-[760px]">
+      <h3 class="text-[32px]">Begin op tijd met je Gezondheidsverklaring</h3>
+      <p class="mt-3">Het CBR beoordeelt of je rijgeschikt bent, en dat kan soms vier maanden duren. Vul de verklaring dus ruim van tevoren in via Mijn CBR. Je hebt daarvoor een DigiD met sms-controle nodig; die aanvragen is gratis, maar kan vijf dagen duren.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Prijzen -->
+<section id="prijzen" class="py-20 lg:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2>Be wise and keep it simple</h2>
+      <p class="mt-5 max-w-[36rem]">Geen pakketten met dingen die je niet nodig hebt. Je koopt lessen per stuk of in een bundel, 24/7 via de app, en zo hou je niets over. De tussentijdse toets en het examen betaal je los.</p>
+      <dl class="mt-10">
+        <div class="rij"><dt>Losse les, 2 uur</dt><span></span><dd>€130</dd></div>
+        <div class="rij"><dt>RIS- of theorieboek</dt><span></span><dd>€24,50</dd></div>
+        <div class="rij"><dt>1000 online theorievragen, met oefenexamens</dt><span></span><dd>€20</dd></div>
+        <div class="rij"><dt>Tussentijdse toets CBR</dt><span></span><dd>€295</dd></div>
+        <div class="rij"><dt>Praktijkexamen CBR</dt><span></span><dd>€295</dd></div>
+      </dl>
+    </div>
+    <div class="lg:col-span-5">
+      <img src="assets/google-03.jpg" loading="lazy" alt="Autosleutel van de lesauto op een oranje pion" class="schuin-boven aspect-[4/5] w-full object-cover object-[25%_50%]">
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-white py-20 lg:py-28">
+  <div class="wrap">
+    <h2>4,8 uit 23 reviews op Google</h2>
+    <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <figure class="lg:col-span-6">
+        <blockquote class="kopfont text-[40px] font-black !leading-[1.05] sm:text-[58px]">“Een hele goede en leuke rijschool. Sebastiaan geeft goed les en heeft veel geduld. Zeker een aanrader!!”</blockquote>
+        <div class="streep mt-8 w-[166px]" aria-hidden="true"></div>
+        <figcaption class="mt-4 font-semibold">Anita Dekker</figcaption>
+      </figure>
+      <div class="divide-y divide-inkt/15 lg:col-span-6">
+        <figure class="pb-7">
+          <blockquote>“Fantastische rijschool. Sebastiaan is een rij-instructeur met veel geduld en een goed gevoel voor humor. Hij legt alles op een duidelijke en relaxte manier uit en je wordt goed begeleid tijdens de lessen. Door hem voel ik me een stuk zelfverzekerder achter het stuur. Zeker een aanrader!”</blockquote>
+          <figcaption class="mt-2 font-semibold">Thijs Bielderman</figcaption>
+        </figure>
+        <figure class="py-7">
+          <blockquote>“Hele fijne en vooral gezellige lessen met deze rijinstructeur gehad! Heeft veel geduld, geeft goeie aanwijzingen en heeft een duidelijke uitleg. In 1x geslaagd, een echte aanrader!”</blockquote>
+          <figcaption class="mt-2 font-semibold">Isabel Van Grootheest</figcaption>
+        </figure>
+        <figure class="pt-7">
+          <blockquote>“Hele goeie rijschool. Veel persoonlijk contact met ruimte voor humor tijdens de lessen. Lessen inplannen en verzetten is zo gebeurd. Als je je rijbewijs wil halen zonder teveel gedoe moet je hier wezen.”</blockquote>
+          <figcaption class="mt-2 font-semibold">henry vrugteveen</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Werkgebied -->
+<section class="py-16 lg:py-24">
+  <img src="assets/google-06.jpg" loading="lazy" alt="De lesauto van B-wise onderweg" class="schuin-beide aspect-[4/3] w-full object-cover object-[60%_60%] sm:aspect-[21/9] sm:object-[50%_65%]">
+  <div class="wrap mt-10">
+    <h2>Les in en rond Zevenaar</h2>
+    <ul class="kopfont mt-7 flex flex-wrap items-center gap-y-3 text-[28px] font-extrabold">
+      <li class="plaats">Zevenaar</li><li class="plaats">Duiven</li><li class="plaats">Westervoort</li><li class="plaats">Babberich</li><li class="plaats">Didam</li><li class="plaats">Wehl</li><li class="plaats">Velp</li><li class="plaats">Groessen</li><li class="plaats">Giesbeek</li>
+    </ul>
+    <p class="mt-6 text-[15px]">Nog steeds les in: Barneveld, Voorthuizen, Lunteren, Achterveld, Harskamp, Kootwijkerbroek, Zwartebroek.</p>
+  </div>
+</section>
+
+<!-- Aanmelden en contact -->
+<section id="aanmelden" class="bg-geel pb-20 lg:pb-28">
+  <div class="mx-auto max-w-[1140px]">
+    <img src="assets/site-05.jpg" width="1140" height="350" loading="lazy" alt="Geslaagde leerling laat vanuit de auto haar rijbewijs zien" class="h-[220px] w-full object-cover object-[47%_50%] sm:h-auto">
+  </div>
+  <div class="wrap grid gap-12 pt-14 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2>Zet je op de wachtlijst</h2>
+      <p class="mt-4">Helemaal vrijblijvend. Laat je gegevens achter, dan sta je op de lijst.</p>
+      <form action="mailto:info@rijschoolbwise.nl?subject=Aanmelding%20wachtlijst" method="post" enctype="text/plain" class="mt-8 grid gap-4 rounded-[6px] bg-white p-5 font-semibold sm:grid-cols-2 sm:p-8">
+        <label>Naam<input class="veld" name="Naam" autocomplete="name" required></label>
+        <label>E-mail<input class="veld" type="email" name="E-mail" autocomplete="email" required></label>
+        <label>Telefoon<input class="veld" type="tel" name="Telefoon" autocomplete="tel" required></label>
+        <label>Woonplaats<input class="veld" name="Woonplaats" autocomplete="address-level2"></label>
+        <label class="sm:col-span-2">Bericht<textarea class="veld" name="Bericht" rows="4"></textarea></label>
+        <button class="rounded-[6px] bg-inkt px-8 py-4 text-white hover:bg-asfalt sm:col-span-2 sm:justify-self-start">Vrijblijvend aanmelden</button>
+      </form>
+    </div>
+    <div class="lg:col-span-5 lg:pt-2">
+      <h3 class="text-[34px]">Liever direct contact?</h3>
+      <p class="mt-4"><a href="tel:+31646065686" class="kopfont text-[48px] font-black tabular-nums underline decoration-4 underline-offset-4">06 46065686</a></p>
+      <p class="mt-3"><a href="mailto:info@rijschoolbwise.nl" class="font-semibold underline underline-offset-4">info@rijschoolbwise.nl</a></p>
+      <address class="mt-5 not-italic">Oranjelaan 36<br>6901 BM Zevenaar</address>
+      <dl class="mt-8 max-w-[22rem] divide-y divide-inkt/30 border-y border-inkt/30 tabular-nums">
+        <div class="flex justify-between gap-4 py-2.5"><dt>Maandag t/m vrijdag</dt><dd class="font-semibold">08:00 tot 18:00</dd></div>
+        <div class="flex justify-between gap-4 py-2.5"><dt>Zaterdag</dt><dd class="font-semibold">08:00 tot 14:00</dd></div>
+        <div class="flex justify-between gap-4 py-2.5"><dt>Zondag</dt><dd class="font-semibold">Gesloten</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-asfalt py-12 text-white">
+  <div class="wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="font-merk text-[40px] font-black leading-none">B-wise</p>
+      <p class="mt-3">Oranjelaan 36, 6901 BM Zevenaar<br><a class="underline" href="tel:+31646065686">06 46065686</a><br><a class="underline" href="mailto:info@rijschoolbwise.nl">info@rijschoolbwise.nl</a></p>
+    </div>
+    <p class="text-[15px] text-white/70">© 2026 Rijschool B-wise</p>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 bg-geel p-3 lg:hidden">
+  <a href="tel:+31646065686" class="flex h-[52px] items-center justify-center rounded-[6px] bg-inkt text-[18px] font-semibold text-white">Bel Sebastiaan</a>
+</div>
+
+<style type="text/tailwindcss">
+  .rij { @apply flex items-end gap-3 border-b border-inkt/10 py-4; }
+  .rij dt { @apply font-semibold; }
+  .rij span { @apply mb-[7px] min-w-[16px] flex-1 border-b-2 border-dotted border-inkt/40; }
+  .rij dd { @apply kopfont text-[34px] font-black tabular-nums; line-height: .9; }
+  .plaats { @apply flex items-center; }
+  .plaats:not(:last-child)::after { content: ""; @apply mx-4 inline-block h-[5px] w-[22px] bg-geel; }
+</style>
+
+<script>
+  document.documentElement.classList.add('js');
+  var weg = document.querySelector('.weg');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { weg.classList.add('rijdt'); o.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' }).observe(weg.parentElement);
+  } else weg.classList.add('rijdt');
+  var menu = document.getElementById('menu');
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+</script>
+</body>
+</html>
