@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MWStucwerk | Stukadoor in Groenlo</title>
+<meta name="description" content="Marco Wopereis stuct strak en glad, van één wand tot de hele woning. Stukadoor in Groenlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { geel:'#FFE000', antraciet:'#232427', grijs:'#5E6064', kalk:'#EEEEEB', gips:'#D6D6D1' },
+  fontFamily: { kop:['Anton','Impact','sans-serif'], tekst:['Figtree','system-ui','sans-serif'] }
+}}}
+</script>
+<style>
+  :root { --d: 5.24vw; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #232427; background: #EEEEEB; }
+  @media (min-width: 768px) { body { font-size: 18px; } }
+  .kop { font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: .95; letter-spacing: -.01em; }
+  .tekst { max-width: 62ch; }
+  .knop { display: inline-flex; align-items: center; justify-content: center; background: #FFE000; color: #232427; font-weight: 600; border-radius: 4px; padding: .85rem 1.4rem; transition: filter .15s; }
+  .knop:hover { filter: brightness(.95); }
+  .foto { border-radius: 2px; object-fit: cover; width: 100%; height: 100%; display: block; }
+
+  /* Hero: foto met schuine onderrand en gele strook */
+  .hero-foto { position: relative; background: #FFE000; --dd: 5.24vw; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--dd))); }
+  .hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 40%;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 0 calc(100% - var(--dd) - 14px)); }
+  @media (min-width: 1024px) { .hero-foto { --dd: 3.1vw; } }
+
+  /* Contact: schuine bovenrand met gele strook */
+  .contact-wrap { position: relative; background: #EEEEEB; }
+  .contact-wrap::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--d) + 14px); background: #FFE000;
+    clip-path: polygon(0 var(--d), 100% 0, 100% 14px, 0 calc(var(--d) + 14px)); }
+  .contact { background: #232427; clip-path: polygon(0 calc(var(--d) + 14px), 100% 14px, 100% 100%, 0 100%); padding-top: calc(var(--d) + 4rem); }
+
+  .lijst li { border-top: 1px solid #D6D6D1; padding: .7rem 0; font-weight: 500; }
+  .lijst li:last-child { border-bottom: 1px solid #D6D6D1; }
+  .masonry { column-count: 1; column-gap: 1.25rem; }
+  @media (min-width: 640px) { .masonry { column-count: 2; } }
+  .masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
+
+  .veld { width: 100%; background: #fff; color: #232427; border-radius: 4px; padding: .8rem 1rem; border: 1px solid transparent; font: inherit; }
+  .veld:focus { outline: 3px solid #FFE000; }
+  label { font-weight: 600; font-size: 15px; display: block; margin-bottom: .3rem; color: #fff; }
+
+  /* Vaste belbalk mobiel, verschijnt na de hero (met JS); zonder JS gewoon zichtbaar */
+  .belbalk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #232427; padding: .6rem 1rem; transition: transform .25s; }
+  .js .belbalk:not(.toon) { transform: translateY(110%); }
+  @media (max-width: 767px) { body { padding-bottom: 4.2rem; } }
+  @media (min-width: 768px) { .belbalk { display: none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ster" viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.6 6 .6-4.5 4.1 1.3 6L10 14.7l-5.3 3.1 1.3-6L1.5 7.7l6-.6z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- 1. Demobalk -->
+<div class="bg-antraciet text-white text-[13px] text-center py-1.5 px-3">
+  Demo voor MWStucwerk, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<!-- 2. Header -->
+<header class="sticky top-0 z-30 bg-kalk/95 backdrop-blur border-b border-gips">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-between gap-4">
+    <a href="#top" class="inline-block leading-none" aria-label="MWStucwerk, naar boven">
+      <span class="kop block text-[32px] text-antraciet">MW</span>
+      <span class="block font-semibold text-[12px] mt-0.5">Stucwerk</span>
+      <span class="block h-1 bg-geel mt-1"></span>
+    </a>
+    <nav class="hidden md:flex gap-8 font-medium" aria-label="Hoofdmenu">
+      <a href="#werk" class="hover:underline underline-offset-4">Werk</a>
+      <a href="#over" class="hover:underline underline-offset-4">Over Marco</a>
+      <a href="#reviews" class="hover:underline underline-offset-4">Reviews</a>
+      <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+    </nav>
+    <a href="tel:+31651856001" class="knop !py-2.5">06 51856001</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 3. Hero -->
+<section class="lg:grid lg:grid-cols-12 lg:items-stretch lg:min-h-[85vh]">
+  <div class="lg:col-span-5 px-5 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 pt-8 pb-10 lg:py-16 flex flex-col justify-center">
+    <p class="font-semibold text-grijs mb-3">Stukadoor in Groenlo</p>
+    <h1 class="kop text-[48px] md:text-[72px] xl:text-[80px]">Strak op de muur, schoon in huis.</h1>
+    <p class="mt-6 tekst">Ik ben Marco Wopereis. Van één wand tot de hele woning, oud- of nieuwbouw: ik stuc het strak en glad, denk met je mee en laat je huis netjes achter.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="tel:+31651856001" class="knop text-lg !px-7 !py-4">Bel Marco: 06 51856001</a>
+      <a href="mailto:info@mwstucwerk.nl" class="font-semibold underline underline-offset-4 decoration-2 decoration-geel">Of mail je klus</a>
+    </div>
+    <p class="mt-6 flex items-center gap-2 text-[15px] font-medium text-grijs">
+      <span class="flex text-antraciet" aria-hidden="true"><svg class="w-4 h-4"><use href="#ster"/></svg><svg class="w-4 h-4"><use href="#ster"/></svg><svg class="w-4 h-4"><use href="#ster"/></svg><svg class="w-4 h-4"><use href="#ster"/></svg><svg class="w-4 h-4"><use href="#ster"/></svg></span>
+      5,0 op Google, 51 reviews
+    </p>
+  </div>
+  <div class="lg:col-span-7 hero-foto h-[60vh] lg:h-auto">
+    <img src="assets/google-04.jpg" alt="Marco lachend op de trap, naast een vers gestucte wand" fetchpriority="high">
+  </div>
+</section>
+
+<!-- 4. Over Marco -->
+<section id="over" class="bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10 md:gap-16 items-start">
+    <div class="md:col-span-4 md:mt-16">
+      <div class="aspect-[3/4]"><img class="foto" src="assets/site-02.jpg" alt="Marco schuurt een wand glad"></div>
+    </div>
+    <div class="md:col-span-8 lg:col-span-7">
+      <h2 class="kop text-[44px] md:text-[64px]">Goed stucwerk is een vak apart.</h2>
+      <div class="mt-8 space-y-5 tekst">
+        <p>Bij mij ben je aan het juiste adres voor je klus, klein of groot. Ik verzorg het stucwerk voor zowel oud- als nieuwbouw. Ik werk binnen en buiten, met binnenwerk als mijn specialisatie.</p>
+        <p>Ik denk met je mee en houd rekening met jouw situatie en het totaalplaatje. Kwaliteit staat bij mij voorop: ik wil je stucwerk opleveren waar je blij mee bent. Naast secuur en net werk help ik je graag verder met mijn materiaalkennis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Wat ik doe -->
+<section class="py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10">
+    <h2 class="kop text-[44px] md:text-[64px] md:col-span-5">Wat ik voor je stuc</h2>
+    <div class="md:col-span-7">
+      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+        <div>
+          <h3 class="font-semibold text-grijs mb-3">Soorten werk</h3>
+          <ul class="lijst"><li>Stucwerk</li><li>Pleisterwerk</li><li>Sierpleister</li><li>Raapwerk</li></ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-grijs mb-3">Plekken</h3>
+          <ul class="lijst"><li>Woonkamer</li><li>Keuken</li><li>Badkamer</li><li>Zolder</li><li>De hele woning</li></ul>
+        </div>
+      </div>
+      <p class="mt-8 tekst font-medium">Binnenwerk is mijn specialiteit, maar ook buiten kun je bij me terecht.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Werk -->
+<section id="werk" class="pb-16 md:pb-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="kop text-[44px] md:text-[64px] max-w-3xl">Zo ziet het eruit als ik klaar ben.</h2>
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5 md:items-end">
+      <figure class="col-span-2 md:col-span-7">
+        <div class="aspect-[4/3]"><img class="foto" src="assets/google-03.jpg" alt="Woonkamer met nissen en tv-wand"></div>
+        <figcaption class="text-[15px] text-grijs mt-2">Woonkamer met nissen en tv-wand</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-5">
+        <div class="aspect-[4/3]"><img class="foto" src="assets/google-05.jpg" alt="Lege woonkamer met strakke muren en plafond"></div>
+        <figcaption class="text-[15px] text-grijs mt-2">Strakke muren en plafond</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-5">
+        <div class="aspect-[4/3]"><img class="foto" src="assets/site-01.jpg" alt="Gang met bouwlampen"></div>
+        <figcaption class="text-[15px] text-grijs mt-2">Gang tijdens het werk</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-4">
+        <div class="aspect-[4/3]"><img class="foto" src="assets/google-01.jpg" alt="Kamer met trap en deur"></div>
+        <figcaption class="text-[15px] text-grijs mt-2">Kamer met trap en deur</figcaption>
+      </figure>
+      <figure class="col-span-1 md:col-span-3">
+        <div class="aspect-[3/4]"><img class="foto" src="assets/google-02.jpg" alt="Hoek met raam"></div>
+        <figcaption class="text-[15px] text-grijs mt-2">Hoek met raam</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Netjes werken -->
+<section class="bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-12 items-center">
+    <div class="md:col-span-5 relative pb-16 md:pb-20">
+      <div class="aspect-[4/3] w-[82%]"><img class="foto" src="assets/google-06.jpg" alt="Afgeplakte vloer bij de erker"></div>
+      <div class="aspect-[4/3] w-[70%] absolute right-0 bottom-0 border-[6px] border-white rounded-[4px]"><img class="foto" src="assets/google-07.jpg" alt="Materiaal netjes op de afdekvloer"></div>
+    </div>
+    <div class="md:col-span-7">
+      <h2 class="kop text-[44px] md:text-[64px]">Je huis blijft je huis.</h2>
+      <p class="mt-6 tekst">Ik dek de vloer af voordat ik begin en ruim alles op als ik klaar ben. Je huis laat ik netjes en schoon achter.</p>
+      <blockquote class="mt-8 border-l-4 border-geel pl-5">
+        <p class="font-medium text-[22px] leading-snug tekst">“Marco is een echte topper. Hij werkt heel netjes en nauwgezet. Als hij weggaat, laat hij je huis zo netjes en schoon mogelijk achter (zie foto's). Wat ontzettend fijn was dat. Het eindresultaat van het stucwerk ziet er ook heel mooi en strak uit. Marco/MW Stucwerk is een absolute aanrader!”</p>
+        <footer class="mt-3 font-semibold text-grijs">Jolanda Willemsen</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Reviews -->
+<section id="reviews" class="py-16 md:py-24">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <p class="flex items-center gap-3 font-semibold">
+      <span class="flex" aria-hidden="true"><svg class="w-5 h-5"><use href="#ster"/></svg><svg class="w-5 h-5"><use href="#ster"/></svg><svg class="w-5 h-5"><use href="#ster"/></svg><svg class="w-5 h-5"><use href="#ster"/></svg><svg class="w-5 h-5"><use href="#ster"/></svg></span>
+      5,0 op Google uit 51 reviews
+    </p>
+    <blockquote class="mt-8 mb-12">
+      <p class="font-medium text-[24px] md:text-[34px] leading-[1.3]">“Gisteren heeft Marco bij ons de keuken gestuct. Het resultaat mag er zijn, alles is strak afgewerkt, superglad en nadien schuren is niet nodig. Buiten zijn vakmanschap werkt Marco erg netjes en laat alles schoon achter. Vanaf het begin liep het contact prima en is hij zijn beloftes zeker nagekomen. Zeker een aanrader!”</p>
+      <footer class="mt-4 font-semibold text-grijs">Bart Ueffing</footer>
+    </blockquote>
+    <div class="masonry">
+      <blockquote class="bg-white rounded-[4px] p-6 md:pb-10">
+        <p>“Super mooi &amp; strak geworden! Marco is een harde werker, levert kwaliteit en geeft eerlijk advies. Ook erg fijn in contact en denkt met je mee. Dankjewel Marco!!”</p>
+        <footer class="mt-3 font-semibold text-grijs">Wilco Broekkamp</footer>
+      </blockquote>
+      <blockquote class="bg-white rounded-[4px] p-6">
+        <p>“Wij zijn ontzettend tevreden over het geleverde stucwerk! Marco is een zeer aardige, spontane en hardwerkende vakman. Hij denkt echt met je mee, geeft eerlijk advies en neemt de tijd om alles goed uit te leggen. Het contact verliep prettig en hij reageerde altijd snel. Het eindresultaat is prachtig geworden en wij zijn…”</p>
+        <footer class="mt-3 font-semibold text-grijs">Sabine Schuurmans</footer>
+      </blockquote>
+      <blockquote class="bg-white rounded-[4px] p-6">
+        <p>“Afgelopen week heeft Marco het stucwerk gedaan in onze keuken en woonkamer. Zowel de muren als het plafond zien er strak en glad uit. We zijn zeer tevreden over het resultaat en kunnen hem dan ook zeker aanbevelen. Hij werkt bovendien heel netjes en is prettig in de omgang.”</p>
+        <footer class="mt-3 font-semibold text-grijs">Carla Koning</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contact -->
+<div class="contact-wrap">
+<section id="contact" class="contact text-white pb-16 md:pb-24">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <h2 class="kop text-[44px] md:text-[72px]">Vertel me over je klus.</h2>
+    <div class="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-5">
+        <a href="tel:+31651856001" class="kop text-[40px] md:text-[48px] block">06 51856001</a>
+        <p class="mt-3"><a href="mailto:info@mwstucwerk.nl" class="underline underline-offset-4 decoration-geel decoration-2">info@mwstucwerk.nl</a></p>
+        <address class="not-italic mt-6 text-white/80">De Snieder 29<br>7141 NB Groenlo</address>
+        <p class="mt-6 text-white/80">Ma t/m vr 08:00 tot 17:00<br>Za en zo gesloten</p>
+      </div>
+      <figure class="lg:col-span-3 max-w-xs lg:max-w-none">
+        <div class="aspect-[3/4]"><img class="foto" style="object-position:center 30%" src="assets/site-03.jpg" alt="Marco Wopereis bij zijn bus"></div>
+        <figcaption class="text-[15px] text-white/80 mt-2">Marco Wopereis</figcaption>
+      </figure>
+      <form class="lg:col-span-4 space-y-4" action="mailto:info@mwstucwerk.nl" method="post" enctype="text/plain">
+        <div><label for="naam">Naam</label><input class="veld" id="naam" name="naam" type="text" autocomplete="name" required></div>
+        <div><label for="tel">Telefoon</label><input class="veld" id="tel" name="telefoon" type="tel" autocomplete="tel" required></div>
+        <div><label for="klus">Wat moet er gestuct worden?</label><textarea class="veld" id="klus" name="klus" rows="4"></textarea></div>
+        <button type="submit" class="knop text-lg !px-8">Verstuur</button>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<!-- 10. Footer -->
+<footer class="bg-antraciet text-white/80 border-t border-white/10 py-6 px-5 text-[15px]">
+  <p class="max-w-7xl mx-auto lg:px-8">MWStucwerk, Groenlo, <a href="tel:+31651856001" class="underline">06 51856001</a>, <a href="mailto:info@mwstucwerk.nl" class="underline">info@mwstucwerk.nl</a></p>
+</footer>
+
+<!-- Mobiele belbalk -->
+<div class="belbalk" id="belbalk"><a href="tel:+31651856001" class="knop w-full text-lg">Bel Marco</a></div>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var hero = document.querySelector('main section'), bar = document.getElementById('belbalk');
+    function check() { bar.classList.toggle('toon', hero.getBoundingClientRect().bottom < 120); }
+    addEventListener('scroll', check, { passive: true }); check();
+  })();
+</script>
+</body>
+</html>
