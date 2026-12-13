@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeBiermeneer | Bierproeverij aan huis met een biersommelier</title>
+<meta name="description" content="Een biersommelier aan jullie tafel, zes speciaalbieren en de verhalen erachter. Vanuit Ede door heel Nederland, vanaf 8 personen.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { schuim:'#FFFCF3', geel:'#F2C51A', stout:'#24160E', amber:'#C8741E', mout:'#6B5A4C' },
+  fontFamily: { kop:['"Bricolage Grotesque"','sans-serif'], tekst:['Figtree','sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { font-family:Figtree,sans-serif; font-size:17px; line-height:1.6; background:#FFFCF3; color:#24160E; overflow-x:hidden; }
+  .kop { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.0; }
+  .tekst { max-width:65ch; }
+  .scheef { clip-path:polygon(3% 0,100% 3%,97% 100%,0 96%); }
+  .fotoblok { position:relative; }
+  .fotoblok::before { content:""; position:absolute; inset:0; background:#F2C51A; border-radius:18px; transform:translate(14px,14px) rotate(-2deg); }
+  .fotoblok img { position:relative; display:block; width:100%; height:100%; object-fit:cover; }
+  .knop { display:inline-block; background:#F2C51A; color:#24160E; font-weight:600; border:3px solid #24160E; box-shadow:4px 4px 0 #24160E; padding:.85rem 1.6rem; border-radius:12px; transition:transform .12s, box-shadow .12s; font-size:1.05rem; }
+  .knop:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 #24160E; }
+  .glas { width:62px; height:78px; display:block; margin:0 auto; clip-path:polygon(8% 0,92% 0,80% 100%,20% 100%); }
+  .cijfers { transform:rotate(-1.5deg); }
+  .menu li { display:block; padding:1.1rem 0; border-bottom:1px solid rgba(255,252,243,.18); }
+  .menu .rij { display:flex; align-items:baseline; gap:.75rem; margin-bottom:.2rem; } .menu .rij .kop{white-space:nowrap}
+  .menu .leader { flex:1; border-bottom:2px dotted rgba(255,252,243,.4); transform:translateY(-4px); min-width:20px; }
+  .menu .prijs { color:#F2C51A; }
+  input, select, textarea { width:100%; background:#fff; border:3px solid #24160E; border-radius:10px; padding:.65rem .8rem; font:inherit; }
+  input:focus, select:focus, textarea:focus { outline:3px solid #F2C51A; outline-offset:2px; }
+  label { font-weight:600; font-size:.95rem; display:block; margin-bottom:.25rem; }
+  .woord { display:inline-flex; align-items:center; }
+  .stip { display:inline-block; width:.5em; height:.5em; border-radius:50%; background:#F2C51A; border:3px solid #24160E; margin:0 .5em; flex:none; }
+  .js .glas { animation:glasin .6s both; }
+  @keyframes glasin { from { transform:translateY(18px); opacity:0 } to { transform:none; opacity:1 } }
+  .js .glas-rij > div:nth-child(2) .glas{animation-delay:.08s}.js .glas-rij > div:nth-child(3) .glas{animation-delay:.16s}.js .glas-rij > div:nth-child(4) .glas{animation-delay:.24s}.js .glas-rij > div:nth-child(5) .glas{animation-delay:.32s}.js .glas-rij > div:nth-child(6) .glas{animation-delay:.4s}
+  @media (max-width:767px){ body{padding-bottom:76px} }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-stout text-schuim text-center text-[13px] py-1.5 px-3">Demo voor DeBiermeneer, gemaakt door <a href="https://hagenweb.nl" class="underline text-geel">Hagenweb</a></div>
+
+<header class="sticky top-0 z-40 bg-schuim border-b-2 border-stout">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center"><img src="assets/site-05.png" alt="DeBiermeneer" class="h-9 w-auto" width="1024" height="149"></a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium">
+      <a href="#zo-gaat-het" class="hover:underline">Zo gaat het</a>
+      <a href="#proeverijen" class="hover:underline">Proeverijen</a>
+      <a href="#reviews" class="hover:underline">Reviews</a>
+      <a href="#aanvragen" class="hover:underline">Aanvragen</a>
+    </nav>
+    <a href="tel:0633017410" class="hidden md:block font-semibold underline decoration-geel decoration-4 underline-offset-4">06 33 01 74 10</a>
+    <a href="tel:0633017410" class="md:hidden bg-geel border-2 border-stout rounded-full w-10 h-10 flex items-center justify-center" aria-label="Bel DeBiermeneer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#24160E"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-5 pt-10 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-12 gap-10 md:gap-8 items-center">
+  <div class="md:col-span-5">
+    <p class="text-mout font-medium mb-4">Bierproeverij aan huis, vanuit Ede door heel Nederland</p>
+    <h1 class="kop text-[3.2rem] sm:text-6xl lg:text-7xl">Wij nemen het bier mee. <span class="bg-geel px-2 -mx-2 rounded-lg" style="box-decoration-break:clone;-webkit-box-decoration-break:clone">Jullie de tafel.</span></h1>
+    <p class="mt-6 text-lg tekst">Een biersommelier aan jullie tafel, zes speciaalbieren die je niet zomaar tegenkomt en de verhalen erachter. Een avond waar iedereen aan meedoet, ook wie normaal bij pils blijft.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <a href="#aanvragen" class="knop">Vraag je proeverij aan</a>
+      <a href="tel:0633017410" class="underline underline-offset-4 font-medium">of bel 06 33 01 74 10</a>
+    </div>
+    <p class="mt-6 flex items-center gap-2 text-[15px] font-medium"><span class="text-amber text-xl tracking-wider" aria-hidden="true">★★★★★</span> 4,9 op Google, 35 reviews</p>
+  </div>
+  <div class="md:col-span-7 pr-3 pb-3 md:pr-4">
+    <div class="fotoblok"><div class="scheef aspect-[4/3]"><img src="assets/google-04.jpg" alt="Biersommelier van DeBiermeneer met een rij proefglazen aan tafel" style="object-position:50% 35%"></div></div>
+  </div>
+</section>
+
+<!-- CIJFERS -->
+<section class="bg-geel border-y-[3px] border-stout cijfers py-5 my-4 -mx-4">
+  <div class="max-w-6xl mx-auto px-9 grid sm:grid-cols-3 gap-4 sm:gap-8 text-center sm:text-left">
+    <p><span class="kop text-4xl md:text-5xl block">321</span><span class="font-medium">proeverijen</span></p>
+    <p><span class="kop text-4xl md:text-5xl block">32.745</span><span class="font-medium">bieren ingeschonken</span></p>
+    <p><span class="kop text-4xl md:text-5xl block">5.618</span><span class="font-medium">bierliefhebbers blij gemaakt</span></p>
+  </div>
+</section>
+
+<!-- ZO GAAT HET -->
+<section id="zo-gaat-het" class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+  <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+    <div>
+      <h2 class="kop text-4xl md:text-6xl">Een sommelier, geen docent.</h2>
+      <div class="mt-6 space-y-4 tekst">
+        <p>De sommelier komt langs met zes speciaalbieren en vertelt bij elk glas waar die smaak vandaan komt. De bieren, de glazen en de servetten nemen wij mee. Jullie zorgen voor de tafel.</p>
+        <p>Een avond duurt ongeveer 2 uur. Je proeft, je vraagt door en ondertussen leer je bier herkennen, zonder dat het aanvoelt als een les. Het tempo past bij de groep.</p>
+        <p>Drink je (even) geen alcohol? Dan nemen wij alcoholvrije of alcoholarme bieren mee, ook voor een deel van het gezelschap. Allergieën en een eigen thema, zoals een winterse proeverij voor de kerstborrel, geef je door in het opmerkingenveld.</p>
+      </div>
+    </div>
+    <div class="pr-3 pb-3"><div class="fotoblok"><div class="scheef aspect-[3/2]"><img src="assets/site-12.jpg" alt="Gezelschap aan tafel buiten tijdens een bierproeverij"></div></div></div>
+  </div>
+  <div class="mt-20">
+    <div class="glas-rij grid grid-cols-3 md:grid-cols-6 gap-y-8 gap-x-4">
+      <div class="text-center"><span class="glas" style="background:#F6DF7A"></span><p class="kop text-2xl mt-3">1</p></div>
+      <div class="text-center"><span class="glas" style="background:#EDBE45"></span><p class="kop text-2xl mt-3">2</p></div>
+      <div class="text-center"><span class="glas" style="background:#DE9330"></span><p class="kop text-2xl mt-3">3</p></div>
+      <div class="text-center"><span class="glas" style="background:#B9661F"></span><p class="kop text-2xl mt-3">4</p></div>
+      <div class="text-center"><span class="glas" style="background:#70391A"></span><p class="kop text-2xl mt-3">5</p></div>
+      <div class="text-center"><span class="glas" style="background:#2B1A12"></span><p class="kop text-2xl mt-3">6</p></div>
+    </div>
+    <p class="mt-8 text-center text-mout mx-auto max-w-xl">Zes speciaalbieren, van licht naar zwaar, zodat je tot het laatste glas scherp blijft proeven.</p>
+  </div>
+</section>
+
+<!-- PROEVERIJEN -->
+<section id="proeverijen" class="bg-stout text-schuim">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid lg:grid-cols-12 gap-14 items-start">
+    <div class="lg:col-span-7">
+      <h2 class="kop text-4xl md:text-6xl">Kies je proeverij.</h2>
+      <ul class="menu mt-8">
+        <li>
+          <div class="rij"><span class="kop text-2xl">Zonder hapjes</span><span class="leader"></span><span class="prijs kop text-2xl">€33,95</span></div>
+          <p class="text-schuim/75">Zes bieren met uitleg, 2 uur. <span class="text-geel">€30,95 vanaf de 21e persoon.</span></p>
+        </li>
+        <li>
+          <div class="rij"><span class="kop text-2xl">Met hapjes</span><span class="leader"></span><span class="prijs kop text-2xl">€44,95</span></div>
+          <p class="text-schuim/75">Bij elk bier een wisselend hapje, kaas, hartig of zoet, 2,5 uur. <span class="text-geel">€41,95 vanaf de 21e persoon.</span></p>
+        </li>
+        <li>
+          <div class="rij"><span class="kop text-2xl">Met kaas</span><span class="leader"></span><span class="prijs kop text-2xl">€44,95</span></div>
+          <p class="text-schuim/75">Van jong en wit naar oud, vaak blauwader als slot, 2,5 uur. <span class="text-geel">€41,95 vanaf de 21e persoon.</span></p>
+        </li>
+        <li>
+          <div class="rij"><span class="kop text-2xl">Met vlees</span><span class="leader"></span><span class="prijs kop text-2xl">€44,95</span></div>
+          <p class="text-schuim/75">Zoals fuet, paté, albondigas of saté van kippendij, 2,5 uur. <span class="text-geel">€41,95 vanaf de 21e persoon.</span></p>
+        </li>
+      </ul>
+      <p class="mt-6 text-sm text-schuim/70">Per persoon, incl. btw, vanaf 8 personen. Reiskosten €0,34/km.<br>Hapjes vers gemaakt of van een lokale speciaalzaak.</p>
+      <a href="#aanvragen" class="knop mt-8">Vraag je proeverij aan</a>
+    </div>
+    <div class="lg:col-span-5 pr-3 pb-3 max-w-sm mx-auto lg:max-w-none w-full">
+      <div class="fotoblok"><div class="scheef aspect-[3/4]"><img src="assets/google-01.jpg" alt="Proefglas met het DeBiermeneer-logo"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WIE STAAT ER AAN TAFEL -->
+<section class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-2 gap-14 items-center overflow-hidden">
+  <div>
+    <h2 class="kop text-4xl md:text-6xl">Zestien sommeliers, door heel Nederland.</h2>
+    <div class="mt-6 space-y-4 tekst">
+      <p>Allemaal Internationaal Gediplomeerd Biersommelier.</p>
+      <p>We hebben sommeliers in heel Nederland en houden de reisafstand zo kort mogelijk. Komt er een grote groep? Dan krijg je meerdere sommeliers aan tafel.</p>
+    </div>
+  </div>
+  <div class="relative h-[380px] sm:h-[460px]">
+    <img src="assets/site-02.jpg" alt="Biersommelier aan het werk" class="absolute left-0 top-0 w-[58%] aspect-square object-cover rounded-2xl border-[3px] border-stout shadow-[4px_4px_0_#24160E]" style="transform:rotate(-3deg);object-position:75%">
+    <img src="assets/google-03.jpg" alt="Gast met rode muts tijdens een proeverij" class="absolute right-0 top-10 w-[62%] aspect-[4/3] object-cover rounded-2xl border-[3px] border-stout shadow-[4px_4px_0_#24160E]" style="transform:rotate(2deg)">
+    <img src="assets/site-07.png" alt="" class="absolute left-[18%] bottom-0 w-[32%] aspect-square object-cover rounded-2xl border-[3px] border-stout shadow-[4px_4px_0_#24160E]" style="transform:rotate(-1deg)">
+  </div>
+</section>
+
+<!-- GELEGENHEID -->
+<section class="bg-schuim border-t-2 border-stout">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7">
+      <h2 class="kop text-4xl md:text-6xl">Thuis, op de zaak of op locatie.</h2>
+      <p class="kop mt-8 text-3xl sm:text-4xl md:text-5xl leading-[1.25] flex flex-wrap items-center">
+        <span class="woord">vriendenweekend<i class="stip"></i></span><span class="woord">bedrijfsuitje<i class="stip"></i></span><span class="woord">vrijgezellenfeest<i class="stip"></i></span><span class="woord">verjaardag<i class="stip"></i></span><span class="woord">familieavond<i class="stip"></i></span><span class="woord">kerstborrel<i class="stip"></i></span><span class="woord">clubavond</span>
+      </p>
+      <p class="mt-8 tekst border-l-4 border-geel pl-4">Een teamuitje waar collega's elkaar eens anders leren kennen. Iedereen doet mee, ook wie niets van bier weet.</p>
+    </div>
+    <div class="lg:col-span-5 pr-3 pb-3"><div class="fotoblok"><div class="scheef aspect-[4/3]"><img src="assets/google-06.jpg" alt="Twee mannen proosten met bier bij een kerstboom"></div></div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-geel border-y-[3px] border-stout">
+  <div class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+    <h2 class="kop text-4xl md:text-6xl">Wat gasten zeggen.</h2>
+    <p class="mt-3 font-semibold">4,9 op Google uit 35 reviews</p>
+    <div class="mt-10 md:columns-2 gap-6 space-y-6">
+      <figure class="break-inside-avoid bg-schuim border-[3px] border-stout rounded-2xl p-6 shadow-[4px_4px_0_#24160E]">
+        <div class="text-amber text-lg" aria-label="5 sterren">★★★★★</div>
+        <blockquote class="kop text-2xl md:text-3xl mt-3 leading-tight" style="font-weight:800">“Wat hebben we een gezellige, leuke en leerzame Bier avond gehad onder leiding van Luuk. Dank je wel, Luuk!🙏”</blockquote>
+        <figcaption class="mt-4 font-semibold">Janny Mulder</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-schuim border-[3px] border-stout rounded-2xl p-6 shadow-[4px_4px_0_#24160E]">
+        <div class="text-amber text-lg" aria-label="4 sterren">★★★★<span class="text-stout/25">★</span></div>
+        <blockquote class="mt-2">“Lekkere bierproeverij georganiseerd door de Peevee. Leuk om de verhalen achter de brouwerijen en de soorten bieren te horen!”</blockquote>
+        <figcaption class="mt-3 font-semibold">Machiel Koning</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-schuim border-[3px] border-stout rounded-2xl p-6 shadow-[4px_4px_0_#24160E]">
+        <div class="text-amber text-lg" aria-label="5 sterren">★★★★★</div>
+        <blockquote class="mt-2">“Fijne avond gehad. Goede uitleg met lekkere biertjes. Zeker een aanrader!”</blockquote>
+        <figcaption class="mt-3 font-semibold">Fernand De kievid</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-schuim border-[3px] border-stout rounded-2xl p-6 shadow-[4px_4px_0_#24160E]">
+        <div class="text-amber text-lg" aria-label="5 sterren">★★★★★</div>
+        <blockquote class="mt-2">“Uitstekende uitleg gekregen en lekkere biertjes mogen proeven. Zeker aan te raden!”</blockquote>
+        <figcaption class="mt-3 font-semibold">Wander De Kievid</figcaption>
+      </figure>
+      <figure class="break-inside-avoid bg-schuim border-[3px] border-stout rounded-2xl p-6 shadow-[4px_4px_0_#24160E]">
+        <div class="text-amber text-lg" aria-label="5 sterren">★★★★★</div>
+        <blockquote class="mt-2">“Enthousiast, veel kennis en lekker bier, erg leuke middag gehad!”</blockquote>
+        <figcaption class="mt-3 font-semibold">Niels FireFighter</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- AANVRAGEN -->
+<section id="aanvragen" class="max-w-6xl mx-auto px-5 py-20 md:py-28">
+  <h2 class="kop text-4xl md:text-6xl">Plan je proeverij.</h2>
+  <div class="mt-10 grid lg:grid-cols-12 gap-12">
+    <form class="lg:col-span-7 grid sm:grid-cols-2 gap-5" action="mailto:contact@debiermeneer.nl" method="post" enctype="text/plain">
+      <div><label for="naam">Naam</label><input id="naam" name="naam" required></div>
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email" required></div>
+      <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel"></div>
+      <div><label for="datum">Datum</label><input id="datum" name="datum" type="date"></div>
+      <div><label for="aantal">Aantal personen (min. 8)</label><input id="aantal" name="aantal" type="number" min="8" value="8"></div>
+      <div><label for="soort">Proeverij</label>
+        <select id="soort" name="proeverij"><option>Zonder hapjes</option><option>Met hapjes</option><option>Met kaas</option><option>Met vlees</option></select></div>
+      <div class="sm:col-span-2"><label for="opm">Opmerkingen</label><textarea id="opm" name="opmerkingen" rows="4"></textarea></div>
+      <div class="sm:col-span-2"><button type="submit" class="knop cursor-pointer">Vraag je proeverij aan</button></div>
+    </form>
+    <aside class="lg:col-span-5 bg-stout text-schuim rounded-2xl p-8 self-start">
+      <p class="text-schuim/70">Liever even bellen?</p>
+      <a href="tel:0633017410" class="kop text-4xl text-geel block mt-1">06 33 01 74 10</a>
+      <p class="mt-6"><a href="mailto:contact@debiermeneer.nl" class="underline">contact@debiermeneer.nl</a></p>
+      <p class="mt-4">Lindelaan 42<br>6711 MV Ede</p>
+      <p class="mt-4 text-schuim/75">Bereikbaar ma t/m zo 09:00 tot 22:00</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-stout text-schuim">
+  <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10 items-start">
+    <div><span class="inline-block bg-geel rounded-xl px-4 py-3"><img src="assets/site-05.png" alt="DeBiermeneer" class="h-9 w-auto"></span></div>
+    <div class="text-schuim/85">
+      <p><a href="tel:0633017410" class="underline">06 33 01 74 10</a></p>
+      <p><a href="mailto:contact@debiermeneer.nl" class="underline">contact@debiermeneer.nl</a></p>
+      <p class="mt-2">Lindelaan 42, 6711 MV Ede</p>
+    </div>
+    <div class="text-schuim/70 text-sm"><p>KvK 66407494</p><p>BTW NL002127573B07</p></div>
+  </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-schuim border-t-2 border-stout px-4 py-3 flex items-center gap-4">
+  <a href="tel:0633017410" class="knop flex-1 text-center !py-2.5">Bel 06 33 01 74 10</a>
+  <a href="#aanvragen" class="underline font-medium">Aanvragen</a>
+</div>
+
+</body>
+</html>
