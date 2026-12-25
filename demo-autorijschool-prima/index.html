@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorijschool Prima | Rijles in Amersfoort</title>
+<meta name="description" content="Rijschool in Amersfoort voor schakel en automaat, met een vaste instructeur. Bel 06 40084035 voor een proefles.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--rood:#BC2A2B;--rood-d:#9E2021;--aub:#35143A;--tekst:#54405A;--lila:#F4EFF6;--lijn:#DCD0E0;--dak:polygon(7% 0,93% 0,100% 100%,0 100%)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tekst);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif}
+body h1,body h2,body h3,.kopfont{font-family:Overpass,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.02;color:var(--aub);margin:0;text-wrap:balance}
+body h1{font-size:clamp(2.75rem,6vw,5.5rem)}
+body h2{font-size:clamp(2rem,3.6vw,3.25rem)}
+body h3{font-size:1.4rem;font-weight:800;line-height:1.15}
+body p{margin:0;max-width:62ch}
+body a{color:inherit}
+:focus-visible{outline:3px solid var(--rood);outline-offset:3px}
+.donker :focus-visible{outline-color:#fff}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sectie{padding-block:72px}
+.lila{background:var(--lila)}
+body .knop{display:inline-flex;align-items:center;justify-content:center;background:var(--rood);color:#fff;font:600 1.125rem/1.2 "Source Sans 3",sans-serif;padding:17px 30px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+body .knop:hover{background:var(--rood-d)}
+body .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:600;color:var(--aub)}
+
+.demo{background:var(--aub);color:#fff;font-size:14px;line-height:1.3;text-align:center;padding:9px 16px}
+body .demo a{color:#fff;text-decoration:underline}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.merk{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Overpass,sans-serif;font-weight:800;color:var(--aub);font-size:1.05rem;letter-spacing:-.02em;line-height:1.1}
+.merk img{width:40px;height:40px}
+.merk b{font-weight:900;color:var(--rood)}
+.menu{display:none;gap:32px}
+body .menu a,body .tel,body .mtar{text-decoration:none;font-weight:600;color:var(--aub)}
+body .menu a:hover,body .tel:hover{color:var(--rood)}
+.tel{display:none}
+body .mtar{text-decoration:underline;text-underline-offset:4px}
+
+.hero{background:var(--lila);position:relative;overflow:hidden}
+.hero-tekst{padding-block:40px 44px}
+.boven{font-weight:600;color:var(--rood);margin-bottom:14px!important}
+.intro{margin-top:22px!important;max-width:38ch!important;font-size:1.15rem}
+.acties{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:30px}
+.acties .knop{font-size:1.25rem;padding:20px 34px}
+.score{margin-top:24px!important;font-size:1rem}
+.hero-foto{aspect-ratio:4/3;overflow:hidden;clip-path:polygon(0 9%,100% 0,100% 100%,0 100%)}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:65% 100%;transform:scale(1.15);transform-origin:100% 100%}
+
+.rij{border-top:1px solid var(--lijn);padding-block:28px;display:grid;gap:10px}
+.rij:last-child{border-bottom:1px solid var(--lijn)}
+.rij h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.lessen{display:grid;gap:36px}
+
+.autos{background:var(--aub);color:#fff}
+.autos h2,.autos h3{color:#fff}
+.bakken{display:grid;margin-top:44px}
+.bak{padding-block:8px 40px}
+.bak+.bak{border-top:1px solid #ffffff55;padding-block:48px 8px}
+.bak svg{display:block;width:100%;max-width:380px;height:260px;margin-bottom:28px}
+.bak .model{font-weight:600;margin-block:10px 4px}
+.pook{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.bak:hover .h .pook,.bak:focus-visible .h .pook{transform:translate(80px,0)}
+.bak:hover .r .pook,.bak:focus-visible .r .pook{transform:translateY(-100px)}
+.slot{margin-top:36px!important;font:800 1.35rem/1.3 Overpass,sans-serif}
+
+.vast{display:grid;gap:36px;align-items:center}
+.dak{clip-path:var(--dak);position:relative;overflow:hidden}
+.dak img{width:100%;height:100%;object-fit:cover;display:block}
+.instr{aspect-ratio:3/2}
+.instr img{object-position:50% 50%}
+.instr::after{content:"";position:absolute;inset:0;background:var(--aub);opacity:.15;mix-blend-mode:multiply}
+.vast p{margin-top:20px}
+
+.route{list-style:none;margin:44px 0 0;padding:0;position:relative;display:grid;gap:32px}
+.route::before{content:"";position:absolute;left:0;top:0;bottom:0;width:44px;background:var(--aub)}
+.route::after{content:"";position:absolute;left:20px;top:8px;bottom:8px;width:4px;background:repeating-linear-gradient(#fff 0 18px,transparent 18px 32px)}
+.route li{position:relative;padding-left:64px;min-height:44px}
+.nr{position:absolute;left:2px;top:0;z-index:1;width:40px;height:40px;background:#fff;border:3px solid var(--aub);border-radius:6px;display:grid;place-items:center;font:900 1.15rem/1 Overpass,sans-serif;color:var(--aub)}
+.route p{margin-top:8px;font-size:1rem;line-height:1.5}
+.examen{display:grid;gap:28px;margin-top:56px;border-top:1px solid var(--lijn);padding-top:32px}
+.examen p{margin-top:8px}
+
+.prijzen{margin-top:40px;border-top:2px solid var(--aub)}
+.pakket{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:24px 16px;border-bottom:1px solid var(--lijn)}
+.prijs{grid-column:2;grid-row:1;font:900 clamp(2.25rem,4.5vw,3.75rem)/1 Overpass,sans-serif;color:var(--aub);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right}
+.pakket .wat,.pakket .link{grid-column:1/-1}
+.pakket.top{background:var(--rood);color:#fff;border-color:var(--rood)}
+.pakket.top h3,.pakket.top .prijs,body .pakket.top .link{color:#fff}
+.pakket.top :focus-visible{outline-color:#fff}
+.klein{font-size:1rem;margin-top:20px!important}
+
+.eigen{padding-block:56px}
+.eigen h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.kaders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:end}
+.kader{aspect-ratio:4/3;background:var(--aub)}
+.kader img{filter:grayscale(1) brightness(1.5) contrast(1.1)}
+.kader::after{content:"";position:absolute;inset:0;background:var(--aub);opacity:.6}
+.kader.mid{grid-column:1/-1;order:-1}
+
+.contact{background:var(--rood);color:#fff}
+.contact h2,.contact h3{color:#fff}
+.contact-grid{display:grid;gap:44px}
+body .groot{display:inline-block;margin-block:28px 12px;font:900 clamp(2.4rem,6.4vw,5.25rem)/1 Overpass,sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+body .groot:hover{text-decoration:underline;text-decoration-thickness:4px}
+.contact address{font-style:normal;margin-top:24px}
+form{background:#fff;color:var(--tekst);padding:28px 24px;display:grid;gap:16px}
+label{display:grid;gap:4px;font-weight:600;color:var(--aub)}
+input,select,textarea{font:inherit;font-weight:400;width:100%;border:1px solid #8d7a93;border-radius:6px;padding:10px 12px;background:#fff;color:var(--aub)}
+body form :focus-visible{outline-color:var(--rood)}
+
+footer{background:var(--aub);color:#fff;padding-block:48px 124px;font-size:1rem}
+footer .merk{color:#fff}
+footer .merk img{filter:brightness(0) invert(1)}
+footer .merk b{color:#fff}
+.voet{display:grid;gap:24px}
+.voet nav{display:flex;flex-wrap:wrap;gap:20px;align-content:start}
+.onder{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--lijn);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.onder .knop{width:100%}
+
+@media(min-width:640px){
+ .kaders{grid-template-columns:1fr 1.3fr 1fr;gap:20px}
+ .kader.mid{grid-column:auto;order:0}
+ .voet{grid-template-columns:1fr 1fr 1fr}
+}
+@media(min-width:960px){
+ .wrap{width:min(1200px,100% - 64px)}
+ .sectie{padding-block:112px}
+ .merk{font-size:1.3rem}footer .merk{font-size:1.15rem}
+ .menu{display:flex}.tel{display:inline}.mtar,.onder{display:none}
+ footer{padding-bottom:48px}
+ .hero{height:calc(100vh - 108px);height:calc(100dvh - 108px);min-height:560px;max-height:860px;display:flex;align-items:center}
+ .hero-tekst{padding-block:32px}
+ .hero-kol{width:42%;padding-right:12px}
+ .hero h1{font-size:clamp(3rem,5.6vw,5.25rem)}
+ .hero-foto{position:absolute;top:0;bottom:0;right:0;width:58%;aspect-ratio:auto;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+ .lessen{grid-template-columns:4fr 8fr;gap:64px}
+ .rij{grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+ .bakken{grid-template-columns:7fr 5fr}
+ .bak{padding:8px 72px 8px 0}
+ .bak+.bak{border:0;position:relative;padding:8px 0 8px 72px}
+ .bak+.bak::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:#ffffff66;transform:skewX(-9deg)}
+ .vast{grid-template-columns:7fr 5fr;gap:64px}
+ .route{grid-template-columns:repeat(5,1fr);gap:24px}
+ .route::before{right:0;bottom:auto;width:auto;height:44px}
+ .route::after{left:8px;right:8px;top:20px;bottom:auto;width:auto;height:4px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 32px)}
+ .route li{padding:68px 0 0}
+ .nr{top:2px;left:0}
+ .examen{grid-template-columns:1fr 1fr;gap:64px}
+ .pakket{grid-template-columns:1.1fr 1.5fr 1fr 1.1fr;gap:24px;padding:32px 24px}
+ .pakket h3{grid-column:1;grid-row:1}
+ .pakket .wat{grid-column:2;grid-row:1}
+ .pakket .link{grid-column:4;grid-row:1;justify-self:end}
+ .pakket .prijs{grid-column:3}
+ .contact-grid{grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+ form{padding:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pook{transition:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="demo donker">Demo voor Autorijschool Prima, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="wrap nav">
+  <a class="merk" href="#top"><img src="assets/logo-oud.png" alt="" width="40" height="40"><span>Autorijschool <b>Prima</b></span></a>
+  <nav class="menu" aria-label="Hoofdmenu"><a href="#lessen">Lessen</a><a href="#autos">Auto's</a><a href="#tarieven">Tarieven</a><a href="#contact">Contact</a></nav>
+  <a class="tel" href="tel:+31640084035">06 40084035</a>
+  <a class="mtar" href="#tarieven">Tarieven</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-tekst">
+    <div class="hero-kol">
+      <p class="boven">Rijschool in Amersfoort</p>
+      <h1>Straks rijdt u gewoon zelf.</h1>
+      <p class="intro">U leert rijden bij een rustige, ervaren instructeur, in een schakelauto of automaat. Begin met een proefles, dan kiest u daarna de opleiding die bij u past.</p>
+      <div class="acties">
+        <a class="knop" href="tel:+31640084035">Bel voor een proefles</a>
+        <a class="link" href="#tarieven">Bekijk de tarieven</a>
+      </div>
+      <p class="score">5 sterren op Google, 150 reviews</p>
+    </div>
+  </div>
+  <div class="hero-foto"><img src="assets/stock-09.jpg" alt="Blauw L-bord op het dak van een rode lesauto"></div>
+</section>
+
+<section class="sectie" id="lessen">
+  <div class="wrap lessen">
+    <h2>Waar staat u nu?</h2>
+    <div>
+      <div class="rij"><h3>“Ik begin net”</h3><p>U mag lessen vanaf 16,5 jaar en op examen vanaf 17. Een les duurt 60 minuten. Neem een pakket of losse lessen.</p></div>
+      <div class="rij"><h3>“Ik wil snel klaar zijn”</h3><p>Met de spoedopleiding doet u het in tien of twintig dagen. We starten met een intakeles. Uw theoriecertificaat heeft u dan al nodig.</p></div>
+      <div class="rij"><h3>“Ik durf niet meer”</h3><p>U heeft uw rijbewijs, maar achter het stuur slaat de angst toe. Daarvoor is er een aparte cursus tegen rijangst.</p></div>
+      <div class="rij"><h3>“Ik heb lang niet gereden”</h3><p>Rijbewijs op zak, maar de routine is weg? Met een opfriscursus komt u weer op gang.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie autos donker" id="autos">
+  <div class="wrap">
+    <h2>Schakelen of automaat?</h2>
+    <div class="bakken">
+      <div class="bak" tabindex="0">
+        <svg class="h" viewBox="10 10 220 180" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true">
+          <path d="M40 40V160M120 40V160M200 40V160M40 100H200" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <g class="pook"><circle cx="40" cy="40" r="24" fill="#BC2A2B" stroke="#fff" stroke-width="3"/></g>
+        </svg>
+        <h3>Schakel</h3>
+        <p class="model">Renault Captur, 5 deurs</p>
+        <p>Een diesel met airco. Van buiten compact, van binnen ruim, en u kijkt er goed overheen.</p>
+      </div>
+      <div class="bak" tabindex="0">
+        <svg class="r" viewBox="10 10 220 180" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true">
+          <path d="M40 40V160" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <g class="pook"><circle cx="40" cy="140" r="24" fill="#BC2A2B" stroke="#fff" stroke-width="3"/></g>
+        </svg>
+        <h3>Automaat</h3>
+        <p class="model">Citroën C1</p>
+        <p>Klein en makkelijk te besturen. Geen koppeling om aan te denken, dus meer aandacht voor het verkeer.</p>
+      </div>
+    </div>
+    <p class="slot">Overstappen kan altijd, ook halverwege uw lessen.</p>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap vast">
+    <div class="dak instr"><img src="assets/stock-02.jpg" alt="Twee mensen voorin een auto op een landweg, van achteren gezien"></div>
+    <div>
+      <h2>Elke les dezelfde instructeur naast u.</h2>
+      <p>Autorijschool Prima zit al ruim 25 jaar in Amersfoort. U krijgt persoonlijke aandacht van iemand die weet waar u de vorige keer gebleven was.</p>
+      <p>Uw vorderingen komen op de instructiekaart. Zo ziet u zelf wat goed gaat en wat nog aandacht vraagt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sectie lila">
+  <div class="wrap">
+    <h2>Van proefles tot rijbewijs</h2>
+    <ol class="route">
+      <li><span class="nr">1</span><h3>Proefles</h3><p>We maken kennis en u kiest daarna uw opleiding.</p></li>
+      <li><span class="nr">2</span><h3>Theorie</h3><p>Op uw eigen tempo, ook online. 's Ochtends, 's middags of 's avonds, met een gratis oefenpakket.</p></li>
+      <li><span class="nr">3</span><h3>Rijlessen</h3><p>Lessen van 60 minuten. De instructiekaart houdt bij waar u staat.</p></li>
+      <li><span class="nr">4</span><h3>Tussentijdse toets</h3><p>Een proefexamen bij een CBR-examinator. Gaan de bijzondere verrichtingen goed, dan kunt u daarvoor vrijstelling krijgen.</p></li>
+      <li><span class="nr">5</span><h3>Praktijkexamen</h3><p>Machtig ons via mijn.cbr.nl, dan vragen wij uw examen aan.</p></li>
+    </ol>
+    <div class="examen">
+      <div><h3>Meenemen naar het examen</h3><p>Een geldig legitimatiebewijs en uw oproepformulier. Bij het praktijkexamen eventueel ook de resultaten van uw tussentijdse toets.</p></div>
+      <div><h3>Theorie-examen</h3><p>Bij het CBR, Fokkerstraat 21, 3833 LD Leusden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie" id="tarieven">
+  <div class="wrap">
+    <h2>Drie pakketten, of losse lessen</h2>
+    <div class="prijzen">
+      <div class="pakket"><h3>Klein</h3><p class="prijs">€650</p><p class="wat">10 lessen, zonder examen</p><a class="link" href="tel:+31640084035">Bel hierover</a></div>
+      <div class="pakket top"><h3>Normaal</h3><p class="prijs">€1000</p><p class="wat">10 lessen, met examen</p><a class="link" href="tel:+31640084035">Bel hierover</a></div>
+      <div class="pakket"><h3>Groot</h3><p class="prijs">€1325</p><p class="wat">15 lessen, met examen</p><a class="link" href="tel:+31640084035">Bel hierover</a></div>
+    </div>
+    <p class="klein">Prijzen onder voorbehoud. Een spoedopleiding, lessen in de automaat en reistijd kunnen de prijs veranderen. Gespreid betalen kan, vraag ons naar de voorwaarden.</p>
+  </div>
+</section>
+
+<section class="eigen lila">
+  <div class="wrap">
+    <h2>Hier komen jullie eigen foto's</h2>
+    <p style="margin-top:10px">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="kaders">
+      <div class="dak kader"><img src="assets/stock-10.jpg" alt="" style="object-position:60% 50%"></div>
+      <div class="dak kader mid"><img src="assets/stock-01.jpg" alt=""></div>
+      <div class="dak kader"><img src="assets/stock-04.jpg" alt="" style="transform:scale(1.4);transform-origin:50% 85%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie contact donker" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Plan uw proefles</h2>
+      <a class="groot" href="tel:+31640084035">06 40084035</a>
+      <p><a href="mailto:info@autorijschoolprima.nl">info@autorijschoolprima.nl</a></p>
+      <address>Harlingenstraat 14<br>3826 BB Amersfoort</address>
+      <p style="margin-top:24px">Maandag t/m zaterdag van 08:00 tot 20:00<br>Zondag gesloten</p>
+    </div>
+    <form id="formulier" action="mailto:info@autorijschoolprima.nl" method="post" enctype="text/plain">
+      <label>Naam<input name="Naam" autocomplete="name" required></label>
+      <label>Telefoon<input name="Telefoon" type="tel" autocomplete="tel" required></label>
+      <label>Schakel of automaat?<select name="Auto"><option>Schakel</option><option>Automaat</option><option>Weet ik nog niet</option></select></label>
+      <label>Bericht<textarea name="Bericht" rows="3"></textarea></label>
+      <button class="knop" type="submit">Maak e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker">
+  <div class="wrap voet">
+    <div><a class="merk" href="#top"><img src="assets/logo-oud.png" alt="" width="40" height="40"><span>Autorijschool <b>Prima</b></span></a></div>
+    <div>Harlingenstraat 14<br>3826 BB Amersfoort<br><a href="tel:+31640084035">06 40084035</a><br><a href="mailto:info@autorijschoolprima.nl">info@autorijschoolprima.nl</a></div>
+    <nav aria-label="Voettekst"><a href="#lessen">Lessen</a><a href="#autos">Auto's</a><a href="#tarieven">Tarieven</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<div class="onder"><a class="knop" href="tel:+31640084035">Bel 06 40084035</a></div>
+
+<script>
+document.getElementById('formulier').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = new FormData(this);
+  var tekst = 'Naam: ' + d.get('Naam') + '\nTelefoon: ' + d.get('Telefoon') + '\nAuto: ' + d.get('Auto') + '\n\n' + d.get('Bericht');
+  location.href = 'mailto:info@autorijschoolprima.nl?subject=' + encodeURIComponent('Proefles aanvragen') + '&body=' + encodeURIComponent(tekst);
+});
+</script>
+</body>
+</html>
