@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Petit Pain | Lunchroom en catering in Doetinchem</title>
+<meta name="description" content="Zelfbedieningslunchroom op de woonboulevard in Doetinchem, met lunchbezorging en catering. Bel 0314 366 866.">
+<link rel="icon" href="assets/logo-oud.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@700;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { magenta: { DEFAULT: '#C51C72', hover: '#A3145C' }, bruin: '#74441B', donker: '#2F1A0A', roze: '#FCEAF3', lijn: '#EBD9CB' },
+  fontFamily: { kop: ['"Alegreya Sans"', 'sans-serif'], tekst: ['Figtree', 'sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-white text-donker font-tekst text-[17px] md:text-[18px] leading-[1.6]; }
+    h1, h2, h3 { @apply font-kop font-black; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+    h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); }
+    h3 { font-size: 1.6rem; line-height: 1.1; }
+    section[id] { scroll-margin-top: 90px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #2F1A0A; outline-offset: 3px; }
+    .op-kleur a:focus-visible { outline-color: #fff; }
+  }
+  @layer components {
+    .wrap-site { @apply mx-auto w-full max-w-[1288px] px-5 md:px-6; }
+    .sectie { @apply py-[72px] md:py-[112px]; }
+    .knop { @apply inline-flex min-h-[52px] items-center justify-center rounded-[6px] px-7 text-[18px] font-semibold transition-colors; }
+    .knop-magenta { @apply knop bg-magenta text-white hover:bg-magenta-hover; }
+    .link { @apply font-semibold underline decoration-2 underline-offset-[6px] hover:text-magenta; }
+    .hoek { border-bottom-right-radius: 28px; }
+  }
+</style>
+<style>
+  /* Logokader: bruine lijnen, open bovenlinks, alleen rechtsonder rond */
+  .kader { --d: 8px; --v: 18px; position: relative; padding: var(--d); }
+  @media (min-width: 768px) { .kader { --d: 14px; --v: 28px; } }
+  .kader > i { position: absolute; background: #74441B; pointer-events: none; }
+  .kader > .k-boven { top: 0; left: 45%; right: 0; height: var(--d); transform-origin: left; }
+  .kader > .k-rechts { top: 0; right: 0; bottom: 28px; width: var(--d); transform-origin: top; }
+  .kader > .k-hoek { right: 0; bottom: 0; width: 28px; height: 28px; background: none; border: solid #74441B; border-width: 0 var(--d) var(--d) 0; border-bottom-right-radius: 28px; }
+  .kader > .k-onder { left: 0; right: 28px; bottom: 0; height: var(--d); transform-origin: right; }
+  .kader > .k-links { top: 0; left: 0; bottom: 0; width: var(--d); transform-origin: bottom; }
+  .kader > .k-punt { width: var(--v); height: var(--v); background: #C51C72; left: calc(45% - var(--v) - var(--v)); top: calc((var(--d) - var(--v)) / 2); }
+  .kader-foto { border-bottom-right-radius: calc(28px - var(--d)); }
+  @media (min-width: 768px) { .kader-foto { border-bottom-right-radius: 14px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .tekent > .k-boven { animation: tx .35s ease-out both; }
+    .js .tekent > .k-rechts { animation: ty .35s .35s linear both; }
+    .js .tekent > .k-hoek { animation: op .01s .7s both; }
+    .js .tekent > .k-onder { animation: tx .35s .7s linear both; }
+    .js .tekent > .k-links { animation: ty .35s 1.05s ease-out both; }
+    .js .tekent > .k-punt { animation: op .2s 1.4s both; }
+  }
+  @keyframes tx { from { transform: scaleX(0); } }
+  @keyframes ty { from { transform: scaleY(0); } }
+  @keyframes op { from { opacity: 0; } }
+
+  .kleurlaag { position: relative; background: #C51C72; overflow: hidden; }
+  .kleurlaag img { filter: grayscale(1) brightness(1.35); }
+  .kleurlaag::after { content: ""; position: absolute; inset: 0; background: #C51C72; opacity: .75; mix-blend-mode: multiply; }
+  summary::-webkit-details-marker { display: none; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] lg:pb-0">
+
+<div class="op-kleur bg-donker px-4 py-1.5 text-center text-[13px] text-white">
+  Demo voor Le Petit Pain, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-lijn bg-white">
+  <div class="wrap-site flex h-[66px] items-center justify-between gap-6 lg:h-[84px]">
+    <a href="#top" aria-label="Le Petit Pain, naar boven">
+      <img src="assets/logo-oud.svg#svgView(viewBox(22,70,224,124))" alt="Le Petit Pain" width="108" height="60" class="h-[46px] w-auto lg:h-[60px]">
+    </a>
+    <nav class="hidden gap-8 font-medium lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:text-magenta" href="#broodjes">Broodjes</a>
+      <a class="hover:text-magenta" href="#bezorgen">Bezorgen</a>
+      <a class="hover:text-magenta" href="#lunchroom">Lunchroom</a>
+      <a class="hover:text-magenta" href="#catering">Catering</a>
+      <a class="hover:text-magenta" href="#contact">Contact</a>
+    </nav>
+    <a class="hidden font-kop text-[24px] font-black tabular-nums hover:text-magenta lg:block" href="tel:0314366866">0314 366 866</a>
+    <details id="menu" class="lg:hidden">
+      <summary class="flex min-h-[44px] cursor-pointer list-none items-center rounded-[6px] border-2 border-bruin px-4 font-semibold">Menu</summary>
+      <nav class="absolute inset-x-0 top-full flex flex-col border-b border-lijn bg-white px-5 pb-3" aria-label="Mobiel menu">
+        <a class="border-t border-lijn py-3" href="#broodjes">Broodjes</a>
+        <a class="border-t border-lijn py-3" href="#bezorgen">Bezorgen</a>
+        <a class="border-t border-lijn py-3" href="#lunchroom">Lunchroom</a>
+        <a class="border-t border-lijn py-3" href="#catering">Catering</a>
+        <a class="border-t border-lijn py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="grid gap-8 pb-14 pt-7 lg:grid-cols-12 lg:gap-10 lg:py-8">
+  <div class="self-center px-5 md:px-6 lg:col-span-5 lg:pr-0 lg:pl-[max(24px,calc((100vw-1288px)/2+24px))]">
+    <p class="mb-4 text-[15px] font-semibold text-bruin md:text-[17px]">Lunchroom en catering op de woonboulevard in Doetinchem</p>
+    <h1 class="text-[clamp(3.25rem,5vw,4.75rem)]">125 broodjes, één lunchpauze.</h1>
+    <p class="mt-5 max-w-[46ch]">Schuif aan in de lunchroom of op het terras. Geen tijd? Bestel vóór 11.00 uur en wij bezorgen uw lunch rond lunchtijd, thuis of op kantoor.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a class="knop-magenta w-full tabular-nums sm:w-auto" href="tel:0314366866">Bel 0314 366 866</a>
+      <a class="link" href="#broodjes">Bekijk de broodjes</a>
+    </div>
+    <p class="mt-6 text-[15px]"><strong class="font-semibold">4,3 op Google</strong> uit 388 reviews</p>
+  </div>
+  <div class="px-5 md:px-6 lg:col-span-7 lg:px-0">
+    <div class="kader tekent aspect-[4/3] lg:aspect-auto lg:h-[78vh] lg:max-h-[820px] lg:min-h-[540px]">
+      <img class="kader-foto h-full w-full object-cover" style="object-position:25% 70%" src="assets/stock-07.jpg" alt="Planken met belegde sandwiches, gehaktballetjes en kleine hartige taartjes">
+      <i class="k-boven"></i><i class="k-rechts"></i><i class="k-hoek"></i><i class="k-onder"></i><i class="k-links"></i><i class="k-punt"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Broodjes -->
+<section id="broodjes" class="sectie border-t border-lijn">
+  <div class="wrap-site grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-[120px]">
+        <h2>Elke dag 125 keer kiezen</h2>
+        <p class="mt-6 max-w-[40ch]">Met verschillende broodsoorten, vleeswaren, vis en salades stelt u steeds weer iets anders samen. Elke week komen daar wisselende seizoensgerechten bij.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <div class="grid gap-x-14 gap-y-12 text-[18px] md:grid-cols-2 md:text-[19px] [&_h3]:mb-3 [&_h3]:border-b-[3px] [&_h3]:border-bruin [&_h3]:pb-3 [&_li]:flex [&_li]:justify-between [&_li]:gap-4 [&_li]:border-b [&_li]:border-lijn [&_li]:py-3 [&_li_span:last-child]:whitespace-nowrap [&_li_span:last-child]:font-semibold [&_li_span:last-child]:tabular-nums [&_li_span:last-child]:text-bruin">
+        <div class="space-y-12">
+          <div>
+            <h3>Broodjes</h3>
+            <ul>
+              <li><span>Filet American</span><span>€4,95 tot €6,20</span></li>
+              <li><span>Bal gehakt</span><span>€6,00</span></li>
+              <li><span>Kaaskroket</span><span>€4,00</span></li>
+              <li><span>Sweet Chicken</span><span>€13,95</span></li>
+              <li><span>Sweet Chicken klein</span><span>€11,50</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Wrap</h3>
+            <ul><li><span>Carpaccio</span><span>€12,50</span></li></ul>
+          </div>
+        </div>
+        <div class="space-y-12">
+          <div>
+            <h3>Van de warme kant</h3>
+            <ul>
+              <li><span>Chicken Burger</span><span>€14,95</span></li>
+              <li><span>Truffel Burger</span><span>€14,95</span></li>
+              <li><span>Pulled Pork</span><span>€13,50</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Zoet en hartig</h3>
+            <ul>
+              <li><span>Saucijzenbroodje</span><span>€3,50</span></li>
+              <li><span>Appelflap</span><span>€3,25</span></li>
+              <li><span>Muffin chocolade</span><span>€3,25</span></li>
+              <li><span>Muffin banaan en toffee</span><span>€3,25</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-[15px]">Prijzen incl. btw.</p>
+        <a class="knop w-full border-2 border-bruin hover:bg-roze sm:w-auto" href="https://www.lepetitpain.nl/broodshop/">Bestel in de broodshop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bezorgen -->
+<section id="bezorgen" class="sectie op-kleur bg-magenta text-white">
+  <div class="wrap-site">
+    <h2>Druk? Dan komt de lunch naar u.</h2>
+    <div class="mt-10 md:mt-14">
+      <div class="grid items-center gap-3 border-t-2 border-white/50 py-8 lg:grid-cols-12 lg:gap-10">
+        <p class="whitespace-nowrap font-kop text-[52px] font-black leading-none tabular-nums md:text-[96px] lg:col-span-7 lg:text-[120px]">vóór 11.00</p>
+        <p class="max-w-[30ch] text-[20px] font-medium md:text-[24px] lg:col-span-5">Bestellen voor de lunch. Bezorgd rond lunchtijd.</p>
+      </div>
+      <div class="grid items-center gap-3 border-y-2 border-white/50 py-8 lg:grid-cols-12 lg:gap-10">
+        <p class="whitespace-nowrap font-kop text-[52px] font-black leading-none tabular-nums md:text-[96px] lg:col-span-7 lg:text-[120px]">vóór 15.00</p>
+        <p class="max-w-[30ch] text-[20px] font-medium md:text-[24px] lg:col-span-5">Bestellen voor de avond. Bezorgd na 17.00 uur.</p>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+      <p class="font-kop text-[30px] font-bold leading-tight">Bij u thuis of op kantoor.</p>
+      <a class="knop w-full bg-white text-magenta hover:bg-roze sm:w-auto" href="tel:0314366866">Bel uw vraag door</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lunchroom -->
+<section id="lunchroom" class="sectie">
+  <div class="wrap-site grid items-center gap-10 lg:grid-cols-12">
+    <img class="hoek aspect-[4/5] w-full object-cover lg:col-span-6" style="object-position:60% 60%" src="assets/stock-11.jpg" alt="Een hand schept met een soeplepel saus op een wit bord">
+    <div class="lg:col-span-5 lg:col-start-8">
+      <h2>Even weg van kantoor</h2>
+      <p class="mt-6">Er zijn 115 zitplaatsen, binnen of op het terras. U bedient uzelf en zoekt een plek die past: met de laptop open voor uw volgende afspraak, of aangeschoven bij andere ondernemers.</p>
+      <p class="mt-4">Gastheer Bart en gastvrouw Gabriella ontvangen u met hun team.</p>
+      <div class="mt-10 border-t border-lijn pt-6">
+        <h3>Uit eigen keuken</h3>
+        <p class="mt-2">De filet, het gehakt, de saté en de rauwkost maken we zelf.</p>
+      </div>
+      <div class="mt-8 border-t border-lijn pt-6">
+        <h3>Vaste gast?</h3>
+        <p class="mt-2">Dan kunt u per termijn afrekenen via een bedrijfsrekening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catering -->
+<section id="catering" class="sectie bg-roze">
+  <div class="wrap-site">
+    <img class="hoek aspect-[4/3] w-full object-cover md:aspect-[16/8]" style="object-position:50% 60%" src="assets/stock-04.jpg" alt="Rij stukjes stokbrood met salade en prikkers op een houten plank">
+    <div class="hoek relative bg-white p-6 md:p-12 lg:-mt-24 lg:ml-auto lg:w-7/12">
+      <h2>Van borrelhapje tot luxe diner</h2>
+      <p class="mt-6 max-w-[56ch]">Wij verzorgen uw lunch of feest op locatie, desgewenst met een aangeklede zaal. Denk aan een kraamfeest, de opening van uw zaak of een jubileum.</p>
+      <p class="mt-4">Als bedrijf betaalt u achteraf op factuur.</p>
+      <a class="knop-magenta mt-8 w-full sm:w-auto" href="mailto:info@lepetitpain.nl?subject=Catering">Mail over catering</a>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="sectie">
+  <div class="mx-auto max-w-[1008px] px-5 md:px-6">
+    <h2 class="!text-[32px]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid h-[120px] grid-cols-[5fr_4fr_3fr] grid-rows-[100%] gap-3 md:h-[260px] md:gap-5">
+      <div class="kleurlaag hoek"><img class="h-full w-full object-cover" src="assets/stock-08.jpg" alt="Voorbeeldfoto van een kaasplank"></div>
+      <div class="kleurlaag hoek"><img class="h-full w-full object-cover" src="assets/stock-10.jpg" alt="Voorbeeldfoto van een borrelplank"></div>
+      <div class="kleurlaag hoek"><img class="h-full w-full object-cover" src="assets/stock-12.jpg" alt="Voorbeeldfoto van een salade"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="pb-[72px] md:pb-[112px]">
+  <div class="wrap-site">
+    <div class="kader">
+      <div class="grid gap-12 px-4 pb-10 pt-12 md:px-12 md:py-16 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2>Tot straks op de woonboulevard.</h2>
+          <address class="mt-8 not-italic">Doetinchemseweg 91<br>7007 CB Doetinchem</address>
+          <p class="mt-6"><a class="font-kop text-[40px] font-black leading-tight tabular-nums hover:text-magenta md:text-[52px]" href="tel:0314366866">0314 366 866</a></p>
+          <p><a class="link break-all text-[20px] md:text-[24px]" href="mailto:info@lepetitpain.nl">info@lepetitpain.nl</a></p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a class="knop-magenta w-full sm:w-auto" href="tel:0314366866">Bel 0314 366 866</a>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&query=Doetinchemseweg+91%2C+7007+CB+Doetinchem">Plan uw route</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:pt-3">
+          <h3>Openingstijden</h3>
+          <dl class="mt-4 tabular-nums [&>div]:flex [&>div]:flex-wrap [&>div]:justify-between [&>div]:gap-x-4 [&>div]:border-b [&>div]:border-lijn [&>div]:py-3 [&_dd]:font-semibold">
+            <div><dt>Maandag t/m vrijdag</dt><dd>08.30 tot 17.00</dd></div>
+            <div><dt>Zaterdag</dt><dd>08.30 tot 16.00</dd></div>
+            <div><dt>Zondag</dt><dd>Gesloten</dd></div>
+          </dl>
+        </div>
+      </div>
+      <i class="k-boven"></i><i class="k-rechts"></i><i class="k-hoek"></i><i class="k-onder"></i><i class="k-links"></i><i class="k-punt"></i>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="op-kleur bg-donker py-7 text-[15px] text-white">
+  <div class="wrap-site flex flex-col gap-2 md:flex-row md:flex-wrap md:justify-between">
+    <span>Le Petit Pain</span>
+    <span>Doetinchemseweg 91, 7007 CB Doetinchem</span>
+    <a href="tel:0314366866">0314 366 866</a>
+    <a href="mailto:info@lepetitpain.nl">info@lepetitpain.nl</a>
+  </div>
+</footer>
+
+<div class="op-kleur fixed inset-x-0 bottom-0 z-50 border-t-2 border-white bg-magenta lg:hidden">
+  <a class="flex min-h-[60px] items-center justify-center text-[19px] font-semibold tabular-nums text-white" href="tel:0314366866">Bel 0314 366 866</a>
+</div>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').open = false));
+</script>
+</body>
+</html>
