@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVNN | Rijschool in Zwolle voor auto, motor en aanhanger</title>
+<meta name="description" content="Rijles in Zwolle voor auto, motor en aanhanger, met een vaste instructeur. Bel voor een proefles: 038 785 1593.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{geel:'#FACB14',inkt:'#17150F',licht:'#FFF5C9',grijs:'#5E5A4E'}}}}</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.6;color:#17150F;background:#fff}
+.kop{font-family:'Overpass',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1}
+h1.kop{font-size:clamp(3rem,8vw,7rem)}
+@media(min-width:1024px){h1.kop{font-size:clamp(3.75rem,6.7vw,6.25rem)}}
+h2.kop{font-size:clamp(2rem,4.5vw,3.75rem);text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+.plaat{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#FACB14;color:#17150F;border-radius:10px;isolation:isolate}
+.plaat::after{content:"";position:absolute;inset:5px;border:3px solid #17150F;border-radius:6px;pointer-events:none}
+.plaat.kop{padding-top:.2em}
+.plaat.wit{background:#fff}
+.ruit{clip-path:url(#voorruit);overflow:hidden;background:#17150F}
+.knop{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.6rem 1.75rem;border-radius:10px;font-weight:700;font-size:1.125rem;cursor:pointer;transition:background-color .15s,transform .1s}
+.knop.donker{background:#17150F;color:#FACB14}
+.knop.donker:hover{background:#3a3524}
+.knop:active{transform:translateY(2px)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.rij:hover{background:#FFF5C9}
+.rij:hover .meer{text-decoration-thickness:3px}
+table.prijs{width:100%;border-collapse:collapse;font-size:1.25rem}
+.prijs th,.prijs td{padding:.9rem 1rem;border-bottom:1px solid rgba(23,21,15,.25);text-align:left;vertical-align:middle}
+.prijs th{font-weight:700}
+.prijs td{text-align:right;font-family:'Overpass',sans-serif;font-weight:900;font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prijs tr.top{background:#FACB14}
+.prijs tr.top span{color:#17150F}
+.stap{display:grid;grid-template-columns:56px 1fr;gap:1.25rem;position:relative;padding-bottom:2.25rem}
+.stap .nr{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:#17150F;color:#FACB14;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.weg{position:relative}
+.weg::before{content:"";position:absolute;background:#17150F;top:0;bottom:2rem;left:6px;width:44px}
+.weg::after{content:"";position:absolute;top:0;bottom:2rem;left:27px;width:2px;background:repeating-linear-gradient(180deg,#fff 0 14px,transparent 14px 26px)}
+.stap .nr{border:3px solid #fff}
+@media(min-width:900px){
+.weg{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.weg::before{top:6px;left:0;right:0;width:auto;height:44px;bottom:auto}
+.weg::after{top:27px;left:0;right:0;width:auto;height:2px;bottom:auto;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 34px)}
+.stap{display:block;padding:0}
+.stap h3{margin-top:1.5rem}
+}
+.vraag{border-bottom:2px solid #17150F}
+.vraag summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.35rem 0;font-size:1.35rem;line-height:1.2}
+.vraag summary::-webkit-details-marker,.menu summary::-webkit-details-marker{display:none}
+.vraag summary::after{content:"+";font-size:2rem}
+.vraag[open] summary::after{content:"\2212"}
+.vraag p{padding-bottom:1.4rem;max-width:40rem}
+.veld{display:block;width:100%;margin-top:.35rem;border:2px solid #17150F;border-radius:10px;padding:.75rem .9rem;background:#fff;font:inherit;font-weight:400}
+.veld:focus{outline:3px solid #FACB14;outline-offset:1px}
+.tint{position:relative;background:#fff}
+.tint img{filter:grayscale(1) contrast(.85) brightness(1.6)}
+.tint::after{content:"";position:absolute;inset:0;background:#FACB14;mix-blend-mode:multiply}
+@media(prefers-reduced-motion:no-preference){.js .schuif{animation:schuif .8s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes schuif{from{transform:translateX(24px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] md:pb-0" id="top">
+<svg width="0" height="0" class="absolute" aria-hidden="true"><clipPath id="voorruit" clipPathUnits="objectBoundingBox"><path d="M.075,.095 Q.082,.048 .135,.040 Q.5,-.036 .865,.040 Q.918,.048 .925,.095 L.998,.935 Q1.004,1 .945,1 L.055,1 Q-.004,1 .002,.935 Z"/></clipPath></svg>
+
+<div class="bg-inkt text-white text-sm text-center px-4 py-2">Demo voor CVNN,Centrum voor Verkeersopleidingen Noord-Nederland, gemaakt door <a class="underline font-bold" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<div class="bg-geel">
+<header class="wrap flex items-center justify-between gap-4 py-4">
+<a href="#top" class="flex items-center gap-3" aria-label="CVNN, naar boven"><span class="plaat wit kop text-[1.6rem] h-[52px] px-[18px] pt-[5px]">CVNN</span><span class="hidden sm:block lg:hidden xl:block text-[.8rem] leading-tight font-bold">Centrum voor Verkeersopleidingen<br>Noord-Nederland</span></a>
+<nav class="hidden lg:flex items-center gap-6 text-base font-bold" aria-label="Hoofdmenu"><a class="hover:underline underline-offset-8 decoration-2" href="#rijlessen">Rijlessen</a><a class="hover:underline underline-offset-8 decoration-2" href="#prijzen">Prijzen</a><a class="hover:underline underline-offset-8 decoration-2" href="#beroep">Beroepsopleidingen</a><a class="hover:underline underline-offset-8 decoration-2" href="#vragen">Vragen</a><a class="hover:underline underline-offset-8 decoration-2" href="#contact">Contact</a></nav>
+<a href="tel:+31387851593" class="hidden lg:block kop text-2xl whitespace-nowrap hover:underline">038 785 1593</a>
+<details class="menu lg:hidden relative"><summary class="cursor-pointer list-none border-2 border-inkt rounded-[10px] px-4 py-2 font-bold">Menu</summary>
+<nav class="absolute right-0 top-full mt-2 w-64 bg-inkt text-white rounded-[10px] p-3 z-30 flex flex-col" aria-label="Menu"><a class="px-3 py-3 font-bold hover:text-geel" href="#rijlessen">Rijlessen</a><a class="px-3 py-3 font-bold hover:text-geel" href="#prijzen">Prijzen</a><a class="px-3 py-3 font-bold hover:text-geel" href="#beroep">Beroepsopleidingen</a><a class="px-3 py-3 font-bold hover:text-geel" href="#vragen">Vragen</a><a class="px-3 py-3 font-bold hover:text-geel" href="#contact">Contact</a></nav></details>
+</header>
+</div>
+
+<main>
+<section class="bg-geel overflow-hidden">
+<div class="lg:grid lg:grid-cols-[42%_58%] lg:items-center lg:min-h-[calc(100svh-122px)] lg:max-w-[1600px] lg:mx-auto">
+<div class="px-5 pt-3 pb-7 lg:py-10 lg:pr-6 lg:pl-[max(20px,calc((100vw-1240px)/2+20px))] 2xl:pl-[200px]">
+<p class="font-bold mb-3">Rijschool in Zwolle</p>
+<h1 class="kop">Straks rijd je gewoon zelf.</h1>
+<p class="mt-5 max-w-md">Auto, motor of aanhanger: je leert het van een vaste instructeur, in een tempo dat bij je past. Begin met een proefles en ontdek of het klikt.</p>
+<div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+<a class="knop donker !text-xl !min-h-[64px] !px-6" href="tel:+31387851593">Bel voor een proefles</a>
+<a class="font-bold underline underline-offset-4 hover:decoration-4 self-center py-1 whitespace-nowrap" href="https://wa.me/31387851593">Of stuur een WhatsApp</a></div>
+<p class="mt-5 text-base"><span class="font-bold">4,8 op Google</span> uit 105 reviews</p>
+</div>
+<div class="schuif lg:-mr-[3vw] px-2 lg:px-0 lg:self-end">
+<div class="ruit aspect-[4/3] lg:aspect-auto lg:h-[min(calc(100svh-150px),720px)] lg:min-h-[520px]"><img src="assets/stock-06.jpg" alt="Twee mensen in een auto kijken door de voorruit naar een landweg" class="w-full h-full object-cover" style="object-position:50% 40%" fetchpriority="high"></div>
+</div>
+</div>
+</section>
+
+<section id="rijlessen" class="wrap py-16 md:py-24">
+<h2 class="kop mb-8">Wat wil je leren rijden?</h2>
+<ul class="border-t-2 border-inkt divide-y-2 divide-inkt border-b-2">
+<li><a href="#auto" class="rij grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr_15rem] items-center gap-x-5 md:gap-x-10 gap-y-2 py-7 md:py-9">
+<span class="plaat kop text-3xl md:text-4xl h-16 md:h-20 self-start md:self-center">B</span>
+<span><span class="kop block text-3xl md:text-4xl">Auto</span><span class="block mt-2 text-grijs max-w-xl">Schakel of automaat, in een Hyundai i20.</span></span>
+<span class="col-start-2 md:col-start-3 md:text-right tabular-nums"><span class="kop text-3xl">€&nbsp;1.482</span> <span class="text-grijs">voor 15 lessen</span><span class="meer block font-bold underline underline-offset-4 mt-1">Bekijk de prijzen</span></span></a></li>
+<li><a href="#motor" class="rij grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr_15rem] items-center gap-x-5 md:gap-x-10 gap-y-2 py-7 md:py-9">
+<span class="plaat kop text-3xl md:text-4xl h-16 md:h-20 self-start md:self-center">A</span>
+<span><span class="kop block text-3xl md:text-4xl">Motor</span><span class="block mt-2 text-grijs max-w-xl">Rijbewijs A of A2, met leenkleding inbegrepen.</span></span>
+<span class="col-start-2 md:col-start-3 md:text-right tabular-nums"><span class="kop text-3xl">€&nbsp;1.585</span> <span class="text-grijs">voor 15 lessen</span><span class="meer block font-bold underline underline-offset-4 mt-1">Bekijk de prijzen</span></span></a></li>
+<li><a href="#be" class="rij grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr_15rem] items-center gap-x-5 md:gap-x-10 gap-y-2 py-7 md:py-9">
+<span class="plaat kop text-3xl md:text-4xl h-16 md:h-20 self-start md:self-center">BE</span>
+<span><span class="kop block text-3xl md:text-4xl">Aanhanger</span><span class="block mt-2 text-grijs max-w-xl">Lessen doe je met een tandemasser achter een Mazda CX-5.</span></span>
+<span class="col-start-2 md:col-start-3 md:text-right tabular-nums"><span class="kop text-3xl">€&nbsp;740</span> <span class="text-grijs">dagopleiding</span><span class="meer block font-bold underline underline-offset-4 mt-1">Bekijk de prijzen</span></span></a></li>
+</ul>
+<p class="mt-6 max-w-2xl">Ook voor je theorie: individuele les voor auto, motor of bromfiets, €&nbsp;40 per uur.</p>
+</section>
+
+<section id="prijzen" class="bg-licht py-16 md:py-24"><div class="wrap">
+<h2 class="kop mb-10">Dit kost het</h2>
+<article id="auto" class="scroll-mt-6 grid lg:grid-cols-12 gap-6 lg:gap-10 py-10 md:py-14 border-t-2 border-inkt">
+<header class="lg:col-span-3 flex lg:block items-center gap-5"><span class="plaat wit kop text-4xl w-24 h-20 shrink-0">B</span><div class="lg:mt-5"><h3 class="kop text-3xl">Autorijles</h3><p class="mt-1 text-grijs">Inclusief praktijkexamen</p></div></header>
+<div class="lg:col-span-5"><table class="prijs"><tbody><tr><th scope="row">15 lessen</th><td>€&nbsp;1.482</td></tr><tr class="top"><th scope="row">28 lessen<span class="block text-base font-bold">Meest gekozen</span></th><td>€&nbsp;2.346</td></tr><tr><th scope="row">40 lessen</th><td>€&nbsp;3.210</td></tr></tbody></table><dl class="mt-5 px-4 text-base"><div class="flex justify-between gap-4 py-1"><dt>Losse les</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;75</dd></div><div class="flex justify-between gap-4 py-1"><dt>Praktijkexamen</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;330</dd></div></dl></div>
+<div class="lg:col-span-4"><p class="mb-5">Bij elk lespakket hoef je de proefles niet apart te betalen.</p><div class="ruit aspect-[4/5] max-w-sm"><img src="assets/stock-09.jpg" alt="Blauw L-bord op het dak van een lesauto" class="w-full h-full object-cover" style="object-position:74% 55%" loading="lazy"></div></div></article><article id="motor" class="scroll-mt-6 grid lg:grid-cols-12 gap-6 lg:gap-10 py-10 md:py-14 border-t-2 border-inkt">
+<header class="lg:col-span-3 flex lg:block items-center gap-5"><span class="plaat wit kop text-4xl w-24 h-20 shrink-0">A</span><div class="lg:mt-5"><h3 class="kop text-3xl">Motorrijles</h3><p class="mt-1 text-grijs">Inclusief AVB- en AVD-examen</p></div></header>
+<div class="lg:col-span-5"><table class="prijs"><tbody><tr><th scope="row">15 lessen</th><td>€&nbsp;1.585</td></tr><tr class="top"><th scope="row">21 lessen<span class="block text-base font-bold">Meest gekozen</span></th><td>€&nbsp;2.017</td></tr><tr><th scope="row">35 lessen</th><td>€&nbsp;3.025</td></tr></tbody></table><dl class="mt-5 px-4 text-base"><div class="flex justify-between gap-4 py-1"><dt>Losse les</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;75</dd></div><div class="flex justify-between gap-4 py-1"><dt>Intake</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;90</dd></div><div class="flex justify-between gap-4 py-1"><dt>AVB-examen</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;185</dd></div><div class="flex justify-between gap-4 py-1"><dt>AVD-examen</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;310</dd></div></dl></div>
+<div class="lg:col-span-4"><p>Je hoeft niet eerst zelf motorkleding te kopen: tijdens de lessen kun je die van ons lenen.</p><p class="mt-6"><a class="knop donker" href="tel:+31387851593">Bel over motorrijles</a></p></div></article><article id="be" class="scroll-mt-6 grid lg:grid-cols-12 gap-6 lg:gap-10 py-10 md:py-14 border-t-2 border-inkt">
+<header class="lg:col-span-3 flex lg:block items-center gap-5"><span class="plaat wit kop text-4xl w-24 h-20 shrink-0">BE</span><div class="lg:mt-5"><h3 class="kop text-3xl">Aanhangerrijles</h3><p class="mt-1 text-grijs">Inclusief praktijkexamen</p></div></header>
+<div class="lg:col-span-5"><table class="prijs"><tbody><tr class="top"><th scope="row">Dagopleiding<span class="block text-base font-normal text-grijs">5 lessen</span><span class="block text-base font-bold">Meest gekozen</span></th><td>€&nbsp;740</td></tr><tr><th scope="row">2-daagse opleiding<span class="block text-base font-normal text-grijs">8 lessen</span></th><td>€&nbsp;1.000</td></tr></tbody></table><dl class="mt-5 px-4 text-base"><div class="flex justify-between gap-4 py-1"><dt>Losse les (minimaal 2)</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;85</dd></div><div class="flex justify-between gap-4 py-1"><dt>Intake</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;85</dd></div><div class="flex justify-between gap-4 py-1"><dt>Examen bij losse lessen</dt><dd class="tabular-nums font-bold whitespace-nowrap">€&nbsp;340</dd></div></dl></div>
+<div class="lg:col-span-4"><p>Ook voor bedrijven: handig als je medewerkers met een aanhanger op pad moeten.</p><p class="mt-6"><a class="knop donker" href="tel:+31387851593">Bel over BE</a></p></div></article>
+<p class="border-t-2 border-inkt pt-6 text-base">Alle lessen duren 60 minuten. Betalen in termijnen kan, daarvoor rekenen we eenmalig €&nbsp;45. Prijzen van november 2026.</p>
+</div></section>
+
+<section class="wrap py-16 md:py-28 grid lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
+<div class="ruit aspect-[4/3]"><img src="assets/stock-01.jpg" alt="Openstaande brug met verkeerslichten aan weerszijden van de weg" class="w-full h-full object-cover" loading="lazy"></div>
+<div><h2 class="kop">Staat de brug even open? Dan wachten we.</h2>
+<p class="mt-6">Heb je AD(H)D of faalangst? Daar hebben meerdere van onze instructeurs extra scholing voor gevolgd. Je krijgt rust, structuur en heldere uitleg.</p>
+<p class="mt-4">Examen doe je pas als jullie allebei vinden dat het kan.</p>
+<p class="mt-7"><a class="font-bold underline underline-offset-4 decoration-2 hover:decoration-4" href="https://wa.me/31387851593">Vertel het ons via WhatsApp</a></p></div>
+</section>
+
+<section class="bg-geel py-16 md:py-24"><div class="wrap">
+<h2 class="kop mb-10">Van proefles naar examen</h2>
+<ol class="weg"><li class="stap"><span class="nr kop">1</span><div><h3 class="kop text-2xl">Proefles of intake</h3><p class="mt-2 max-w-[17rem]">Je maakt kennis en merkt of het klikt.</p></div></li><li class="stap"><span class="nr kop">2</span><div><h3 class="kop text-2xl">Planning</h3><p class="mt-2 max-w-[17rem]">Daarna plannen we de lessen zo snel of rustig als jij wilt, steeds met dezelfde instructeur.</p></div></li><li class="stap"><span class="nr kop">3</span><div><h3 class="kop text-2xl">Lessen</h3><p class="mt-2 max-w-[17rem]">Stap voor stap oefen je, tot het goed voelt.</p></div></li><li class="stap"><span class="nr kop">4</span><div><h3 class="kop text-2xl">Examen</h3><p class="mt-2 max-w-[17rem]">Ben je er volgens jullie allebei aan toe? Dan ga je op.</p></div></li></ol>
+<p class="mt-6 md:mt-14 text-xl font-bold max-w-2xl">We geven rijles sinds 2009. Onze instructeurs hebben samen meer dan 50 jaar leservaring.</p>
+</div></section>
+
+<section class="wrap py-16 md:py-20">
+<div class="md:flex items-baseline justify-between gap-8 mb-6"><h2 class="kop !text-3xl">Hier komen jullie eigen foto's</h2><p class="text-grijs text-base mt-2 md:mt-0">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p></div>
+<div class="grid grid-cols-3 gap-2 md:gap-6">
+<div class="ruit h-28 md:h-56"><div class="tint h-full"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto: buitenspiegel van een auto" class="w-full h-full object-cover"></div></div>
+<div class="ruit h-28 md:h-56"><div class="tint h-full"><img src="assets/stock-12.jpg" alt="Voorbeeldfoto: handen aan het stuur" class="w-full h-full object-cover" style="object-position:50% 40%;filter:grayscale(1) brightness(2.3) contrast(.85)"></div></div>
+<div class="ruit h-28 md:h-56"><div class="tint h-full"><img src="assets/stock-05.jpg" alt="Voorbeeldfoto: straat met geparkeerde auto's" class="w-full h-full object-cover"></div></div>
+</div></section>
+
+<section id="beroep" class="bg-inkt text-white py-16 md:py-24"><div class="wrap">
+<h2 class="kop mb-12">Van rijden je beroep maken</h2>
+<div class="grid md:grid-cols-[7fr_5fr] gap-12 md:gap-20">
+<article><span class="plaat kop text-4xl w-24 h-20">T</span><h3 class="kop text-4xl mt-6">Taxichauffeur</h3><p class="mt-3 max-w-lg">Studeer thuis, volg de lessen klassikaal of kom alleen voor de praktijk.</p><p class="kop text-3xl mt-5 text-geel">vanaf €&nbsp;850</p></article>
+<article class="md:border-l md:border-white/30 md:pl-12"><span class="plaat kop text-3xl w-28 h-20">WRM</span><h3 class="kop text-4xl mt-6">Rij-instructeur</h3><p class="mt-3">Opleidingen voor alle categorieën, ook voor herintreders en voor bijscholing.</p><p class="mt-5 text-base text-white/80">Online leermiddelen voor WRM categorie A, B en E achter B: verwacht in Q1 2027.</p></article>
+</div>
+<p class="mt-12"><a class="knop bg-geel text-inkt hover:bg-white" href="mailto:website@cvnn.nl?subject=Beroepsopleiding">Vraag naar de mogelijkheden</a></p>
+</div></section>
+
+<section id="vragen" class="wrap py-16 md:py-24 grid lg:grid-cols-[4fr_8fr] gap-8 lg:gap-16">
+<h2 class="kop">Goed om te weten</h2><div class="border-t-2 border-inkt"><details class="vraag" open><summary class="kop">Kan ik eerst een proefles nemen?</summary><p>Ja, voor de auto, de motor en de aanhanger.</p></details><details class="vraag"><summary class="kop">Krijg ik een vaste instructeur?</summary><p>Ja, van je eerste les tot en met je examen.</p></details><details class="vraag"><summary class="kop">Kan ik in termijnen betalen?</summary><p>Dat kan. We rekenen daarvoor eenmalig €&nbsp;45. De 2-daagse BE-opleiding kun je in 2 termijnen betalen.</p></details><details class="vraag"><summary class="kop">Vanaf welke leeftijd mag ik motorrijden?</summary><p>Voor A2 mag je lessen vanaf 20 jaar. Voor A mag je lessen vanaf 21 jaar. Afrijden voor A kan op je 24e. Heb je A2 al 2 jaar, dan mag dat op je 22e.</p></details><details class="vraag"><summary class="kop">Wanneer heb ik BE nodig?</summary><p>Bij een aanhanger met een TMM (toegestane maximum massa) boven 750 kg. Ook als de combinatie op papier zwaarder mag zijn dan 3.500 kg. Je kunt BE halen vanaf 18 jaar met rijbewijs B, zonder theorie-examen. Controleer altijd de TMM van je aanhanger op het kentekenbewijs.</p></details><details class="vraag"><summary class="kop">Waar geven jullie les?</summary><p>In Zwolle en omgeving, zoals Hasselt, Kampen, Hattem, Wezep en Dalfsen.</p></details></div></section>
+
+<section id="contact" class="bg-geel py-16 md:py-24"><div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+<div><h2 class="kop">Zullen we een proefles plannen?</h2>
+<p class="mt-8"><a class="kop block text-[clamp(2.5rem,6vw,4.5rem)] whitespace-nowrap hover:underline" href="tel:+31387851593">038 785 1593</a></p>
+<p class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-bold"><a class="underline underline-offset-4" href="https://wa.me/31387851593">WhatsApp</a><a class="underline underline-offset-4" href="mailto:website@cvnn.nl">website@cvnn.nl</a></p>
+<div class="mt-8 grid sm:grid-cols-2 gap-6 border-t-2 border-inkt pt-6"><p><strong>Adres</strong><br>Ceintuurbaan 3A<br>8022 AW Zwolle</p><p><strong>Openingstijden</strong><br>Maandag t/m zaterdag<br>08:30–17:00<br>Zondag gesloten</p></div></div>
+<form id="formulier" class="bg-white rounded-[10px] p-6 md:p-9 grid gap-4 font-bold" action="mailto:website@cvnn.nl?subject=Proefles%20aanvragen" method="post" enctype="text/plain">
+<label>Naam<input class="veld" name="Naam" autocomplete="name" required></label>
+<label>Telefoon<input class="veld" name="Telefoon" type="tel" autocomplete="tel" required></label>
+<label>Wat wil je halen?<select class="veld" name="Wil halen"><option>Auto (B)</option><option>Motor (A of A2)</option><option>Aanhanger (BE)</option><option>Theorieles</option><option>Taxi</option><option>Rij-instructeur (WRM)</option></select></label>
+<label>Bericht<textarea class="veld" name="Bericht" rows="3"></textarea></label>
+<button class="knop donker" type="submit">Vraag proefles aan</button>
+<p class="text-sm font-normal text-grijs">Je e-mailprogramma opent met je aanvraag, zodat je hem kunt versturen.</p>
+</form></div></section>
+</main>
+
+<footer class="bg-inkt text-white text-base py-12"><div class="wrap grid md:grid-cols-[1fr_auto_auto] gap-8 md:gap-16 items-start">
+<div><a href="#top" class="flex items-center gap-3" aria-label="CVNN, naar boven"><span class="plaat  kop text-[1.6rem] h-[52px] px-[18px] pt-[5px]">CVNN</span><span class="hidden sm:block lg:hidden xl:block text-[.8rem] leading-tight font-bold">Centrum voor Verkeersopleidingen<br>Noord-Nederland</span></a></div>
+<p>Ceintuurbaan 3A, 8022 AW Zwolle<br>KvK 58782826<br>Rijschoolnummer 7071R9</p>
+<p><a class="underline" href="https://cvnn.nl/">Privacy</a><br><a class="underline" href="https://cvnn.nl/">Algemene voorwaarden</a></p>
+</div></footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-inkt p-3 grid grid-cols-[2fr_1fr] gap-3">
+<a class="knop bg-geel text-inkt" href="tel:+31387851593">Bel</a><a class="knop border-2 border-white text-white !px-2" href="https://wa.me/31387851593">WhatsApp</a></div>
+
+<script>
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+document.getElementById('formulier').addEventListener('submit',e=>{e.preventDefault();const t=[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');location.href='mailto:website@cvnn.nl?subject='+encodeURIComponent('Proefles aanvragen')+'&body='+encodeURIComponent(t)});
+</script>
+</body>
+</html>
