@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Veldhuijzen | Autorijles en motorrijles in Culemborg</title>
+<meta name="description" content="Rustig leren autorijden of motorrijden bij Remco Veldhuijzen in Culemborg. Bekijk de pakketten en bel 06 38 10 02 11.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{marine:'#04203A',blauw:'#0B63B0',mist:'#E4EEF5',geel:'#FFC917',grijs:'#41586B',lijn:'#C5D6E2'},fontFamily:{kop:['Overpass','Arial','sans-serif'],sans:['"Atkinson Hyperlegible"','Verdana','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+@layer base{
+ body{@apply font-sans text-marine bg-white;font-size:18px;line-height:1.6}
+ h1,h2,h3{@apply font-kop font-black;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+ h2{font-size:clamp(2rem,3.6vw,3.4rem)}
+ h3{font-size:1.45rem;line-height:1.15;letter-spacing:-.015em}
+ p{max-width:62ch;text-wrap:pretty}
+ section[id]{scroll-margin-top:8px}
+ :focus-visible{outline:3px solid #04203A;outline-offset:3px}
+ .donker :focus-visible{outline-color:#FFC917}
+}
+@layer components{
+ .wrap{@apply mx-auto w-full px-5 md:px-8;max-width:1304px}
+ .knop{@apply inline-flex items-center justify-center rounded-md bg-geel px-7 font-kop font-extrabold text-marine transition-colors;min-height:56px;font-size:1.15rem;line-height:1.2}
+ .knop:hover{background:#F2B900}
+ .link{@apply font-bold underline underline-offset-4 decoration-2}
+ .prijs{@apply font-kop font-extrabold tabular-nums whitespace-nowrap}
+ .rij{@apply flex items-baseline justify-between gap-4 border-b border-lijn py-3}
+ .veld{@apply mt-1 block w-full rounded-md border border-lijn bg-white px-3 text-marine;min-height:50px}
+}
+</style>
+<style>
+/* één schuinte: 12 graden, naar rechts leunend (tan 12° = 0.2126) */
+.schuin-boven{clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}
+.schuin-links{--h:280px;height:var(--h);clip-path:polygon(calc(var(--h)*.2126) 0,100% 0,100% 100%,0 100%)}
+.motor{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%)}
+.duo{position:relative;background:#999}
+.duo img{filter:grayscale(1) brightness(1.15)}
+.duo::after{content:"";position:absolute;inset:0;background:#0B63B0;mix-blend-mode:multiply;opacity:.65}
+@media (min-width:1024px){
+ .hero{min-height:clamp(560px,calc(100svh - 130px),760px)}
+ .hero-foto{--h:clamp(560px,calc(100svh - 130px),760px);position:absolute;top:0;bottom:0;right:0;clip-path:polygon(calc(var(--h)*.2126) 0,100% 0,100% 100%,0 100%)}
+ .motor{clip-path:polygon(0 80px,100% 0,100% 100%,0 100%)}
+ .over-foto{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+}
+@media (max-width:1023px){.over-foto{clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}}
+/* wegstreep tekent zich één keer, alleen met JS en zonder reduced motion */
+@media (prefers-reduced-motion:no-preference){
+ .js .streep{clip-path:inset(-20px 100% -20px 0)}
+ .js .in .streep{clip-path:inset(-20px 0 -20px 0);transition:clip-path 1.8s ease-in-out}
+ .js .streep-v{clip-path:inset(0 0 100% 0)}
+ .js .in .streep-v{clip-path:inset(0);transition:clip-path 1.8s ease-in-out}
+}
+summary::-webkit-details-marker{display:none}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] lg:pb-0">
+
+<div class="donker bg-marine px-5 py-2 text-center text-sm text-white">Demo voor Rijschool Veldhuijzen, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="relative z-30 border-b border-lijn bg-white">
+ <div class="wrap flex items-center justify-between gap-4" style="min-height:84px">
+  <a href="#top" class="font-kop font-black italic leading-none" aria-label="Rijschool Veldhuijzen, naar boven">
+   <span class="block text-sm text-blauw">Rijschool</span>
+   <span class="block text-[1.75rem] tracking-tight">Veldhuijzen</span>
+   <span class="mt-1 block h-1 w-full -skew-x-12 bg-blauw"></span>
+  </a>
+  <nav class="hidden items-center gap-7 lg:flex" aria-label="Hoofdmenu">
+   <a class="hover:text-blauw" href="#autorijles">Autorijles</a>
+   <a class="hover:text-blauw" href="#motorrijles">Motorrijles</a>
+   <a class="hover:text-blauw" href="#theorie">Theorie</a>
+   <a class="hover:text-blauw" href="#over">Over Remco</a>
+   <a class="hover:text-blauw" href="#contact">Contact</a>
+  </nav>
+  <a href="tel:+31638100211" class="hidden font-kop text-2xl font-extrabold tabular-nums text-blauw lg:block">06 38 10 02 11</a>
+  <details class="lg:hidden">
+   <summary class="flex min-h-[48px] cursor-pointer list-none items-center rounded-md border border-lijn px-4 font-bold">Menu</summary>
+   <nav class="absolute inset-x-0 top-full flex flex-col border-b border-lijn bg-white px-5 pb-3" aria-label="Menu">
+    <a class="border-t border-lijn py-3" href="#autorijles">Autorijles</a>
+    <a class="border-t border-lijn py-3" href="#motorrijles">Motorrijles</a>
+    <a class="border-t border-lijn py-3" href="#theorie">Theorie</a>
+    <a class="border-t border-lijn py-3" href="#over">Over Remco</a>
+    <a class="border-t border-lijn py-3" href="#contact">Contact</a>
+   </nav>
+  </details>
+ </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="hero relative flex flex-col justify-center bg-mist lg:flex-row lg:items-center lg:justify-start">
+ <div class="wrap pb-6 pt-7 lg:py-12">
+  <div class="lg:max-w-[31rem]">
+   <p class="mb-3 font-bold text-blauw">Autorijles en motorrijles in Culemborg</p>
+   <h1 style="font-size:clamp(2.9rem,6.2vw,6rem)">Laat hem gerust afslaan.</h1>
+   <p class="mt-5 max-w-[29rem] text-grijs">Dat hoort bij leren rijden. Remco Veldhuijzen legt het rustig nog een keer uit en dan probeer je het opnieuw. In de auto of op de motor, in jouw tempo.</p>
+   <div class="mt-6 flex flex-col items-start gap-4 lg:mt-8">
+    <a class="knop w-full sm:w-auto" href="tel:+31638100211">Bel Remco: 06 38 10 02 11</a>
+    <a class="link text-blauw" href="#autorijles">Bekijk de pakketten</a>
+   </div>
+  </div>
+ </div>
+ <div class="hero-foto schuin-boven aspect-[4/3] w-full lg:aspect-auto lg:w-[58%]">
+  <img src="assets/stock-10.jpg" alt="Hand aan het stuur van een auto" class="h-full w-full object-cover" style="object-position:65% 50%" width="1880" height="1253" fetchpriority="high">
+ </div>
+</section>
+
+<!-- 2. Route -->
+<section id="route" class="py-20 lg:py-28">
+ <div class="wrap">
+  <h2>Eerst kennismaken, dan pas plannen.</h2>
+  <div id="weg" class="relative mt-10 lg:mt-14">
+   <svg class="hidden h-[120px] w-full overflow-visible lg:block" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 Q600 10 1200 90" fill="none" stroke="#04203A" stroke-width="42" vector-effect="non-scaling-stroke"/>
+    <path class="streep" d="M0 90 Q600 10 1200 90" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="22 16" vector-effect="non-scaling-stroke"/>
+   </svg>
+   <div class="absolute bottom-0 left-0 top-0 w-9 bg-marine lg:hidden" aria-hidden="true">
+    <div class="streep-v absolute inset-y-0 left-[16px] w-1" style="background:repeating-linear-gradient(#fff 0 18px,transparent 18px 32px)"></div>
+   </div>
+   <div class="hidden lg:block" aria-hidden="true">
+    <span class="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-[7px] border-blauw bg-white" style="left:12.5%;top:72.5px"></span>
+    <span class="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-[7px] border-blauw bg-white" style="left:37.5%;top:52.5px"></span>
+    <span class="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-[7px] border-blauw bg-white" style="left:62.5%;top:52.5px"></span>
+    <span class="absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-[7px] border-blauw bg-white" style="left:87.5%;top:72.5px"></span>
+   </div>
+   <ol class="grid gap-9 py-2 pl-16 lg:mt-4 lg:grid-cols-4 lg:gap-0 lg:pl-0">
+    <li class="relative lg:px-4 lg:text-center"><span class="absolute -left-[58px] top-0 h-6 w-6 rounded-full border-[5px] border-blauw bg-white lg:hidden" aria-hidden="true"></span>
+     <h3>Intakeles</h3><p class="mt-2 text-grijs">Een uur samen rijden. Daarna bepalen jullie je niveau en welk pakket past.</p></li>
+    <li class="relative lg:px-4 lg:text-center"><span class="absolute -left-[58px] top-0 h-6 w-6 rounded-full border-[5px] border-blauw bg-white lg:hidden" aria-hidden="true"></span>
+     <h3>Rijlessen</h3><p class="mt-2 text-grijs">Lessen van 90 minuten, stap voor stap volgens RIS (Rijopleiding In Stappen). Je voortgang staat in je praktijkboek.</p></li>
+    <li class="relative lg:px-4 lg:text-center"><span class="absolute -left-[58px] top-0 h-6 w-6 rounded-full border-[5px] border-blauw bg-white lg:hidden" aria-hidden="true"></span>
+     <h3>RIS-toets</h3><p class="mt-2 text-grijs">Een tussentijdse toets bij het CBR, zodat je weet waar je staat.</p></li>
+    <li class="relative lg:px-4 lg:text-center"><span class="absolute -left-[58px] top-0 h-6 w-6 rounded-full border-[5px] border-blauw bg-white lg:hidden" aria-hidden="true"></span>
+     <h3>Praktijkexamen</h3><p class="mt-2 text-grijs">Je rijdt af bij het CBR.</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- 3. Autorijles -->
+<section id="autorijles" class="border-t border-lijn py-20 lg:py-28">
+ <div class="wrap">
+  <h2>Twee pakketten, of losse uren.</h2>
+  <p class="mt-4 text-grijs">In een schakelauto of een automaat, wat jij prettig vindt.</p>
+  <div class="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-16">
+   <div class="lg:col-span-7">
+    <div class="grid grid-cols-1 border-y-4 border-marine sm:grid-cols-2">
+     <div class="py-7 sm:pr-8"><h3>30 uur</h3><p class="prijs mt-3 text-blauw" style="font-size:clamp(2.8rem,5vw,4.6rem);line-height:1">€ 2.849</p></div>
+     <div class="border-t border-lijn py-7 sm:border-l sm:border-t-0 sm:pl-8"><h3>40 uur</h3><p class="prijs mt-3 text-blauw" style="font-size:clamp(2.8rem,5vw,4.6rem);line-height:1">€ 3.549</p></div>
+    </div>
+    <h3 class="mt-8">In beide pakketten</h3>
+    <ul class="mt-3 grid sm:grid-cols-2 sm:gap-x-8">
+     <li class="border-b border-lijn py-3">Intakeles van 1 uur</li>
+     <li class="border-b border-lijn py-3">RIS-praktijkboek</li>
+     <li class="border-b border-lijn py-3">RIS-toets</li>
+     <li class="border-b border-lijn py-3">Praktijkexamen</li>
+    </ul>
+    <a class="knop mt-9 w-full sm:w-auto" href="tel:+31638100211">Bel over een intakeles</a>
+   </div>
+   <div class="lg:col-span-5">
+    <h3 class="border-b-4 border-marine pb-3">Los</h3>
+    <dl>
+     <div class="rij"><dt>Rijles schakel of automaat, per uur</dt><dd class="prijs">€ 75</dd></div>
+     <div class="rij"><dt>Intakeles, per uur</dt><dd class="prijs">€ 75</dd></div>
+     <div class="rij"><dt>RIS-toets</dt><dd class="prijs">€ 250</dd></div>
+     <div class="rij"><dt>Praktijkexamen</dt><dd class="prijs">€ 305</dd></div>
+     <div class="rij"><dt>RIS-praktijkboek</dt><dd class="prijs">€ 40</dd></div>
+     <div class="rij"><dt>Faalangstexamen</dt><dd class="prijs">€ 355</dd></div>
+    </dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. Motor -->
+<section id="motorrijles" class="motor donker overflow-hidden bg-marine pb-20 pt-24 text-white lg:pb-28 lg:pt-36">
+ <div class="wrap">
+  <h2 class="max-w-[18ch]">Op naar de A, op een Kawasaki Z650S.</h2>
+ </div>
+ <div aria-hidden="true" class="pointer-events-none my-4 select-none whitespace-nowrap text-right font-kop font-black italic text-blauw" style="font-size:clamp(7rem,27vw,25rem);line-height:.85;letter-spacing:-.05em;margin-right:-.12em">Z650S</div>
+ <div class="wrap mt-8 grid gap-14 lg:grid-cols-12 lg:gap-16">
+  <div class="lg:col-span-6">
+   <p class="prijs text-geel" style="font-size:clamp(3.4rem,6vw,5.4rem);line-height:1">€ 1.499</p>
+   <p class="mt-4 text-xl">15 uur les, in lessen van 1,5 uur, inclusief het AVB-examen (voertuigbeheersing) en het AVD-examen (verkeersdeelname).</p>
+   <p class="mt-4 text-lijn">Helm, jas, broek en handschoenen kun je lenen. Schoenen neem je zelf mee.</p>
+   <dl class="mt-6 max-w-md">
+    <div class="rij !border-white/25"><dt>Los lesuur</dt><dd class="prijs">€ 75</dd></div>
+    <div class="rij !border-white/25"><dt>Try-the-bike, 1,5 uur</dt><dd class="prijs">€ 99</dd></div>
+   </dl>
+  </div>
+  <div class="lg:col-span-6">
+   <h3>Welk rijbewijs past bij je leeftijd?</h3>
+   <dl class="mt-5 border-t border-white/25">
+    <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-white/25 py-4"><dt class="font-kop text-xl font-extrabold">Vanaf 20</dt><dd>A2, een motor tot 35 kW.</dd></div>
+    <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-white/25 py-4"><dt class="font-kop text-xl font-extrabold">Vanaf 21</dt><dd>A met code 80: maximaal 2 jaar tot 35 kW, of tot je 24 bent.</dd></div>
+    <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-white/25 py-4"><dt class="font-kop text-xl font-extrabold">Vanaf 24</dt><dd>A, direct vol vermogen.</dd></div>
+   </dl>
+   <p class="mt-5 text-lijn">Je hebt ook motortheorie nodig. Heb je al A1? Overleg dan even met Remco.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5. Theorie -->
+<section id="theorie" class="bg-mist py-20 lg:py-28">
+ <div class="wrap">
+  <h2>Theorie op de bank of aan tafel.</h2>
+  <div class="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-16">
+   <div class="lg:col-span-8">
+    <h3 class="border-b-4 border-marine pb-3">Zelf leren met de Rijbewijsapp</h3>
+    <dl>
+     <div class="rij"><dt><strong>Basis</strong>, e-book</dt><dd class="prijs text-xl text-blauw">€ 29,50</dd></div>
+     <div class="rij"><dt><strong>Plus</strong>, e-book en 10 oefenexamens</dt><dd class="prijs text-xl text-blauw">€ 39,50</dd></div>
+     <div class="rij"><dt><strong>Premium</strong>, e-book en 25 oefenexamens</dt><dd class="prijs text-xl text-blauw">€ 49,50</dd></div>
+    </dl>
+    <p class="mt-5 text-grijs">Alleen oefenexamens: 5 voor € 10, 10 voor € 15 of 25 voor € 25.</p>
+   </div>
+   <div class="lg:col-span-4">
+    <h3 class="border-b-4 border-marine pb-3">Privéles theorie</h3>
+    <p class="prijs mt-4 text-blauw" style="font-size:3rem;line-height:1.1">€ 350</p>
+    <p class="mt-3">Op locatie, met uitleg één op één. Het basis-e-book zit erbij.</p>
+    <a class="link mt-4 inline-block py-2 text-blauw" href="tel:+31638100211">Bel voor een privéles</a>
+   </div>
+  </div>
+  <p class="mt-8 text-sm text-grijs">Prijspeil 2026. Prijswijzigingen voorbehouden.</p>
+ </div>
+</section>
+
+<!-- 6. Eigen foto's -->
+<section class="py-14 lg:py-20">
+ <div class="wrap">
+  <h2 style="font-size:1.8rem">Hier komen jullie eigen foto's</h2>
+  <p class="mt-2 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="mt-7 grid gap-3 md:grid-cols-12">
+   <div class="duo schuin-links md:col-span-5"><img loading="lazy" src="assets/stock-04.jpg" alt="Voorbeeldfoto: weg naar een open brug" class="h-full w-full object-cover" style="object-position:50% 80%"></div>
+   <div class="duo schuin-links md:col-span-4"><img loading="lazy" src="assets/stock-06.jpg" alt="Voorbeeldfoto: auto's onder bomen langs het water" class="h-full w-full object-cover"></div>
+   <div class="duo schuin-links md:col-span-3"><img loading="lazy" src="assets/stock-01.jpg" alt="Voorbeeldfoto: snelweg onder een blauwe lucht" class="h-full w-full object-cover" style="object-position:50% 70%"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. Over Remco -->
+<section id="over" class="grid items-center gap-10 pb-20 lg:grid-cols-12 lg:pb-28">
+ <div class="wrap lg:col-span-5 lg:!pr-0" style="padding-left:max(1.25rem,calc((100vw - 1240px)/2))">
+  <h2>Rijles van één vast gezicht.</h2>
+  <p class="mt-6">Remco Veldhuijzen deed jarenlang heel ander werk, maar de droom was altijd rijinstructeur worden. Die stap is gezet: sinds 2019 geeft Remco rijles.</p>
+  <p class="mt-4">In de les gaat het rustig en duidelijk. Een fout is geen ramp, die hoort erbij en daar leer je van.</p>
+  <a class="link mt-6 inline-block py-2 text-blauw" href="#contact">Maak kennis met een intakeles</a>
+ </div>
+ <div class="over-foto aspect-[3/2] lg:col-span-7">
+  <img loading="lazy" src="assets/stock-07-1600.jpg" alt="Auto op een landweg bij zonsondergang" class="h-full w-full object-cover" style="object-position:50% 75%" width="1600" height="1200">
+ </div>
+</section>
+
+<!-- 8. Contact -->
+<section id="contact" class="donker bg-blauw py-20 text-white lg:py-28">
+ <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+  <div>
+   <h2>Bel even, dan plannen we je intakeles.</h2>
+   <a href="tel:+31638100211" class="mt-8 block whitespace-nowrap font-kop font-black tabular-nums" style="font-size:clamp(2.5rem,5.4vw,4.6rem);line-height:1.1;letter-spacing:-.03em">06 38 10 02 11</a>
+   <a class="knop mt-5 w-full sm:w-auto" href="tel:+31638100211">Bel Remco</a>
+   <address class="mt-8 not-italic">
+    <a class="link break-all" href="mailto:info@rijschoolveldhuijzen.nl">info@rijschoolveldhuijzen.nl</a><br>
+    Steenbokstraat 22, 4105 VA Culemborg
+   </address>
+   <dl class="mt-6 max-w-sm border-t border-white/40">
+    <div class="flex justify-between border-b border-white/40 py-3"><dt>Maandag t/m vrijdag</dt><dd class="tabular-nums">08:00–17:00</dd></div>
+    <div class="flex justify-between border-b border-white/40 py-3"><dt>Zaterdag</dt><dd class="tabular-nums">08:00–12:00</dd></div>
+    <div class="flex justify-between border-b border-white/40 py-3"><dt>Zondag</dt><dd>Gesloten</dd></div>
+   </dl>
+  </div>
+  <form id="formulier" action="mailto:info@rijschoolveldhuijzen.nl" method="post" enctype="text/plain" class="rounded-md bg-white p-6 text-marine md:p-9 [&_:focus-visible]:!outline-marine">
+   <h3>Liever een berichtje?</h3>
+   <label class="mt-5 block font-bold">Naam<input class="veld font-normal" name="Naam" autocomplete="name" required></label>
+   <div class="grid gap-x-4 sm:grid-cols-2">
+    <label class="mt-4 block font-bold">Telefoon<input class="veld font-normal" type="tel" name="Telefoon" autocomplete="tel" required></label>
+    <label class="mt-4 block font-bold">E-mail<input class="veld font-normal" type="email" name="E-mail" autocomplete="email"></label>
+   </div>
+   <label class="mt-4 block font-bold">Waar gaat het om?<select class="veld font-normal" name="Keuze"><option>Autorijles, schakel</option><option>Autorijles, automaat</option><option>Motorrijles</option><option>Theorie</option></select></label>
+   <label class="mt-4 block font-bold">Bericht<textarea class="veld py-2 font-normal" name="Bericht" rows="4"></textarea></label>
+   <button type="submit" class="knop mt-6 w-full">Verstuur aanvraag</button>
+   <p class="mt-3 text-sm text-grijs">Je eigen mailprogramma opent met het bericht al ingevuld.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="donker bg-marine py-12 text-white">
+ <div class="wrap flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+  <p class="font-kop font-black italic leading-none"><span class="block text-sm">Rijschool</span><span class="block text-[1.75rem]">Veldhuijzen</span></p>
+  <p class="text-lijn">Steenbokstraat 22, 4105 VA Culemborg<br><a class="link" href="tel:+31638100211">06 38 10 02 11</a><br><a class="link break-all" href="mailto:info@rijschoolveldhuijzen.nl">info@rijschoolveldhuijzen.nl</a></p>
+  <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footermenu"><a href="#autorijles">Autorijles</a><a href="#motorrijles">Motorrijles</a><a href="#theorie">Theorie</a><a href="#over">Over Remco</a><a href="#contact">Contact</a></nav>
+ </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-lijn bg-white p-3 lg:hidden">
+ <a class="knop w-full" href="tel:+31638100211">Bel Remco</a>
+</div>
+
+<script>
+(function(){
+ var d=document.documentElement,w=document.getElementById('weg');
+ if('IntersectionObserver' in window){
+  d.classList.add('js');
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){w.classList.add('in');o.disconnect()}},{threshold:.2}).observe(w);
+ }
+ document.querySelectorAll('details a').forEach(function(a){a.onclick=function(){a.closest('details').open=false}});
+ document.getElementById('formulier').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=Array.from(new FormData(this)).map(function(p){return p[0]+': '+p[1]}).join('\n');
+  location.href='mailto:info@rijschoolveldhuijzen.nl?subject='+encodeURIComponent('Aanvraag via de website')+'&body='+encodeURIComponent(t);
+ });
+})();
+</script>
+</body>
+</html>

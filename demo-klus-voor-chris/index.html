@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klus voor Chris | Klusjesman en tuinman in Ede</title>
+<meta name="description" content="Chris is klusjesman en tuinman in Ede. Voor klussen in de tuin en in huis. Gratis een offerte op maat.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--diep:#1B4416;--merk:#2F7D14;--blad:#7BD65A;--licht:#E6F3DD;--tekst:#22301F;--sec:#50604B}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--tekst);background:#fff}
+p{max-width:62ch}
+html h1,html h2,html h3,.kop{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+html h1{font-size:clamp(2.75rem,6.5vw,6rem)}
+html h2{font-size:clamp(2rem,4vw,3.25rem);color:var(--diep)}
+html h3{font-size:1.75rem;color:var(--diep)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+.sectie{padding-top:64px;padding-bottom:64px}
+@media(min-width:900px){.sectie{padding-top:104px;padding-bottom:104px}}
+.donker{background:var(--diep);color:#fff}
+html .donker h2{color:#fff}
+a.link{color:var(--merk);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.donker a.link{color:#fff}
+:focus-visible{outline:3px solid var(--merk);outline-offset:3px}
+.donker :focus-visible{outline-color:var(--blad)}
+.donker form :focus-visible{outline-color:var(--merk)}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:6px;font-weight:700;border:2px solid transparent;cursor:pointer}
+.knop:active{transform:translateY(1px)}
+.knop-blad{background:var(--blad);color:#12300E}.knop-blad:hover{background:#67c346}
+.knop-merk{background:var(--merk);color:#fff}.knop-merk:hover{background:#246210}
+.knop-lijn{border-color:var(--merk);color:var(--merk);background:#fff}.knop-lijn:hover{background:var(--licht)}
+
+/* planken */
+.schutting{display:flex;gap:8px;height:var(--h);align-items:stretch}
+.plank{position:relative;flex:1 1 0;min-width:0;overflow:hidden;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%)}
+.plank img{position:absolute;bottom:0;height:var(--h);max-width:none;object-fit:cover;object-position:var(--pos);
+  width:calc(var(--n)*100% + (var(--n) - 1)*8px);left:calc(var(--i)*(-100% - 8px))}
+.hero-foto{--h:38vh;--pos:85% 50%;min-height:260px;margin-top:36px}
+.hero-foto.mob{--h:max(38vh,260px)}
+@media(min-width:900px){
+  .hero{min-height:max(75vh,640px)}
+  .hero-foto.desk{--h:calc(100% - 40px);position:absolute;right:0;bottom:0;width:calc(50% - 12px);height:calc(100% - 40px);margin:0}
+  .desk .plank img{height:100%}
+  .desk .plank:nth-child(1){margin-top:32px}.desk .plank:nth-child(2){margin-top:8px}.desk .plank:nth-child(3){margin-top:40px}.desk .plank:nth-child(4){margin-top:0}.desk .plank:nth-child(5){margin-top:22px}
+  html h1{font-size:calc((min(100vw,1200px)/2 - 60px)/7);white-space:nowrap}
+  .desk .plank img{height:var(--ih,max(75vh - 40px,600px))}
+}
+.js .hero-foto .plank{animation:op .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes op{from{transform:translateY(24px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.js .hero-foto .plank{animation:none}html{scroll-behavior:auto}}
+
+/* lijstje */
+.rij{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 0;font-size:20px;line-height:1.35;border-bottom:1px solid #d5e3cd;cursor:pointer;position:relative}
+.rij input{position:absolute;opacity:0;width:24px;height:24px;left:0;margin:0}
+.vak{flex:none;width:24px;height:24px;border:2px solid var(--merk);border-radius:4px;background:#fff center/18px no-repeat}
+.rij input:checked+.vak{background-color:var(--merk);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.rij input:focus-visible+.vak{outline:3px solid var(--merk);outline-offset:3px}
+.rij:hover{color:var(--merk)}
+.rij input:checked~span:last-child{font-weight:700}
+.binnenfoto{--h:auto;--pos:40% 20%;aspect-ratio:3/2;height:auto}
+.binnenfoto .plank img{height:100%}
+@media(min-width:900px){.binnenfoto{aspect-ratio:4/5}}
+
+.bedrag{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;color:var(--diep)}
+.stappen li{display:flex;gap:20px;padding:16px 0;border-top:1px solid #bcd6ae;font-size:20px;line-height:1.4}
+.stappen .nr{font-family:'Bricolage Grotesque';font-weight:800;color:var(--merk);font-size:28px;line-height:1;width:20px;flex:none}
+
+.fotos{display:flex;gap:8px;align-items:flex-end;height:min(340px,70vw)}
+.fotos div{position:relative;flex:1;overflow:hidden;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);isolation:isolate;background:#fff}
+.fotos img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.25) contrast(1.05)}
+.fotos div::after{content:"";position:absolute;inset:0;background:var(--merk);mix-blend-mode:multiply;opacity:.8}
+
+.veld{display:block;font-weight:700;font-size:16px}
+.veld input,.veld select,.veld textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border:1px solid #8a9c83;border-radius:6px;font:400 18px 'Atkinson Hyperlegible',system-ui,sans-serif;background:#fff;color:var(--tekst)}
+.mobbalk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #c9dcc0}
+@media(max-width:899px){body{padding-bottom:74px}}
+@media(min-width:900px){.mobbalk{display:none}}
+.teller{position:sticky;bottom:86px;z-index:20}
+.teller[hidden]{display:none}
+@media(min-width:900px){.teller{bottom:16px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="bg-white text-center px-4 py-2" style="font-size:14px">Demo voor Klus voor Chris, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="donker">
+  <div class="wrap flex items-center justify-between gap-4" style="min-height:76px">
+    <a href="#top" class="kop text-[22px] sm:text-[28px] whitespace-nowrap">Klus voor Chris</a>
+    <nav class="hidden min-[900px]:flex gap-8" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#klussen">Klussen</a>
+      <a class="hover:underline underline-offset-4" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-4" href="#aanhanger">Aanhanger</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a class="font-bold underline underline-offset-4 whitespace-nowrap py-2" href="tel:+31614586111">06 14586111</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero donker relative overflow-hidden flex flex-col min-[900px]:justify-center">
+  <div class="wrap">
+    <div class="min-[900px]:w-1/2 min-[900px]:pr-10 pt-6 min-[900px]:py-16">
+      <p class="font-bold mb-4" style="color:var(--blad)">Klusjesman en tuinman in Ede</p>
+      <h1>Blijft het liggen?<br>Klus voor Chris.</h1>
+      <p class="mt-6" style="max-width:34rem">Schutting zetten, snoeien, laminaat leggen of een lamp ophangen: Chris doet het met plezier, in de tuin en in huis. Vertel wat er moet gebeuren en je krijgt gratis een offerte op maat.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a class="knop knop-blad text-[20px]" style="min-height:60px;padding-left:28px;padding-right:28px" href="tel:+31614586111">Bel Chris: 06 14586111</a>
+        <a class="link py-2" href="#klussen">Maak je lijstje</a>
+      </div>
+      <p class="mt-5" style="font-size:16px;color:#d6e8cd">5 sterren op Google, uit 118 reviews</p>
+    </div>
+  </div>
+  <div class="schutting hero-foto mob min-[900px]:!hidden" style="--n:4" role="img" aria-label="Een hand in een werkhandschoen stelt buiten tegels met een tang"><div class="plank" style="--i:0"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:1"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:2"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:3"><img src="assets/stock-07.jpg" alt=""></div></div>
+  <div class="schutting hero-foto desk max-[899px]:!hidden" style="--n:5" role="img" aria-label="Een hand in een werkhandschoen stelt buiten tegels met een tang"><div class="plank" style="--i:0"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:1"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:2"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:3"><img src="assets/stock-07.jpg" alt=""></div><div class="plank" style="--i:4"><img src="assets/stock-07.jpg" alt=""></div></div>
+</section>
+
+<section id="klussen" class="sectie">
+  <div class="wrap">
+    <h2>Wat staat er op je lijstje?</h2>
+    <p class="mt-4" style="color:var(--sec)">Vink aan wat er moet gebeuren, dan staat het onderaan bij het contactformulier klaar.</p>
+    <div class="mt-10 grid gap-12 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:gap-20">
+      <div>
+        <h3 class="mb-3">Buiten</h3>
+        <ul><li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Schutting plaatsen"><span class="vak" aria-hidden="true"></span><span>Schutting plaatsen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Tuintegels reinigen met hogedruk"><span class="vak" aria-hidden="true"></span><span>Tuintegels reinigen met hogedruk</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Dakgoot reinigen"><span class="vak" aria-hidden="true"></span><span>Dakgoot reinigen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Gras maaien"><span class="vak" aria-hidden="true"></span><span>Gras maaien</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Snoeien"><span class="vak" aria-hidden="true"></span><span>Snoeien</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Tuin netjes maken"><span class="vak" aria-hidden="true"></span><span>Tuin netjes maken</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Schuur of garage opruimen"><span class="vak" aria-hidden="true"></span><span>Schuur of garage opruimen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Grofvuil afvoeren"><span class="vak" aria-hidden="true"></span><span>Grofvuil afvoeren</span></label></li></ul>
+      </div>
+      <div class="grid gap-8 min-[900px]:grid-cols-[1fr_0.85fr] items-start">
+        <div class="min-[900px]:order-2 min-[900px]:mt-[52px]"><div class="schutting binnenfoto" style="--n:3" role="img" aria-label="Twee ronde spiegels boven een wastafel"><div class="plank" style="--i:0"><img src="assets/stock-02.jpg" alt=""></div><div class="plank" style="--i:1"><img src="assets/stock-02.jpg" alt=""></div><div class="plank" style="--i:2"><img src="assets/stock-02.jpg" alt=""></div></div></div>
+        <div>
+          <h3 class="mb-3">Binnen</h3>
+          <ul><li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Woning ontruimen"><span class="vak" aria-hidden="true"></span><span>Woning ontruimen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Laminaat leggen"><span class="vak" aria-hidden="true"></span><span>Laminaat leggen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Schilderwerk"><span class="vak" aria-hidden="true"></span><span>Schilderwerk</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Kitwerk"><span class="vak" aria-hidden="true"></span><span>Kitwerk</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Schilderij of spiegel ophangen"><span class="vak" aria-hidden="true"></span><span>Schilderij of spiegel ophangen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Rolgordijn ophangen"><span class="vak" aria-hidden="true"></span><span>Rolgordijn ophangen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Meubels in elkaar zetten"><span class="vak" aria-hidden="true"></span><span>Meubels in elkaar zetten</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Lampen ophangen"><span class="vak" aria-hidden="true"></span><span>Lampen ophangen</span></label></li>
+<li><label class="rij"><input type="checkbox" form="klusformulier" name="klus" value="Kinderbeveiliging plaatsen"><span class="vak" aria-hidden="true"></span><span>Kinderbeveiliging plaatsen</span></label></li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="mt-10 text-[22px] font-bold">Staat het er niet bij? <a class="link" href="tel:+31614586111">Bel even.</a></p>
+    <div id="teller" class="teller mt-6" hidden>
+      <div class="donker flex flex-wrap items-center justify-between gap-2 rounded-[6px] px-4 py-2" style="box-shadow:0 0 0 1px #fff">
+        <strong class="text-[16px]" id="tellertekst" aria-live="polite"></strong>
+        <a class="knop knop-blad !min-h-[44px] !px-4 text-[16px]" href="#klusformulier">Naar mijn lijstje</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prijzen" class="sectie" style="background:var(--licht)">
+  <div class="wrap">
+    <h2>Dit kost een klus</h2>
+    <div class="mt-10 grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-20">
+      <div>
+        <p class="bedrag" style="font-size:clamp(4.5rem,11vw,9rem)">€ 60</p>
+        <p class="kop text-[28px] mt-1">per uur</p>
+        <p class="mt-2">Inclusief btw, exclusief materiaal.</p>
+        <p class="bedrag mt-10" style="font-size:3.25rem">€ 25</p>
+        <p class="kop text-[24px] mt-1">voorrijkosten</p>
+      </div>
+      <div>
+        <ol class="stappen"><li><span class="nr" aria-hidden="true">1</span><span>Je belt of stuurt je lijstje</span></li><li><span class="nr" aria-hidden="true">2</span><span>Chris komt meestal eerst kijken</span></li><li><span class="nr" aria-hidden="true">3</span><span>Je krijgt per mail gratis een offerte</span></li><li><span class="nr" aria-hidden="true">4</span><span>Na akkoord plannen jullie samen een dag</span></li><li><span class="nr" aria-hidden="true">5</span><span>Betalen direct na de klus: betaalverzoek, overboeking of contant</span></li></ol>
+        <p class="mt-6" style="font-size:15px;color:var(--sec)">Chris maakt een offerte of werkt op uurtarief, dat hangt af van de klus. De uurprijs is een indicatie waaraan geen rechten te ontlenen zijn. Voor bedrijven gelden de prijzen exclusief btw.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aanhanger" class="sectie">
+  <div class="wrap">
+    <h2>Te groot voor je auto? Chris rijdt.</h2>
+    <div class="mt-10 grid gap-10 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:gap-20 items-center">
+      <svg viewBox="0 0 440 215" class="w-full" role="img" aria-label="Bovenaanzicht van de aanhanger: 2,57 bij 1,30 meter" fill="none" stroke="#2F7D14" stroke-width="3" stroke-linejoin="round" font-family="Bricolage Grotesque, sans-serif" font-weight="800">
+        <rect x="70" y="50" width="257" height="130" fill="#E6F3DD"/>
+        <rect x="78" y="58" width="241" height="114" stroke-width="1.5"/>
+        <rect x="165" y="36" width="64" height="14" rx="4" fill="#2F7D14"/>
+        <rect x="165" y="180" width="64" height="14" rx="4" fill="#2F7D14"/>
+        <path d="M327 70L400 109M327 160L400 121M400 109h22v12h-22z"/>
+        <g stroke="#50604B" stroke-width="1.5"><path d="M70 20H327M70 12v16M327 12v16M38 50V180M30 50h16M30 180h16"/></g>
+        <g stroke="none" fill="#1B4416" font-size="18" text-anchor="middle">
+          <rect x="164" y="8" width="70" height="24" fill="#fff"/><text x="199" y="27">2,57 m</text>
+          <rect x="24" y="80" width="28" height="70" fill="#fff"/><text transform="translate(44 115) rotate(-90)">1,30 m</text>
+        </g>
+      </svg>
+      <div>
+        <p>Chris heeft een klein busje met aanhanger. Handig als je meubels wilt verhuizen of grofvuil naar de milieustraat moet.</p>
+        <p class="mt-6"><span class="bedrag" style="font-size:3.5rem">€ 55</span> <span class="kop text-[24px]">per uur</span></p>
+        <p class="mt-4" style="color:var(--sec)">Altijd met Chris erbij. De aanhanger is niet los te huur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-14" style="background:var(--licht)">
+  <div class="wrap grid gap-8 min-[900px]:grid-cols-2 items-center">
+    <div>
+      <h2 style="font-size:clamp(1.75rem,3vw,2.5rem)!important">Hier komen jullie eigen foto's</h2>
+      <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="fotos">
+      <div style="height:82%"><img src="assets/stock-01.jpg" alt="" style="object-position:100% 0"></div>
+      <div style="height:100%"><img src="assets/stock-11.jpg" alt="" style="object-position:50% 0;height:170%"></div>
+      <div style="height:90%"><img src="assets/stock-10.jpg" alt="" style="object-position:100% 100%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap">
+    <div class="max-w-[760px]">
+      <h2>Van hobby naar werk</h2>
+      <p class="mt-6" style="font-size:clamp(22px,2.4vw,28px);line-height:1.45;max-width:none">Voor Chris was tuinieren altijd al een hobby, nu is het werk. Daar zijn de klussen in huis bij gekomen. Het mooiste vindt Chris: iets ouds onder handen nemen en er weer iets moois van maken.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie donker">
+  <div class="wrap grid gap-12 min-[900px]:grid-cols-[1fr_1fr] min-[900px]:gap-16 items-start">
+    <div>
+      <h2>Geef je klus aan Chris</h2>
+      <a class="kop block mt-8 whitespace-nowrap hover:underline underline-offset-8" style="font-size:clamp(2.5rem,5.4vw,4.5rem);color:var(--blad)" href="tel:+31614586111">06 14586111</a>
+      <p class="mt-4"><a class="link" href="mailto:info@klusvoorchris.nl">info@klusvoorchris.nl</a></p>
+      <address class="not-italic mt-6">Nienhof 50<br>6715 AE Ede</address>
+      <p class="mt-6">Maandag t/m vrijdag van 09:00 tot 18:00<br>Zaterdag en zondag gesloten</p>
+      <p class="mt-6">Chris probeert binnen 24 uur te reageren.</p>
+    </div>
+    <form id="klusformulier" action="mailto:info@klusvoorchris.nl" method="post" enctype="text/plain" class="bg-white rounded-[6px] p-5 sm:p-8 grid gap-4 sm:grid-cols-2" style="color:var(--tekst)">
+      <div class="sm:col-span-2" id="gekozenblok" hidden>
+        <p class="kop text-[24px]" style="color:var(--diep)">Jouw lijstje</p>
+        <p id="leeg" class="mt-2" style="color:var(--sec)">Nog niets aangevinkt. Kies hierboven of beschrijf je klus.</p>
+        <ul id="gekozen" class="mt-2"></ul>
+      </div>
+      <label class="veld sm:col-span-2">Naam<input name="Naam" autocomplete="name" required></label>
+      <label class="veld">Telefoon<input type="tel" name="Telefoon" autocomplete="tel" required></label>
+      <label class="veld">E-mail<input type="email" name="E-mail" autocomplete="email"></label>
+      <label class="veld sm:col-span-2">Woonplaats<input name="Woonplaats" autocomplete="address-level2"></label>
+      <label class="veld sm:col-span-2">Wanneer<select name="Wanneer"><option>Eerstvolgende mogelijkheid</option><option>Over 1 maand</option><option>Over 2 maanden</option><option>Over 3 maanden</option><option>Later</option></select></label>
+      <label class="veld sm:col-span-2">Bericht<textarea name="Bericht" rows="4"></textarea></label>
+      <button class="knop knop-merk sm:col-span-2 text-[20px]" type="submit">Zet klaar in je mail</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker" style="border-top:1px solid #3c6335">
+  <p class="wrap py-6" style="font-size:16px;max-width:1200px">Klus voor Chris, Ede, <a class="underline" href="tel:+31614586111">06 14586111</a>, <a class="underline" href="mailto:info@klusvoorchris.nl">info@klusvoorchris.nl</a></p>
+</footer>
+
+<div class="mobbalk">
+  <a class="knop knop-merk flex-1" href="tel:+31614586111">Bel Chris</a>
+  <a class="knop knop-lijn" href="#klusformulier">Mijn lijstje</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var f=document.getElementById('klusformulier'),boxes=[].slice.call(document.querySelectorAll('input[name=klus]')),
+      ul=document.getElementById('gekozen'),leeg=document.getElementById('leeg'),teller=document.getElementById('teller');
+  document.getElementById('gekozenblok').hidden=false;
+  function update(){
+    var sel=boxes.filter(function(b){return b.checked});
+    ul.textContent='';
+    sel.forEach(function(b){
+      var li=document.createElement('li'),s=document.createElement('span'),k=document.createElement('button');
+      li.className='flex justify-between items-center gap-3 border-b border-[#d5e3cd] py-1';
+      s.textContent=b.value;k.type='button';k.textContent='Verwijder';k.className='link py-2';k.style.fontSize='15px';
+      k.setAttribute('aria-label','Verwijder '+b.value);
+      k.onclick=function(){b.checked=false;update()};
+      li.append(s,k);ul.append(li);
+    });
+    leeg.hidden=sel.length>0;
+    teller.hidden=!sel.length;
+    document.getElementById('tellertekst').textContent=sel.length+(sel.length===1?' klus':' klussen')+' op je lijstje';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update)});
+  update();
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),k=boxes.filter(function(b){return b.checked}).map(function(b){return '- '+b.value});
+    var t='Hallo Chris,\n\n'+(k.length?'Mijn lijstje:\n'+k.join('\n')+'\n\n':'');
+    ['Naam','Telefoon','E-mail','Woonplaats','Wanneer','Bericht'].forEach(function(n){if(d.get(n))t+=n+': '+d.get(n)+'\n'});
+    location.href='mailto:info@klusvoorchris.nl?subject='+encodeURIComponent('Klus voor Chris')+'&body='+encodeURIComponent(t);
+  });
+  /* plankfoto op desktop: beeldhoogte gelijk aan de hele schutting */
+  var s=document.querySelector('.hero-foto.desk');
+  function maat(){s.style.setProperty('--ih',s.clientHeight+'px')}
+  maat();addEventListener('resize',maat);
+})();
+</script>
+</body>
+</html>

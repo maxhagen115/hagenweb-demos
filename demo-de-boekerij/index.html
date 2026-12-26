@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Boekerij | Vergader- en evenementenlocatie in Nijmegen</title>
+<meta name="description" content="Een monumentale bibliotheek uit 1900 in Nijmegen, te huur voor vergaderingen en events tot circa 120 personen.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { wijn:'#3A0A0E', bordeaux:'#6B1A20', perkament:'#CCC7A2', licht:'#E9E6D2', blauw:'#7DB3C2', olijf:'#3F391A' },
+  fontFamily: { kop:['Gloock','Georgia','serif'], tekst:['Figtree','system-ui','sans-serif'] }
+} } }
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-licht text-olijf font-tekst text-[17px] leading-[1.6] lg:text-lg; }
+    h1, h2, h3 { @apply font-kop font-normal; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; @apply text-bordeaux; }
+    p { max-width: 62ch; }
+    :focus-visible { outline: 3px solid #7DB3C2; outline-offset: 3px; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+    .knop { @apply inline-flex items-center justify-center rounded-[3px] bg-blauw px-7 py-4 text-lg font-semibold text-wijn transition-colors hover:bg-[#9BC8D4]; }
+    .link { @apply font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2; }
+    .boog { border-radius: 999px 999px 0 0; @apply relative overflow-hidden; }
+    .boog img { @apply absolute inset-0 h-full w-full object-cover; }
+    .boog.laag::after { content:""; position:absolute; inset:0; background:#3A0A0E; mix-blend-mode:multiply; opacity:.18; }
+    .boog.zwaar::after { opacity:.65; }
+
+    /* De boekenplank: mobiel een liggende stapel */
+    .rug { @apply relative flex h-14 items-center rounded-[2px] px-7 font-kop text-[1.35rem]; width: var(--m); transition: transform .2s ease; }
+    .rug::before, .rug::after { content:""; position:absolute; top:0; bottom:0; width:2px; background:currentColor; opacity:.45; }
+    .rug::before { left:12px; } .rug::after { right:12px; }
+    .rug:hover, .rug:focus-visible { transform: translateY(-14px); }
+    .r-bordeaux { @apply bg-bordeaux text-licht; }
+    .r-olijf { @apply bg-olijf text-licht; }
+    .r-wijn { @apply bg-wijn text-perkament; }
+    .r-licht { @apply bg-licht text-bordeaux; }
+  }
+  @media (min-width: 1024px) {
+    .rug { width:auto; flex: 1 1 var(--w); max-width: var(--w); min-width:0; height: var(--h); justify-content:center; padding:0; font-size: 1.55rem; }
+    .rug span { writing-mode: vertical-rl; }
+    .rug::before, .rug::after { left:0; right:0; width:auto; height:2px; bottom:auto; }
+    .rug::before { top:18px; box-shadow: 0 7px 0 currentColor; }
+    .rug::after { top:auto; bottom:18px; box-shadow: 0 -7px 0 currentColor; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rug { transition:none; }
+    .rug:hover, .rug:focus-visible { transform:none; }
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-olijf px-4 py-1.5 text-center text-[13px] text-perkament">
+  Demo voor De Boekerij, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="relative z-20 bg-wijn text-perkament">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6">
+    <a href="#top" class="font-kop text-[1.7rem] leading-none">De Boekerij</a>
+    <nav class="hidden items-center gap-8 text-base lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#gelegenheden">Gelegenheden</a>
+      <a class="hover:underline underline-offset-8" href="#ruimte">De ruimte</a>
+      <a class="hover:underline underline-offset-8" href="#geschiedenis">Geschiedenis</a>
+      <a class="hover:underline underline-offset-8" href="#bereikbaarheid">Bereikbaarheid</a>
+    </nav>
+    <a href="tel:0242022287" class="hidden font-semibold md:block">024 202 2287</a>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none rounded-[3px] border border-perkament/50 px-4 py-1.5 text-base [&::-webkit-details-marker]:hidden">Menu</summary>
+      <nav class="absolute inset-x-0 top-full flex flex-col border-t border-perkament/25 bg-wijn px-5 pb-4 sm:px-8" aria-label="Menu">
+        <a class="py-3" href="#gelegenheden">Gelegenheden</a>
+        <a class="py-3" href="#ruimte">De ruimte</a>
+        <a class="py-3" href="#geschiedenis">Geschiedenis</a>
+        <a class="py-3" href="#bereikbaarheid">Bereikbaarheid</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="bg-wijn text-perkament">
+  <div class="wrap grid gap-10 pt-6 lg:min-h-[calc(100svh-106px)] lg:grid-cols-12 lg:gap-12 lg:pt-6">
+    <div class="self-center lg:col-span-7 xl:col-span-6 lg:pb-16">
+      <p class="mb-4 text-base font-medium">Vergader- en evenementenlocatie in Nijmegen</p>
+      <h1 class="text-licht" style="font-size:clamp(2.9rem,6.5vw,6rem);line-height:1;text-wrap:balance">Kom samen tussen de boeken.</h1>
+      <p class="mt-6 max-w-[46ch]">Een monumentale bibliotheek uit 1900, met houten galerijen en hoge boekenkasten. Voor een vergadering met acht of een lezing met 120 mensen.</p>
+      <div class="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a class="knop w-full sm:w-auto" href="tel:0242022287">Bel 024 202 2287</a>
+        <a class="link" href="mailto:info@deboekerij.com?subject=Bezichtiging">Plan een bezichtiging</a>
+      </div>
+    </div>
+    <div class="boog laag h-[380px] self-end lg:col-span-5 lg:col-start-8 lg:h-[78vh] lg:min-h-[500px] lg:max-h-[860px]">
+      <img src="assets/stock-12.jpg" alt="Sfeervolle zaal met hoge houten dakbalken" style="object-position:65% 50%">
+    </div>
+  </div>
+</section>
+
+<section id="gelegenheden" class="bg-perkament py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Wat ga je organiseren?</h2>
+    <p class="mt-3">Pak een boek van de plank en mail ons je plan.</p>
+    <div class="mt-10 flex flex-col items-center gap-1 lg:mt-14 lg:flex-row lg:items-end lg:justify-center lg:px-4">
+      <a class="rug r-bordeaux" style="--m:96%;--w:112px;--h:380px" href="mailto:info@deboekerij.com?subject=Vergadering"><span>Vergadering</span></a>
+      <a class="rug r-olijf" style="--m:86%;--w:88px;--h:330px" href="mailto:info@deboekerij.com?subject=Brainstorm"><span>Brainstorm</span></a>
+      <a class="rug r-licht" style="--m:92%;--w:104px;--h:356px" href="mailto:info@deboekerij.com?subject=Teamdag"><span>Teamdag</span></a>
+      <a class="rug r-wijn" style="--m:100%;--w:96px;--h:404px" href="mailto:info@deboekerij.com?subject=Training"><span>Training</span></a>
+      <a class="rug r-bordeaux" style="--m:84%;--w:78px;--h:312px" href="mailto:info@deboekerij.com?subject=Presentatie"><span>Presentatie</span></a>
+      <a class="rug r-olijf" style="--m:94%;--w:120px;--h:392px" href="mailto:info@deboekerij.com?subject=Boeklancering"><span>Boeklancering</span></a>
+      <a class="rug r-licht" style="--m:82%;--w:82px;--h:336px" href="mailto:info@deboekerij.com?subject=Lezing"><span>Lezing</span></a>
+      <a class="rug r-bordeaux" style="--m:98%;--w:108px;--h:368px" href="mailto:info@deboekerij.com?subject=Expositie"><span>Expositie</span></a>
+      <a class="rug r-wijn" style="--m:88%;--w:92px;--h:346px" href="mailto:info@deboekerij.com?subject=Jubileum"><span>Jubileum</span></a>
+      <a class="rug r-olijf" style="--m:95%;--w:116px;--h:420px" href="mailto:info@deboekerij.com?subject=Bruiloft"><span>Bruiloft</span></a>
+    </div>
+    <div class="mt-1 h-[14px] bg-olijf"></div>
+    <p class="mt-6">Ook voor een akoestisch optreden, muzikale salonavond of familiebijeenkomst.</p>
+  </div>
+</section>
+
+<section id="ruimte" class="pt-16 lg:pt-28">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="boog laag h-[340px] sm:h-[480px] lg:col-span-6 lg:h-[580px]">
+      <img src="assets/stock-09.jpg" alt="Zaal met stoelen en presentatiescherm" style="object-position:22% 50%" loading="lazy">
+    </div>
+    <div class="lg:col-span-6">
+      <h2>Alles staat klaar, jij kiest de opstelling</h2>
+      <div class="mt-8 divide-y divide-olijf/30 border-y border-olijf/30">
+        <div class="py-6">
+          <h3 class="text-2xl text-bordeaux">Opstelling</h3>
+          <p class="mt-1">Vergadertafels, een presentatie of één lange tafel. Er passen tot circa 120 personen, afhankelijk van de indeling.</p>
+        </div>
+        <div class="py-6">
+          <h3 class="text-2xl text-bordeaux">Aanwezig</h3>
+          <p class="mt-1">Snelle wifi, een groot presentatiescherm en een flip-over met stiften.</p>
+        </div>
+        <div class="py-6">
+          <h3 class="text-2xl text-bordeaux">Licht en klimaat</h3>
+          <p class="mt-1">Veel daglicht, dat je kunt temperen, en sfeerverlichting voor later op de dag. 's Winters warm, 's zomers koel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2>Van eerste koffie tot laatste borrel</h2>
+      <p class="mt-5">Begin met het koffie- en theearrangement, zet er taart bij en sluit af met een borrel. Vertel wat je voor ogen hebt, dan stemmen we de catering in overleg daarop af.</p>
+      <a class="link mt-7 inline-block text-bordeaux" href="mailto:info@deboekerij.com?subject=Catering">Bespreek je wensen</a>
+    </div>
+    <div class="boog laag h-[340px] lg:col-span-7 lg:h-[480px]">
+      <img src="assets/stock-10.jpg" alt="Statafels in een zaal met houten vloer" style="object-position:15% 50%" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="geschiedenis" class="bg-perkament py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Sinds 1900 vol verhalen</h2>
+    <p class="mt-4">Nicolaas Molenaar, leerling van Pierre Cuypers, ontwierp deze ruimte. Ooit was het de bibliotheek van het Canisius College.</p>
+    <dl class="mt-10 border-t-2 border-olijf">
+      <div class="grid gap-1 border-b border-olijf/40 py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+        <dt class="font-kop text-4xl text-bordeaux md:col-span-4 lg:text-5xl">1900</dt>
+        <dd class="md:col-span-8">De bibliotheek van het Canisius College, met houten galerijen en rijke details.</dd>
+      </div>
+      <div class="grid gap-1 border-b border-olijf/40 py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+        <dt class="font-kop text-4xl text-bordeaux md:col-span-4 lg:text-5xl">Na het internaat</dt>
+        <dd class="md:col-span-8">Het Canisiushof biedt jarenlang onderdak aan onder meer ROC Nijmegen en de Hogeschool van Arnhem en Nijmegen.</dd>
+      </div>
+      <div class="grid gap-1 border-b border-olijf/40 py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+        <dt class="font-kop text-4xl text-bordeaux md:col-span-4 lg:text-5xl">2017</dt>
+        <dd class="md:col-span-8">Het gebouw komt leeg te staan en gaat in de verhuur.</dd>
+      </div>
+      <div class="grid gap-1 border-b border-olijf/40 py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+        <dt class="font-kop text-4xl text-bordeaux md:col-span-4 lg:text-5xl">Vandaag</dt>
+        <dd class="md:col-span-8">Wonen, werken en ontmoeten komen samen in Het Canisiushof.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="pt-16 lg:pt-20">
+  <div class="wrap grid items-end gap-8 lg:grid-cols-2 lg:gap-16">
+    <div class="lg:self-center">
+      <h2 style="font-size:clamp(1.7rem,2.6vw,2.3rem)">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="grid grid-cols-3 items-end gap-3 sm:gap-5">
+      <div class="boog h-[180px] bg-bordeaux sm:h-[260px]"></div>
+      <div class="boog laag zwaar h-[220px] sm:h-[320px]"><img src="assets/stock-07.jpg" alt="" style="object-position:60% 50%" loading="lazy"></div>
+      <div class="boog h-[180px] bg-olijf sm:h-[260px]"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bereikbaarheid" class="py-16 lg:py-24">
+  <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2>Zo kom je er</h2>
+      <p class="mt-4">Berg en Dalseweg 77 A<br>6522 BC Nijmegen</p>
+      <a class="link mt-5 inline-block text-bordeaux" href="https://www.google.com/maps/dir/?api=1&amp;destination=Berg+en+Dalseweg+77+A%2C+6522+BC+Nijmegen" target="_blank" rel="noopener">Plan je route</a>
+    </div>
+    <dl class="border-t border-olijf/40 lg:col-span-8">
+      <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-olijf/40 py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-kop text-xl text-bordeaux">Fiets</dt><dd>5 minuten vanaf het centrum.</dd></div>
+      <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-olijf/40 py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-kop text-xl text-bordeaux">Te voet</dt><dd>15 minuten vanaf het centrum.</dd></div>
+      <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-olijf/40 py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-kop text-xl text-bordeaux">Bus</dt><dd>Meerdere lijnen vanaf Nijmegen Centraal.</dd></div>
+      <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-olijf/40 py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-kop text-xl text-bordeaux">Auto</dt><dd>36 gratis plekken bij VWG Accountants, op circa 200 meter. Parkeer daar links. Vol? Dan kun je betaald in de straat staan of op De Wedren (14 minuten lopen).</dd></div>
+      <div class="grid grid-cols-[7rem_1fr] gap-4 border-b border-olijf/40 py-4 sm:grid-cols-[11rem_1fr]"><dt class="font-kop text-xl text-bordeaux">Grote groep</dt><dd>Een shuttleservice is mogelijk.</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="bg-wijn text-perkament">
+  <div class="wrap pt-16 pb-28 md:pb-16 lg:py-24">
+    <h2 class="!text-licht">Kom eerst eens kijken</h2>
+    <p class="mt-4">Plan een bezichtiging. We ontvangen je graag met een kop koffie of thee.</p>
+    <a href="tel:0242022287" class="mt-8 block whitespace-nowrap font-kop leading-none text-licht hover:underline underline-offset-8" style="font-size:clamp(2.6rem,10vw,8.5rem)">024 202 2287</a>
+    <a class="knop mt-8" href="mailto:info@deboekerij.com?subject=Bezichtiging">Mail voor een bezichtiging</a>
+
+    <div class="mt-16 grid gap-8 border-t border-perkament/30 pt-8 text-base md:grid-cols-3">
+      <p class="font-kop text-2xl">De Boekerij</p>
+      <address class="not-italic">Berg en Dalseweg 77 A<br>6522 BC Nijmegen<br><a class="underline underline-offset-4" href="mailto:info@deboekerij.com">info@deboekerij.com</a></address>
+      <nav class="flex flex-col items-start gap-1 md:items-end" aria-label="Voettekst">
+        <a href="#gelegenheden">Gelegenheden</a>
+        <a href="#ruimte">De ruimte</a>
+        <a href="#geschiedenis">Geschiedenis</a>
+        <a href="#bereikbaarheid">Bereikbaarheid</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-30 border-t border-perkament/30 bg-wijn p-3 md:hidden">
+  <a class="knop w-full !py-3" href="tel:0242022287">Bel 024 202 2287</a>
+</div>
+
+<script>
+  document.querySelectorAll('details nav a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+</script>
+</body>
+</html>
