@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfection salon | Schoonheidssalon in Zutphen</title>
+<meta name="description" content="Perfection salon, schoonheidssalon aan de Sprongstraat 1 in Zutphen. Open van dinsdag tot en met zaterdag. Bel 06 84741175.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='serif' font-size='26' fill='%23fff'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root { --inkt:#1C1517; --roze:#F2A7A0; --poeder:#FBE6E3; --grijs:#6F5F62; --grijs-licht:#CDBFC1; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:'Figtree',system-ui,sans-serif; font-size:17px; line-height:1.6; color:var(--inkt); background:#fff; overflow-x:clip; }
+  @media (min-width:1024px){ body { font-size:18px; } }
+  .kop { font-family:'Bodoni Moda',Georgia,serif; font-weight:500; font-optical-sizing:auto; letter-spacing:-.02em; line-height:1; text-wrap:balance; }
+  .h1 { font-size:clamp(2.75rem,6.4vw,6rem); }
+  .h2 { font-size:clamp(2rem,4vw,3.5rem); }
+  .wrap { max-width:1240px; margin-inline:auto; padding-inline:20px; }
+  @media (min-width:768px){ .wrap { padding-inline:40px; } }
+  .sectie { padding-block:80px; }
+  @media (min-width:1024px){ .sectie { padding-block:136px; } }
+  .knop { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; min-height:52px; padding:0 30px; border-radius:999px; background:var(--roze); color:var(--inkt); font-weight:600; white-space:nowrap; transition:background-color .2s; }
+  .knop:hover { background:#F7C1BC; }
+  .knop svg { width:20px; height:20px; flex:none; }
+  .link { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  .link:hover { text-decoration-thickness:2px; }
+  a:focus-visible { outline:2px solid var(--roze); outline-offset:3px; }
+  .licht a:not(.knop):focus-visible, .licht .knop:focus-visible { outline-color:var(--inkt); }
+  .rond { border-radius:50%; aspect-ratio:1; object-fit:cover; display:block; }
+
+  /* hero */
+  .spiegel { position:relative; width:110vw; margin:40px 0 -22vw 7vw; padding:20px; aspect-ratio:1; box-sizing:border-box; }
+  .spiegel img { width:100%; height:100%; object-position:60% 50%; }
+  .spiegel svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; pointer-events:none; }
+  @media (min-width:900px){
+    .hero { position:relative; display:flex; align-items:center; height:clamp(600px, calc(100svh - 130px), 820px); }
+    .hero-tekst { width:50%; }
+    .spiegel { position:absolute; margin:0; width:min(46vw,720px); top:50%; transform:translateY(-50%); right:max(-3.7vw,-58px); }
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js .spiegel circle { stroke-dasharray:1; animation:teken 1.2s ease-out both; }
+  }
+  @keyframes teken { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+
+  /* voorbeeldfoto's */
+  .voorbeeld { position:relative; isolation:isolate; border-radius:50%; overflow:hidden; aspect-ratio:1; width:29vw; }
+  .voorbeeld img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(1.08) contrast(1.05); }
+  .voorbeeld::after { content:""; position:absolute; inset:0; background:var(--roze); mix-blend-mode:multiply; }
+  @media (min-width:900px){ .v1{width:300px}.v2{width:220px}.v3{width:260px} }
+
+  /* openingstijden */
+  .dag { display:flex; align-items:center; gap:18px; padding:8px 0; }
+  .dag-rond { width:48px; height:48px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:1.25rem; box-sizing:border-box; }
+  .open .dag-rond { background:var(--roze); }
+  .dicht .dag-rond { border:1px solid var(--grijs); color:var(--grijs); }
+  .dicht .tijd { color:var(--grijs); }
+  .tijd { font-variant-numeric:tabular-nums; }
+  @media (min-width:900px){
+    .week { display:grid; grid-template-columns:repeat(7,1fr); gap:16px; }
+    .dag { flex-direction:column; padding:0; gap:14px; }
+    .dag-rond { width:100%; height:auto; aspect-ratio:1; font-size:2.25rem; }
+  }
+
+  .mobielbalk { padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  @media (max-width:767px){ footer { padding-bottom:calc(72px + env(safe-area-inset-bottom)); } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="licht bg-[#FBE6E3] text-center text-[13px] leading-snug py-2 px-4">
+  Demo voor Perfection salon, gemaakt door <a class="link font-semibold" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<div class="bg-black text-white flow-root overflow-clip">
+  <header class="wrap flex items-center justify-between py-4 md:py-5">
+    <a href="#top" class="flex items-center gap-3" aria-label="Perfection salon, naar boven">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="#fff" stroke-width="1"/><text x="24" y="31" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="500" font-size="20" fill="#fff">PS</text></svg>
+      <span class="kop text-[1.35rem]">Perfection salon</span>
+    </a>
+    <nav class="hidden md:flex gap-8 text-base" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#afspraak">Afspraak</a>
+      <a class="hover:underline underline-offset-4" href="#openingstijden">Openingstijden</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="top" class="wrap hero pt-6 min-[900px]:pt-0">
+    <div class="hero-tekst relative z-10">
+      <p class="font-medium text-[#CDBFC1]">Schoonheidssalon in Zutphen</p>
+      <h1 class="kop h1 mt-4">Stralend de<br>Sprongstraat<br>uit.</h1>
+      <p class="mt-6 max-w-[27rem] text-[#CDBFC1]">Bij Perfection salon draait het even om u. Bel voor een afspraak en vertel waar u zin in heeft. U bent welkom van dinsdag tot en met zaterdag.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a class="knop !min-h-[60px] text-lg" href="tel:+31684741175"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Bel 06 84741175</a>
+        <a class="link" href="#openingstijden">Bekijk de openingstijden</a>
+      </div>
+      <p class="mt-7 text-[15px] text-[#CDBFC1]">4,8 uit 5 op Google, 66 reviews</p>
+    </div>
+    <div class="spiegel">
+      <img class="rond" src="assets/stock-12.jpg" alt="Witte tube en potje voor een roze wand met palmschaduw" fetchpriority="high">
+      <svg aria-hidden="true"><circle cx="50%" cy="50%" r="49.9%" pathLength="1" fill="none" stroke="#fff" stroke-width="1"/></svg>
+    </div>
+  </section>
+</div>
+
+<main class="licht">
+  <section id="afspraak" class="wrap sectie">
+    <h2 class="kop h2 max-w-[18ch]">Eén telefoontje en het staat in de agenda.</h2>
+    <div class="mt-12 lg:mt-20 grid gap-12 min-[900px]:grid-cols-[minmax(0,420px)_minmax(0,1fr)] min-[900px]:gap-20 items-center">
+      <img class="rond w-[240px] min-[900px]:w-full" style="object-position:75% 50%" src="assets/stock-09.jpg" alt="Witte potjes en flesjes naast een stapel handdoeken" loading="lazy">
+      <div>
+        <ol class="space-y-9">
+          <li class="flex gap-6"><span class="kop text-6xl w-10 flex-none" aria-hidden="true">1</span><p class="max-w-[46ch]"><strong class="kop block text-2xl mb-2">U belt.</strong>Van dinsdag tot en met zaterdag, tussen 10:00 en 17:00.</p></li>
+          <li class="flex gap-6"><span class="kop text-6xl w-10 flex-none" aria-hidden="true">2</span><p class="max-w-[46ch]"><strong class="kop block text-2xl mb-2">U vertelt wat u zoekt.</strong>Weet u het nog niet precies? Zeg dat er gerust bij.</p></li>
+          <li class="flex gap-6"><span class="kop text-6xl w-10 flex-none" aria-hidden="true">3</span><p class="max-w-[46ch]"><strong class="kop block text-2xl mb-2">U kiest een moment.</strong>Samen prikt u een dag en tijd die u uitkomt.</p></li>
+        </ol>
+        <p class="mt-12 text-[#6F5F62]">Liever schrijven? Mail naar <a class="link text-[#1C1517] [overflow-wrap:anywhere]" href="mailto:perfectionsalonzutphen@gmail.com">perfectionsalonzutphen@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#FBE6E3]">
+    <div class="wrap sectie grid gap-10 min-[900px]:grid-cols-12 min-[900px]:gap-8">
+      <h2 class="kop h2 min-[900px]:col-span-5">Vraag het gerust aan de telefoon.</h2>
+      <div class="min-[900px]:col-span-6 min-[900px]:col-start-7">
+        <ul class="kop text-[1.75rem] lg:text-[2.25rem] !leading-tight divide-y divide-[#1C1517]/20">
+          <li class="pb-5">Welke behandeling past bij mij?</li>
+          <li class="py-5">Wat kost het?</li>
+          <li class="py-5">Hoeveel tijd moet ik vrijhouden?</li>
+          <li class="py-5">Wanneer is er plek?</li>
+        </ul>
+        <a class="knop mt-8" href="tel:+31684741175">Bel de salon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sectie">
+    <h2 class="kop h2">Hier komen jullie eigen foto's</h2>
+    <p class="mt-5 text-[#6F5F62] max-w-[60ch]">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-12 flex items-end justify-between min-[900px]:justify-center min-[900px]:gap-12">
+      <div class="voorbeeld v1"><img style="object-position:35% 80%" src="assets/stock-10.jpg" alt="Flesjes en een kaars op een houten dienblad" loading="lazy"></div>
+      <div class="voorbeeld v2"><img style="object-position:40% 60%" src="assets/stock-05.jpg" alt="Witte flessen op een wit blad" loading="lazy"></div>
+      <div class="voorbeeld v3"><img style="object-position:75% 60%" src="assets/stock-11.jpg" alt="Bruine flessen naast een wastafel" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="openingstijden" class="wrap pb-20 lg:pb-36">
+    <h2 class="kop h2">Vijf dagen per week open</h2>
+    <ul class="week mt-10 lg:mt-16 text-center">
+      <li class="dag dicht"><span class="dag-rond kop" aria-hidden="true">ma</span><span class="sr-only">maandag</span><span class="tijd">gesloten</span></li>
+      <li class="dag open"><span class="dag-rond kop" aria-hidden="true">di</span><span class="sr-only">dinsdag</span><span class="tijd">10:00-17:00</span></li>
+      <li class="dag open"><span class="dag-rond kop" aria-hidden="true">wo</span><span class="sr-only">woensdag</span><span class="tijd">10:00-17:00</span></li>
+      <li class="dag open"><span class="dag-rond kop" aria-hidden="true">do</span><span class="sr-only">donderdag</span><span class="tijd">10:00-17:00</span></li>
+      <li class="dag open"><span class="dag-rond kop" aria-hidden="true">vr</span><span class="sr-only">vrijdag</span><span class="tijd">10:00-17:00</span></li>
+      <li class="dag open"><span class="dag-rond kop" aria-hidden="true">za</span><span class="sr-only">zaterdag</span><span class="tijd">10:00-17:00</span></li>
+      <li class="dag dicht"><span class="dag-rond kop" aria-hidden="true">zo</span><span class="sr-only">zondag</span><span class="tijd">gesloten</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer id="contact" class="bg-black text-white">
+  <div class="wrap sectie !pb-12">
+    <h2 class="kop h2">Tot ziens aan de Sprongstraat.</h2>
+    <div class="mt-12 lg:mt-16 grid gap-12 min-[900px]:grid-cols-12 min-[900px]:items-end">
+      <div class="min-[900px]:col-span-8">
+        <a class="kop block whitespace-nowrap text-[clamp(2.5rem,8vw,7rem)] hover:text-[#F2A7A0]" href="tel:+31684741175">06 84741175</a>
+        <a class="knop mt-7" href="tel:+31684741175">Bel voor een afspraak</a>
+      </div>
+      <address class="not-italic min-[900px]:col-span-4 space-y-4">
+        <p>Sprongstraat 1<br>7201 KS Zutphen</p>
+        <p><a class="link [overflow-wrap:anywhere]" href="mailto:perfectionsalonzutphen@gmail.com">perfectionsalonzutphen@gmail.com</a></p>
+        <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Sprongstraat+1+7201+KS+Zutphen">Route in Google Maps</a></p>
+      </address>
+    </div>
+    <div class="mt-20 pt-8 border-t border-white/20 flex items-center gap-3">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="#fff" stroke-width="1"/><text x="24" y="31" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="500" font-size="20" fill="#fff">PS</text></svg>
+      <span class="kop text-[1.35rem]">Perfection salon</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobielbalk md:hidden fixed inset-x-0 bottom-0 z-50 bg-black border-t border-white/20">
+  <a class="knop w-full" href="tel:+31684741175"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Bel 06 84741175</a>
+</div>
+
+</body>
+</html>
