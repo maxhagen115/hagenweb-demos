@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunstwerk! Het Musiater | Theater in Zevenaar</title>
+<meta name="description" content="Cabaret, muziek, toneel en familievoorstellingen in Het Musiater in Zevenaar. Bekijk de agenda of huur de zaal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2384BD00'/%3E%3Cpath d='M11 5h10l-2.5 15h-5z' fill='%231A1A1A'/%3E%3Ccircle cx='16' cy='25.5' r='3.2' fill='%231A1A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--g:#84BD00;--i:#1A1A1A;--l:#EEF5DC;--d:#3F5C00;--gr:#55594E}
+html{scroll-behavior:smooth}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--i);background:#fff}
+body h1,body h2,body h3,.kop{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.95}
+body h1{font-size:clamp(3.75rem,9vw,8.5rem)}
+body h2{font-size:clamp(2.25rem,4.5vw,4rem);margin-bottom:1.5rem}
+body h3{font-size:2rem;line-height:1.05;margin-bottom:.75rem}
+p{max-width:62ch}
+section{scroll-margin-top:1rem}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+.sectie{padding-top:clamp(3.5rem,7vw,6.5rem);padding-bottom:clamp(3.5rem,7vw,6.5rem)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--i);outline-offset:3px}
+.donker a:focus-visible{outline-color:#fff}
+.link{color:var(--d);font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:4px;font-weight:700;background:var(--g);color:var(--i);transition:background .15s,color .15s}
+.knop:hover{background:var(--i);color:#fff}
+.knop.inkt{background:var(--i);color:#fff}
+.knop.inkt:hover{background:#fff;color:var(--i)}
+.taps{clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.merk{font-family:'Alegreya Sans',sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.78;font-size:2.1rem}
+/* hero */
+.hero{display:grid}
+.herotekst{padding:2rem 20px 2.25rem}
+.podium{background:var(--g);display:flex;align-items:center;justify-content:center;height:470px;clip-path:polygon(0 0,100% 6%,100% 100%,0 100%)}
+.podium svg{height:420px;width:auto;margin-top:12px}
+@media(min-width:900px){
+ .hero{grid-template-columns:58fr 42fr;height:calc(100svh - 124px);min-height:560px;max-height:860px}
+ .herotekst{align-self:center;padding:2rem 2rem 2rem max(20px,calc((100vw - 1240px)/2 + 20px))}
+ .podium{height:100%;min-height:0;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);padding-left:6%}
+ .podium svg{height:86%;margin:0}
+}
+.js .podium image{transform-box:fill-box;transform-origin:center;animation:zoom 1.6s ease-out both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.js .podium image{animation:none}html{scroll-behavior:auto}}
+/* agenda */
+.rijen{border-top:2px solid var(--i)}
+.rijen li{border-bottom:1px solid #d5d8cc}
+.rij{display:grid;grid-template-columns:64px 1fr;column-gap:16px;padding:16px 0;align-items:center}
+.rij:hover{background:var(--l);box-shadow:-12px 0 0 var(--l),12px 0 0 var(--l)}
+.datum{grid-row:span 3;align-self:start;font-family:'Alegreya Sans',sans-serif;font-variant-numeric:tabular-nums;line-height:1}
+.datum b{display:block;font-size:2.75rem;font-weight:900}
+.datum span{font-weight:800;font-size:1.15rem;color:var(--d)}
+.wat strong{display:block;line-height:1.3;font-size:1.15rem}
+.wat span{display:block;line-height:1.4}
+.wanneer{color:var(--gr);font-size:1rem;font-variant-numeric:tabular-nums}
+.bestel{color:var(--d);font-weight:700;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px){
+ .rij{grid-template-columns:120px 1fr 250px 170px;column-gap:28px}
+ .datum{grid-row:auto;align-self:center;display:flex;align-items:baseline;gap:8px}
+ .bestel{text-align:right}
+}
+.maand{border-bottom:2px solid var(--i)}
+.maand summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;padding:20px 0;list-style:none}
+.maand summary::-webkit-details-marker{display:none}
+.maand summary .kop{font-size:clamp(1.6rem,6.5vw,2rem);white-space:nowrap}.maand summary span:last-child{white-space:nowrap;font-size:clamp(.95rem,4vw,1.125rem)}
+.maand summary span:last-child{color:var(--d);font-weight:700}
+.maand summary span:last-child::after{content:" +"}
+.maand[open] summary span:last-child::after{content:" \2212"}
+.maand .rijen{border-top-width:1px}
+.maand .rijen li:last-child{border-bottom:0}
+.duo{position:relative;filter:none}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.55)}
+.duo::after{content:"";position:absolute;inset:0;background:#84BD00;mix-blend-mode:multiply}
+#menu summary{list-style:none}#menu summary::-webkit-details-marker{display:none}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="donker bg-[#1A1A1A] text-white text-[13px] leading-5 text-center px-3 py-2">Demo voor Kunstwerk! Het Musiater, gemaakt door <a href="https://hagenweb.nl" class="underline">Hagenweb</a></div>
+<header class="bg-white">
+<div class="wrap flex items-center justify-between h-[88px]">
+ <a href="#" class="flex items-end gap-3" aria-label="Kunstwerk! Het Musiater, naar boven"><span class="merk">kunst<br>werk!</span><span class="text-base leading-none text-[#55594E] pb-px">Het Musiater</span></a>
+ <nav class="hidden lg:flex gap-9 font-bold"><a href="#agenda" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Agenda</a><a href="#zaal-huren" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Zaal huren</a><a href="#praktisch" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Praktisch</a><a href="#contact" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Contact</a></nav>
+ <a href="tel:0850409971" class="hidden lg:block font-bold tabular-nums py-2">085 040 9971</a>
+ <details id="menu" class="lg:hidden relative"><summary class="cursor-pointer font-bold border-2 border-[#1A1A1A] rounded px-4 py-2">Menu</summary>
+ <nav class="absolute right-0 top-full mt-2 z-30 w-56 bg-white border-2 border-[#1A1A1A] rounded p-4 flex flex-col font-bold"><a href="#agenda" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Agenda</a><a href="#zaal-huren" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Zaal huren</a><a href="#praktisch" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Praktisch</a><a href="#contact" class="py-2 hover:underline underline-offset-8 decoration-4 decoration-[#84BD00]">Contact</a></nav></details>
+</div>
+</header>
+<main>
+<section class="hero">
+ <div class="herotekst">
+  <p class="font-bold text-[#3F5C00] mb-3">Theater in Zevenaar</p>
+  <h1>Licht uit.<br>Doek op!</h1>
+  <p class="mt-5 !max-w-[46ch]">Cabaret, muziek, toneel en familievoorstellingen, van bekende namen en van talent uit de buurt. Kies je avond en schuif aan in Het Musiater.</p>
+  <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2"><a class="knop text-xl !px-10 w-full sm:w-auto" href="#agenda">Bekijk de agenda</a><a class="link" href="tel:0850409971">Bel 085 040 9971</a></div>
+  <p class="mt-4 text-base text-[#55594E]">4,4 op Google, uit 491 reviews</p>
+ </div>
+ <div class="podium">
+  <svg viewBox="0 0 520 860" role="img" aria-label="Gasten onder lampjes op een feestelijke avond">
+   <defs><clipPath id="balk"><polygon points="60,0 460,0 380,590 140,590"/></clipPath><clipPath id="punt"><circle cx="260" cy="725" r="115"/></clipPath></defs>
+   <g clip-path="url(#balk)"><image href="assets/stock-11.jpg" x="-374" y="0" width="1166" height="777"/></g>
+   <g clip-path="url(#punt)"><image href="assets/stock-11.jpg" x="-267" y="68" width="1166" height="777"/></g>
+  </svg>
+ </div>
+</section>
+
+<section id="agenda" class="wrap sectie">
+ <h2>Wat speelt er?</h2>
+ <h3 class="!mb-3">Januari 2027</h3>
+ <ul class="rijen"><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>10</b> <span>jan</span></span>
+<span class="wat"><strong>De Gouden Herinnering</strong><span>Een zolder vol verhalen</span></span>
+<span class="wanneer">zondag, 15:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>13</b> <span>jan</span></span>
+<span class="wat"><strong>Nightowl</strong><span>Back To Black</span></span>
+<span class="wanneer">woensdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>16</b> <span>jan</span></span>
+<span class="wat"><strong>Hugo de Groot, de musical (try-out)</strong><span>Over vrijheid, en of die bij jezelf begint</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>17</b> <span>jan</span></span>
+<span class="wat"><strong>Steven Kazàn</strong><span>Hoe dan!</span></span>
+<span class="wanneer">zondag, 14:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>19</b> <span>jan</span></span>
+<span class="wat"><strong>Rob Kamphues</strong><span>Eindelijk Volwassen</span></span>
+<span class="wanneer">dinsdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>21</b> <span>jan</span></span>
+<span class="wat"><strong>Boeing Boeing</strong><span>Pretpakhuis</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>22</b> <span>jan</span></span>
+<span class="wat"><strong>Jasper van der Veen</strong><span>Op scherp</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>23</b> <span>jan</span></span>
+<span class="wat"><strong>De Pubquiz</strong><span>4de editie</span></span>
+<span class="wanneer">zaterdag, 20:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>24</b> <span>jan</span></span>
+<span class="wat"><strong>Pip &amp; Pelle</strong><span>Wintershow! 4+</span></span>
+<span class="wanneer">zondag, 14:30</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>28</b> <span>jan</span></span>
+<span class="wat"><strong>Niek &amp; Guy</strong><span>Legatum</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>29</b> <span>jan</span></span>
+<span class="wat"><strong>Max van den Burg</strong><span>Maxikozi</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>30</b> <span>jan</span></span>
+<span class="wat"><strong>Rapalje</strong><span>Easy &amp; Free</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li></ul>
+ <div class="mt-10 border-t-2 border-[#1A1A1A]"><details class="maand"><summary><span class="kop">Februari 2027</span><span>10 voorstellingen</span></summary><ul class="rijen"><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>6</b> <span>feb</span></span>
+<span class="wat"><strong>Mediadome</strong><span>De Geheime Tijdmachine</span></span>
+<span class="wanneer">zaterdag, 13:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>6</b> <span>feb</span></span>
+<span class="wat"><strong>De Grote Dino Show</strong><span>De Geheime Tijdmachine</span></span>
+<span class="wanneer">zaterdag, 10:30 en 16:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>12</b> <span>feb</span></span>
+<span class="wat"><strong>Mart Hillen</strong><span>The Big Six</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>17</b> <span>feb</span></span>
+<span class="wat"><strong>Help!</strong><span>A Beatles Tribute</span></span>
+<span class="wanneer">woensdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>19</b> <span>feb</span></span>
+<span class="wat"><strong>Angela Groothuizen &amp; Erik van der Hoff</strong><span>Een avond vol hits uit de jaren 80</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>20</b> <span>feb</span></span>
+<span class="wat"><strong>Huisgenoten</strong><span>De nieuwe romantische comedy (try-out)</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>21</b> <span>feb</span></span>
+<span class="wat"><strong>Wouke op Zondag</strong><span>met Lisa Westerveld</span></span>
+<span class="wanneer">zondag, 14:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>25</b> <span>feb</span></span>
+<span class="wat"><strong>The Soul Express</strong><span>Marjon van Iwaarden &amp; Spencer Kroes</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>27</b> <span>feb</span></span>
+<span class="wat"><strong>Luuk Ransijn</strong><span>Uitkijk</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>28</b> <span>feb</span></span>
+<span class="wat"><strong>Joop Boxstart</strong><span>Ongelaogen waor</span></span>
+<span class="wanneer">zondag, 14:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li></ul></details><details class="maand"><summary><span class="kop">Maart 2027</span><span>12 voorstellingen</span></summary><ul class="rijen"><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>5</b> <span>mrt</span></span>
+<span class="wat"><strong>The Bentleys</strong><span>Celebrating The 50’s &amp; 60’s</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>6</b> <span>mrt</span></span>
+<span class="wat"><strong>Peter Douglas</strong><span>My Way</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>7</b> <span>mrt</span></span>
+<span class="wat"><strong>Janne Schra &amp; De Vogels</strong><span>Kleuren moeten ook slapen (6+)</span></span>
+<span class="wanneer">zondag, 14:30</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>11</b> <span>mrt</span></span>
+<span class="wat"><strong>The 70’s Unplugged</strong><span>Het beste uit de jaren 70, akoestisch</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>12</b> <span>mrt</span></span>
+<span class="wat"><strong>The Kik</strong><span>The Kik Hertaalt The Beatles (1962-1966)</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>13</b> <span>mrt</span></span>
+<span class="wat"><strong>Charl Delemarre</strong><span>Charl zingt Shaffy</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>14</b> <span>mrt</span></span>
+<span class="wat"><strong>Twente Plat</strong><span>A'j plat kunt proat'n</span></span>
+<span class="wanneer">zondag, 14:30</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>18</b> <span>mrt</span></span>
+<span class="wat"><strong>Remy Evers</strong><span>Graag gedaan (try-out)</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>19</b> <span>mrt</span></span>
+<span class="wat"><strong>Fajah Lourens</strong><span>100 mannen later</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>20</b> <span>mrt</span></span>
+<span class="wat"><strong>Roué Verveer</strong><span>Vanzelfsprekend</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>25</b> <span>mrt</span></span>
+<span class="wat"><strong>Nathalie Baartman</strong><span>De Bössels van Baartman II</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>27</b> <span>mrt</span></span>
+<span class="wat"><strong>Mediadome</strong><span>De Kleine Zeemeermin - de Musical</span></span>
+<span class="wanneer">zaterdag, 10:30, 13:15 en 16:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li></ul></details><details class="maand"><summary><span class="kop">April 2027</span><span>13 voorstellingen</span></summary><ul class="rijen"><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>1</b> <span>apr</span></span>
+<span class="wat"><strong>Ellen ten Damme</strong><span>Medusa (try-out)</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>2</b> <span>apr</span></span>
+<span class="wat"><strong>Juf Braaksel</strong><span>De Musical 8+</span></span>
+<span class="wanneer">vrijdag, 19:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>3</b> <span>apr</span></span>
+<span class="wat"><strong>Rachid Larouz</strong><span>Wakker worden</span></span>
+<span class="wanneer">zaterdag, 20:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>4</b> <span>apr</span></span>
+<span class="wat"><strong>Wouke op Zondag</strong><span>met Bram Vermeulen</span></span>
+<span class="wanneer">zondag, 14:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>7</b> <span>apr</span></span>
+<span class="wat"><strong>Bertolf</strong><span>Bluefinger Volume 2</span></span>
+<span class="wanneer">woensdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>8</b> <span>apr</span></span>
+<span class="wat"><strong>Henkjan Smits &amp; The Glamrocks</strong><span>The Glory of Glamrock</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>10</b> <span>apr</span></span>
+<span class="wat"><strong>The Story of BZN</strong><span>De Mon Amour Tour</span></span>
+<span class="wanneer">zaterdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>15</b> <span>apr</span></span>
+<span class="wat"><strong>Marlon Kicken</strong><span>Maestro</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>16</b> <span>apr</span></span>
+<span class="wat"><strong>Sya</strong><span>Her Legacy</span></span>
+<span class="wanneer">vrijdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>17</b> <span>apr</span></span>
+<span class="wat"><strong>De Kleine Komedie Rivierenland</strong><span>Het Verdwenen Boek</span></span>
+<span class="wanneer">zaterdag, 20:00</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>18</b> <span>apr</span></span>
+<span class="wat"><strong>Theater Terra</strong><span>Kikker is Kikker 3+</span></span>
+<span class="wanneer">zondag, 14:30</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>22</b> <span>apr</span></span>
+<span class="wat"><strong>Grof Geschud</strong><span>Vieren</span></span>
+<span class="wanneer">donderdag, 20:15</span>
+<span class="bestel">Kaarten bestellen</span></a></li><li><a class="rij" href="https://liemerskunstwerk.nl/" target="_blank" rel="noopener">
+<span class="datum"><b>29</b> <span>apr</span></span>
+<span class="wat"><strong>Kees van Amstel</strong><span>Mogen we eerder weg?</span></span>
+<span class="wanneer">donderdag</span>
+<span class="bestel">Kaarten bestellen</span></a></li></ul></details></div>
+ <p class="mt-6 text-[#55594E]">Niet elke voorstelling is in Het Musiater. Check bij het bestellen op welk podium je moet zijn.</p>
+</section>
+
+<section class="bg-[#EEF5DC]">
+ <div class="wrap sectie grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+  <div><h2>Neem de kinderen mee</h2><p>Zit je kind te laag om alles te zien? We hebben een beperkt aantal stoelverhogers. Vraag er vóór de voorstelling naar bij de bar.</p></div>
+  <ul class="border-t border-[#1A1A1A]/20"><li class="flex items-center gap-5 py-4 border-b border-[#1A1A1A]/20"><span class="kop text-6xl w-24 shrink-0 tabular-nums">3+</span><span class="flex-1"><strong class="block leading-snug">Kikker is Kikker</strong><span class="text-[#55594E] tabular-nums">18 apr</span></span></li><li class="flex items-center gap-5 py-4 border-b border-[#1A1A1A]/20"><span class="kop text-6xl w-24 shrink-0 tabular-nums">4+</span><span class="flex-1"><strong class="block leading-snug">Pip &amp; Pelle</strong><span class="text-[#55594E] tabular-nums">24 jan</span></span></li><li class="flex items-center gap-5 py-4 border-b border-[#1A1A1A]/20"><span class="kop text-6xl w-24 shrink-0 tabular-nums">6+</span><span class="flex-1"><strong class="block leading-snug">Janne Schra &amp; De Vogels</strong><span class="text-[#55594E] tabular-nums">7 mrt</span></span></li><li class="flex items-center gap-5 py-4 border-b border-[#1A1A1A]/20"><span class="kop text-6xl w-24 shrink-0 tabular-nums">8+</span><span class="flex-1"><strong class="block leading-snug">Juf Braaksel</strong><span class="text-[#55594E] tabular-nums">2 apr</span></span></li></ul>
+ </div>
+</section>
+
+<section id="zaal-huren" class="wrap sectie grid lg:grid-cols-[7fr_5fr] gap-12 lg:gap-20 items-center">
+ <div>
+  <div class="relative pb-[14%]">
+   <img src="assets/stock-06.jpg" alt="Sfeerbeeld van een zaal met statafels en een zithoek" class="taps w-full aspect-[4/3] object-cover" style="object-position:60% 50%">
+   <div class="absolute right-0 bottom-0 w-[48%] bg-white p-2"><img src="assets/stock-05.jpg" alt="Sfeerbeeld van een presentatieruimte met rijen stoelen" class="w-full aspect-[3/2] object-cover"></div>
+  </div>
+  <p class="mt-3 text-sm text-[#55594E]">Sfeerbeelden, niet van onze zaal.</p>
+ </div>
+ <div>
+  <h2>Jouw avond, ons podium</h2>
+  <p>Het Musiater is ook van jou te huur. Voor een personeelsfeest, een presentatie, een congres of een bijeenkomst met de hele familie. Vertel ons wat je van plan bent, dan kijken we samen wat er kan.</p>
+  <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-2"><a class="knop" href="mailto:info@liemerskunstwerk.nl?subject=Zaal%20huren">Vraag naar de mogelijkheden</a><a class="link" href="tel:0850409971">Bel 085 040 9971</a></div>
+ </div>
+</section>
+
+<section class="wrap pb-20">
+ <h2 class="!text-4xl !mb-2">Hier komen jullie eigen foto's</h2>
+ <p class="text-[#55594E]">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+ <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-5 items-center max-w-[900px]">
+  <div class="duo taps h-36 sm:h-56"><img src="assets/stock-04.jpg" alt="Voorbeeldfoto van een gedekte tafel"></div>
+  <div class="duo taps h-44 sm:h-72"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto van een zaal met statafels" style="object-position:right"></div>
+  <div class="duo taps h-36 sm:h-56"><img src="assets/stock-09.jpg" alt="Voorbeeldfoto van een lichte zaal met kroonluchters"></div>
+ </div>
+</section>
+
+<section class="bg-[#84BD00]">
+ <div class="wrap sectie grid md:grid-cols-[3fr_2fr] gap-12">
+  <div>
+   <h2>Word theatervriend</h2>
+   <p class="kop text-6xl sm:text-8xl tabular-nums">€ 35 <span class="text-3xl sm:text-4xl">per seizoen</span></p>
+   <p class="mt-4">Als theatervriend help je mee om nog meer leuke voorstellingen mogelijk te maken.</p>
+   <a class="knop inkt mt-7" href="mailto:info@liemerskunstwerk.nl?subject=Theatervriend%20worden">Meld je aan</a>
+  </div>
+  <div class="border-t-2 md:border-t-0 md:border-l-2 border-[#1A1A1A] pt-10 md:pt-0 md:pl-12 self-center">
+   <h3>Maak er een verwenavond van</h3>
+   <p>Met het VIP Bubbels-arrangement krijgt je theaterbezoek een feestelijk randje. Benieuwd wat erbij zit? Bel ons even.</p>
+   <a class="link !text-[#1A1A1A] mt-3" href="tel:0850409971">Vraag ernaar: 085 040 9971</a>
+  </div>
+ </div>
+</section>
+
+<section id="praktisch" class="wrap sectie">
+ <h2>Goed om te weten</h2>
+ <div class="md:columns-2 gap-16"><div class="border-t-2 border-[#1A1A1A] pt-4 pb-8 break-inside-avoid"><h3>Kaarten kopen</h3><p>Je bestelt online en betaalt met iDEAL. Meestal kies je meteen zelf je stoel. De kaarten komen per e-mail; aan de deur laat je ze gewoon op je telefoon zien.</p></div><div class="border-t-2 border-[#1A1A1A] pt-4 pb-8 break-inside-avoid"><h3>Uitverkocht?</h3><p>Zet jezelf op de wachtlijst. Mail je naam, telefoonnummer, de voorstelling, de datum en het aantal kaarten naar <a class="underline break-words" href="mailto:info@liemerskunstwerk.nl">info@liemerskunstwerk.nl</a>. Komt er plek vrij, dan bellen we wie bovenaan staat.</p></div><div class="border-t-2 border-[#1A1A1A] pt-4 pb-8 break-inside-avoid"><h3>Kun je toch niet?</h3><p>Lever je kaarten uiterlijk 2 dagen voor de voorstelling in. Je krijgt een tegoed voor hetzelfde bedrag, geen geld terug.</p></div><div class="border-t-2 border-[#1A1A1A] pt-4 pb-8 break-inside-avoid"><h3>Met een rolstoel</h3><p>Je bent welkom. Een rolstoelplaats boek je niet online: stuur een mail met je gegevens naar <a class="underline break-words" href="mailto:info@liemerskunstwerk.nl">info@liemerskunstwerk.nl</a>, dan regelen wij een goede plek.</p></div><div class="border-t-2 border-[#1A1A1A] pt-4 pb-8 break-inside-avoid"><h3>Onze podia</h3><p>De meeste voorstellingen zijn in Het Musiater in Zevenaar. Soms speelt er iets in de Turmac Cultuurfabriek in Zevenaar. Lezingen zijn ook in De Ogtent in Duiven.</p></div></div>
+</section>
+</main>
+
+<footer id="contact" class="donker bg-[#1A1A1A] text-white pb-24 lg:pb-0">
+ <div class="wrap sectie">
+  <h2>Tot in het theater!</h2>
+  <a href="tel:0850409971" class="kop block w-fit text-5xl sm:text-7xl text-[#84BD00] tabular-nums py-2">085 040 9971</a>
+  <div class="mt-6 grid md:grid-cols-2 gap-8">
+   <div><a class="underline underline-offset-4 inline-block py-1 break-all" href="mailto:info@liemerskunstwerk.nl">info@liemerskunstwerk.nl</a>
+    <address class="not-italic mt-3">Bommersheufsestraat 62<br>6901 JZ Zevenaar</address>
+    <a class="underline underline-offset-4 inline-block mt-3 py-1 font-bold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bommersheufsestraat+62%2C+6901+JZ+Zevenaar" target="_blank" rel="noopener">Plan je route in Google Maps</a></div>
+   <p class="text-white/80 self-end">Het Musiater is onderdeel van Kunstwerk!, waar ook de bibliotheek, het museum en de muziekschool bij horen.</p>
+  </div>
+ </div>
+</footer>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-20 grid grid-cols-2 font-bold text-center border-t border-white">
+ <a href="tel:0850409971" class="bg-[#1A1A1A] text-white py-4">Bellen</a>
+ <a href="#agenda" class="bg-[#84BD00] text-[#1A1A1A] py-4">Agenda</a>
+</div>
+<script>
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>menu.open=false);
+</script>
+</body></html>

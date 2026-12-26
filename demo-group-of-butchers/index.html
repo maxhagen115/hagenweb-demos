@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group of Butchers | Vleeswaren, worst en maaltijden uit Barneveld</title>
+<meta name="description" content="Group of Butchers uit Barneveld maakt vleeswaren, worst, soepen, maaltijden, salades en spreads onder uw eigen merk. Bel 0342 416 181.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { groen:'#263F32', diep:'#14241C', oranje:'#FF5C35', creme:'#F4F0E4', salie:'#C9D3C2' },
+  fontFamily: { kop:['"Sofia Sans Extra Condensed"','"Arial Narrow"','sans-serif'], sans:['"Hanken Grotesk"','system-ui','sans-serif'] }
+} } };
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+    body { @apply bg-creme text-diep font-sans text-[17px] leading-[1.6] md:text-[18px] overflow-x-clip; }
+    h1,h2,h3 { @apply font-kop font-black uppercase; line-height:.88; letter-spacing:-0.01em; }
+    h2 { font-size:clamp(2.75rem,6vw,5.5rem); text-wrap:balance; }
+    p { max-width:62ch; }
+    :focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1320px] px-5 md:px-10; }
+    .knop { @apply inline-flex items-center justify-center rounded-[2px] bg-oranje px-8 py-4 text-lg font-bold text-diep transition-colors hover:bg-creme; }
+    .link { @apply font-medium underline decoration-1 underline-offset-[6px] hover:decoration-[3px]; }
+  }
+</style>
+<style>
+  /* De snede: linkerrand 12 graden uit het lood, altijd dezelfde kant op */
+  .snede { container-type:size; }
+  .snede > img { width:100%; height:100%; object-fit:cover; clip-path:polygon(21.26cqh 0,100% 0,100% 100%,0 100%); }
+  /* rechts uit beeld: tot aan de schermrand */
+  .uit { margin-right:-20px; }
+  @media (min-width:768px) { .uit { margin-right:calc(-40px - max(0px, (100vw - 1320px) / 2)); } }
+  .hero { min-height:0; }
+  .hero-foto > img { clip-path:polygon(0 14cqw,100% 0,100% 100%,0 100%); }
+  .hero-foto { overflow:hidden; }
+  .snijlijn { display:none; }
+  @media (min-width:1024px) {
+    .hero { height:max(560px,min(780px,calc(100dvh - 120px))); }
+    .hero-foto > img { clip-path:polygon(21.26cqh 0,100% 0,100% 100%,0 100%); }
+    .snijlijn { display:block; position:absolute; inset:0; background:#FF5C35;
+      clip-path:polygon(21.26cqh 0,calc(21.26cqh + 8px) 0,8px 100%,0 100%); }
+    .anim .snijlijn { animation:snij .9s cubic-bezier(.7,0,.2,1) .15s backwards; }
+  }
+  @keyframes snij { from { transform:translateX(100%); } to { transform:none; } }
+  .kleurlaag { position:relative; background:#263F32; overflow:hidden; }
+  .kleurlaag img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(1.9) contrast(.9); }
+  .kleurlaag::after { content:""; position:absolute; inset:0; background:#263F32; mix-blend-mode:multiply; opacity:.6; }
+  summary::-webkit-details-marker { display:none; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-diep text-creme text-[13px] leading-none">
+  <p class="wrap !max-w-[1320px] py-3">Demo voor Group of Butchers, gemaakt door <a class="underline underline-offset-4" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="sticky top-0 z-40 bg-groen text-creme">
+  <div class="wrap flex h-20 items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3" aria-label="Group of Butchers, naar boven">
+      <img src="assets/logo-oud.png" alt="" width="48" height="48" class="h-12 w-12 scale-125" style="filter:invert(1);mix-blend-mode:screen">
+      <span class="font-kop font-black uppercase leading-[.85]"><span class="block text-[17px] tracking-[.04em]">Group of</span><span class="block text-[34px]">Butchers</span></span>
+    </a>
+    <nav class="hidden lg:flex gap-9 text-[16px] font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#assortiment">Assortiment</a>
+      <a class="hover:underline underline-offset-8" href="#ambacht">Ambacht</a>
+      <a class="hover:underline underline-offset-8" href="#duurzaamheid">Duurzaamheid</a>
+      <a class="hover:underline underline-offset-8" href="#werken">Werken bij</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a class="hidden lg:block text-[17px] font-bold" href="tel:+31342416181">0342 416 181</a>
+    <details id="menu" class="lg:hidden">
+      <summary class="cursor-pointer list-none rounded-[2px] border border-creme/50 px-4 py-2 text-[15px] font-bold">Menu</summary>
+      <nav class="absolute left-0 right-0 top-20 flex flex-col border-t border-creme/20 bg-groen px-5 pb-4 font-medium" aria-label="Mobiel menu">
+        <a class="border-b border-creme/15 py-3" href="#assortiment">Assortiment</a>
+        <a class="border-b border-creme/15 py-3" href="#ambacht">Ambacht</a>
+        <a class="border-b border-creme/15 py-3" href="#duurzaamheid">Duurzaamheid</a>
+        <a class="border-b border-creme/15 py-3" href="#werken">Werken bij</a>
+        <a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero relative bg-groen text-creme">
+  <div class="wrap relative z-10 flex h-full flex-col justify-center pt-8 pb-8 lg:py-0">
+    <p class="text-[15px] md:text-[18px] font-medium text-salie">Vleeswaren, worst en maaltijden uit Barneveld</p>
+    <h1 class="mt-3 md:mt-5" style="font-size:clamp(4.75rem,13vw,12rem)"><span class="block whitespace-nowrap">Slagers</span><span class="block whitespace-nowrap">met lef.</span></h1>
+    <p class="mt-5 md:mt-7 lg:!max-w-[27rem] !max-w-[34rem]">Wij maken vleeswaren, worst en verse maaltijden onder uw eigen merk. Voor supermarkten en out-of-home, elke dag vers.</p>
+    <div class="mt-6 md:mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
+      <a class="knop w-full sm:w-auto sm:!text-xl sm:px-10 sm:py-5" href="tel:+31342416181">Bel 0342 416 181</a>
+      <a class="link" href="#assortiment">Bekijk wat wij maken</a>
+    </div>
+    <p class="mt-5 md:mt-8 text-[15px] text-salie">4,6 op Google uit 16 reviews</p>
+  </div>
+  <div class="hero-foto snede relative aspect-[4/3] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[55%]">
+    <img src="assets/stock-04.jpg" alt="Vlees en worst op een grillrooster boven vuur" style="object-position:45% 70%">
+    <div class="snijlijn" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- Assortiment -->
+<section id="assortiment" class="py-20 md:py-32">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2>Van borrelplank<br class="hidden md:block"> tot avondmaaltijd</h2>
+      <ul class="mt-10 md:mt-14 border-t-2 border-diep">
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Vleeswaren</h3><p class="leading-snug">Voor op brood en op de plank, met uw naam op het pak.</p></li>
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Rookworst en bbq-worst</h3><p class="leading-snug">Voor de winterse pan én voor het rooster.</p></li>
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Soepen</h3><p class="leading-snug">Gekookt door mensen die weten wat smaak is.</p></li>
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Maaltijden</h3><p class="leading-snug">Vers bereid, voor wie thuis snel goed wil eten.</p></li>
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Salades</h3><p class="leading-snug">Fris erbij, bij de lunch of de barbecue.</p></li>
+        <li class="grid gap-1 border-b border-diep/25 py-5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:items-center sm:gap-6"><h3 class="text-[2.6rem] md:text-[3.4rem]">Spreads en dips</h3><p class="leading-snug">Voor op een toastje of een stuk brood.</p></li>
+      </ul>
+      <p class="mt-8 font-bold">Drie richtingen: borrel, gemak en broodbeleg.</p>
+    </div>
+    <div class="lg:col-span-5">
+      <div class="snede uit aspect-[3/4] lg:aspect-auto lg:h-full">
+        <img src="assets/stock-07.jpg" alt="Droge worsten aan een touw" style="object-position:0% 50%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ambacht -->
+<section id="ambacht" class="bg-groen text-creme py-20 md:py-32">
+  <div class="wrap">
+    <h2>Zo maken wij het</h2>
+    <div class="mt-10 md:mt-14 font-kop font-black uppercase leading-[.95] text-[2.5rem] md:text-[4.25rem] xl:text-[5.25rem]">
+      <p class="!max-w-none border-t border-creme/25 py-5">Roken, grillen, bakken, braden, koken.</p>
+      <p class="!max-w-none border-t border-creme/25 py-5">Mengen, kruiden, zouten, drogen, rijpen.</p>
+    </div>
+    <div class="snede uit mt-8 aspect-[4/3] md:aspect-[21/9]">
+      <img src="assets/stock-05.jpg" alt="Rook boven vlees op een grill" style="object-position:60% 60%">
+    </div>
+  </div>
+</section>
+
+<!-- Retail en out-of-home -->
+<section class="bg-oranje text-diep py-20 md:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-24">
+    <div>
+      <h2>Uw merk,<br>ons vakwerk</h2>
+      <p class="mt-8">Private label betekent: wij maken het, u zet er uw naam op. Zo ligt er bij uw supermarkt of in uw out-of-homezaak een product dat echt van u is. U brengt het merk, wij het slagerswerk.</p>
+      <p class="mt-6">Daar werken ruim 4.250 medewerkers aan, op locaties in Nederland, België en Duitsland.</p>
+      <p class="mt-8"><a class="link break-all" href="mailto:info@groupofbutchers.com">info@groupofbutchers.com</a></p>
+    </div>
+    <div class="border-t-4 border-diep pt-8 lg:self-end">
+      <h3 class="text-[3.75rem] md:text-[6rem]">Gouden Partner 2026</h3>
+      <p class="mt-6 font-bold">Opnieuw winnaar in de categorie vleeswaren.</p>
+      <p class="mt-2">De prijs is gebaseerd op beoordelingen van leveranciers door supermarktketens.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="bg-salie py-14 md:py-20">
+  <div class="wrap">
+    <h2 class="!text-[2.5rem] md:!text-[3.5rem]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-5">
+      <div class="kleurlaag col-span-2 h-52 md:col-span-5 md:h-72"><img src="assets/stock-11.jpg" alt="Voorbeeldfoto"></div>
+      <div class="kleurlaag h-36 md:col-span-4 md:h-72"><img src="assets/stock-12.jpg" alt="Voorbeeldfoto" style="object-position:20% 50%"></div>
+      <div class="kleurlaag h-36 md:col-span-3 md:h-72"><img src="assets/stock-03.jpg" alt="Voorbeeldfoto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Duurzaamheid -->
+<section id="duurzaamheid" class="py-20 md:py-32">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2>Lekker eten,<br>netjes gemaakt</h2>
+      <p class="mt-8 !max-w-[28rem]">Goed vlees en goed eten vragen om zorg voor mens, dier en omgeving. We zijn er nog niet, maar we zetten serieuze stappen.</p>
+    </div>
+    <ul class="border-t-2 border-diep text-xl md:text-2xl leading-snug font-medium lg:col-span-7">
+      <li class="border-b border-diep/25 py-6">CO₂-doelen voor 2030 goedgekeurd door SBTi</li>
+      <li class="border-b border-diep/25 py-6">Streven: netto nul uitstoot in 2050</li>
+      <li class="border-b border-diep/25 py-6">EcoVadis-beoordeling "Committed"</li>
+      <li class="border-b border-diep/25 py-6">Beleid tegen ontbossing; rundvlees grotendeels uit Noordwest-Europa</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Werken bij -->
+<section id="werken" class="bg-salie py-20 md:py-28">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2>Trots op wat<br>u maakt</h2>
+      <p class="mt-8">Bij ons neemt u initiatief en denkt u mee. Met trainingen en opleidingen groeit u verder, in functies op verschillende locaties.</p>
+      <a class="mt-9 inline-flex rounded-[2px] border-2 border-diep px-7 py-4 font-bold transition-colors hover:bg-creme" href="mailto:info@groupofbutchers.com?subject=Werken%20bij">Mail over werken bij ons</a>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="snede uit aspect-[4/3]">
+        <img src="assets/stock-09.jpg" alt="Worsten en vlees aan haken" style="object-position:45% 50%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-groen text-creme py-20 md:py-32">
+  <div class="wrap">
+    <h2>Bel ons in Barneveld</h2>
+    <a class="mt-8 block w-fit whitespace-nowrap font-kop font-black leading-[.88] hover:text-salie" style="font-size:clamp(4.5rem,17vw,15rem)" href="tel:+31342416181">0342 416 181</a>
+    <p class="mt-6 text-xl md:text-2xl"><a class="link break-all" href="mailto:info@groupofbutchers.com">info@groupofbutchers.com</a></p>
+    <div class="mt-12 grid gap-8 border-t border-creme/25 pt-8 md:grid-cols-2">
+      <address class="not-italic">Nijverheidsweg 26<br>3771 ME Barneveld<br>
+        <a class="link mt-3 inline-block" href="https://www.google.com/maps/search/?api=1&query=Nijverheidsweg+26%2C+3771+ME+Barneveld" target="_blank" rel="noopener">Open in Google Maps</a>
+      </address>
+      <p>Maandag t/m vrijdag 07:00 tot 17:00<br>Zaterdag en zondag gesloten</p>
+    </div>
+    <h3 class="mt-16 text-[2rem]">Andere vestigingen</h3>
+    <div class="mt-5 grid gap-6 text-[16px] text-salie md:grid-cols-3">
+      <p>Kapitein Grantstraat 5<br>5015 BA Tilburg<br><a class="link" href="tel:+31138505920">013 850 59 20</a></p>
+      <p>Scheurbroek 20<br>9860 Oosterzele (België)<br><a class="link" href="tel:+3293625078">+32 9 362 50 78</a></p>
+      <p>Weilandmoor 1<br>38518 Gifhorn (Duitsland)<br><a class="link" href="tel:+31138505920">+31 13 850 59 20</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-diep text-creme pt-14 pb-32 lg:pb-14">
+  <div class="wrap flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" width="48" height="48" class="h-12 w-12 scale-125" style="filter:invert(1);mix-blend-mode:screen">
+      <span class="font-kop font-black uppercase leading-[.85]"><span class="block text-[17px] tracking-[.04em]">Group of</span><span class="block text-[34px]">Butchers</span></span>
+    </div>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2 text-[16px]" aria-label="Footermenu">
+      <a href="#assortiment">Assortiment</a><a href="#ambacht">Ambacht</a><a href="#duurzaamheid">Duurzaamheid</a><a href="#werken">Werken bij</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="text-[16px]"><a href="tel:+31342416181">0342 416 181</a><br><a href="mailto:info@groupofbutchers.com">info@groupofbutchers.com</a></p>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 bg-diep p-3 lg:hidden">
+  <a class="knop w-full !py-3.5" href="tel:+31342416181">Bel 0342 416 181</a>
+</div>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  var m = document.getElementById('menu');
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) m.open = false; });
+</script>
+</body>
+</html>
