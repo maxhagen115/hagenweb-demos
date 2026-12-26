@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool in Zwolle | Van Buuren Opleidingen</title>
+<meta name="description" content="Rijschool in Zwolle sinds 1964. Rijbewijzen, Code 95 en instructeursopleiding. Bel 038 452 8522.">
+<link rel="icon" href="assets/logo-oud.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+<style>
+:root{--blauw:#0063A9;--diep:#0A2A45;--rood:#D7191F;--geel:#FFD500;--licht:#E8F1F8}
+html{scroll-behavior:smooth}
+body{font-family:'Atkinson Hyperlegible',sans-serif;font-size:18px;line-height:1.6;color:var(--diep);background:#fff}
+h1,h2,h3,.kop,.kop2,.code,.bedrag{font-family:Overpass,sans-serif;letter-spacing:-.02em}
+h1,h2,.kop{font-weight:900;line-height:1;text-wrap:balance}
+html h1{font-size:clamp(3rem,6.3vw,5.75rem)}
+html h2{font-size:clamp(2rem,4vw,3.5rem)}
+h3,.kop2{font-weight:800;line-height:1.2}
+p{max-width:62ch}
+section[id]{scroll-margin-top:1rem}
+.wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px}
+@media(min-width:768px){.wrap{padding-left:40px;padding-right:40px}}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blauw);outline-offset:3px}
+.donker a:focus-visible{outline-color:var(--geel)}
+.link{color:var(--blauw);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;font-family:Overpass,sans-serif;font-weight:800;font-size:1.15rem;color:#fff;background:var(--rood)}
+.knop:hover{background:#B31217}
+.knop.blauwdonker{background:var(--diep)}
+.knop.blauwdonker:hover{background:#06192b}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:60;background:#fff;padding:8px 14px}
+
+.hero{position:relative;overflow:hidden}
+.foto{position:relative;height:38svh;min-height:280px}
+.foto .beeld{position:absolute;inset:0;overflow:hidden;clip-path:url(#boog-mob)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:42% 40%}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.foto svg path{vector-effect:non-scaling-stroke;stroke-width:6px;stroke-linecap:round}
+.foto svg.l1{translate:0 -23px}.foto svg.l2{translate:0 -13px}.foto svg.l3{translate:0 -3px}
+.foto svg.ld{display:none}
+@media(min-width:1024px){
+ .hero{min-height:max(580px,calc(100svh - 118px));display:flex;align-items:center}
+ .foto{position:absolute;top:0;bottom:0;right:0;left:43%;height:auto}
+ .foto .beeld{clip-path:url(#boog-desk)}
+ .foto img{object-position:35% 70%;transform:scale(1.2);transform-origin:left bottom}
+ .foto svg.lm{display:none}.foto svg.ld{display:block}
+ .foto svg path{stroke-width:10px}
+ .foto svg.l1{translate:-42px 0}.foto svg.l2{translate:-24px 0}.foto svg.l3{translate:-6px 0}
+}
+.js .foto svg{animation:teken .9s ease-out both}
+@keyframes teken{from{clip-path:inset(100% -60px -10px -60px)}to{clip-path:inset(-40px -60px -10px -60px)}}
+
+.kaart{background:#fff;border-radius:16px;padding:8px 18px}
+@media(min-width:768px){.kaart{padding:20px 36px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+.kaart li{border-bottom:1px solid rgba(0,99,169,.3)}
+.kaart ul:last-child li:last-child{border-bottom:0}
+.rij{display:flex;align-items:center;gap:16px;min-height:84px;padding:10px 0}
+.code{width:4.6rem;font-size:2.4rem;font-weight:900;color:var(--blauw);line-height:1}
+.doe{font-size:.95rem;color:var(--blauw);text-decoration:underline;text-underline-offset:4px}
+.rij:hover strong{color:var(--blauw)}
+
+.baan{position:relative}
+.stappen{position:relative}
+.stappen li{position:relative;padding:0 0 30px 68px}
+.stappen li:last-child{padding-bottom:0}
+.stappen li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:6px;background:var(--blauw)}
+.nr{position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:50%;border:5px solid var(--blauw);display:flex;align-items:center;justify-content:center;font:900 1.2rem Overpass,sans-serif}
+.prijs{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(0,99,169,.3)}
+.prijs strong{font-size:1.4rem}
+.prijs .bedrag{grid-column:2;grid-row:1/span 2;font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums;text-align:right}
+.prijs em{display:inline-block;font-style:normal;font-weight:700;margin-left:14px}
+@media(min-width:768px){.prijs{grid-template-columns:220px 1fr auto;min-height:68px}.prijs .bedrag{grid-column:3;grid-row:auto}}
+.prijs.top{background:var(--blauw);color:#fff;border-radius:8px}
+.lijntitel{border-left:10px solid var(--c);padding-left:18px}
+@media(max-width:767px){.lijntitel{border-left-width:6px;padding-left:14px}}
+.onder{clip-path:url(#boog-onder)}
+.rechtsboog{clip-path:url(#boog-rechts)}
+.boogdak{clip-path:url(#boog-dak)}
+.duo{position:relative;background:var(--blauw)}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.7) contrast(.9)}
+.duo::after{content:"";position:absolute;inset:0;background:var(--blauw);mix-blend-mode:multiply;opacity:.85}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:16px 20px;border-top:1px solid rgba(10,42,69,.18);vertical-align:top}
+th{font:800 1.2rem Overpass,sans-serif}
+td span{display:inline-block;font:700 1.15rem Overpass,sans-serif;margin-right:28px;white-space:nowrap}
+@media(max-width:600px){th,td{display:block}td{border-top:0;padding-top:0}}
+.hoek{position:absolute;right:0;bottom:0;width:min(300px,45vw);height:auto;stroke-width:12;stroke-linecap:round}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] lg:pb-0">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+<clipPath id="boog-desk" clipPathUnits="objectBoundingBox"><path d="M.36 0 C.32 .42 .22 .74 0 1 L1 1 L1 0 Z"/></clipPath>
+<clipPath id="boog-mob" clipPathUnits="objectBoundingBox"><path d="M0 .3 C.38 .27 .72 .17 1 0 L1 1 L0 1 Z"/></clipPath>
+<clipPath id="boog-onder" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.86Q.5 1.14 0 .86Z"/></clipPath>
+<clipPath id="boog-rechts" clipPathUnits="objectBoundingBox"><path d="M0 0H.84Q1.16 .5 .84 1H0Z"/></clipPath>
+<clipPath id="boog-dak" clipPathUnits="objectBoundingBox"><path d="M0 .26Q.5 -.26 1 .26V1H0Z"/></clipPath>
+</defs></svg>
+
+<div class="donker bg-[#0A2A45] text-white text-sm py-1.5"><p class="wrap !max-w-[1200px]">Demo voor Van Buuren Opleidingen - Zwolle, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></p></div>
+
+<header class="border-b border-[#E8F1F8]">
+<div class="wrap flex items-center justify-between gap-4 h-[76px]">
+ <a href="#inhoud" class="flex items-center gap-3">
+  <img src="assets/logo-oud.png" alt="" width="48" height="48" class="w-12 h-12">
+  <span class="kop leading-none"><span class="block text-[1.45rem] text-[#D7191F]">Van Buuren</span><span class="block text-[1.05rem] text-[#0063A9]">Opleidingen</span></span>
+ </a>
+ <nav class="hidden lg:flex gap-7 font-bold" aria-label="Hoofdmenu"><a class="hover:text-[#0063A9]" href="#rijbewijzen">Rijbewijzen</a><a class="hover:text-[#0063A9]" href="#auto">Auto</a><a class="hover:text-[#0063A9]" href="#code95">Code 95</a><a class="hover:text-[#0063A9]" href="#instructeur">Instructeur worden</a><a class="hover:text-[#0063A9]" href="#contact">Contact</a></nav>
+ <a class="hidden lg:block link whitespace-nowrap" href="tel:0384528522">038 452 8522</a>
+ <details class="lg:hidden relative"><summary class="border-2 border-[#0A2A45] rounded-lg px-4 py-2 font-bold cursor-pointer">Menu</summary>
+  <nav class="absolute right-0 top-14 z-40 w-60 bg-white border-2 border-[#0A2A45] rounded-2xl p-4 flex flex-col gap-3 font-bold" aria-label="Menu"><a class="hover:text-[#0063A9]" href="#rijbewijzen">Rijbewijzen</a><a class="hover:text-[#0063A9]" href="#auto">Auto</a><a class="hover:text-[#0063A9]" href="#code95">Code 95</a><a class="hover:text-[#0063A9]" href="#instructeur">Instructeur worden</a><a class="hover:text-[#0063A9]" href="#contact">Contact</a></nav></details>
+</div>
+</header>
+
+<main id="inhoud">
+<div class="hero">
+ <div class="wrap w-full relative z-10">
+  <div class="lg:w-[43%] pt-7 pb-10 lg:py-10">
+   <p class="font-bold text-[#0063A9] mb-3">Rijschool in Zwolle</p>
+   <h1>Straks rijd<br> je zelf.</h1>
+   <p class="mt-5 max-w-[40ch]">Begin met een gratis adviesles voor de auto. Je rijdt meteen zelf en hoort daarna hoeveel lessen je ongeveer nodig hebt. Daarna les je op jouw tempo, met een vaste instructeur.</p>
+   <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3"><a class="knop w-full sm:w-auto" href="tel:0384528522">Bel 038 452 8522</a><a class="link" href="#rijbewijzen">Bekijk alle rijbewijzen</a></div>
+   <p class="mt-5 text-base"><strong>4,6 op Google</strong>, 262 reviews</p>
+  </div>
+ </div>
+ <div class="foto">
+  <div class="beeld"><img src="assets/stock-01.jpg" alt="Handen aan het stuur in een auto"></div>
+  <svg class="lm l1" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 .3 C.38 .27 .72 .17 1 0" stroke="#0063A9"/></svg><svg class="lm l2" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l2" d="M0 .3 C.38 .27 .72 .17 1 0" stroke="#D7191F"/></svg><svg class="lm l3" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l3" d="M0 .3 C.38 .27 .72 .17 1 0" stroke="#FFD500"/></svg><svg class="ld l1" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M.36 0 C.32 .42 .22 .74 0 1" stroke="#0063A9"/></svg><svg class="ld l2" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l2" d="M.36 0 C.32 .42 .22 .74 0 1" stroke="#D7191F"/></svg><svg class="ld l3" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="l3" d="M.36 0 C.32 .42 .22 .74 0 1" stroke="#FFD500"/></svg>
+ </div>
+</div>
+
+<section id="rijbewijzen" class="bg-[#E8F1F8] py-16 md:py-24">
+ <div class="wrap">
+  <h2 class="mb-10">Welk rijbewijs wil je halen?</h2>
+  <div class="kaart"><ul><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs AM, Bromfiets"><span class="code">AM</span><span class="flex-1"><strong class="kop2 block">Bromfiets</strong><span class="block text-base leading-snug">Les en examen op één dag, vanaf 16 jaar</span></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="#motor-be" aria-label="Rijbewijs A, Motor"><span class="code">A</span><span class="flex-1"><strong class="kop2 block">Motor</strong><span class="block text-base leading-snug">A1, A2 of A</span></span><span class="doe">Bekijk</span></a></li><li><a class="rij" href="#auto" aria-label="Rijbewijs B, Auto"><span class="code">B</span><span class="flex-1"><strong class="kop2 block">Auto</strong><span class="block text-base leading-snug">Ook automaat en spoed</span></span><span class="doe">Bekijk</span></a></li><li><a class="rij" href="#motor-be" aria-label="Rijbewijs BE, Auto met aanhanger"><span class="code">BE</span><span class="flex-1"><strong class="kop2 block">Auto met aanhanger</strong><span class="block text-base leading-snug">Kan in één dag</span></span><span class="doe">Bekijk</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs C1, Camper"><span class="code">C1</span><span class="flex-1"><strong class="kop2 block">Camper</strong></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs C1E, Camper met aanhanger"><span class="code">C1E</span><span class="flex-1"><strong class="kop2 block">Camper met aanhanger</strong></span><span class="doe">Bel ons</span></a></li></ul><ul><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs C, Vrachtauto"><span class="code">C</span><span class="flex-1"><strong class="kop2 block">Vrachtauto</strong></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs CE, Vrachtauto met aanhanger"><span class="code">CE</span><span class="flex-1"><strong class="kop2 block">Vrachtauto met aanhanger</strong></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs D, Bus"><span class="code">D</span><span class="flex-1"><strong class="kop2 block">Bus</strong></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs T, Trekker"><span class="code">T</span><span class="flex-1"><strong class="kop2 block">Trekker</strong></span><span class="doe">Bel ons</span></a></li><li><a class="rij" href="tel:0384528522" aria-label="Bel over rijbewijs Taxi, Taxi"><span class="code">Taxi</span><span class="flex-1"><strong class="kop2 block">Taxi</strong></span><span class="doe">Bel ons</span></a></li></ul></div>
+ </div>
+</section>
+
+<section id="auto" class="py-16 md:py-24">
+ <div class="wrap">
+  <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+   <div>
+    <h2 class="lijntitel mb-10" style="--c:#0063A9">Eerst een proefrit, dan pas een pakket.</h2>
+    <ol class="stappen"><li><span class="nr" aria-hidden="true">1</span><h3 class="kop2 text-2xl">Gratis adviesles</h3><p>Vanaf 16,5 jaar. Je zit zelf achter het stuur en hoort hoeveel lessen je ongeveer nodig hebt.</p></li><li><span class="nr" aria-hidden="true">2</span><h3 class="kop2 text-2xl">Pakket kiezen</h3><p>Je kiest wat bij je past. Voor de lessen halen we je thuis op.</p></li><li><span class="nr" aria-hidden="true">3</span><h3 class="kop2 text-2xl">Theorie halen</h3><p>Zelf leren of bij ons op theoriecursus, met een docent erbij.</p></li><li><span class="nr" aria-hidden="true">4</span><h3 class="kop2 text-2xl">Praktijkexamen</h3><p>Geslaagd? Dan rijd je voortaan zelf.</p></li></ol>
+   </div>
+   <div class="rechtsboog aspect-[4/5] w-full max-w-[520px] lg:justify-self-end"><img src="assets/stock-12.jpg" alt="Straat met geparkeerde auto's en bomen" class="w-full h-full object-cover"></div>
+  </div>
+  <h3 class="text-3xl mt-16 mb-4">Lespakketten auto</h3>
+  <ul><li class="prijs"><strong class="kop2">Start</strong><span>20 uur</span><span class="bedrag">€1.670</span></li><li class="prijs"><strong class="kop2">Basic</strong><span>25 uur</span><span class="bedrag">€2.018</span></li><li class="prijs"><strong class="kop2">Medium</strong><span>30 uur</span><span class="bedrag">€2.364,50</span></li><li class="prijs top"><strong class="kop2">Compleet</strong><span>35 uur<em>Meest gekozen</em></span><span class="bedrag">€2.707,50</span></li><li class="prijs"><strong class="kop2">Expert</strong><span>40 uur</span><span class="bedrag">€3.048,50</span></li><li class="prijs"><strong class="kop2">Prof</strong><span>45 uur</span><span class="bedrag">€3.386,50</span></li></ul>
+  <div class="mt-10 grid md:grid-cols-2 gap-8">
+   <p><strong>Altijd inbegrepen:</strong> adviesles, CBR-praktijkexamen en een vaste instructeur. Je betaalt geen inschrijfkosten en betalen in termijnen kan.</p>
+   <p><strong>Theoriecursus €149</strong>, inclusief CBR-examen. Het lesmateriaal kost €41 apart.</p>
+  </div>
+  <a class="knop mt-8 w-full sm:w-auto" href="tel:0384528522">Bel voor je gratis adviesles</a>
+ </div>
+</section>
+
+<section id="motor-be" class="bg-[#E8F1F8] py-16 md:py-24">
+ <div class="wrap grid lg:grid-cols-12 gap-12">
+  <div class="lg:col-span-7">
+   <div class="onder aspect-[4/3]"><img src="assets/stock-09.jpg" alt="Weg naar een geopende ophaalbrug" class="w-full h-full object-cover"></div>
+   <h2 class="mt-6 mb-4">Eerst voelen of motorrijden bij je past</h2>
+   <p>Met Try the Bike maak je in anderhalf uur kennis met de motor en met onze manier van lesgeven. Je krijgt meteen advies: ga je voor A1, A2 of A?</p>
+   <a class="link inline-block mt-4" href="tel:0384528522">Bel voor Try the Bike</a>
+  </div>
+  <div class="donker lg:col-span-5 bg-[#0063A9] text-white rounded-2xl p-7 md:p-10 self-start">
+   <h2 class="!text-[clamp(2rem,3vw,2.75rem)] mb-4">Aanhanger erachter, in één dag geregeld</h2>
+   <p>Voor BE moet je 18 jaar of ouder zijn en rijbewijs B hebben. Een theorie-examen hoeft niet.</p>
+   <dl class="mt-6 kop2 tabular-nums">
+    <div class="flex justify-between gap-4 py-3 border-t border-white/40"><dt>5 uur</dt><dd>€698,50</dd></div><div class="flex justify-between gap-4 py-3 border-t border-white/40"><dt>6 uur</dt><dd>€791</dd></div><div class="flex justify-between gap-4 py-3 border-t border-white/40"><dt>Duo, per persoon</dt><dd>€545</dd></div><div class="flex justify-between gap-4 py-3 border-t border-white/40"><dt>Fastlane</dt><dd>€895</dd></div>
+   </dl>
+   <p class="text-base mt-3">Inclusief praktijkexamen.</p>
+   <a class="inline-block mt-5 font-bold underline underline-offset-4" href="tel:0384528522">Bel over je BE</a>
+  </div>
+ </div>
+</section>
+
+<section class="py-14 md:py-20">
+ <div class="wrap">
+  <div class="max-w-[760px]">
+   <h2 class="!text-3xl mb-2">Hier komen jullie eigen foto's</h2>
+   <p class="mb-6">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+   <div class="boogdak grid grid-cols-3 gap-1.5 h-44 md:h-64">
+    <div class="duo min-h-0"><img src="assets/stock-03.jpg" alt="" style="object-position:45% 50%"></div>
+    <div class="duo min-h-0"><img src="assets/stock-06.jpg" alt=""></div>
+    <div class="duo min-h-0"><img src="assets/stock-08.jpg" alt="" style="object-position:20% 50%"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="code95" class="pb-16 md:pb-24">
+ <div class="wrap">
+  <h2 class="lijntitel mb-8" style="--c:#D7191F">Code 95 weer vijf jaar op orde.</h2>
+  <div class="onder aspect-[4/3] md:aspect-[21/9]"><img src="assets/stock-11.jpg" alt="Snelweg met viaduct" class="w-full h-full object-cover object-[50%_75%]"></div>
+  <div class="mt-10 grid lg:grid-cols-12 gap-10">
+   <div class="lg:col-span-4">
+    <p>Als beroepschauffeur volg je elke vijf jaar 35 uur nascholing. Dat doe je bij ons, met praktijkgerichte cursussen.</p>
+    <p class="mt-4">Ook sociale veiligheid, criminaliteitspreventie en digitale tachograaf: bel voor de data.</p>
+    <a class="knop mt-6" href="tel:0384528522">Bel over Code 95</a>
+   </div>
+   <div class="lg:col-span-8 bg-[#E8F1F8] rounded-2xl overflow-hidden self-start">
+    <table><caption class="text-left px-5 pt-5 pb-3 kop2 text-2xl">Data in Zwolle, voorjaar 2027</caption><tbody><tr><th scope="row">Heftruck</th><td><span>13 feb</span><span>16 feb</span><span>2 mrt</span></td></tr><tr><th scope="row">Lading zekeren</th><td><span>20 feb</span><span>24 mrt</span></td></tr><tr><th scope="row">Fysieke belasting</th><td><span>9 apr</span><span>5 mei</span><span>11 jun</span></td></tr></tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="instructeur" class="bg-[#FFD500] py-16 md:py-24">
+ <div class="wrap grid lg:grid-cols-2 gap-8 items-end">
+  <h2 class="!text-[clamp(2.5rem,6vw,5rem)]">Liever op de stoel ernaast?</h2>
+  <div>
+   <p>Word rijinstructeur bij Van Buuren. Je loopt stage binnen onze eigen rijscholen en je krijgt baangarantie. Twijfel je of het vak bij je past? Vraag een gratis persoonlijk studieadvies aan.</p>
+   <a class="knop blauwdonker mt-7" href="mailto:info@vanbuuren.nl?subject=Studieadvies%20instructeursopleiding">Mail voor studieadvies</a>
+  </div>
+ </div>
+</section>
+
+<section class="py-16 md:py-24">
+ <div class="wrap grid lg:grid-cols-12 gap-8 items-end">
+  <p class="kop lg:col-span-8 !max-w-none text-[clamp(2rem,4.4vw,3.75rem)]">Sinds 1964 haalden meer dan <span class="text-[#0063A9]">150.000 mensen</span> bij Van Buuren hun rijbewijs.</p>
+  <p class="lg:col-span-4">Vind je rijden spannend? We helpen je bij faalangst. En we hebben vestigingen in Midden- en Noord-Nederland.</p>
+ </div>
+</section>
+</main>
+
+<footer id="contact" class="donker relative overflow-hidden bg-[#0A2A45] text-white pt-16 md:pt-24 pb-44 md:pb-28">
+ <div class="wrap relative z-10">
+  <h2 class="max-w-[18ch]">Bel ons, dan plannen we je eerste les.</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-12">
+   <div>
+    <a class="kop block whitespace-nowrap text-[clamp(2.6rem,6vw,4.5rem)]" href="tel:0384528522">038 452 8522</a>
+    <a class="knop mt-6" href="tel:0384528522">Bel nu</a>
+    <p class="mt-8"><a class="underline underline-offset-4" href="mailto:info@vanbuuren.nl">info@vanbuuren.nl</a></p>
+    <p class="mt-3"><a class="underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=Marsweg+3+8013+PD+Zwolle">Marsweg 3, 8013 PD Zwolle</a></p>
+   </div>
+   <div class="max-w-[360px]">
+    <h3 class="text-2xl mb-3">Openingstijden</h3>
+    <dl class="tabular-nums">
+     <div class="flex justify-between gap-4 py-2 border-t border-white/25"><dt>Maandag t/m vrijdag</dt><dd>08:30-17:00</dd></div><div class="flex justify-between gap-4 py-2 border-t border-white/25"><dt>Zaterdag</dt><dd>08:00-12:00</dd></div><div class="flex justify-between gap-4 py-2 border-t border-white/25"><dt>Zondag</dt><dd>Gesloten</dd></div>
+    </dl>
+   </div>
+  </div>
+ </div>
+ <svg class="hoek" viewBox="0 0 300 220" fill="none" aria-hidden="true"><path d="M10 232C130 196 220 116 262 -20" stroke="#0063A9"/><path d="M56 244C176 206 262 126 304 -6" stroke="#D7191F"/><path d="M102 256C220 218 306 140 348 12" stroke="#FFD500"/></svg>
+</footer>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[#E8F1F8] p-3"><a class="knop w-full" href="tel:0384528522">Bel 038 452 8522</a></div>
+</body>
+</html>
