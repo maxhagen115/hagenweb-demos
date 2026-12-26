@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitySense | Evenementenlocatie in Utrecht</title>
+<meta name="description" content="Iets te organiseren? CitySense is een evenementenlocatie aan de St Jacobsstraat 12 in Utrecht. Bel 030 231 3434.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { groen:'#006051', diep:'#063D32', geel:'#FFFF88', mist:'#E6F0EC', grijs:'#4C665F' },
+  fontFamily: { kop:['Unbounded','sans-serif'], sans:['Figtree','system-ui','sans-serif'] }
+}}};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('beweeg');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-size: 17px; line-height: 1.6; }
+  @media (min-width:1024px) { body { font-size: 18px; } }
+  h1, h2, h3 { font-family: Unbounded, sans-serif; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+  body h1 { font-size: clamp(1.65rem, 4.6vw, 4.25rem); line-height: 1.08; }
+  body h2 { font-size: clamp(1.4rem, 2.8vw, 2.5rem); line-height: 1.2; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  @media (min-width:768px) { .wrap { padding-left: 40px; padding-right: 40px; } }
+  :focus-visible { outline: 3px solid #063D32; outline-offset: 3px; }
+  .op-groen :focus-visible, footer :focus-visible { outline-color: #FFFF88; }
+
+  .foto { position: relative; overflow: hidden; border-radius: 999px; isolation: isolate; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .foto::after { content: ""; position: absolute; inset: 0; background: rgba(0,96,81,.14); mix-blend-mode: multiply; pointer-events: none; }
+  .duo img { filter: grayscale(1) brightness(1.2); }
+  .duo::after { background: rgba(0,96,81,.6); mix-blend-mode: normal; }
+
+  .geelknop { background: #FFFF88; color: #063D32; transition: background-color .2s, transform .15s; }
+  .geelknop:hover { background: #F3F266; }
+  .geelknop:active { transform: scale(.98); }
+
+  /* Hero: de reuzenschakelaar */
+  .hero-capsule { height: 340px; }
+  .hero-capsule img { object-position: 40% 50%; }
+  .belknop { position: absolute; z-index: 2; width: 180px; height: 180px; bottom: 16px; left: calc(50% - 90px); }
+  @media (min-width:768px) {
+    .hero-capsule { height: clamp(300px, 46vh, 460px); }
+    .hero-capsule img { object-position: 50% 52%; }
+    .belknop { --d: calc(clamp(300px, 46vh, 460px) - 32px); width: var(--d); height: var(--d); top: 16px; bottom: auto; left: auto; right: 16px; }
+  }
+  .beweeg .belknop { animation: schakel 900ms cubic-bezier(.65,0,.25,1) 250ms backwards; }
+  @keyframes schakel { from { transform: translateX(var(--van, -60px)); } to { transform: none; } }
+  @media (min-width:768px) { .beweeg .belknop { --van: calc(-1 * (min(100vw, 1280px) - 80px - 32px - 100%)); } }
+
+  /* Aanvraagzin */
+  .veld { display: block; width: 100%; margin: 8px 0; background: #fff; color: #063D32; border: 0; border-radius: 999px; padding: .55em 1.1em; font: inherit; line-height: 1.3; }
+  .veld::placeholder { color: #4C665F; opacity: 1; }
+  @media (min-width:768px) { .veld { display: inline-block; vertical-align: baseline; margin: 0 .15em; } }
+
+  /* Weekschakelaars */
+  .schakel { position: relative; flex: none; width: 52px; height: 28px; border-radius: 999px; }
+  .schakel::after { content: ""; position: absolute; top: 4px; width: 20px; height: 20px; border-radius: 50%; }
+  .aan { background: #006051; } .aan::after { right: 4px; background: #FFFF88; }
+  .uit { border: 2px solid #4C665F; } .uit::after { left: 2px; top: 2px; background: #fff; box-shadow: inset 0 0 0 2px #4C665F; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="font-sans bg-white text-diep pb-[88px] md:pb-0">
+
+<div class="bg-diep text-white text-[13px] leading-snug">
+  <p class="wrap py-2">Demo voor CitySense evenementen locatie Utrecht, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></p>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between py-3 md:py-5">
+    <a href="#top" class="flex items-center gap-3" aria-label="CitySense, naar boven">
+      <svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><rect width="54" height="30" rx="15" fill="#006051"/><circle cx="39" cy="15" r="11" fill="#FFFF88"/></svg>
+      <span class="leading-none">
+        <span class="block font-kop text-xl tracking-tight">CitySense</span>
+        <span class="block text-[13px] text-grijs mt-1.5">Evenementenlocatie Utrecht</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex gap-9 font-semibold text-groen" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#plannen">Uw plannen</a>
+      <a class="hover:underline underline-offset-4" href="#aanvraag">Aanvraag</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap pt-2 md:pt-4 pb-14 md:pb-20">
+  <div class="md:grid md:grid-cols-12 md:gap-8 md:items-end">
+    <div class="md:col-span-7">
+      <p class="text-[14px] md:text-base leading-snug text-grijs mb-2 md:mb-3">Evenementenlocatie aan de St Jacobsstraat in Utrecht</p>
+      <h1 class="text-groen">Geef uw verhaal een plek.</h1>
+    </div>
+    <p class="md:col-span-5 mt-3 md:mt-0 md:pb-1 max-w-[44ch] leading-normal">U heeft een idee voor een evenement. Bel ons, vertel wat u voor ogen heeft en we bespreken samen wat er kan op onze locatie in Utrecht.</p>
+  </div>
+
+  <div class="relative mt-4 md:mt-8">
+    <div class="foto hero-capsule"><img src="assets/stock-10.jpg" alt="Zaal met gedekte tafels, stoelen en bloemen" fetchpriority="high"></div>
+    <a href="tel:+31302313434" class="belknop geelknop rounded-full flex flex-col items-center justify-center text-center">
+      <svg class="w-7 h-7 md:w-12 md:h-12 mb-1 md:mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span class="font-semibold text-base md:text-xl">Bel ons</span>
+      <span class="font-kop whitespace-nowrap tracking-tight text-[15px] md:text-[clamp(1.25rem,3.2vh,1.9rem)]">030 231 3434</span>
+    </a>
+  </div>
+
+  <div class="mt-5 flex flex-col md:flex-row md:justify-between gap-2">
+    <p><strong class="font-semibold">4,3 sterren</strong> uit 147 Google-reviews</p>
+    <a href="#aanvraag" class="font-semibold text-groen underline underline-offset-4">Of stuur een aanvraag</a>
+  </div>
+</section>
+
+<section id="plannen" class="bg-mist py-[72px] md:py-32">
+  <div class="wrap">
+    <h2 class="text-groen">Overdag of 's avonds?</h2>
+    <p class="mt-3">Een paar vragen om alvast over na te denken.</p>
+
+    <div class="mt-10 md:mt-16 md:grid md:grid-cols-12 md:gap-10 md:items-center">
+      <div class="relative md:col-span-8">
+        <div class="foto h-[190px] md:h-[300px]"><img src="assets/stock-12.jpg" alt="Rijen stoelen voor een projectiescherm" style="object-position:50% 45%" loading="lazy"></div>
+        <span aria-hidden="true" class="absolute left-3 top-3 w-[166px] h-[166px] md:w-[276px] md:h-[276px] md:left-3 md:top-3 rounded-full bg-geel flex items-center justify-center">
+          <svg class="w-12 h-12 md:w-20 md:h-20" viewBox="0 0 24 24" fill="none" stroke="#063D32" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+        </span>
+      </div>
+      <div class="md:col-span-4 mt-5 md:mt-0">
+        <h3 class="text-xl md:text-2xl text-groen">Overdag</h3>
+        <p class="mt-3 max-w-[60ch]">Zit iedereen in rijen of aan tafels? Is er een spreker? En wilt u tussendoor pauzeren of juist doorwerken?</p>
+      </div>
+    </div>
+
+    <div class="mt-14 md:mt-12 md:grid md:grid-cols-12 md:gap-10 md:items-center">
+      <div class="relative md:col-span-8 md:col-start-5 md:row-start-1">
+        <div class="foto h-[190px] md:h-[300px]"><img src="assets/stock-05.jpg" alt="Gedekte ronde tafels met bloemen in avondlicht" style="object-position:50% 60%" loading="lazy"></div>
+        <span aria-hidden="true" class="absolute right-3 top-3 w-[166px] h-[166px] md:w-[276px] md:h-[276px] rounded-full bg-geel flex items-center justify-center">
+          <svg class="w-12 h-12 md:w-20 md:h-20" viewBox="0 0 24 24" fill="none" stroke="#063D32" stroke-width="1.4" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+        </span>
+      </div>
+      <div class="md:col-span-4 md:col-start-1 md:row-start-1 mt-5 md:mt-0">
+        <h3 class="text-xl md:text-2xl text-groen">'s Avonds</h3>
+        <p class="mt-3 max-w-[60ch]">Schuiven uw gasten aan of lopen ze rond? Hoe laat begint u? En hoe wilt u dat de avond eindigt?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aanvraag" class="op-groen bg-groen text-white py-[72px] md:py-32">
+  <div class="wrap">
+    <h2>Vertel ons uw verhaal</h2>
+    <form id="formulier" action="mailto:info@citysense-utrecht.nl" method="post" enctype="text/plain" class="mt-8 md:mt-12">
+      <div class="max-w-[1040px] text-[1.35rem] md:text-[1.75rem] leading-[1.6] md:leading-[2.5]">
+        Ik ben <label for="naam" class="sr-only">Uw naam</label><input class="veld md:w-[11em]" id="naam" name="naam" placeholder="uw naam" autocomplete="name" required>
+        en ik wil graag <label for="soort" class="sr-only">Soort evenement</label><input class="veld md:w-[12em]" id="soort" name="evenement" placeholder="soort evenement">
+        organiseren voor ongeveer <label for="aantal" class="sr-only">Aantal gasten</label><input class="veld md:w-[6em]" id="aantal" name="gasten" placeholder="aantal" inputmode="numeric">
+        gasten, het liefst op <label for="datum" class="sr-only">Gewenste datum</label><input class="veld md:w-[8em]" id="datum" name="datum" placeholder="datum"><span class="hidden md:inline">.</span>
+        U bereikt mij via <label for="contactveld" class="sr-only">Uw telefoonnummer of e-mailadres</label><input class="veld md:w-[13em]" id="contactveld" name="bereikbaar via" placeholder="telefoon of e-mail" required><span class="hidden md:inline">.</span>
+      </div>
+      <button type="submit" class="geelknop rounded-full font-semibold text-lg px-10 py-4 mt-8 w-full md:w-auto">Maak e-mail klaar</button>
+      <p class="mt-4 text-base">Uw mailprogramma opent met de aanvraag. U verstuurt hem zelf.</p>
+    </form>
+  </div>
+</section>
+
+<section class="py-[72px] md:py-24">
+  <div class="wrap md:grid md:grid-cols-12 md:gap-8 md:items-end">
+    <div class="md:col-span-5">
+      <h2 class="text-groen">Hier komen jullie eigen foto's</h2>
+      <p class="mt-4 text-grijs max-w-[40ch]">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="md:col-span-6 md:col-start-7 mt-10 md:mt-0 grid grid-cols-3 gap-3 md:gap-5 items-end">
+      <div class="foto duo h-[180px] md:h-[320px]"><img src="assets/stock-01.jpg" alt="Gedekte tafel met bloemen" style="object-position:45% 45%" loading="lazy"></div>
+      <div class="foto duo h-[220px] md:h-[400px]"><img src="assets/stock-07.jpg" alt="Grote zaal met gedekte tafels" style="object-position:35% 60%" loading="lazy"></div>
+      <div class="foto duo h-[160px] md:h-[280px]"><img src="assets/stock-09.jpg" alt="Feestende mensen met confetti" style="object-position:55% 35%;filter:grayscale(1) brightness(1.8)" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-mist py-[72px] md:py-32">
+  <div class="wrap">
+    <h2 class="text-groen">St Jacobsstraat 12, Utrecht</h2>
+    <div class="mt-10 grid md:grid-cols-12 gap-12 md:gap-8">
+      <div class="md:col-span-5">
+        <address class="not-italic">CitySense evenementen locatie Utrecht<br>St Jacobsstraat 12<br>3511 BS Utrecht</address>
+        <p class="mt-6"><a href="tel:+31302313434" class="font-kop text-2xl text-groen whitespace-nowrap">030 231 3434</a></p>
+        <p class="mt-2"><a href="mailto:info@citysense-utrecht.nl" class="underline underline-offset-4 break-all">info@citysense-utrecht.nl</a></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=St+Jacobsstraat+12%2C+3511+BS+Utrecht" target="_blank" rel="noopener" class="inline-block mt-8 rounded-full border-2 border-groen text-groen font-semibold px-7 py-3 hover:bg-white">Plan uw route</a>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <h3 class="text-xl text-groen mb-3">Openingstijden</h3>
+        <ul>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20"><span class="schakel aan" aria-hidden="true"></span><span class="font-semibold flex-1">Maandag</span><span class="tabular-nums">09:00 tot 17:00</span></li>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20"><span class="schakel aan" aria-hidden="true"></span><span class="font-semibold flex-1">Dinsdag</span><span class="tabular-nums">09:00 tot 17:00</span></li>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20"><span class="schakel aan" aria-hidden="true"></span><span class="font-semibold flex-1">Woensdag</span><span class="tabular-nums">09:00 tot 17:00</span></li>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20"><span class="schakel aan" aria-hidden="true"></span><span class="font-semibold flex-1">Donderdag</span><span class="tabular-nums">09:00 tot 17:00</span></li>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20"><span class="schakel aan" aria-hidden="true"></span><span class="font-semibold flex-1">Vrijdag</span><span class="tabular-nums">09:00 tot 17:00</span></li>
+          <li class="flex items-center gap-4 py-3 border-b border-groen/20 text-grijs"><span class="schakel uit" aria-hidden="true"></span><span class="font-semibold flex-1">Zaterdag</span><span>Gesloten</span></li>
+          <li class="flex items-center gap-4 py-3 text-grijs"><span class="schakel uit" aria-hidden="true"></span><span class="font-semibold flex-1">Zondag</span><span>Gesloten</span></li>
+        </ul>
+        <p class="mt-6 max-w-[50ch]">Heeft u een ander tijdstip in gedachten voor uw evenement? Leg het ons voor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-diep text-white py-14">
+  <div class="wrap flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><rect width="54" height="30" rx="15" fill="#006051"/><circle cx="39" cy="15" r="11" fill="#FFFF88"/></svg>
+      <span class="font-kop text-xl">CitySense</span>
+    </div>
+    <p>St Jacobsstraat 12, 3511 BS Utrecht</p>
+    <p class="flex flex-col md:flex-row gap-1 md:gap-6"><a href="tel:+31302313434" class="underline underline-offset-4">030 231 3434</a><a href="mailto:info@citysense-utrecht.nl" class="underline underline-offset-4">info@citysense-utrecht.nl</a></p>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-20 bg-white border-t border-mist px-4 py-3">
+  <a href="tel:+31302313434" class="geelknop block rounded-full text-center font-semibold text-lg py-3 border border-diep/20">Bel 030 231 3434</a>
+</div>
+
+<script>
+document.getElementById('formulier').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var tekst = 'Ik ben ' + v('naam') + ' en ik wil graag ' + (v('soort') || 'een evenement') + ' organiseren' +
+    (v('aantal') ? ' voor ongeveer ' + v('aantal') + ' gasten' : '') +
+    (v('datum') ? ', het liefst op ' + v('datum') : '') +
+    '. U bereikt mij via ' + v('contactveld') + '.';
+  location.href = 'mailto:info@citysense-utrecht.nl?subject=' + encodeURIComponent('Aanvraag evenement van ' + v('naam')) + '&body=' + encodeURIComponent(tekst);
+});
+</script>
+</body>
+</html>

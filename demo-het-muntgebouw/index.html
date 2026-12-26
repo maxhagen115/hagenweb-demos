@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Het Muntgebouw Utrecht | Events, congressen en kantoren</title>
+<meta name="description" content="Events, congressen, kantoren en horeca in de voormalige Rijksmunt aan de Leidseweg in Utrecht. Vraag een bezichtiging aan.">
+<link rel="icon" href="assets/logo-oud.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--roze:#C9828F;--licht:#EED6D9;--papier:#F8F7F3;--inkt:#1D1215;--wijn:#6B1A2B;--serif:'Young Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papier);color:var(--inkt);font:400 17px/1.6 'Hanken Grotesk',system-ui,sans-serif}
+@media(min-width:900px){body{font-size:18px}}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+.donker :focus-visible,.demo :focus-visible,.balk:focus-visible{outline-color:var(--papier)}
+body h1,body h2,body h3{font-family:var(--serif);font-weight:400;text-wrap:balance;letter-spacing:-.01em}
+body h1{font-size:clamp(2.75rem,6.5vw,6rem);line-height:1;letter-spacing:-.02em}
+body h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.08}
+p{max-width:62ch}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+@media(min-width:1320px){.wrap{padding:0}}
+section{scroll-margin-top:12px}
+.ruim{padding-top:72px;padding-bottom:72px}
+@media(min-width:900px){.ruim{padding-top:128px;padding-bottom:128px}}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:4px;background:var(--wijn);color:var(--papier);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;line-height:1.3}
+.knop:hover{background:#4C101D}
+.link{display:inline-block;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;padding:8px 0}
+.link:hover{text-decoration-thickness:3px}
+
+.demo{background:var(--inkt);color:var(--papier);font-size:13px;line-height:1.4;text-align:center;padding:8px 12px}
+
+/* kop en hero */
+.top{background:var(--roze);position:relative;overflow:hidden}
+.kop{display:flex;align-items:center;justify-content:space-between;height:88px;position:relative;z-index:5}
+.kop .logo img{width:56px;height:auto}
+.nav{display:none}
+.menu summary{list-style:none;cursor:pointer;font-weight:600;border:1.5px solid var(--inkt);border-radius:4px;padding:8px 16px}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;left:0;right:0;top:84px;background:var(--papier);padding:8px 20px 16px;border-bottom:3px solid var(--wijn)}
+.menu div a{display:block;padding:12px 0;font-weight:600;text-decoration:none;border-bottom:1px solid #1d121522}
+@media(min-width:1000px){
+ .kop{height:104px}.kop .logo img{width:72px}
+ .menu{display:none}
+ .nav{display:flex;gap:36px;font-weight:500;font-size:17px}
+ .nav a{text-decoration:none;padding:8px 0}.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+}
+.hero{position:relative}
+.herotekst{padding-top:12px;position:relative;z-index:2}
+.boven{font-weight:600;margin-bottom:14px}
+.intro{margin-top:20px;max-width:44ch}
+.acties{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin-top:24px}
+.score{margin-top:14px;font-size:15px;font-weight:500}
+.score b{font-family:var(--serif);font-weight:400;font-size:20px}
+.munt{width:115vw;aspect-ratio:1;margin:32px 0 -16vw 4vw}
+.vorm{position:relative;width:100%;height:100%;clip-path:url(#munt);isolation:isolate;background:var(--wijn)}
+.vorm img{width:100%;height:100%;object-fit:cover}
+.foto{position:relative;isolation:isolate;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.foto::after,.hero .vorm::after{content:"";position:absolute;inset:0;background:var(--roze);opacity:.15;mix-blend-mode:multiply;pointer-events:none}
+.hero .vorm img{filter:saturate(.8);object-position:42% 50%}
+.duo img{filter:grayscale(1) brightness(1.12) contrast(1.05)}
+.duo::after{content:"";position:absolute;inset:0;background:var(--roze);opacity:1;mix-blend-mode:multiply;pointer-events:none}
+@media(min-width:900px){
+ .hero{height:calc(100svh - 36px - 104px);min-height:540px;max-height:860px}
+ .hero .wrap{height:100%;display:flex;align-items:center}
+ .herotekst{width:50%;padding:0 0 56px}
+ .munt{position:absolute;width:max(52vw,calc(100svh - 150px));max-width:940px;margin:0;left:53%;top:3vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .munt{animation:draai .9s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes draai{from{transform:rotate(-8deg)}to{transform:rotate(0)}}
+}
+
+/* ruimtes */
+.kopruimte{margin-bottom:40px}
+.schaal{display:flex;flex-direction:column;gap:6px}
+.vlak{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.m2{font-family:var(--serif);line-height:1;letter-spacing:-.02em;font-size:2.75rem}
+.v1{background:var(--licht);min-height:320px}
+.v1 .m2{font-size:clamp(3.75rem,11vw,10rem)}
+.v2{background:var(--roze);min-height:230px}
+.v3{background:var(--wijn);color:var(--papier);min-height:120px;justify-content:center;gap:4px}
+.vlak .naam{font-weight:600;font-size:1.15rem;line-height:1.35}
+.bij{font-size:14px;margin-top:12px}
+.opschaal{display:none}
+@media(min-width:900px){
+ .schaal{display:grid;grid-template-columns:70.6fr 29.4fr;grid-template-rows:4fr 1fr;height:560px}
+ .vlak{padding:36px}
+ .v1{grid-row:1/3}
+ .v3{padding:12px 36px;gap:2px;min-height:0}.v3 .m2{font-size:2.25rem}.v2{min-height:0}
+ .v2 .m2{font-size:4.25rem}
+ .v1 .naam{font-size:1.6rem}
+ .opschaal{display:inline}.mob{display:none}
+}
+
+/* events */
+.duofoto{display:grid;gap:24px;margin-top:40px}
+.breed{aspect-ratio:3/2}
+.hoog{aspect-ratio:4/5}
+.hoog img{object-position:50% 70%}
+.evtekst{margin-top:28px}
+.evtekst .link{margin-top:12px}
+@media(min-width:900px){
+ .duofoto{grid-template-columns:7fr 5fr;gap:32px;align-items:start}
+ .rechts{margin-top:80px}
+}
+
+/* smelthuis */
+.smelt{background:var(--licht)}
+.smelt .foto{aspect-ratio:4/5}
+.smelt .foto img{object-position:65% 50%}
+.smelttekst{padding:56px 20px 72px}
+.smelttekst>p{margin-top:24px}
+.smelttekst dl{margin:32px 0;border-top:1px solid var(--inkt);max-width:600px}
+dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #1d121540}
+dt{font-weight:600}
+@media(min-width:900px){
+ .smelt{display:grid;grid-template-columns:45fr 55fr;align-items:center}
+ .smelt .foto{align-self:stretch;aspect-ratio:auto;min-height:100%}
+ .smelt .foto img{position:absolute;inset:0}
+ .smelttekst{padding:112px max(40px,calc((100vw - 1240px)/2)) 112px 80px}
+}
+
+/* eigen foto's */
+.eigen{padding-top:72px;padding-bottom:72px}
+.eigen h2{font-size:clamp(1.75rem,2.6vw,2.25rem)!important}
+.eigen p{margin-top:10px}
+.munten{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+.munten .vorm{aspect-ratio:1;height:auto}
+.munten .vorm img{position:absolute;inset:0}
+@media(min-width:900px){.munten{gap:56px;max-width:960px}}
+
+/* historie */
+.hist{background:var(--roze)}
+.tijd{list-style:none;display:grid;gap:36px;margin-top:48px}
+.tijd li{border-top:1px solid var(--inkt);padding-top:20px}
+.jaar{display:block;font-family:var(--serif);font-size:clamp(3.5rem,7vw,6.5rem);line-height:1;margin-bottom:14px}
+.tijd p{max-width:34ch}
+@media(min-width:900px){.tijd{grid-template-columns:5fr 3fr 4fr;gap:40px}}
+
+/* locatie */
+.twee{display:grid;gap:48px}
+address{font-style:normal;font-size:1.25rem;line-height:1.55;margin:28px 0 8px}
+.afstand{list-style:none}
+.afstand li{border-top:1px solid var(--inkt);padding:22px 0;display:grid;grid-template-columns:1fr;gap:6px}
+.afstand li:last-child{border-bottom:1px solid var(--inkt)}
+.afstand strong{font-family:var(--serif);font-weight:400;font-size:clamp(2.75rem,5vw,4.25rem);line-height:1;white-space:nowrap}
+@media(min-width:900px){.twee{grid-template-columns:5fr 6fr;gap:80px}}
+
+/* contact en voet */
+.donker{background:var(--wijn);color:var(--papier)}
+.mail{display:inline-block;font-family:var(--serif);font-size:clamp(1.35rem,2.7vw,2.25rem);margin:28px 0 0;text-underline-offset:8px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.donker address{font-size:1.1rem;margin:24px 0 12px}
+form{display:grid;gap:18px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+form input,form select,form textarea{width:100%;background:var(--papier);color:var(--inkt);border:0;border-radius:0;padding:14px;font:inherit;font-size:16px;min-height:52px}
+form textarea{resize:vertical}
+.donker .knop{background:var(--roze);color:var(--inkt);width:100%}
+.donker .knop:hover{background:var(--licht)}
+.klein{font-size:14px;margin-top:-6px}
+.voet{border-top:1px solid #f8f7f355;padding-top:40px;padding-bottom:48px;display:grid;gap:24px;font-size:16px}
+.voet img{width:72px;filter:invert(1)}
+.voet nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.voet nav a{padding:6px 0}
+@media(min-width:900px){.voet{grid-template-columns:auto 1fr auto;align-items:center;gap:40px}}
+.balk{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;box-shadow:none;border:1px solid var(--papier)}
+@media(max-width:899px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom));background:var(--wijn)}main{background:var(--papier)}}
+@media(min-width:900px){.balk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="munt" clipPathUnits="objectBoundingBox"><path d="M0.9810 0.5000A.022 .022 0 0 1 0.9792 0.5419A.022 .022 0 0 1 0.9737 0.5835A.022 .022 0 0 1 0.9646 0.6245A.022 .022 0 0 1 0.9520 0.6645A.022 .022 0 0 1 0.9359 0.7033A.022 .022 0 0 1 0.9166 0.7405A.022 .022 0 0 1 0.8940 0.7759A.022 .022 0 0 1 0.8685 0.8092A.022 .022 0 0 1 0.8401 0.8401A.022 .022 0 0 1 0.8092 0.8685A.022 .022 0 0 1 0.7759 0.8940A.022 .022 0 0 1 0.7405 0.9166A.022 .022 0 0 1 0.7033 0.9359A.022 .022 0 0 1 0.6645 0.9520A.022 .022 0 0 1 0.6245 0.9646A.022 .022 0 0 1 0.5835 0.9737A.022 .022 0 0 1 0.5419 0.9792A.022 .022 0 0 1 0.5000 0.9810A.022 .022 0 0 1 0.4581 0.9792A.022 .022 0 0 1 0.4165 0.9737A.022 .022 0 0 1 0.3755 0.9646A.022 .022 0 0 1 0.3355 0.9520A.022 .022 0 0 1 0.2967 0.9359A.022 .022 0 0 1 0.2595 0.9166A.022 .022 0 0 1 0.2241 0.8940A.022 .022 0 0 1 0.1908 0.8685A.022 .022 0 0 1 0.1599 0.8401A.022 .022 0 0 1 0.1315 0.8092A.022 .022 0 0 1 0.1060 0.7759A.022 .022 0 0 1 0.0834 0.7405A.022 .022 0 0 1 0.0641 0.7033A.022 .022 0 0 1 0.0480 0.6645A.022 .022 0 0 1 0.0354 0.6245A.022 .022 0 0 1 0.0263 0.5835A.022 .022 0 0 1 0.0208 0.5419A.022 .022 0 0 1 0.0190 0.5000A.022 .022 0 0 1 0.0208 0.4581A.022 .022 0 0 1 0.0263 0.4165A.022 .022 0 0 1 0.0354 0.3755A.022 .022 0 0 1 0.0480 0.3355A.022 .022 0 0 1 0.0641 0.2967A.022 .022 0 0 1 0.0834 0.2595A.022 .022 0 0 1 0.1060 0.2241A.022 .022 0 0 1 0.1315 0.1908A.022 .022 0 0 1 0.1599 0.1599A.022 .022 0 0 1 0.1908 0.1315A.022 .022 0 0 1 0.2241 0.1060A.022 .022 0 0 1 0.2595 0.0834A.022 .022 0 0 1 0.2967 0.0641A.022 .022 0 0 1 0.3355 0.0480A.022 .022 0 0 1 0.3755 0.0354A.022 .022 0 0 1 0.4165 0.0263A.022 .022 0 0 1 0.4581 0.0208A.022 .022 0 0 1 0.5000 0.0190A.022 .022 0 0 1 0.5419 0.0208A.022 .022 0 0 1 0.5835 0.0263A.022 .022 0 0 1 0.6245 0.0354A.022 .022 0 0 1 0.6645 0.0480A.022 .022 0 0 1 0.7033 0.0641A.022 .022 0 0 1 0.7405 0.0834A.022 .022 0 0 1 0.7759 0.1060A.022 .022 0 0 1 0.8092 0.1315A.022 .022 0 0 1 0.8401 0.1599A.022 .022 0 0 1 0.8685 0.1908A.022 .022 0 0 1 0.8940 0.2241A.022 .022 0 0 1 0.9166 0.2595A.022 .022 0 0 1 0.9359 0.2967A.022 .022 0 0 1 0.9520 0.3355A.022 .022 0 0 1 0.9646 0.3755A.022 .022 0 0 1 0.9737 0.4165A.022 .022 0 0 1 0.9792 0.4581A.022 .022 0 0 1 0.9810 0.5000Z"/></clipPath></defs></svg>
+
+<div class="demo">Demo voor Het Muntgebouw, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<div class="top">
+<header class="wrap kop">
+  <a class="logo" href="#"><img src="assets/logo-oud.svg" alt="Het Muntgebouw" width="72" height="71"></a>
+  <nav class="nav" aria-label="Hoofdmenu"><a href="#ruimtes">Ruimtes</a><a href="#events">Events</a><a href="#smelthuis">Smelthuis</a><a href="#historie">Historie</a><a href="#locatie">Locatie</a></nav>
+  <a class="link nav" href="mailto:hallo@hetmuntgebouw.nl">Mail ons</a>
+  <details class="menu"><summary>Menu</summary><div><a href="#ruimtes">Ruimtes</a><a href="#events">Events</a><a href="#smelthuis">Smelthuis</a><a href="#historie">Historie</a><a href="#locatie">Locatie</a><a href="mailto:hallo@hetmuntgebouw.nl">Mail ons</a></div></details>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="herotekst">
+      <p class="boven">Events, congressen en kantoren in Utrecht</p>
+      <h1>Sla je slag in de oude Munt.</h1>
+      <p class="intro">Ruim een eeuw werden hier de Nederlandse munten geslagen. Nu ontvang je er gasten, houd je er een congres of geef je jouw bedrijf een plek met karakter.</p>
+      <div class="acties">
+        <a class="knop" href="mailto:hallo@hetmuntgebouw.nl?subject=Bezichtiging%20Het%20Muntgebouw">Vraag een bezichtiging aan</a>
+        <a class="link" href="#ruimtes">Bekijk de ruimtes</a>
+      </div>
+      <p class="score"><b>4,3</b> op Google, uit 595 reviews</p>
+    </div>
+  </div>
+  <div class="munt"><div class="vorm"><img src="assets/stock-02.jpg" alt="Zaal met hoge deuren, ronde tafels, stoelen en bloemstukken"></div></div>
+</div>
+</div>
+
+<main>
+<section id="ruimtes" class="wrap ruim">
+  <h2 class="kopruimte">Drie bestemmingen, één adres</h2>
+  <div class="schaal">
+    <div class="vlak v1">
+      <p class="m2">6.000 m²</p>
+      <div><h3 class="naam">Kantoren en creatieve bedrijfsruimte</h3><a class="link" href="mailto:hallo@hetmuntgebouw.nl?subject=Beschikbaarheid%20kantoorruimte">Vraag naar beschikbaarheid</a></div>
+    </div>
+    <div class="vlak v2">
+      <p class="m2">2.000 m²</p>
+      <div><h3 class="naam">Events en congressen</h3><a class="link" href="#events">Meer over events</a></div>
+    </div>
+    <div class="vlak v3">
+      <p class="m2">500 m²</p>
+      <h3>Horeca met terrassen</h3>
+    </div>
+  </div>
+  <p class="bij"><span class="opschaal">Vlakken op schaal, oppervlaktes bij benadering.</span><span class="mob">Oppervlaktes bij benadering.</span></p>
+</section>
+
+<section id="events" class="wrap ruim" style="padding-top:0">
+  <h2>Overdag congres, 's avonds aan tafel</h2>
+  <div class="duofoto">
+    <div>
+      <div class="foto breed"><img src="assets/stock-05.jpg" alt="Congresopstelling met rijen stoelen en een projectiescherm" loading="lazy"></div>
+      <div class="evtekst">
+        <p>Voor je event of congres is er 2.000 m² ruimte. Horeca, terrassen en de binnenplaats liggen op hetzelfde terrein, dus je gasten hoeven na het programma nergens heen.</p>
+        <a class="link" href="mailto:hallo@hetmuntgebouw.nl?subject=Ons%20event">Vertel ons over je event</a>
+      </div>
+    </div>
+    <div class="foto hoog rechts"><img src="assets/stock-09.jpg" alt="Lange gedekte tafel met kaarsen en bloemen bij avondlicht" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="smelthuis" class="smelt">
+  <div class="foto duo"><img src="assets/stock-03.jpg" alt="Lichte kantoorruimte met lange werktafels en bureaustoelen" loading="lazy"></div>
+  <div class="smelttekst">
+    <h2>Het Smelthuis: van edelmetaal naar eigen kantoor</h2>
+    <p>Hier ging edelmetaal de ovens in en kwam het eruit als platte staven, klaar om munten van te maken. Nu is het een zelfstandig gebouw met een eigen entree aan de westkant. Je werkt op de begane grond en de mezzanine, en overlegt in de skybox.</p>
+    <dl>
+      <div><dt>Oppervlak</dt><dd>bijna 1.000 m²</dd></div>
+      <div><dt>Werkplekken</dt><dd>circa 70</dd></div>
+      <div><dt>Energielabel</dt><dd>A++</dd></div>
+      <div><dt>Verwarming</dt><dd>gasloos, stadsverwarming, vloerverwarming</dd></div>
+      <div><dt>Klimaat</dt><dd>CO2-gestuurde ventilatie, isolatieglas, ledverlichting</dd></div>
+    </dl>
+    <a class="knop" href="mailto:hallo@hetmuntgebouw.nl?subject=Brochure%20Het%20Smelthuis">Vraag de brochure aan</a>
+  </div>
+</section>
+
+<section class="wrap eigen">
+  <h2>Hier komen jullie eigen foto's</h2>
+  <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="munten">
+    <div class="vorm duo"><img src="assets/stock-08.jpg" alt="Stoelen voor een presentatiescherm" style="object-position:50% 40%" loading="lazy"></div>
+    <div class="vorm duo"><img src="assets/stock-11.jpg" alt="Vergadertafel met waterflessen" style="object-position:60% 60%" loading="lazy"></div>
+    <div class="vorm duo"><img src="assets/stock-01.jpg" alt="Rijen witte stoelen bij een raam" style="object-position:55% 50%;filter:grayscale(1) brightness(.92) contrast(1.15)" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="historie" class="hist ruim">
+  <div class="wrap">
+    <h2>Van gesloten vesting naar open huis</h2>
+    <ol class="tijd">
+      <li><span class="jaar">1911</span><p>Koningin Wilhelmina opent de Rijksmunt, een neoclassicistisch ontwerp van rijksbouwmeester C.H. Peters.</p></li>
+      <li><span class="jaar">2020</span><p>Tot dit jaar werden er munten geslagen en bewaard.</p></li>
+      <li><span class="jaar">Nu</span><p>Na twee jaar renovatie open voor bedrijven, gasten en de buurt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="locatie" class="wrap ruim twee">
+  <div>
+    <h2>Aan het water, vlak bij Utrecht Centraal</h2>
+    <address>Leidseweg 90<br>3531 BG Utrecht<br>Op de hoek van de Muntkade</address>
+    <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Leidseweg+90%2C+3531+BG+Utrecht" target="_blank" rel="noopener">Plan je route</a>
+  </div>
+  <ul class="afstand">
+    <li><strong>3 min</strong><span>fietsen van Utrecht Centraal</span></li>
+    <li><strong>8 tot 10 min</strong><span>lopen van Utrecht Centraal</span></li>
+    <li><strong>A2 en A12</strong><span>het knooppunt ligt dichtbij</span></li>
+  </ul>
+</section>
+</main>
+
+<div class="donker">
+<section id="contact" class="wrap ruim twee">
+  <div>
+    <h2>Kom binnen kijken</h2>
+    <a class="mail" href="mailto:hallo@hetmuntgebouw.nl">hallo@hetmuntgebouw.nl</a>
+    <address>Leidseweg 90<br>3531 BG Utrecht</address>
+    <p>Elke dag open van 08.00 tot 00.30 uur</p>
+  </div>
+  <form id="formulier" action="mailto:hallo@hetmuntgebouw.nl" method="post" enctype="text/plain">
+    <div><label for="naam">Naam</label><input id="naam" name="Naam" autocomplete="name" required></div>
+    <div><label for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email" required></div>
+    <div><label for="keuze">Waar gaat het om?</label><select id="keuze" name="Onderwerp"><option>Event of congres</option><option>Kantoor</option><option>Smelthuis</option><option>Anders</option></select></div>
+    <div><label for="bericht">Bericht</label><textarea id="bericht" name="Bericht" rows="4" required></textarea></div>
+    <button class="knop" type="submit">Verstuur aanvraag</button>
+    <p class="klein">Je mailprogramma opent met je aanvraag, klaar om te versturen.</p>
+  </form>
+</section>
+<footer class="wrap voet">
+  <img src="assets/logo-oud.svg" alt="Het Muntgebouw" width="72" height="71">
+  <div>Het Muntgebouw, Leidseweg 90, 3531 BG Utrecht<br><a href="mailto:hallo@hetmuntgebouw.nl">hallo@hetmuntgebouw.nl</a></div>
+  <nav aria-label="Voetmenu"><a href="#ruimtes">Ruimtes</a><a href="#events">Events</a><a href="#smelthuis">Smelthuis</a><a href="#historie">Historie</a><a href="#locatie">Locatie</a></nav>
+</footer>
+</div>
+
+<a class="knop balk" href="mailto:hallo@hetmuntgebouw.nl">Mail Het Muntgebouw</a>
+
+<script>
+document.getElementById('formulier').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this, v=function(id){return f.querySelector('#'+id).value};
+  location.href='mailto:hallo@hetmuntgebouw.nl?subject='+encodeURIComponent('Aanvraag: '+v('keuze'))+'&body='+encodeURIComponent(v('bericht')+'\n\n'+v('naam')+'\n'+v('email'));
+});
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+</script>
+</body>
+</html>
