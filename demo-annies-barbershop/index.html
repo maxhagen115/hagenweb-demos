@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annie's Barbershop | Barbier en herenkapper in Utrecht</title>
+<meta name="description" content="Barbier en herenkapper bij de Neude in Utrecht. Fade, klassieke coupe of baard. Ook op zondag open. Bel 030 259 3503.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--messing:#BBA662;--fles:#0B2E26;--midden:#1F5A4A;--mist:#EAF0EC}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--fles);background:#fff}
+  @media (min-width:1024px){body{font-size:18px}}
+  .wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .sec{padding-top:72px;padding-bottom:72px;scroll-margin-top:0}
+  @media (min-width:1024px){.sec{padding-top:128px;padding-bottom:128px}}
+  .fed{font-family:'Federo',serif;font-weight:400;line-height:1.02;text-wrap:balance;font-synthesis:none}
+  .h1{font-size:clamp(2.75rem,6vw,5.75rem)}
+  .h2{font-size:clamp(2rem,4vw,3.5rem)}
+  .txt{max-width:60ch}
+  .num{font-weight:600;font-variant-numeric:tabular-nums}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:2px;font-weight:600;transition:background-color .15s,color .15s}
+  .btn-groen{background:var(--fles);color:#fff}
+  .btn-groen:hover{background:var(--midden)}
+  .btn-messing{background:var(--messing);color:var(--fles)}
+  .btn-messing:hover{background:#fff}
+  .lnk{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:600;display:inline-block;padding:10px 0}
+  .lnk:hover{color:var(--midden)}
+  .donker .lnk:hover{color:var(--messing)}
+  a:focus-visible{outline:3px solid var(--fles);outline-offset:3px}
+  .donker a:focus-visible{outline-color:var(--messing)}
+
+  .kroon{clip-path:polygon(0 24%,12% 24%,12% 12%,26% 12%,26% 0,74% 0,74% 12%,88% 12%,88% 24%,100% 24%,100% 100%,0 100%)}
+  .trap{clip-path:polygon(0 0,70% 0,70% 10%,86% 10%,86% 20%,100% 20%,100% 100%,0 100%)}
+  .trap-links{clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,0 20%,14% 20%,14% 10%,30% 10%)}
+  .vul{display:block;width:100%;height:100%;object-fit:cover}
+
+  .hero-foto{width:86%;aspect-ratio:4/5;margin:0 auto}
+  @media (min-width:1024px){
+    .hero{min-height:min(calc(100vh - 34px),900px);display:flex;flex-direction:column}
+    .hero-foto{width:100%;max-width:min(100%,calc((100vh - 170px) * .8),560px);margin:0}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hero-foto{animation:omhoog .8s cubic-bezier(.2,.7,.2,1)}
+  }
+  @keyframes omhoog{from{transform:translateY(24px)}to{transform:none}}
+
+  .prijs{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--fles)}
+  .prijs h3{font-size:clamp(1.5rem,2.4vw,1.75rem);line-height:1.15}
+  .prijs p:last-child{grid-column:2;grid-row:1 / span 2;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1}
+
+  .deur{aspect-ratio:3/4;background:var(--messing);color:var(--fles);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%}
+  .deur span{font-size:clamp(8rem,19vw,17rem);line-height:.8}
+
+  .vb{position:relative;background:var(--midden);overflow:hidden}
+  .vb img{filter:grayscale(1) brightness(1.45)}
+  .vb::after{content:"";position:absolute;inset:0;background:var(--midden);mix-blend-mode:multiply;opacity:.55}
+
+  .tijd{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--fles)}
+
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--messing);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  @media (max-width:1023px){footer{padding-bottom:132px !important}}
+  @media (min-width:1024px){.belbalk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker bg-[#0B2E26] text-white text-center px-3 py-[7px] text-[13px] leading-5">
+  Demo voor Annie's Barbershop, gemaakt door <a class="underline underline-offset-2 hover:text-[#BBA662]" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<div class="hero bg-[#BBA662] overflow-hidden">
+  <header class="wrap w-full flex items-center justify-between gap-6 py-5">
+    <a href="#" class="flex flex-col items-center shrink-0" aria-label="Annie's Barbershop, naar boven">
+      <svg width="72" height="30" viewBox="0 0 72 30" fill="#0B2E26" aria-hidden="true">
+        <path d="M18 27V14h5v13zM26 27V7h6v20zM33.500 27V0h5v27zM40 27V7h6v20zM49 27V14h5v13zM0 28h72v2H0z"/>
+      </svg>
+      <span class="fed text-[1.5rem] mt-1.5 whitespace-nowrap">Annie's Barbershop</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 font-medium" aria-label="Menu">
+      <a class="hover:underline underline-offset-4" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-4" href="#signature">Signature</a>
+      <a class="hover:underline underline-offset-4" href="#team">Team</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+      <a class="num border-l border-[#0B2E26] pl-9 hover:underline underline-offset-4" href="tel:+31302593503">030 259 3503</a>
+    </nav>
+  </header>
+
+  <main class="wrap w-full flex-1 grid lg:grid-cols-12 lg:gap-x-16">
+    <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 self-center pt-5 pb-10 lg:pt-4 lg:pb-16">
+      <p class="font-semibold mb-4">Barbier en herenkapper in Utrecht</p>
+      <h1 class="fed h1">Jij zit goed.<br>Je haar straks ook.</h1>
+      <p class="mt-6 max-w-[52ch]">Een fade, een klassieke coupe of een verzorgde baard, in een pand uit 1910 vlak bij de Neude. Eerst overleggen we wat je wilt, dan gaat de schaar erin. Ook op zondag open.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
+        <a class="btn btn-groen text-lg w-full sm:w-auto" href="tel:+31302593503">Bel voor een afspraak</a>
+        <a class="lnk hover:!text-[#0B2E26]" href="#prijzen">Bekijk de prijzen</a>
+      </div>
+      <p class="mt-4 text-[15px] font-medium">4,9 op Google, uit 322 reviews</p>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 self-end">
+      <div class="hero-foto kroon">
+        <img class="vul" style="object-position:12% 50%" src="assets/stock-04.jpg" alt="Man met een strakke fade en baard in een barbierstoel">
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="prijzen" class="sec">
+  <div class="wrap grid lg:grid-cols-12 gap-x-20 gap-y-12 items-center">
+    <div class="lg:col-span-7">
+      <h2 class="fed h2 mb-8">Wat mag het zijn?</h2>
+      <div class="border-t border-[#0B2E26]">
+        <div class="prijs"><h3 class="fed">Haar</h3><p>Knippen in de vorm die bij je past.</p><p class="num">€40</p></div>
+        <div class="prijs"><h3 class="fed">Wassen + knippen</h3><p>Eerst een wasbeurt, dan de schaar.</p><p class="num">€43</p></div>
+        <div class="prijs"><h3 class="fed">Knippen + baardtrim</h3><p>Je haar geknipt, je baard bijgewerkt.</p><p class="num">€53</p></div>
+        <div class="prijs"><h3 class="fed">Combinatie</h3><p>Coupe en volledige baardverzorging.</p><p class="num">€69</p></div>
+        <div class="prijs"><h3 class="fed">Baard</h3><p>Je baard verzorgd en in vorm.</p><p class="num">€35</p></div>
+      </div>
+    </div>
+    <div class="lg:col-span-5 trap aspect-[4/3] lg:aspect-[4/5]">
+      <img class="vul" style="object-position:62% 50%" src="assets/stock-06.jpg" alt="Een baard wordt met een schaar bijgewerkt">
+    </div>
+  </div>
+</section>
+
+<section id="signature" class="sec donker bg-[#0B2E26] text-white">
+  <div class="wrap grid lg:grid-cols-12 gap-x-20 gap-y-12 items-center">
+    <div class="lg:col-span-6">
+      <p class="font-semibold mb-4">The Annie's Signature</p>
+      <h2 class="fed h2 text-[#BBA662]">Eerst je hoofd leeg, dan je haar kort.</h2>
+      <p class="txt mt-6">The Annie's Signature begint bij YŪ Headspa met warm water en een hoofdhuidmassage. Daarna loop je één deur verder en knipt je barbier van Annie's je haar.</p>
+      <p class="txt mt-5 border-t border-[#BBA662] pt-5"><span class="num">Vanaf €65, circa 70 minuten.</span> De prijs is het kniptarief van je barbier plus €40 voor de headspa.</p>
+      <a class="btn btn-messing mt-8 w-full sm:w-auto" href="tel:+31302593503">Bel over Signature</a>
+    </div>
+    <ol class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
+      <li>
+        <div class="deur kroon"><span class="fed" aria-label="Schoutenstraat 4">4</span></div>
+        <p class="mt-4 font-medium leading-snug">Japanese Headspa bij YŪ</p>
+      </li>
+      <li>
+        <div class="deur kroon"><span class="fed" aria-label="Schoutenstraat 2">2</span></div>
+        <p class="mt-4 font-medium leading-snug">Knippen bij Annie's</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec bg-[#EAF0EC]">
+  <div class="wrap grid lg:grid-cols-12 gap-x-20 gap-y-10 items-end">
+    <div class="lg:col-span-5">
+      <h2 class="fed h2">Hier komen jullie eigen foto's</h2>
+      <p class="txt mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-6 items-end">
+      <div class="vb aspect-[4/5]"><img class="vul" style="object-position:50% 50%" src="assets/stock-01.jpg" alt="Voorbeeldfoto: scheren met een mes"></div>
+      <div class="vb kroon aspect-[3/5]"><img class="vul" style="object-position:60% 50%" src="assets/stock-11.jpg" alt="Voorbeeldfoto: groene barbierstoelen"></div>
+      <div class="vb aspect-[4/5]"><img class="vul" style="object-position:40% 50%" src="assets/stock-08.jpg" alt="Voorbeeldfoto: tondeuse, schaar en kammen"></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec">
+  <div class="wrap">
+    <h2 class="fed h2">Kies je barbier</h2>
+    <p class="txt mt-4">Heb je een voorkeur? Zeg het als je belt.</p>
+    <ul class="mt-10 border-t border-[#0B2E26]">
+      <li class="grid md:grid-cols-12 gap-x-8 gap-y-2 items-center py-6 border-b border-[#0B2E26]">
+        <h3 class="fed md:col-span-6 text-[clamp(2.5rem,5vw,4.5rem)]">Anouar</h3>
+        <p class="md:col-span-6"><strong class="font-semibold block">Masterbarber en eigenaar</strong>Begon Annie's en let op elk detail.</p>
+      </li>
+      <li class="grid md:grid-cols-12 gap-x-8 gap-y-2 items-center py-6 border-b border-[#0B2E26]">
+        <h3 class="fed md:col-span-6 text-[clamp(2.5rem,5vw,4.5rem)]">Jesse</h3>
+        <p class="md:col-span-6"><strong class="font-semibold block">Barber</strong>Volgt de nieuwste trends en knipt net zo graag klassiek.</p>
+      </li>
+      <li class="grid md:grid-cols-12 gap-x-8 gap-y-2 items-center py-6 border-b border-[#0B2E26]">
+        <h3 class="fed md:col-span-6 text-[clamp(2.5rem,5vw,4.5rem)]">Adam</h3>
+        <p class="md:col-span-6"><strong class="font-semibold block">Barber</strong>Allround, van moderne cut tot tijdloze coupe.</p>
+      </li>
+      <li class="grid md:grid-cols-12 gap-x-8 gap-y-2 items-center py-6 border-b border-[#0B2E26]">
+        <h3 class="fed md:col-span-6 text-[clamp(2.5rem,5vw,4.5rem)]">Truc</h3>
+        <p class="md:col-span-6"><strong class="font-semibold block">Barber</strong>Precies, met een coupe die bij jou past.</p>
+      </li>
+      <li class="grid md:grid-cols-12 gap-x-8 gap-y-2 items-center py-6 border-b border-[#0B2E26]">
+        <h3 class="fed md:col-span-6 text-[clamp(2.5rem,5vw,4.5rem)]">Kasper</h3>
+        <p class="md:col-span-6"><strong class="font-semibold block">Junior barber</strong>In opleiding, leergierig en gedreven.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec bg-[#EAF0EC]">
+  <div class="wrap grid lg:grid-cols-12 gap-x-20 gap-y-10 items-center">
+    <div class="lg:col-span-6 trap-links aspect-[3/2]">
+      <img class="vul" style="object-position:30% 50%" src="assets/stock-12.jpg" alt="Scheerkwast en scheermessen op een doek">
+    </div>
+    <div class="lg:col-span-6">
+      <h2 class="fed h2">Thuis ook goed voor de dag</h2>
+      <p class="txt mt-5">Van ons eigen merk: Hybrid Pomade, Heavy Clay en Sea Salt Spray. Vraag in de shop wat bij je haar past.</p>
+      <h3 class="fed text-[1.75rem] mt-8 pt-8 border-t border-[#0B2E26]">Een cadeaubon</h3>
+      <p class="txt mt-3">Voor elk bedrag en netjes ingepakt. Haal hem op in de Schoutenstraat.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec bg-[#BBA662]">
+  <div class="wrap grid lg:grid-cols-12 gap-x-20 gap-y-12">
+    <div class="lg:col-span-6">
+      <h2 class="fed h2">Tot in de Schoutenstraat</h2>
+      <address class="not-italic mt-6 text-xl leading-relaxed">Schoutenstraat 2<br>3512 GB Utrecht</address>
+      <a class="btn btn-groen mt-8 w-full sm:w-auto text-lg" href="tel:+31302593503">Bel 030 259 3503</a>
+      <div class="mt-4 flex flex-col items-start">
+        <a class="lnk" href="mailto:info@anniesbarbershop.nl">info@anniesbarbershop.nl</a>
+        <a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Schoutenstraat+2%2C+3512+GB+Utrecht">Plan je route</a>
+      </div>
+    </div>
+    <div class="lg:col-span-6">
+      <dl class="border-t border-[#0B2E26]">
+        <div class="tijd"><dt>Maandag</dt><dd class="num">Gesloten</dd></div>
+        <div class="tijd"><dt>Dinsdag</dt><dd class="num">10:00-18:00</dd></div>
+        <div class="tijd"><dt>Woensdag</dt><dd class="num">10:00-18:00</dd></div>
+        <div class="tijd"><dt>Donderdag</dt><dd class="num">10:00-18:00</dd></div>
+        <div class="tijd"><dt>Vrijdag</dt><dd class="num">10:00-20:00</dd></div>
+        <div class="tijd"><dt>Zaterdag</dt><dd class="num">09:00-17:00</dd></div>
+        <div class="tijd"><dt>Zondag</dt><dd class="num">10:00-18:00</dd></div>
+      </dl>
+    </div>
+    <p class="lg:col-span-12 text-[15px]">Zelf barbier? Je kunt bij Annie's werken via een vacature of stoelhuur. <a class="underline underline-offset-4 font-semibold" href="mailto:info@anniesbarbershop.nl">Mail ons.</a></p>
+  </div>
+</section>
+
+<footer class="donker bg-[#0B2E26] text-white py-14">
+  <div class="wrap flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 text-[15px]">
+    <div>
+      <p class="fed text-[2rem] text-[#BBA662]">Annie's Barbershop</p>
+      <p class="mt-3">Schoutenstraat 2, 3512 GB Utrecht</p>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-x-8">
+      <a class="lnk" href="tel:+31302593503">030 259 3503</a>
+      <a class="lnk" href="mailto:info@anniesbarbershop.nl">info@anniesbarbershop.nl</a>
+      <a class="lnk" href="https://anniesbarbershop.nl/privacyverklaring/">Privacyverklaring</a>
+    </div>
+  </div>
+</footer>
+
+<div class="belbalk">
+  <a class="btn btn-groen w-full text-lg" href="tel:+31302593503">Bel 030 259 3503</a>
+</div>
+</body>
+</html>
