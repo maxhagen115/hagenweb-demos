@@ -1,640 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Van Dijk Schilders Tiel | Tiel</title>
-  <meta name="description" content="Professioneel schilderwerk en stucwerk voor Tiel en omgeving. Nette afwerking, duurzame materialen.">
-  <meta name="robots" content="noindex">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #0f0f0f; color: #f5f5f5; line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-:root {
-  --accent: #f59e0b; --accent-dark: #d97706; --accent-light: rgba(245,158,11,0.12);
-  --bg: #0f0f0f; --surface: #1a1a1a; --border: #2a2a2a;
-  --text: #f5f5f5; --muted: #a0a0a0; --radius: 14px;
-}
-h1, h2, h3 { line-height: 1.15; font-weight: 800; }
-h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); letter-spacing: -0.02em; }
-h3 { font-size: 1.1rem; font-weight: 700; }
-a { color: inherit; text-decoration: none; }
-
-/* ── Nav ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  height: 68px; display: flex; align-items: center;
-  background: transparent; border-bottom: 1px solid transparent;
-  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
-}
-nav.scrolled {
-  background: rgba(15,15,15,0.97); border-bottom-color: var(--border);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 32px rgba(0,0,0,0.4);
-}
-.nav-inner {
-  width: 100%; max-width: 1280px; margin: 0 auto;
-  padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
-}
-.nav-logo { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: #fff; transition: color 0.4s; }
-.nav-logo span { color: var(--accent); }
-nav.scrolled .nav-logo { color: #f5f5f5; }
-.nav-links { display: flex; gap: 36px; list-style: none; }
-.nav-links a { font-size: 0.875rem; color: rgba(255,255,255,0.78); font-weight: 500; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: #fff; }
-nav.scrolled .nav-links a { color: #a0a0a0; }
-nav.scrolled .nav-links a:hover, nav.scrolled .nav-links a.active { color: #f5f5f5; }
-.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
-.nav-hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: background 0.4s; }
-nav.scrolled .nav-hamburger span { background: #f5f5f5; }
-.nav-mobile-menu {
-  display: none; position: fixed; top: 68px; left: 0; right: 0;
-  background: rgba(15,15,15,0.97); backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border); z-index: 99;
-  padding: 16px 24px 24px; flex-direction: column; gap: 4px;
-}
-.nav-mobile-menu.open { display: flex; }
-.nav-mobile-menu a { padding: 12px 4px; font-size: 1rem; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--border); }
-
-/* ── Hero ── */
-.hero {
-  min-height: 100vh; padding-top: 68px;
-  position: relative; display: flex; align-items: center; overflow: hidden;
-}
-.hero-photo-bg {
-  position: absolute; inset: 0; background-size: cover; background-position: center;
-  animation: kenburns 20s ease-in-out infinite alternate; z-index: 0;
-}
-@keyframes kenburns {
-  0%   { transform: scale(1.05) translate(0, 0); }
-  100% { transform: scale(1.15) translate(-2%, -1%); }
-}
-.hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.3) 100%); }
-.hero-fade-bottom {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
-  background: linear-gradient(to top, #0f0f0f, transparent);
-}
-.hero-inner {
-  position: relative; z-index: 2;
-  max-width: 1280px; margin: 0 auto; padding: 0 32px; width: 100%;
-}
-.hero-inner h1 { color: #fff; margin-bottom: 24px; max-width: 720px; }
-.hero-inner h1 em { font-style: normal; color: var(--accent); }
-.hero-sub { color: rgba(255,255,255,0.82); font-size: 1.1rem; margin-bottom: 44px; max-width: 520px; line-height: 1.8; }
-.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
-
-/* ── Page hero (subpagina's) ── */
-.page-hero {
-  padding: 148px 32px 88px; background-size: cover; background-position: center;
-  position: relative; overflow: hidden;
-}
-.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.3) 100%); }
-.page-hero-inner { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; }
-.page-hero-inner .section-label { color: rgba(255,255,255,0.7); }
-.page-hero-inner h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); margin-top: 8px; }
-
-/* ── Buttons ── */
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 32px; border-radius: 0; font-weight: 700;
-  font-size: 0.95rem; cursor: pointer; transition: all 0.22s; border: none; letter-spacing: 0.02em;
-}
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
-.btn-ghost {
-  background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.35);
-  color: #fff; backdrop-filter: blur(8px);
-}
-.btn-ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
-.btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
-.btn-outline:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
-
-/* ── Gedeelde layout ── */
-section { padding: 100px 32px; }
-.container { max-width: 1280px; margin: 0 auto; }
-.section-label {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
-}
-.section-title { margin-bottom: 18px; color: var(--text); }
-.section-sub { color: var(--muted); max-width: 540px; font-size: 1.05rem; margin-bottom: 60px; line-height: 1.75; }
-
-/* ── Featured diensten (home) ── */
-.diensten-featured {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch;
-}
-.featured-left { display: flex; flex-direction: column; }
-.featured-right { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
-.dienst-card {
-  background: var(--surface); border: 1px solid var(--border);
-  overflow: hidden; cursor: pointer;
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  display: flex; flex-direction: column;
-}
-.dienst-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
-.dienst-card.featured { flex: 1; }
-.dienst-foto-wrap { overflow: hidden; position: relative; }
-.dienst-foto { width: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
-.dienst-card.featured .dienst-foto { height: 320px; }
-.dienst-card.small .dienst-foto { height: 180px; }
-.dienst-card:hover .dienst-foto { transform: scale(1.06); }
-.dienst-foto-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.4)); }
-.dienst-badge {
-  position: absolute; top: 14px; left: 14px; z-index: 3;
-  background: var(--accent); color: #fff;
-  font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; padding: 5px 12px;
-}
-.dienst-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
-.dienst-card.small .dienst-body { padding: 20px 24px; }
-.dienst-nummer { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
-.dienst-card h3 { margin-bottom: 10px; font-size: 1.05rem; color: var(--text); }
-.dienst-card p { color: var(--muted); font-size: 0.875rem; line-height: 1.65; flex: 1; }
-.dienst-lees-meer {
-  display: inline-block; margin-top: 16px;
-  padding: 9px 20px; font-size: 0.8rem; font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  border: 1.5px solid var(--accent); color: var(--accent);
-  background: transparent; cursor: pointer; transition: background 0.2s, color 0.2s;
-  text-decoration: none; align-self: flex-start;
-}
-.dienst-card:hover .dienst-lees-meer { background: var(--accent); color: #fff; }
-
-/* ── Alternating diensten rijen ── */
-.dienst-row {
-  display: grid; grid-template-columns: 55fr 45fr;
-  min-height: 440px; border-bottom: 1px solid var(--border);
-}
-.dienst-row.reverse { grid-template-columns: 45fr 55fr; }
-.dienst-row-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dienst-row-content {
-  padding: 64px 56px; display: flex; flex-direction: column; justify-content: center;
-  background: var(--surface);
-}
-.dienst-row.reverse .dienst-row-content { order: -1; background: var(--bg); }
-.dienst-row-num {
-  font-size: 3rem; font-weight: 800; color: var(--accent); opacity: 0.15;
-  line-height: 1; margin-bottom: 12px;
-}
-.dienst-row-content h3 { font-size: 1.5rem; margin-bottom: 16px; color: var(--text); }
-.dienst-row-content p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 28px; }
-.dienst-row-cta {
-  align-self: flex-start; padding: 11px 28px;
-  border: 1.5px solid var(--accent); color: var(--accent);
-  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-  transition: background 0.2s, color 0.2s; text-decoration: none;
-}
-.dienst-row-cta:hover { background: var(--accent); color: #fff; }
-
-/* ── Accent band (seizoen/actie) ── */
-.accent-band {
-  background: var(--accent); padding: 28px 32px; text-align: center;
-}
-.accent-band p {
-  color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 0.02em;
-}
-.accent-band strong { opacity: 0.7; font-weight: 400; font-size: 0.9rem; margin-left: 12px; }
-
-/* ── Over ons ── */
-.over-ons-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.over-ons-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stats-badge-wrap { position: relative; grid-column: 1 / -1; }
-.stats-badge-wrap img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; display: block; }
-.over-ons-foto-small { width: 100%; height: 155px; object-fit: cover; border-radius: 10px; display: block; }
-.stats-badge {
-  position: absolute; bottom: -16px; right: 20px;
-  background: var(--accent); color: #fff; padding: 18px 22px; text-align: center;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.25); z-index: 2;
-}
-.stats-num { font-size: 1.8rem; font-weight: 800; line-height: 1; display: block; }
-.stats-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; display: block; margin-top: 4px; }
-.over-ons-tekst p { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 22px; }
-.over-ons-pilaren { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
-.over-ons-pilaar { padding: 20px; border-left: 3px solid var(--accent); background: #1a1a1a; }
-.pilaar-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-.over-ons-pilaar p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
-
-/* ── Waarden op over-ons pagina ── */
-.waarden-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-.waarde-card { padding: 36px 28px; border: 1px solid var(--border); background: var(--surface); }
-.waarde-num { font-size: 2.4rem; font-weight: 800; color: var(--accent); opacity: 0.15; line-height: 1; margin-bottom: 12px; }
-.waarde-card h3 { margin-bottom: 12px; font-size: 1.05rem; }
-.waarde-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
-.galerij-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 72px; }
-.galerij-foto { width: 100%; height: 240px; object-fit: cover; display: block; }
-
-/* ── Testimonial ── */
-.testimonial-wrap {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-  padding: 56px 64px; max-width: 820px; margin: 0 auto; text-align: center; position: relative;
-}
-.quote-mark { font-size: 6rem; line-height: 0.6; color: var(--accent); opacity: 0.12; font-family: Georgia, serif; position: absolute; top: 32px; left: 48px; }
-.stars { color: #fbbf24; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 24px; }
-.testimonial-tekst { font-size: 1.2rem; line-height: 1.75; font-style: italic; color: var(--text); margin-bottom: 28px; position: relative; z-index: 1; }
-.testimonial-naam { font-weight: 700; color: var(--accent); font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.testimonial-functie { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
-.review-platforms { display:flex; justify-content:center; gap:16px; margin-top:40px; flex-wrap:wrap; }
-
-/* ── FAQ ── */
-.faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-details { background: #1a1a1a; border: 1px solid var(--border); overflow: hidden; transition: border-color 0.2s; }
-details[open] { border-color: var(--accent); }
-summary {
-  padding: 22px 28px; font-weight: 600; cursor: pointer; list-style: none;
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 0.95rem; color: var(--text);
-}
-summary::-webkit-details-marker { display: none; }
-.faq-icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); transition: transform 0.2s; }
-details[open] .faq-icon { transform: rotate(45deg); }
-.faq-answer { padding: 0 28px 24px; color: var(--muted); font-size: 0.92rem; line-height: 1.75; }
-
-/* ── Contact ── */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-.contact-info-side p { color: var(--muted); margin-bottom: 32px; line-height: 1.75; font-size: 1rem; }
-.contact-details { display: flex; flex-direction: column; gap: 16px; }
-.contact-row { display: flex; align-items: center; gap: 14px; font-size: 0.95rem; color: var(--text); }
-.contact-icon-wrap {
-  width: 44px; height: 44px; border-radius: 10px;
-  background: var(--surface); border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.contact-icon-wrap svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
-.form-row { margin-bottom: 18px; }
-.form-row label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.form-row input, .form-row textarea, .form-row select {
-  width: 100%; padding: 13px 16px;
-  background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px;
-  color: var(--text); font-size: 0.95rem; font-family: inherit; outline: none; transition: border-color 0.2s;
-  appearance: none; -webkit-appearance: none;
-}
-.form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--accent); }
-.form-row textarea { min-height: 120px; resize: vertical; }
-.form-submit {
-  width: 100%; padding: 15px; background: var(--accent); color: #fff;
-  border: none; font-weight: 700; font-size: 0.95rem;
-  cursor: pointer; transition: all 0.22s; font-family: inherit;
-  letter-spacing: 0.04em; text-transform: uppercase;
-}
-.form-submit:hover { background: var(--accent-dark); transform: translateY(-1px); }
-
-/* ── Openingstijden ── */
-.tijden-blok { margin-top: 40px; }
-.tijden-titel { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-.tijden-tabel { width: 100%; border-collapse: collapse; }
-.tijden-tabel tr { border-bottom: 1px solid var(--border); }
-.tijden-tabel td { padding: 10px 0; font-size: 0.875rem; color: var(--muted); }
-.tijden-tabel td:first-child { font-weight: 600; color: var(--text); width: 50%; }
-
-/* ── WhatsApp knop ── */
-.whatsapp-btn {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
-  padding: 13px 24px; background: #25d366; color: #fff;
-  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
-  transition: all 0.22s; text-decoration: none;
-}
-.whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
-.whatsapp-btn svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
-
-/* ── CTA band ── */
-.cta-band { background: #080808; padding: 96px 32px; text-align: center; }
-.cta-band-inner { max-width: 680px; margin: 0 auto; }
-.cta-band h2 { color: #fff; margin-bottom: 16px; }
-.cta-band p { color: rgba(255,255,255,0.5); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.8; }
-.btn-cta-accent {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 40px; background: var(--accent); color: #fff;
-  font-weight: 700; font-size: 1rem; letter-spacing: 0.02em;
-  cursor: pointer; transition: all 0.22s; text-decoration: none;
-}
-.btn-cta-accent:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
-
-/* ── Footer 4-kolom ── */
-footer {
-  background: #080808; border-top: 1px solid #1e1e1e;
-  padding: 64px 32px 32px;
-}
-.footer-4col {
-  max-width: 1280px; margin: 0 auto;
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
-  padding-bottom: 56px;
-}
-.footer-col-title { color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-col ul a { color: #64748b; font-size: 0.875rem; transition: color 0.2s; }
-.footer-col ul a:hover { color: #fff; }
-.footer-col ul li span { color: #64748b; font-size: 0.875rem; }
-.footer-col-brand .footer-logo { font-weight: 800; font-size: 1.05rem; color: #fff; margin-bottom: 14px; display: block; }
-.footer-col-brand .footer-logo span { color: var(--accent); }
-.footer-col-brand p { color: #64748b; font-size: 0.875rem; line-height: 1.75; max-width: 240px; }
-.footer-bottom { max-width: 1280px; margin: 0 auto; border-top: 1px solid #1e1e1e; padding-top: 24px; color: #444444; font-size: 0.8rem; }
-
-/* ── Demo banner ── */
-.demo-banner {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
-  background: #111; color: #fff; text-align: center;
-  padding: 11px 16px; font-size: 0.82rem; font-weight: 600;
-  border-top: 2px solid var(--accent);
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-}
-.demo-banner a { color: var(--accent); text-decoration: underline; font-weight: 700; }
-
-/* ── Reveal ── */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .footer-4col { grid-template-columns: 1fr 1fr; gap: 36px; }
-  .galerij-grid { grid-template-columns: repeat(2, 1fr); }
-  .diensten-featured { grid-template-columns: 1fr; }
-  .featured-right { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-}
-@media (max-width: 768px) {
-  section { padding: 64px 20px; }
-  .cta-band { padding: 64px 20px; }
-  .accent-band { padding: 22px 20px; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-  .hero-inner { padding: 0 20px; }
-  .over-ons-split { grid-template-columns: 1fr; gap: 40px; }
-  .over-ons-fotos { display: block; }
-  .stats-badge-wrap img { height: 260px; }
-  .over-ons-foto-small { display: none; }
-  .over-ons-pilaren { grid-template-columns: 1fr; }
-  .waarden-grid { grid-template-columns: 1fr; }
-  .galerij-grid { grid-template-columns: 1fr 1fr; }
-  .dienst-row { grid-template-columns: 1fr; min-height: auto; }
-  .dienst-row.reverse { grid-template-columns: 1fr; }
-  .dienst-row-img { height: 260px; }
-  .dienst-row-content { padding: 36px 24px; order: 0 !important; }
-  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-  .testimonial-wrap { padding: 36px 24px; }
-  .footer-4col { grid-template-columns: 1fr; gap: 28px; padding-bottom: 40px; }
-  .page-hero { padding: 128px 20px 60px; }
-  .featured-right { grid-template-columns: 1fr; }
-}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Dijk Schilders Tiel | Schilder in Tiel, binnen en buiten</title>
+<meta name="description" content="Schilder in Tiel voor woningen en bedrijfspanden, met eigen hoogwerker en steigers. Bel 0344 846 853.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B7A3D'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primer:'#E9EDEC',roller:'#C5CDCB',antraciet:'#1F2B28',groen:'#1B7A3D',donkergroen:'#145F2F',zacht:'#4A5753'},fontFamily:{kop:['"Sofia Sans Extra Condensed"','"Arial Narrow"','sans-serif'],tekst:['"Libre Franklin"','system-ui','sans-serif']}}}}
+</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<style type="text/tailwindcss">
+  html{scroll-behavior:smooth}
+  body{@apply bg-primer text-antraciet font-tekst text-[17px] md:text-lg leading-[1.6]}
+  h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(2.75rem,5vw,4.5rem)}
+  h3{font-size:2rem}
+  p{max-width:60ch}
+  :focus-visible{outline:3px solid #1F2B28;outline-offset:3px}
+  .op-donker :focus-visible{outline-color:#fff}
+  .wrap{@apply mx-auto max-w-[1280px] px-5 md:px-10}
+  .sectie{@apply py-16 md:py-28}
+  .knop{@apply inline-flex items-center justify-center rounded-[4px] bg-groen px-8 h-[60px] text-lg font-semibold text-white transition-colors hover:bg-donkergroen}
+  .veld{@apply mt-1 w-full rounded-[4px] border border-[#8A9692] bg-white px-3 py-3 text-base}
+</style>
+<style>
+  /* Herofoto: verfbanen */
+  .banen{clip-path:polygon(0 16%,33.34% 16%,33.34% 6%,66.67% 6%,66.67% 0,100% 0,100% 96%,66.67% 96%,66.67% 100%,33.34% 100%,33.34% 94%,0 94%)}
+  .hero-img{position:absolute;width:313%;max-width:none;height:auto;left:-50%;top:-72%}
+  .rol{display:none}
+  .anim .rol{display:block;position:absolute;top:0;bottom:0;background:#E9EDEC;transform-origin:top;transform:scaleY(0);animation:rol .6s cubic-bezier(.65,0,.35,1) backwards}
+  @keyframes rol{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+  @media (min-width:1024px){
+    .banen{clip-path:polygon(0 24%,25% 24%,25% 16%,50% 16%,50% 8%,75% 8%,75% 0,100% 0,100% 96%,75% 96%,75% 100%,50% 100%,50% 94%,25% 94%,25% 100%,0 100%)}
+    .hero-img{left:0;top:0;width:100%;height:139%;object-fit:cover;object-position:31% 0}
+  }
+  .onder-banen{clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 92%,0 92%)}
+  .boven-banen{clip-path:polygon(0 7%,50% 7%,50% 0,100% 0,100% 100%,0 100%)}
+  .kader{position:relative;overflow:hidden;background:#1B7A3D}
+  .kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.15)}
+  .kader::after{content:"";position:absolute;inset:0;background:#1B7A3D;opacity:.55;mix-blend-mode:multiply}
+  @media (min-width:768px){
+    .baan-1{height:200px}.baan-2{height:280px}.baan-3{height:360px}.baan-4{height:460px}
+  }
+</style>
   <script src="/teller.js" defer></script>
 </head>
-<body>
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Van<span>.</span></a>
-    <ul class="nav-links"><li><a href="index.html" class="active">Home</a></li><li><a href="diensten.html" class="">Diensten</a></li><li><a href="over-ons.html" class="">Over ons</a></li><li><a href="contact.html" class="">Contact</a></li></ul>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+<body class="pb-14 md:pb-0">
+
+<div class="op-donker bg-antraciet px-4 py-2 text-center text-[14px] leading-snug text-white">
+  Demo voor Van Dijk Schilders Tiel, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="wrap flex h-[72px] items-center justify-between gap-3 md:h-20">
+  <a href="#top" class="flex items-center gap-2.5 font-kop text-[1.35rem] leading-none sm:text-3xl">
+    <svg class="h-7 w-7 shrink-0 md:h-8 md:w-8" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="3" width="23" height="10" rx="2" fill="#1B7A3D"/>
+      <path d="M25 8h4v9H15v5" fill="none" stroke="#1F2B28" stroke-width="2.5"/>
+      <rect x="12.5" y="21" width="5" height="10" rx="1.5" fill="#1F2B28"/>
+    </svg>
+    <span>Van Dijk Schilders Tiel</span>
+  </a>
+  <div class="flex items-center gap-10">
+    <nav class="hidden gap-8 text-base md:flex" aria-label="Hoofdmenu">
+      <a class="hover:text-groen" href="#diensten">Diensten</a>
+      <a class="hover:text-groen" href="#werkwijze">Werkwijze</a>
+      <a class="hover:text-groen" href="#contact">Contact</a>
+    </nav>
+    <a class="whitespace-nowrap text-sm font-semibold underline decoration-groen decoration-2 underline-offset-4 sm:text-base" href="tel:+31344846853">0344 846 853</a>
   </div>
-</nav>
-<div class="nav-mobile-menu" id="nav-mobile-menu"><a href="index.html" class="active">Home</a><a href="diensten.html" class="">Diensten</a><a href="over-ons.html" class="">Over ons</a><a href="contact.html" class="">Contact</a></div>
-<section class="hero">
-  <div class="hero-photo-bg" style="background-image:url('https://images.pexels.com/photos/5799140/pexels-photo-5799140.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940');"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-fade-bottom"></div>
-  <div class="hero-inner">
-    <h1 class="reveal">Van Dijk Schilders<br><em>Tiel</em></h1>
-    <p class="hero-sub reveal reveal-delay-1">Professioneel schilderwerk en stucwerk voor Tiel en omgeving. Nette afwerking, duurzame materialen.</p>
-    <div class="hero-cta reveal reveal-delay-2">
-      <a href="contact.html" class="btn btn-primary">Vraag een offerte</a>
-      <a href="contact.html" class="btn btn-ghost">Contact</a>
+</header>
+
+<main id="top">
+<section class="lg:grid lg:grid-cols-12 lg:items-center">
+  <div class="px-5 pb-10 pt-6 md:px-10 lg:col-span-5 lg:py-0 lg:pl-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] lg:pr-6">
+    <p class="mb-3 font-semibold text-zacht">Schilder in Tiel</p>
+    <h1 class="text-[clamp(4rem,9vw,8.5rem)]">Geen kozijn te hoog.</h1>
+    <p class="mt-6 max-w-[29rem] text-zacht">Binnen, buiten of boven in de gevel: wij schilderen het strak. Met een eigen hoogwerker en steigers komen we ook waar een ladder ophoudt.</p>
+    <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+      <a class="knop w-full sm:w-auto" href="tel:+31344846853">Bel 0344 846 853</a>
+      <a class="font-semibold underline underline-offset-4 hover:text-groen" href="#contact">Of stuur een bericht</a>
     </div>
+    <p class="mt-5 text-[15px] text-zacht">5 sterren op Google, uit 52 reviews</p>
+  </div>
+  <div class="banen relative h-[360px] overflow-hidden lg:col-span-7 lg:h-[min(700px,calc(100vh-130px))] lg:min-h-[560px]">
+    <img class="hero-img" src="assets/stock-08.jpg" alt="Twee schilders werken aan de ramen en luiken van een bakstenen gevel">
+    <span class="rol left-0 w-1/3 lg:w-1/4" aria-hidden="true"></span>
+    <span class="rol left-1/3 w-1/3 lg:left-1/4 lg:w-1/4" style="animation-delay:.14s" aria-hidden="true"></span>
+    <span class="rol left-2/3 w-1/3 lg:left-1/2 lg:w-1/4" style="animation-delay:.28s" aria-hidden="true"></span>
+    <span class="rol left-3/4 w-1/4 !hidden lg:!block" style="animation-delay:.42s" aria-hidden="true"></span>
   </div>
 </section>
-<section>
-  <div class="container">
-    <div class="section-label">Wat wij doen</div>
-    <h2 class="section-title reveal">Onze diensten</h2>
-    <p class="section-sub reveal reveal-delay-1"></p>
-    <div class="diensten-featured">
-      <div class="featured-left reveal"><div class="dienst-card featured">
-          <div class="dienst-foto-wrap">
-            <img class="dienst-foto" style="height:320px" src="https://images.pexels.com/photos/5583116/pexels-photo-5583116.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Binnenschilderwerk" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-0/800/600'">
-            <div class="dienst-foto-overlay"></div>
-            <div class="dienst-badge">Binnenschilderwerk</div>
-          </div>
-          <div class="dienst-body">
-            <div class="dienst-nummer">01</div>
-            <h3>Binnenschilderwerk</h3>
-            <p>Wand, plafond en houtwerk in uw woning met aandacht voor detail.</p>
-            <a href="diensten.html" class="dienst-lees-meer">Bekijk alle diensten &rarr;</a>
-          </div>
-        </div></div>
-      <div class="featured-right reveal reveal-delay-1">
-        <div class="dienst-card small">
-          <div class="dienst-foto-wrap">
-            <img class="dienst-foto" style="height:180px" src="https://images.pexels.com/photos/33513858/pexels-photo-33513858.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Buitenschilderwerk" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-1/800/600'">
-            <div class="dienst-foto-overlay"></div>
-            <div class="dienst-badge">Buitenschilderwerk</div>
-          </div>
-          <div class="dienst-body">
-            <div class="dienst-nummer">02</div>
-            <h3>Buitenschilderwerk</h3>
-            <p>Gevel, kozijn en timmerwerk beschermd tegen weer en erosie.</p>
-            <a href="diensten.html" class="dienst-lees-meer">Bekijk alle diensten &rarr;</a>
-          </div>
-        </div>
-        <div class="dienst-card small">
-          <div class="dienst-foto-wrap">
-            <img class="dienst-foto" style="height:180px" src="https://images.pexels.com/photos/6474346/pexels-photo-6474346.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Spuitwerk &amp; lakken" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-2/800/600'">
-            <div class="dienst-foto-overlay"></div>
-            <div class="dienst-badge">Spuitwerk</div>
-          </div>
-          <div class="dienst-body">
-            <div class="dienst-nummer">03</div>
-            <h3>Spuitwerk &amp; lakken</h3>
-            <p>Professioneel spuitwerk voor deuren, kasten en overige oppervlakken.</p>
-            <a href="diensten.html" class="dienst-lees-meer">Bekijk alle diensten &rarr;</a>
-          </div>
-        </div>
-      </div>
+
+<section class="sectie mt-16 bg-white md:mt-24">
+  <div class="wrap">
+    <h2>Kunnen we erbij? Ja.</h2>
+    <p class="mt-5 text-zacht">Een hoge gevel of een lastige hoek: we kiezen het materieel dat veilig is en past bij uw pand.</p>
+    <ul class="mt-10 flex flex-col gap-2 md:mt-14 md:grid md:grid-cols-4 md:items-end md:gap-0">
+      <li class="baan-1 w-[70%] bg-roller p-5 md:w-auto md:p-6"><h3>Ladders</h3><p class="mt-2 text-base">Voor het gewone werk aan huis.</p></li>
+      <li class="baan-2 w-[80%] bg-[#B9C3C0] p-5 md:w-auto md:p-6"><h3>Uitwijkconsoles</h3><p class="mt-2 text-base">Om uitstekende delen heen.</p></li>
+      <li class="baan-3 w-[90%] bg-roller p-5 md:w-auto md:p-6"><h3>Steigers</h3><p class="mt-2 text-base">Voor een hele gevel.</p></li>
+      <li class="baan-4 w-full bg-groen p-5 text-white md:w-auto md:p-6"><h3>Eigen hoogwerker</h3><p class="mt-2 text-base">Voor de plekken waar de rest stopt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="diensten" class="sectie">
+  <div class="wrap">
+    <h2>Van voordeur tot bedrijfspand</h2>
+    <div class="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-8">
+      <article class="md:col-span-7">
+        <img class="onder-banen aspect-[3/2] w-full object-cover" src="assets/stock-06.jpg" alt="Twee groene luiken in een witte muur onder een dakgoot">
+        <h3 class="mt-5">Buiten</h3>
+        <p class="mt-2 text-zacht">Buitenwerk rondom uw woning, met professionele verf die tegen weer en wind kan.</p>
+      </article>
+      <article class="md:col-span-5 md:mt-24">
+        <img class="aspect-[4/5] w-full object-cover" style="object-position:53% 50%" src="assets/stock-07.jpg" alt="Man op een trap plakt een wand binnen af">
+        <h3 class="mt-5">Binnen</h3>
+        <p class="mt-2 text-zacht">Een kamer of het hele huis. Netjes afgewerkt, met advies over kleur en verfsoort.</p>
+      </article>
+      <article class="bg-antraciet p-7 text-white md:col-span-12 md:grid md:grid-cols-12 md:items-center md:gap-8 md:p-12">
+        <h3 class="md:col-span-5 md:!text-5xl">Zakelijk</h3>
+        <p class="mt-3 md:col-span-7 md:mt-0">Kantoren, winkels en bedrijfspanden. We stemmen het werk af, zodat u zo min mogelijk hinder heeft.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="over-ons-split">
-      <div class="over-ons-fotos reveal">
-        <div class="stats-badge-wrap">
-          <img src="https://images.pexels.com/photos/6764289/pexels-photo-6764289.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="Van Dijk Schilders Tiel" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-oo/1200/600'">
-          <div class="stats-badge"><span class="stats-num">200+</span><span class="stats-label">projecten</span></div>
-        </div>
-        <img class="over-ons-foto-small" src="https://images.pexels.com/photos/36035072/pexels-photo-36035072.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-oo2/600/300'">
-        <img class="over-ons-foto-small" src="https://images.pexels.com/photos/5682948/pexels-photo-5682948.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hw-oo3/600/300'">
-      </div>
-      <div class="over-ons-tekst">
-        <div class="section-label">Over ons</div>
-        <h2 class="section-title reveal">Van Dijk Schilders Tiel</h2>
-        <p class="reveal reveal-delay-1">Van Dijk Schilders Tiel is een ervaren schildersbedrijf dat particulieren en bedrijven in Tiel en omgeving van professioneel schilderwerk voorziet. Met aandacht voor detail en gebruik van kwalitatieve materialen leveren we werk af waar je jaren plezier van hebt..</p>
-        <div class="over-ons-pilaren reveal reveal-delay-2"><div class="over-ons-pilaar"><div class="pilaar-num">01</div><p>Duurzame verfsoorten voor langdurig resultaat</p></div><div class="over-ons-pilaar"><div class="pilaar-num">02</div><p>Nette werkwijze, grondige voorbereiding</p></div><div class="over-ons-pilaar"><div class="pilaar-num">03</div><p>Lokaal vakbedrijf in Tiel en regio</p></div></div>
-        <a href="over-ons.html" class="btn btn-outline reveal reveal-delay-3">Ons volledige verhaal</a>
-      </div>
+<section id="werkwijze" class="sectie bg-white">
+  <div class="wrap grid gap-10 md:grid-cols-12 md:items-center md:gap-8">
+    <div class="md:col-span-5">
+      <img class="boven-banen aspect-[4/5] w-full object-cover" style="object-position:60% 50%" src="assets/stock-05.jpg" alt="Verfroller op een emmer verf, met een kwast ernaast">
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h2>Raymond komt eerst even kijken</h2>
+      <ol class="mt-10 divide-y divide-roller border-y border-roller">
+        <li class="flex gap-6 py-6"><span class="w-8 shrink-0 font-kop text-5xl leading-none text-groen" aria-hidden="true">1</span><div><h3>Langskomen</h3><p class="mt-1 text-zacht">Raymond van Dijk bespreekt bij u thuis of op de zaak wat u wilt. Vrijblijvend.</p></div></li>
+        <li class="flex gap-6 py-6"><span class="w-8 shrink-0 font-kop text-5xl leading-none text-groen" aria-hidden="true">2</span><div><h3>Advies en prijs</h3><p class="mt-1 text-zacht">U krijgt advies over kleur, verf en aanpak, en daarna een duidelijke prijsopgave.</p></div></li>
+        <li class="flex gap-6 py-6"><span class="w-8 shrink-0 font-kop text-5xl leading-none text-groen" aria-hidden="true">3</span><div><h3>Schilderen</h3><p class="mt-1 text-zacht">Groot of klein werk, met dezelfde zorg voor de afwerking.</p></div></li>
+        <li class="flex gap-6 py-6"><span class="w-8 shrink-0 font-kop text-5xl leading-none text-groen" aria-hidden="true">4</span><div><h3>Bijhouden</h3><p class="mt-1 text-zacht">Wilt u het mooi houden? Dan maken we een onderhoudsplan op maat.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
-<section id="referenties">
-  <div class="container">
-    <div class="section-label" style="text-align:center;">Ervaringen</div>
-    <h2 class="section-title reveal" style="text-align:center; margin-bottom:48px;">Wat klanten zeggen</h2>
-    <div class="testimonial-wrap reveal">
-      <div class="quote-mark">"</div>
-      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p class="testimonial-tekst">"Professioneel werk, nette jongens die goed communiceren en binnen de afgesproken tijd klaar zijn."</p>
-      <div class="testimonial-naam">Mark de Vries</div>
-      <div class="testimonial-functie">Klant, Tiel</div>
-    </div>
-    <div class="review-platforms reveal" style="display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap;">
-      <a href="#" onclick="return false;" class="review-btn review-btn-google" style="
-        display:inline-flex;align-items:center;gap:10px;
-        padding:13px 24px;border-radius:0;font-weight:700;font-size:0.88rem;
-        border:2px solid #dadce0;background:#fff;color:#3c4043;cursor:pointer;
-        transition:box-shadow 0.2s;text-decoration:none;letter-spacing:0.02em;
-      ">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-        </svg>
-        Bekijk Google reviews
-      </a>
-      <a href="#" onclick="return false;" class="review-btn review-btn-trustpilot" style="
-        display:inline-flex;align-items:center;gap:10px;
-        padding:13px 24px;border-radius:0;font-weight:700;font-size:0.88rem;
-        border:2px solid #00b67a;background:#00b67a;color:#fff;cursor:pointer;
-        transition:background 0.2s;text-decoration:none;letter-spacing:0.02em;
-      ">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-        </svg>
-        Trustpilot beoordelingen
-      </a>
+
+<section class="py-16 md:py-24">
+  <div class="wrap">
+    <h2>Hier komen jullie eigen foto's</h2>
+    <p class="mt-4 text-zacht">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-3 items-start gap-2 md:gap-4">
+      <div class="kader h-[220px]"><img src="assets/stock-04.jpg" alt="Gebruikte kwasten op een vensterbank"></div>
+      <div class="kader mt-8 h-[220px]"><img src="assets/stock-02.jpg" alt="Verfroller op een muur"></div>
+      <div class="kader mt-4 h-[220px]"><img style="object-position:50% 85%" src="assets/stock-11.jpg" alt="Hand met een brede kwast bij een trap"></div>
     </div>
   </div>
 </section>
-<section id="faq">
-  <div class="container">
-    <div class="section-label" style="text-align:center;">Veelgestelde vragen</div>
-    <h2 class="section-title reveal" style="text-align:center; margin-bottom:48px;">FAQ</h2>
-    <div class="faq-list reveal"><details>
-      <summary>Hoeveel kost een verfbeurt voor mijn huis?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-      <div class="faq-answer">Dat hangt af van grootte en conditie. We geven graag vrijblijvend advies en offerte na inspectie ter plaatse.</div>
-    </details><details>
-      <summary>Hoe lang duurt het schilderwerk?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-      <div class="faq-answer">Dat varieert per project. We geven inzicht in planning en zorgen voor zo min mogelijk hinder.</div>
-    </details><details>
-      <summary>Werken jullie ook buiten Tiel?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-      <div class="faq-answer">Ja, we opereren in Tiel en omgeving. Bel ons voor overleg over jouw locatie.</div>
-    </details><details>
-      <summary>Welke verfsoorten gebruiken jullie?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-      <div class="faq-answer">We werken met duurzame, milieubewuste verven die lang meegaan en goed tegen weer kunnen.</div>
-    </details></div>
+
+<section id="contact" class="op-donker sectie bg-groen text-white">
+  <div class="wrap grid gap-12 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-6">
+      <h2>Vertel ons wat er geschilderd moet worden</h2>
+      <a class="mt-10 block font-kop text-7xl leading-none hover:underline md:text-8xl" href="tel:+31344846853">0344 846 853</a>
+      <p class="mt-4">Mobiel: <a class="font-semibold underline underline-offset-4" href="tel:+31639843593">06 39 84 35 93</a></p>
+      <p class="mt-1 break-words"><a class="underline underline-offset-4" href="mailto:vandijkschilderstiel@outlook.com">vandijkschilderstiel@outlook.com</a></p>
+      <address class="mt-6 not-italic">Meeuwstraat 11<br>4005 VS Tiel</address>
+      <p class="mt-6">Maandag t/m zaterdag 09:00–17:00, zondag gesloten</p>
+      <p class="mt-1">5 sterren op Google, uit 52 reviews</p>
+    </div>
+    <form id="formulier" action="#contact" class="self-start bg-white p-6 text-antraciet md:col-span-5 md:col-start-8 md:p-9 [&_:focus-visible]:!outline-antraciet">
+      <label class="block text-base font-semibold">Naam<input class="veld font-normal" name="naam" autocomplete="name" required></label>
+      <label class="mt-4 block text-base font-semibold">E-mailadres<input class="veld font-normal" type="email" name="email" autocomplete="email" required></label>
+      <label class="mt-4 block text-base font-semibold">Telefoon<input class="veld font-normal" type="tel" name="telefoon" autocomplete="tel"></label>
+      <label class="mt-4 block text-base font-semibold">Bericht<textarea class="veld font-normal" name="bericht" rows="4" required></textarea></label>
+      <button class="knop mt-6 w-full" type="submit">Verstuur bericht</button>
+      <p id="melding" class="mt-4 text-base font-semibold" role="status"></p>
+    </form>
   </div>
 </section>
-<section class="cta-band">
-  <div class="cta-band-inner reveal">
-    <h2>Klaar om te beginnen?</h2>
-    <p>Neem vandaag nog contact op met Van Dijk Schilders Tiel voor een vrijblijvend gesprek.</p>
-    <a href="contact.html" class="btn-cta-accent">Vraag een offerte &rarr;</a>
+</main>
+
+<footer class="op-donker bg-antraciet py-6 text-[15px] text-white">
+  <div class="wrap flex flex-wrap gap-x-8 gap-y-2">
+    <span>Van Dijk Schilders Tiel</span>
+    <span>KvK 66376408</span>
+    <a class="underline underline-offset-4" href="https://www.vandijkschilderstiel.nl/algemene-voorwaarden">Algemene voorwaarden</a>
   </div>
-</section>
-<footer>
-  <div class="footer-4col">
-    <div class="footer-col footer-col-brand">
-      <a href="index.html" class="footer-logo">Van<span>.</span></a>
-      <p>Professioneel, betrouwbaar en persoonlijk. Wij staan altijd voor u klaar.</p>
-    </div>
-    <div class="footer-col"><div class="footer-col-title">Navigatie</div>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="diensten.html">Diensten</a></li>
-        <li><a href="over-ons.html">Over ons</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-col"><div class="footer-col-title">Diensten</div><ul><li><a href="diensten.html">Binnenschilderwerk</a></li><li><a href="diensten.html">Buitenschilderwerk</a></li><li><a href="diensten.html">Spuitwerk &amp; lakken</a></li></ul></div>
-    <div class="footer-col"><div class="footer-col-title">Contact</div><ul><li><a href="tel:0344846853">0344 846 853</a></li><li><a href="mailto:support@jouwweb.nl">support@jouwweb.nl</a></li><li><span>Tiel</span></li></ul></div>
-  </div>
-  <div class="footer-bottom"><p>&copy; 2025 Van Dijk Schilders Tiel. Alle rechten voorbehouden. Website door <strong>Hagenweb</strong>.</p></div>
 </footer>
-<div class="demo-banner"><span>&#9889; DEMO voor Van Dijk Schilders Tiel &mdash; gemaakt door <a href="https://hagenweb.nl" target="_blank" rel="noopener">Hagenweb</a></span></div>
+
+<a class="fixed inset-x-0 bottom-0 z-50 flex h-14 items-center justify-center border-t border-white/40 bg-groen font-semibold text-white md:hidden" href="tel:+31344846853">Bel 0344 846 853</a>
+
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  var nav = document.getElementById('navbar');
-
-  // Nav scroll: transparant → gekleurd
-  function updateNav() {
-    if (window.scrollY > 60) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-  }
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
-
-  // Scroll reveal
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
-  }
-
-  // Hamburger menu
-  var hamburger = document.getElementById('nav-hamburger');
-  var mobileMenu = document.getElementById('nav-mobile-menu');
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', function() {
-      mobileMenu.classList.toggle('open');
-    });
-    mobileMenu.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() { mobileMenu.classList.remove('open'); });
-    });
-  }
-
-  // Video: als laden mislukt, verberg video (foto-bg is altijd al zichtbaar onder de video)
-  var video = document.querySelector('.hero-video-bg');
-  if (video) {
-    function hideVideo() { video.style.display = 'none'; }
-    video.addEventListener('error', hideVideo);
-    // Browsers vuren error op <source>, niet op <video> — beide afvangen
-    video.querySelectorAll('source').forEach(function(s) {
-      s.addEventListener('error', hideVideo);
-    });
-    setTimeout(function() {
-      if (video.readyState < 2) { hideVideo(); }
-    }, 4000);
-  }
-
-  // Hero foto fallback: als background-image niet laadt → picsum
-  var heroBg = document.querySelector('.hero-photo-bg');
-  if (heroBg) {
-    var m = heroBg.style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/);
-    if (m && m[1]) {
-      var pi = new Image();
-      pi.onerror = function() {
-        heroBg.style.backgroundImage = "url('https://picsum.photos/seed/hagenweb-hero/1600/1000')";
-      };
-      pi.src = m[1];
-    }
-  }
+document.getElementById('formulier').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('melding').textContent='Dit is een demo, uw bericht is niet verzonden. Bel 0344 846 853.';
 });
 </script>
 </body>
