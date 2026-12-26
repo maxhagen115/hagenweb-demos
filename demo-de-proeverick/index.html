@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Proeverick | Bierproeverijen in Zevenaar</title>
+<meta name="description" content="Bierproeverij in Zevenaar voor groepen van 8 tot 16 personen. Vijf of zes bieren, bij elk glas een hapje.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { hop:'#1E4633', goud:'#F0AE2B', schuim:'#FCFCF7', licht:'#E3EBD8', inkt:'#17150F' },
+    fontFamily: { kop:['Caprasimo','Georgia','serif'], sans:['Figtree','system-ui','sans-serif'] }
+  } } };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-vul');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family:'Figtree',system-ui,sans-serif; font-size:18px; line-height:1.6; background:#FCFCF7; color:#17150F; }
+  p { max-width:62ch; text-wrap:pretty; }
+  :root h1, :root h2, :root h3, .kop { font-family:'Caprasimo',Georgia,serif; font-weight:400; line-height:1.08; letter-spacing:-.01em; text-wrap:balance; }
+  :root h1 { font-size:clamp(2.75rem,6vw,5.5rem); line-height:1.02; }
+  :root h2 { font-size:clamp(2rem,4vw,3.25rem); }
+  :root h3 { font-size:1.6rem; }
+  section[id] { scroll-margin-top:12px; }
+
+  .knop { display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:0 28px; border-radius:10px;
+          background:#F0AE2B; color:#17150F; font-weight:700; font-size:1.0625rem; cursor:pointer; transition:background-color .15s; }
+  .knop:hover { background:#D99713; }
+  .link { font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
+  .link:hover { text-decoration-thickness:4px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #F0AE2B; outline-offset:3px; }
+  .licht-vlak a:focus-visible { outline-color:#1E4633; }
+
+  /* Glazen */
+  @property --vul { syntax:'<number>'; inherits:true; initial-value:1; }
+  .glas { display:block; overflow:visible; --lijn:#17150F; --dikte:2.5px; }
+  .lijn { fill:none; stroke:var(--lijn); stroke-width:var(--dikte); stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .bier { transform:scaleY(var(--vul)); transform-origin:50px 113px; }
+  .kraag { transform:translateY(calc((1 - var(--vul)) * 68px)); }
+  .js-vul .plank .glas { animation:vul .45s cubic-bezier(.3,.6,.3,1) both; animation-delay:calc(var(--i) * .15s); }
+  @keyframes vul { from { --vul:0; } }
+
+  /* Hero */
+  .plank { display:flex; align-items:flex-end; gap:8px; overflow:hidden; border-bottom:10px solid #17150F; padding:8px 20px 0; }
+  .plank .glas { --lijn:#FCFCF7; --dikte:3.5px; flex:none; width:var(--m); height:auto; aspect-ratio:100/167; }
+  @media (min-width:1024px) {
+    .hero { position:relative; min-height:clamp(660px, calc(100svh - 128px), 860px); }
+    .plank { position:absolute; inset:auto 0 0 0; justify-content:space-between; gap:0; padding:8px 4vw 0; overflow:visible; }
+    .plank .glas { --dikte:5px; width:auto; height:var(--d); }
+  }
+
+  /* Kelkvorm, alleen voor foto's */
+  .kelk { position:relative; overflow:hidden; border-radius:12px 12px 50% 50% / 12px 12px 42% 42%; background:#1E4633; isolation:isolate; }
+  .kelk img { width:100%; height:100%; object-fit:cover; display:block; }
+  .kelk.tint::after { content:""; position:absolute; inset:0; background:#1E4633; opacity:.2; mix-blend-mode:multiply; }
+  .kelk.duo img { filter:grayscale(1) contrast(1.15) brightness(.95); mix-blend-mode:screen; }
+  .kelk.duo::after { content:""; position:absolute; inset:0; background:#E3EBD8; mix-blend-mode:multiply; }
+
+  label { display:block; font-weight:700; font-size:1rem; margin-bottom:6px; }
+  .veld { width:100%; min-height:52px; border-radius:10px; border:2px solid transparent; background:#FCFCF7; color:#17150F; padding:10px 14px; font:inherit; }
+
+  @media (max-width:767px) { footer { padding-bottom:84px; } }
+  .onderbalk.weg { transform:translateY(110%); visibility:hidden; }
+  .onderbalk { transition:transform .2s, visibility .2s; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="antialiased">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tulp" viewBox="0 0 100 167">
+    <path class="bier" fill="currentColor" d="M18.5 42 C13 51 10 59 10 72 C10 97 28 113 50 113 C72 113 90 97 90 72 C90 59 87 51 81.500 42 Z"/>
+    <path class="kraag" fill="#FCFCF7" d="M18.500 46 C14 36 20 27 29 29 C31 18 45 15 52 23 C60 15 74 19 73 29 C83 27 87 37 81.500 46 C76 51 70 43 63 47 C56 51 50 43 42 47 C34 51 26 43 18.500 46 Z"/>
+    <path class="lijn" d="M22 12 C25 30 10 46 10 72 C10 97 28 113 50 113 C72 113 90 97 90 72 C90 46 75 30 78 12"/>
+    <path class="lijn" d="M50 113 V150"/>
+    <path class="lijn" d="M50 148 C47 156 30 154 20 159 C24 167 76 167 80 159 C70 154 53 156 50 148"/>
+    <g fill="none" stroke="#FCFCF7" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+      <path class="bier" d="M19 68 C19 82 24 92 33 100 M25 66 C25 76 27 83 32 89 M31 66 L32 73"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="bg-inkt text-schuim text-center text-sm py-2 px-4">
+  Demo voor De Proeverick, gemaakt door <a class="underline underline-offset-2 font-bold" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="bg-hop text-schuim">
+  <div class="mx-auto max-w-[1280px] px-5 lg:px-10 py-4 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" width="60" height="60" class="w-[60px] h-[60px] rounded-full bg-schuim p-1 object-contain">
+      <span class="kop text-2xl">De Proeverick</span>
+    </a>
+    <nav class="hidden md:flex gap-8 font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-8" href="#over-ons">Over ons</a>
+      <a class="hover:underline underline-offset-8" href="#reserveren">Reserveren</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero bg-hop text-schuim" id="top">
+  <div class="relative z-10 mx-auto max-w-[1280px] px-5 lg:px-10 pt-5 lg:pt-10 pb-8 lg:pb-0">
+    <div class="max-w-[640px]">
+      <p class="font-medium mb-3 text-licht">Bierproeverijen in Zevenaar</p>
+      <h1>Bier proef je<br class="hidden sm:block"> beter samen.</h1>
+      <p class="mt-5 max-w-[32rem]">Biersommelier Rick vertelt je alles over vijf of zes bieren, Annette maakt bij elk glas een passend hapje. Reken op ongeveer 2,5&nbsp;uur met je groep.</p>
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+        <a class="knop" href="#reserveren">Reserveer een proeverij</a>
+        <a class="link self-center" href="#prijzen">Bekijk de prijzen</a>
+      </div>
+    </div>
+  </div>
+  <div class="plank" aria-hidden="true">
+    <svg class="glas" style="--i:0;--m:52px;--d:clamp(120px,calc(100svh - 730px),190px);color:#F6D564"><use href="#tulp"/></svg>
+    <svg class="glas" style="--i:1;--m:56px;--d:clamp(145px,calc(100svh - 690px),225px);color:#EDB233"><use href="#tulp"/></svg>
+    <svg class="glas" style="--i:2;--m:60px;--d:clamp(165px,calc(100svh - 640px),270px);color:#D98324"><use href="#tulp"/></svg>
+    <svg class="glas" style="--i:3;--m:64px;--d:clamp(235px,36svh,340px);color:#A94E1C"><use href="#tulp"/></svg>
+    <svg class="glas" style="--i:4;--m:68px;--d:clamp(295px,45svh,420px);color:#6B2C16"><use href="#tulp"/></svg>
+    <svg class="glas" style="--i:5;--m:74px;--d:clamp(350px,54svh,500px);color:#2B1610"><use href="#tulp"/></svg>
+  </div>
+</section>
+
+<section id="zo-gaat-het" class="licht-vlak py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10">
+    <h2 class="max-w-[18ch]">Een thema, een vol glas en een goed verhaal</h2>
+    <div class="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+      <p class="text-xl leading-relaxed">Jullie kiezen een thema. Daarna neemt Rick je mee: welke bierstijlen er zijn, hoe bier gebrouwen wordt en waar je op let als je proeft. Je hoeft er niets van te weten, nieuwsgierig zijn is genoeg.</p>
+      <ul class="kop text-[clamp(1.75rem,3.2vw,2.6rem)] leading-tight border-y border-inkt divide-y divide-inkt">
+        <li class="py-6">5 of 6 bieren</li>
+        <li class="py-6">Bij elk bier een hapje</li>
+        <li class="py-6">Ongeveer 2,5 uur</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="prijzen" class="licht-vlak bg-licht py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10">
+    <h2>Vijf glazen of zes?</h2>
+    <div class="mt-10 border-t-2 border-inkt">
+      <div class="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-x-6 gap-y-4 py-7 border-b-2 border-inkt">
+        <div class="col-span-2 md:col-span-1 flex gap-2" aria-hidden="true">
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#F6D564"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#EDB233"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#D98324"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#A94E1C"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#6B2C16"><use href="#tulp"/></svg>
+        </div>
+        <h3>5 bieren</h3>
+        <p class="kop text-[clamp(2.25rem,5vw,4rem)] leading-none whitespace-nowrap text-right">€ 32,50</p>
+      </div>
+      <div class="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_1fr_auto] items-center gap-x-6 gap-y-4 py-7 border-b-2 border-inkt">
+        <div class="col-span-2 md:col-span-1 flex gap-2" aria-hidden="true">
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#F6D564"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#EDB233"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#D98324"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#A94E1C"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#6B2C16"><use href="#tulp"/></svg>
+          <svg class="glas w-9 sm:w-11 aspect-[100/167]" style="color:#2B1610"><use href="#tulp"/></svg>
+        </div>
+        <h3>6 bieren</h3>
+        <p class="kop text-[clamp(2.25rem,5vw,4rem)] leading-none whitespace-nowrap text-right">€ 37,50</p>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <p>Prijzen voor een standaard bierproeverij, met bij elk bier een hapje. Voor groepen van 8 tot 16 personen.</p>
+      <a class="knop shrink-0" href="#reserveren">Reserveer een proeverij</a>
+    </div>
+  </div>
+</section>
+
+<section id="thema" class="licht-vlak py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10">
+    <h2>Zelf een idee? Leuk, vertel.</h2>
+    <p class="kop mt-8 text-[clamp(2rem,5.2vw,4.25rem)] leading-[1.1] text-hop max-w-[20ch]">Eén bierland. Eén bijzondere bierstijl. Of iets heel anders.</p>
+    <p class="mt-8">Rick en Annette maken er een passende proeverij van.</p>
+    <p class="mt-4"><a class="link" href="mailto:info@deproeverick.nl?subject=Idee%20voor%20een%20proeverij">Mail je idee</a></p>
+  </div>
+</section>
+
+<section id="over-ons" class="licht-vlak bg-licht py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10">
+    <h2 class="max-w-[22ch]">Rick brouwt en vertelt, Annette zorgt voor de hapjes</h2>
+    <div class="mt-12 grid lg:grid-cols-12 gap-14 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h3>Rick Witjes</h3>
+        <ol class="mt-5 border-t border-inkt">
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-4 py-5 border-b border-inkt">
+            <span class="kop text-2xl sm:text-3xl text-hop">2014</span>
+            <p>Rick begint met bier brouwen, gewoon als hobby.</p>
+          </li>
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-4 py-5 border-b border-inkt">
+            <span class="kop text-2xl sm:text-3xl text-hop">2019</span>
+            <p>Vanaf nu verkoopt Rick het eigen bier op kleine schaal in de gemeente Zevenaar, als De Brouwerick.</p>
+          </li>
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-4 py-5 border-b border-inkt">
+            <span class="kop text-2xl sm:text-3xl text-hop">2023</span>
+            <p>Biersommelier. Rick volgde de opleiding via StiBON en rondde die af aan de Kiesbye Akademie in Oostenrijk.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="lg:col-span-5">
+        <h3>Annette Wierstra</h3>
+        <p class="mt-5 text-xl leading-relaxed">Toen Rick thuis ging brouwen, was Annette al snel net zo enthousiast. Annette houdt van gezelligheid, het liefst met iets lekkers erbij, en verzorgt tijdens de proeverij de hapjes die bij de bieren passen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diner" class="licht-vlak py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="kelk tint aspect-[4/5] w-full max-w-[480px] mx-auto">
+      <img src="assets/stock-05.jpg" alt="Gezelschap bij een gedekte tafel onder lichtsnoeren" style="object-position:35% 45%">
+    </div>
+    <div>
+      <h2>Eerst proeven, dan aan tafel</h2>
+      <p class="mt-6">Maak er een hele avond van. Na de proeverij wandelen jullie door naar Wittenburg Eten &amp; Drinken, waar je met de hele groep kunt dineren.</p>
+      <p class="mt-6"><a class="link" href="https://www.wittenburgzevenaar.nl">Naar wittenburgzevenaar.nl</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="fotos" class="licht-vlak bg-licht py-14 lg:py-16">
+  <div class="mx-auto max-w-[760px] px-5 text-center">
+    <h2 style="font-size:clamp(1.6rem,3vw,2.25rem)">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3 mx-auto">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-6 items-start pb-6">
+      <div class="kelk duo aspect-square"><img src="assets/stock-07.jpg" alt="Voorbeeldfoto van een gedekte tafel" style="object-position:30% 85%"></div>
+      <div class="kelk duo aspect-square translate-y-6"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto van glazen op tafel" style="object-position:55% 80%"></div>
+      <div class="kelk duo aspect-square"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto van een tafel met stoelen" style="object-position:35% 60%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserveren" class="bg-hop text-schuim py-20 lg:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10">
+    <h2>Wanneer komen jullie proeven?</h2>
+    <div class="mt-10 grid lg:grid-cols-12 gap-14 lg:gap-16">
+      <form id="aanvraag" class="lg:col-span-7 grid sm:grid-cols-2 gap-5" action="mailto:info@deproeverick.nl" method="post" enctype="text/plain">
+        <div><label for="naam">Naam</label><input class="veld" id="naam" name="Naam" autocomplete="name" required></div>
+        <div><label for="email">E-mail</label><input class="veld" id="email" name="E-mail" type="email" autocomplete="email" required></div>
+        <div><label for="datum">Gewenste datum</label><input class="veld" id="datum" name="Gewenste datum" type="date"></div>
+        <div><label for="aantal">Aantal personen (8 t/m 16)</label><input class="veld" id="aantal" name="Aantal personen" type="number" min="8" max="16" inputmode="numeric" required></div>
+        <div class="sm:col-span-2"><label for="bieren">5 of 6 bieren</label>
+          <select class="veld" id="bieren" name="Aantal bieren">
+            <option>5 bieren (€ 32,50)</option>
+            <option>6 bieren (€ 37,50)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2"><label for="idee">Thema of idee</label><textarea class="veld" id="idee" name="Thema of idee" rows="4"></textarea></div>
+        <div class="sm:col-span-2">
+          <button class="knop w-full sm:w-auto" type="submit">Mail mijn aanvraag</button>
+          <p class="mt-3 text-base text-licht">Je mailprogramma opent met je aanvraag.</p>
+        </div>
+      </form>
+      <div class="lg:col-span-5">
+        <address class="not-italic kop text-3xl leading-snug">Marktstraat 9<br>6901 AK Zevenaar</address>
+        <p class="mt-6"><a class="link text-[clamp(1.25rem,2.2vw,1.6rem)] break-words" href="mailto:info@deproeverick.nl">info@deproeverick.nl</a></p>
+        <p class="mt-5"><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Marktstraat+9%2C+6901+AK+Zevenaar" target="_blank" rel="noopener">Plan je route</a></p>
+        <p class="mt-10 text-base text-licht">5 sterren op Google, uit 2 reviews</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-hop text-schuim">
+  <div class="mx-auto max-w-[1180px] px-5 lg:px-10 pb-10">
+    <div class="border-t border-schuim/30 pt-8 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 text-base">
+      <p class="kop text-xl">De Proeverick</p>
+      <p>Marktstraat 9, 6901 AK Zevenaar</p>
+      <p><a class="underline underline-offset-4" href="mailto:info@deproeverick.nl">info@deproeverick.nl</a></p>
+    </div>
+  </div>
+</footer>
+
+<div id="onderbalk" class="onderbalk md:hidden fixed inset-x-0 bottom-0 z-50 bg-schuim border-t-2 border-inkt p-3">
+  <a class="knop w-full" href="#reserveren">Reserveer een proeverij</a>
+</div>
+
+<script>
+  (function () {
+    var balk = document.getElementById('onderbalk');
+    function zet() {
+      var hero = document.getElementById('top').getBoundingClientRect();
+      var res = document.getElementById('reserveren').getBoundingClientRect();
+      var knop = document.querySelector('#top .knop').getBoundingClientRect();
+      balk.classList.toggle('weg', (knop.bottom > 0 && hero.bottom > 200) || res.top < innerHeight * .8);
+    }
+    addEventListener('scroll', zet, { passive: true });
+    addEventListener('resize', zet);
+    zet();
+
+    document.getElementById('aanvraag').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var regels = Array.from(new FormData(this)).map(function (p) { return p[0] + ': ' + p[1]; });
+      location.href = 'mailto:info@deproeverick.nl?subject=' + encodeURIComponent('Aanvraag bierproeverij')
+        + '&body=' + encodeURIComponent(regels.join('\n'));
+    });
+  })();
+</script>
+</body>
+</html>
