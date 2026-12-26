@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rijschool Drive Garant | Autorijles in Ede en Arnhem</title>
+<meta name="description" content="Rijles van een vaste instructeur in Ede, Arnhem en omgeving. Ook in een automaat. Bel 06 10106983.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@700;800&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{geel:'#FFDD0F',blauw:'#1420D8',zwart:'#141414',asfalt:'#2B2D31',grijs:'#F0F1F3'},fontFamily:{sans:['Overpass','sans-serif'],kop:['"Asap Condensed"','sans-serif']}}}}</script>
+<style type="text/tailwindcss">
+  @layer base {
+    body { @apply font-sans text-zwart bg-white text-lg; line-height:1.6; }
+    h1,h2,h3,.kop { @apply font-kop font-extrabold; letter-spacing:-.01em; line-height:.95; }
+    h2 { font-size:clamp(2.25rem,4vw,3.75rem); text-wrap:balance; }
+    section[id] { scroll-margin-top:1rem; }
+    :focus-visible { outline:3px solid #141414; outline-offset:3px; }
+    .donker :focus-visible { outline-color:#FFDD0F; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1288px] px-6; }
+    .sectie { @apply py-[72px] lg:py-[112px]; }
+    .knop { @apply inline-flex items-center justify-center rounded-lg bg-blauw text-white font-bold px-7 py-4 hover:bg-[#0D169E] transition-colors; }
+    .link { @apply text-blauw font-semibold underline underline-offset-4 hover:text-[#0D169E]; }
+    .prijs { @apply font-kop font-bold tabular-nums leading-none; }
+    .ruit { clip-path:url(#ruit); }
+    .baan { display:grid; grid-template-columns:repeat(45,minmax(0,1fr)); column-gap:2px; }
+    @screen lg { .baan { column-gap:5px; } .heroruit { clip-path:url(#heroruit) !important; } }
+    .eigen { position:relative; isolation:isolate; }
+    .eigen img { filter:grayscale(1) brightness(1.6) contrast(.95); }
+    .eigen::after { content:""; position:absolute; inset:0; background:#1420D8; mix-blend-mode:multiply; opacity:.7; }
+    .bord { @apply bg-blauw text-white rounded-lg p-2; }
+    .bord > div { @apply h-full rounded-[4px] border-[3px] border-white px-5 py-5 lg:px-8 lg:py-6; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .js .rij .baan { clip-path:inset(0 100% 0 0); }
+    .js .rij.in .baan { clip-path:inset(0 0 0 0); transition:clip-path .9s ease-out; }
+  }
+  @media print { .js .rij .baan { clip-path:none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0">
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+  <clipPath id="ruit" clipPathUnits="objectBoundingBox"><path d="M.11,0 H.89 Q.917,0 .92,.04 L.998,.95 Q1,1 .965,1 H.035 Q0,1 .002,.95 L.08,.04 Q.083,0 .11,0Z"/></clipPath>
+  <clipPath id="heroruit" clipPathUnits="objectBoundingBox"><path d="M.11,0 H1 V1 H.025 Q0,1 .002,.96 L.08,.035 Q.083,0 .11,0Z"/></clipPath>
+</defs></svg>
+
+<div class="donker bg-zwart text-white text-sm text-center px-4 py-2 leading-snug">Demo voor Rijschool Drive Garant, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></div>
+
+<header class="bg-geel relative z-30">
+  <div class="wrap flex items-center justify-between py-4">
+    <a href="#top" class="flex items-center gap-2.5 kop text-3xl"><span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-blauw text-white text-2xl leading-none" aria-hidden="true">L</span>DriveGarant</a>
+    <nav class="hidden lg:flex gap-8 font-semibold text-base"><a href="#pakketten" class="hover:underline underline-offset-4">Pakketten</a><a href="#zo-les-je" class="hover:underline underline-offset-4">Zo les je</a><a href="#regio" class="hover:underline underline-offset-4">Regio</a><a href="#theorie" class="hover:underline underline-offset-4">Theorie</a><a href="#contact" class="hover:underline underline-offset-4">Contact</a></nav>
+    <a href="tel:+31610106983" class="hidden lg:block kop text-2xl">06 10106983</a>
+    <details class="lg:hidden">
+      <summary class="list-none cursor-pointer font-bold border-2 border-zwart rounded-lg px-4 py-1.5 text-base [&::-webkit-details-marker]:hidden">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bg-geel px-6 pb-4 font-semibold border-b-4 border-zwart"><a href="#pakketten" class="block py-3 border-t border-zwart/10">Pakketten</a><a href="#zo-les-je" class="block py-3 border-t border-zwart/10">Zo les je</a><a href="#regio" class="block py-3 border-t border-zwart/10">Regio</a><a href="#theorie" class="block py-3 border-t border-zwart/10">Theorie</a><a href="#contact" class="block py-3 border-t border-zwart/10">Contact</a></nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="bg-geel relative">
+  <div class="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+    <div class="px-6 pt-6 pb-8 lg:py-12 lg:pr-4 lg:pl-[max(1.5rem,calc((100vw-1240px)/2))]">
+      <p class="font-bold mb-3">Autorijschool in Ede en Arnhem</p>
+      <h1 style="font-size:clamp(3.5rem,8vw,7.5rem)">Straks rij<br>je zelf.</h1>
+      <p class="mt-5 max-w-[27rem]">Rijles van een vaste instructeur, ook in een automaat. We halen je op waar het jou uitkomt en je lest een vol uur voor €60.</p>
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a href="tel:+31610106983" class="knop text-xl whitespace-nowrap">Bel 06 10106983</a>
+        <a href="#pakketten" class="font-bold underline underline-offset-4 text-center">Bekijk de pakketten</a>
+      </div>
+      <p class="mt-6 text-base text-center sm:text-left"><strong>4,8</strong> op Google uit 265 reviews</p>
+    </div>
+    <div class="relative z-10 px-4 lg:px-0 -mb-16 lg:self-end">
+      <div class="ruit heroruit aspect-[3/2]"><img src="assets/stock-09.jpg" alt="Twee mensen voorin een auto op een landweg" class="w-full h-full object-cover object-center"></div>
+    </div>
+  </div>
+</section>
+
+<section id="zo-les-je" class="sectie !pt-[136px] lg:!pt-[176px]">
+  <div class="wrap">
+    <h2 class="max-w-3xl">Eén instructeur, van eerste les tot examen.</h2>
+    <div class="mt-12 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="ruit aspect-[4/3]"><img src="assets/stock-08.jpg" alt="Arm van een bestuurder aan het stuur" loading="lazy" class="w-full h-full object-cover" style="object-position:60% center"></div>
+      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-10"><div><h3 class="kop text-3xl mb-2">Een vast gezicht</h3><p>Je lest bij een ervaren, erkende instructeur. Die weet waar jullie vorige keer gebleven zijn.</p></div><div><h3 class="kop text-3xl mb-2">We halen je op</h3><p>Op de plek en tijd die je samen afspreekt, van maandag tot en met zaterdag.</p></div><div><h3 class="kop text-3xl mb-2">Je instructiekaart</h3><p>Daarop zie je wat al goed gaat en wat nog aandacht vraagt.</p></div><div><h3 class="kop text-3xl mb-2">Beginnen met 16,5</h3><p>Vanaf 16,5 jaar mag je lessen, vanaf 17 examen doen. Geslaagd? Dan rijd je tot je 18e met een coach naast je.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pakketten" class="donker sectie bg-asfalt text-white">
+  <div class="wrap">
+    <h2>Elke streep is een les.</h2>
+    <p class="mt-4 max-w-[60ch]">Alle pakketten zijn inclusief praktijkexamen en herexamen. Betalen in termijnen kan.</p>
+    <ul class="mt-10 border-b border-white/15">
+      <li class="rij grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_130px] items-center gap-x-6 gap-y-3 py-6 border-t border-white/15">
+        <div>
+          <h3 class="kop text-3xl leading-none">Pakket A</h3>
+          <p class="text-white/75 text-base mt-1">13 lessen</p>
+        </div>
+        <p class="prijs text-4xl lg:order-3">€1.080</p>
+        <div class="baan col-span-2 lg:col-span-1 lg:order-2" aria-hidden="true"><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i></div>
+      </li>
+      <li class="rij grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_130px] items-center gap-x-6 gap-y-3 py-6 border-t border-white/15">
+        <div>
+          <h3 class="kop text-3xl leading-none">Pakket B</h3>
+          <p class="text-white/75 text-base mt-1">20 lessen</p>
+        </div>
+        <p class="prijs text-4xl lg:order-3">€1.500</p>
+        <div class="baan col-span-2 lg:col-span-1 lg:order-2" aria-hidden="true"><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i></div>
+      </li>
+      <li class="rij grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_130px] items-center gap-x-6 gap-y-3 py-6 border-t border-white/15">
+        <div>
+          <h3 class="kop text-3xl leading-none">Pakket C</h3>
+          <p class="text-white/75 text-base mt-1">30 lessen</p>
+        </div>
+        <p class="prijs text-4xl lg:order-3">€2.100</p>
+        <div class="baan col-span-2 lg:col-span-1 lg:order-2" aria-hidden="true"><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i></div>
+      </li>
+      <li class="rij grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_130px] items-center gap-x-6 gap-y-3 py-6 border-t border-white/15">
+        <div>
+          <h3 class="kop text-3xl leading-none">Pakket D<span class="ml-3 font-sans text-base font-bold text-geel">Populair</span></h3>
+          <p class="text-white/75 text-base mt-1">37 lessen</p>
+        </div>
+        <p class="prijs text-4xl lg:order-3">€2.520</p>
+        <div class="baan col-span-2 lg:col-span-1 lg:order-2" aria-hidden="true"><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i><i class="block h-1 lg:h-2 bg-geel"></i></div>
+      </li>
+      <li class="rij grid grid-cols-[1fr_auto] lg:grid-cols-[240px_1fr_130px] items-center gap-x-6 gap-y-3 py-6 border-t border-white/15">
+        <div>
+          <h3 class="kop text-3xl leading-none">Pakket E</h3>
+          <p class="text-white/75 text-base mt-1">45 lessen</p>
+        </div>
+        <p class="prijs text-4xl lg:order-3">€3.000</p>
+        <div class="baan col-span-2 lg:col-span-1 lg:order-2" aria-hidden="true"><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i><i class="block h-1 lg:h-2 bg-white"></i></div>
+      </li>
+    </ul>
+    <div class="mt-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <p class="max-w-[60ch]">Welk pakket past bij je? Dat bekijken we in een intake van 2 uur, zonder verplichting. Lessen tekort? Dan neem je losse erbij.</p>
+      <a href="tel:+31610106983" class="knop shrink-0">Bel voor een intake</a>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16">
+    <div>
+      <h2>Liever per les?</h2>
+      <p class="prijs mt-8 text-blauw" style="font-size:clamp(7rem,14vw,12rem)">€60</p>
+      <p class="mt-2">per 60 minuten. Langer lessen kan ook.</p>
+    </div>
+    <ul class="space-y-2 self-end"><li class="flex justify-between items-baseline gap-4 bg-grijs rounded-lg px-5 py-3"><span>Intake van 2 uur</span><span class="prijs text-2xl">€120</span></li><li class="flex justify-between items-baseline gap-4 bg-grijs rounded-lg px-5 py-3"><span>Tussentijdse toets</span><span class="prijs text-2xl">€250</span></li><li class="flex justify-between items-baseline gap-4 bg-grijs rounded-lg px-5 py-3"><span>Examenaanvraag</span><span class="prijs text-2xl">€300</span></li><li class="flex justify-between items-baseline gap-4 bg-grijs rounded-lg px-5 py-3"><span>Theorie leerboek</span><span class="prijs text-2xl">€60</span></li><li class="flex justify-between items-baseline gap-4 bg-grijs rounded-lg px-5 py-3"><span>Theorie vragenboek</span><span class="prijs text-2xl">€60</span></li></ul>
+  </div>
+</section>
+
+<section id="regio" class="pb-[72px] lg:pb-[112px]">
+  <div class="wrap">
+    <h2 class="mb-10">We halen je op in 20 plaatsen.</h2>
+    <div class="ruit aspect-[4/3] sm:aspect-[21/9]"><img src="assets/stock-10.jpg" alt="Auto op een landweg bij zonsondergang" loading="lazy" class="w-full h-full object-cover object-[75%_80%] sm:object-[center_80%]"></div>
+    <div class="relative grid lg:grid-cols-[11fr_9fr] gap-4 lg:gap-6 -mt-5 lg:-mt-16 px-3 lg:px-24">
+      <div class="bord"><div><h3 class="text-5xl">Ede</h3><p class="mt-3">Ede, Veenendaal, Wageningen, Renkum, Lunteren, Bennekom, Harskamp, Otterlo, Barneveld, Wekerom, Ederveen</p></div></div>
+      <div class="bord"><div><h3 class="text-5xl">Arnhem</h3><p class="mt-3">Arnhem, Oosterbeek, Elden, Elst, Bemmel, Velp, Huissen, Duiven, Westervoort</p></div></div>
+    </div>
+    <p class="mt-8 text-center">Staat jouw plaats er niet bij? <a href="tel:+31610106983" class="link">Bel even</a>, dan kijken we wat kan.</p>
+  </div>
+</section>
+
+<section class="bg-grijs py-12">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <h2 class="sr-only">Hier komen jullie eigen foto's</h2>
+    <div class="grid grid-cols-3 gap-3 sm:gap-5"><div class="ruit eigen aspect-[4/3]"><img src="assets/stock-04.jpg" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:center"></div><div class="ruit eigen aspect-[4/3]"><img src="assets/stock-11.jpg" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:center"></div><div class="ruit eigen aspect-[4/3]"><img src="assets/stock-03.jpg" alt="" loading="lazy" class="w-full h-full object-cover" style="object-position:center 40%"></div></div>
+    <p class="mt-5 text-base">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  </div>
+</section>
+
+<section id="theorie" class="sectie">
+  <div class="wrap grid lg:grid-cols-2 gap-16">
+    <div>
+      <h2>Eerst je theorie?</h2>
+      <p class="mt-6 max-w-[55ch]">In Arnhem volg je via ons theorieles bij Autotheorieschool: twee dagdelen van 4 uur, op zaterdag en zondag van 14.00 tot 18.00 uur. Meer lees je op <a class="link" href="https://www.theoriecentrum-arnhem.nl">theoriecentrum-arnhem.nl</a>.</p>
+      <p class="mt-4 max-w-[55ch]">Liever thuis oefenen? Dat kan online via <a class="link break-words" href="https://drivegarant.3dtheorie.nl">drivegarant.3dtheorie.nl</a>.</p>
+    </div>
+    <div>
+      <h2>Goed om te weten</h2>
+      <h3 class="text-3xl mt-8">Heb je haast?</h3>
+      <p class="mt-2">Er zijn spoedpakketten vanaf €1.080.</p>
+      <h3 class="text-3xl mt-8">Hoeveel lessen heb je nodig?</h3>
+      <p class="mt-2 max-w-[55ch]">Dat hangt af van je eigen tempo. Na de intake krijg je van je instructeur een advies.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie bg-geel">
+  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16">
+    <div>
+      <h2>Wanneer stap je in?</h2>
+      <a href="tel:+31610106983" class="knop mt-8 w-full sm:w-auto kop !text-4xl !px-9 !py-5">Bel 06 10106983</a>
+      <p class="mt-8"><a class="font-bold underline underline-offset-4" href="mailto:info@drivegarant.nl">info@drivegarant.nl</a></p>
+      <p class="mt-4">Primulalaan 5<br>6713 HW Ede</p>
+      <p class="mt-4">Maandag t/m zaterdag 08.00 tot 20.00 uur<br>Zondag gesloten</p>
+    </div>
+    <form id="form" action="mailto:info@drivegarant.nl" method="post" enctype="text/plain" class="bg-white rounded-lg p-6 lg:p-8 text-base">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="font-semibold">Naam<input name="Naam" autocomplete="name" required class="mt-1 w-full rounded-lg bg-grijs px-4 py-3 border border-transparent"></label>
+        <label class="font-semibold">Telefoon<input name="Telefoon" type="tel" autocomplete="tel" required class="mt-1 w-full rounded-lg bg-grijs px-4 py-3 border border-transparent"></label>
+        <label class="font-semibold">Woonplaats<input name="Woonplaats" autocomplete="address-level2" class="mt-1 w-full rounded-lg bg-grijs px-4 py-3 border border-transparent"></label>
+        <label class="font-semibold">Schakel of automaat<select name="Auto" class="mt-1 w-full rounded-lg bg-grijs px-4 py-3 border border-transparent"><option>Schakel</option><option>Automaat</option></select></label>
+        <label class="font-semibold sm:col-span-2">Bericht<textarea name="Bericht" rows="4" class="mt-1 w-full rounded-lg bg-grijs px-4 py-3 border border-transparent"></textarea></label>
+      </div>
+      <button class="knop mt-5 w-full sm:w-auto text-lg">Stel mail op</button>
+      <p class="mt-3">Je mailprogramma opent met je bericht. Daar verstuur je het zelf.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker bg-zwart text-white py-14">
+  <div class="wrap grid md:grid-cols-3 gap-8 text-base">
+    <p class="kop text-4xl"><span class="text-geel">Drive</span>Garant</p>
+    <p>Primulalaan 5, 6713 HW Ede<br><a href="tel:+31610106983" class="underline underline-offset-4">06 10106983</a><br><a href="mailto:info@drivegarant.nl" class="underline underline-offset-4">info@drivegarant.nl</a></p>
+    <p>Rijinstructeur met certificaat B? We zoeken collega's in Ede, Wageningen, Veenendaal en Arnhem. <a class="text-geel underline underline-offset-4" href="mailto:info@drivegarant.nl?subject=Sollicitatie%20rij-instructeur">Mail ons</a>.</p>
+  </div>
+</footer>
+
+<a href="tel:+31610106983" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-blauw text-white text-center font-bold text-xl pb-[env(safe-area-inset-bottom)]"><span class="flex h-14 items-center justify-center">Bel 06 10106983</span></a>
+
+<script>
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.4});
+  document.querySelectorAll('.rij').forEach(r => io.observe(r));
+}
+document.querySelectorAll('details a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const body = [...new FormData(e.target)].map(([k, v]) => k + ': ' + v).join('\n');
+  location.href = 'mailto:info@drivegarant.nl?subject=' + encodeURIComponent('Aanvraag rijles') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
