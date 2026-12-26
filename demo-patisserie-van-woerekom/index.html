@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patisserie van Woerekom in Bennekom</title>
+<meta name="description" content="Patisserie van Woerekom, Nassaulaan 27 in Bennekom. Bel 0318 414 480 of bekijk de openingstijden.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{--mauve:#B88FA2;--poeder:#EBD7E1;--suiker:#FCF8FA;--pruim:#43182F;--framboos:#A81E5B;--donker:#861546}
+  html{scroll-behavior:smooth}
+  body{background:var(--suiker);color:var(--pruim);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.6}
+  h1,h2,.kop{font-family:'Caprasimo',Georgia,serif;font-weight:400;line-height:1.02;text-wrap:balance}
+  html h1{font-size:clamp(2.75rem,6vw,5.5rem)}
+  html h2{font-size:clamp(2rem,4vw,3.25rem)}
+  p{max-width:60ch}
+  .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+  a:focus-visible{outline:3px solid var(--framboos);outline-offset:3px}
+  footer a:focus-visible,.demo a:focus-visible{outline-color:#fff}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .knop-vol{background:var(--framboos);color:#fff}
+  .knop-vol:hover{background:var(--donker)}
+  .knop-lijn{border:2px solid var(--framboos);color:var(--framboos)}
+  .knop-lijn:hover{background:var(--framboos);color:#fff}
+  .link{color:var(--framboos);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding:10px 0}
+  .link:hover{color:var(--donker)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:60;background:#fff;padding:12px 16px}
+
+  /* golf als sectieovergang, kleur van de sectie erboven */
+  .golf{height:28px;background-repeat:repeat-x;background-size:110px 28px}
+  .golf-poeder{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='28' viewBox='0 0 110 28'%3E%3Cpath d='M0 0H110V14Q82.5 28 55 14T0 14Z' fill='%23EBD7E1'/%3E%3C/svg%3E")}
+  .golf-wit{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='28' viewBox='0 0 110 28'%3E%3Cpath d='M0 0H110V14Q82.5 28 55 14T0 14Z' fill='%23FCF8FA'/%3E%3C/svg%3E")}
+
+  /* getekende taart */
+  .laag{position:relative;margin:0 auto;padding:22px 24px 30px;text-align:center}
+  .laag::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:14px;background:var(--kleur);
+    -webkit-mask:var(--rand) center bottom/44px 14px round;mask:var(--rand) center bottom/44px 14px round}
+  .laag{--rand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14' viewBox='0 0 44 14'%3E%3Cpath d='M0 14Q11 -10 22 14Q33 -10 44 14Z'/%3E%3C/svg%3E");background:var(--kleur)}
+  .laag p{margin:0 auto}
+
+  .duo{position:relative;overflow:hidden;border-radius:40px 40px 0 0;background:var(--mauve)}
+  .duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.08)}
+  .duo::after{content:"";position:absolute;inset:0;background:var(--mauve);mix-blend-mode:multiply;opacity:.65}
+
+  .tijden th{font-weight:500;text-align:left}
+  .tijden td{text-align:right;font-variant-numeric:tabular-nums}
+  .tijden th,.tijden td{padding:14px 16px;border-bottom:1px solid var(--poeder)}
+  .tijden tr.vandaag{background:var(--poeder)}
+  .tijden tr.vandaag th,.tijden tr.vandaag td{font-weight:700}
+
+  @media (prefers-reduced-motion:no-preference){
+    .js .teken{stroke-dasharray:1;animation:teken .9s ease-out both}
+    @keyframes teken{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:50;min-height:64px;display:flex;align-items:center;justify-content:center;background:var(--framboos);color:#fff;font-weight:700;padding-bottom:env(safe-area-inset-bottom)}
+  .js .belbalk{transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .js .belbalk.toon{transform:none;visibility:visible}
+  @media (max-width:767px){body{padding-bottom:64px}}
+  @media (min-width:768px){.belbalk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<div class="demo text-center px-4 py-2" style="background:var(--pruim);color:#fff;font-size:14px">
+  Demo voor Patisserie van Woerekom, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header style="background:var(--poeder)">
+  <div class="wrap flex items-center justify-between py-4 md:py-5">
+    <a href="#inhoud" class="flex items-center gap-3">
+      <svg width="46" height="42" viewBox="0 0 220 200" aria-hidden="true" fill="none" stroke="#B88FA2" stroke-width="14" stroke-linejoin="round" style="overflow:visible;flex:none">
+        <path d="M0 200V96Q0 72 24 72H28V24Q28 0 52 0H168Q192 0 192 24V72H196Q220 72 220 96V200Z"/>
+        <path d="M28 72H192"/>
+        <path d="M0 128Q27.5 104 55 128T110 128T165 128T220 128"/>
+      </svg>
+      <span class="kop text-[1.15rem] md:text-[1.35rem]">Patisserie van Woerekom</span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden md:flex items-center gap-8 font-medium">
+      <a class="hover:underline underline-offset-4" href="#bestellen">Bestellen</a>
+      <a class="hover:underline underline-offset-4" href="#openingstijden">Openingstijden</a>
+      <a class="hover:underline underline-offset-4" href="#route">Route</a>
+      <a class="font-bold tabular-nums hover:underline underline-offset-4" href="tel:0318414480">0318 414 480</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+<section style="background:var(--poeder)">
+  <div class="wrap grid md:grid-cols-12 gap-x-8">
+    <div class="md:col-span-5 self-center pt-4 pb-8 md:py-16">
+      <p class="font-medium mb-3">Patisserie in Bennekom</p>
+      <h1>Voor iets lekkers is altijd een reden.</h1>
+      <p class="mt-5 max-w-[34rem]">Een verjaardag, een jubileum of gewoon een doordeweekse dinsdag. Bel ons even over wat u zoekt, of kom langs aan de Nassaulaan.</p>
+      <div class="mt-6 flex flex-col sm:flex-row md:flex-col lg:flex-row sm:items-center md:items-start lg:items-center gap-x-6 gap-y-1">
+        <a id="heroknop" class="knop knop-vol w-full sm:w-auto" href="tel:0318414480">Bel 0318 414 480</a>
+        <a class="link self-center md:self-auto" href="#openingstijden">Bekijk de openingstijden</a>
+      </div>
+      <p class="mt-4 text-base text-center sm:text-left"><strong>4,7</strong> op Google, uit 117 reviews</p>
+    </div>
+    <div class="md:col-span-7 self-end flex justify-end">
+      <svg class="block w-full max-w-[660px] h-auto mx-auto md:mr-0" viewBox="0 0 220 200" role="img" aria-label="Doorgesneden croissant op een plank vol croissants">
+        <defs><clipPath id="taart"><path d="M0 200V96Q0 72 24 72H28V24Q28 0 52 0H168Q192 0 192 24V72H196Q220 72 220 96V200Z"/></clipPath></defs>
+        <g clip-path="url(#taart)">
+          <image href="assets/stock-07.jpg" x="-98" y="0" width="360" height="240" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        <path class="teken" pathLength="1" d="M0 128Q27.5 104 55 128T110 128T165 128T220 128" fill="none" stroke="#fff" stroke-width="7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<div class="golf golf-poeder" aria-hidden="true"></div>
+
+<section id="bestellen" class="pt-14 pb-16 md:pt-20 md:pb-24">
+  <div class="wrap">
+    <h2 class="max-w-[26ch]">Taart nodig? Drie dingen om te weten voor u belt.</h2>
+    <div class="max-w-[920px] mx-auto mt-14">
+      <div class="laag md:!pt-9 md:!pb-11 w-[84%] md:w-[56%] rounded-t-[28px]" style="--kleur:#EBD7E1">
+        <h3 class="kop text-3xl mb-1">Wanneer</h3>
+        <p>De dag, en hoe laat u de taart nodig hebt.</p>
+      </div>
+      <div class="laag md:!pt-9 md:!pb-11 w-[92%] md:w-[76%] rounded-t-[14px] mt-[14px]" style="--kleur:#B88FA2">
+        <h3 class="kop text-3xl mb-1">Hoeveel</h3>
+        <p>Met hoeveel mensen u aan tafel zit.</p>
+      </div>
+      <div class="laag md:!pt-9 md:!pb-11 w-full rounded-t-[14px] rounded-b-[6px] mt-[14px] text-white" style="--kleur:#43182F">
+        <h3 class="kop text-3xl mb-1">Wat</h3>
+        <p>Smaken die u lekker vindt, en wat er niet in mag.</p>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center text-center">
+      <p>Weet u het nog niet precies? Bel gerust, dan denken we mee.</p>
+      <div class="mt-5 flex flex-col sm:flex-row items-center gap-x-7 gap-y-2 w-full sm:w-auto">
+        <a class="knop knop-vol w-full sm:w-auto" href="tel:0318414480">Bel 0318 414 480</a>
+        <a class="link" href="mailto:info@taart.nl">Of mail naar info@taart.nl</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--poeder)">
+  <div class="wrap py-14 md:py-16">
+    <h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-[5fr_4fr_3fr] items-end gap-3 md:gap-5">
+      <div class="duo col-span-2 md:col-span-1 h-[240px] md:h-[340px]"><img src="assets/stock-10.jpg" alt="Croissants op een rooster" style="object-position:50% 65%" loading="lazy"></div>
+      <div class="duo h-[180px] md:h-[290px]"><img src="assets/stock-06.jpg" alt="Handen die deeg kneden" style="object-position:45% 65%" loading="lazy"></div>
+      <div class="h-[180px] md:h-[240px] rounded-t-[40px] flex items-center overflow-hidden" style="background:var(--mauve)" aria-hidden="true">
+        <svg class="w-full" viewBox="0 96 220 64" fill="none" stroke="#fff" stroke-width="7"><path d="M0 128Q27.5 104 55 128T110 128T165 128T220 128"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="golf golf-poeder" aria-hidden="true"></div>
+
+<section id="openingstijden" class="pt-14 pb-16 md:pt-20 md:pb-24">
+  <div class="wrap grid md:grid-cols-12 gap-x-16 gap-y-12">
+    <div class="md:col-span-7">
+      <h2 class="mb-8">Zes dagen per week open</h2>
+      <table class="tijden w-full border-collapse">
+        <caption class="sr-only">Openingstijden</caption>
+        <tbody>
+          <tr data-dag="1"><th scope="row">Maandag</th><td>08:30 tot 17:30</td></tr>
+          <tr data-dag="2"><th scope="row">Dinsdag</th><td>08:30 tot 17:30</td></tr>
+          <tr data-dag="3"><th scope="row">Woensdag</th><td>08:30 tot 17:30</td></tr>
+          <tr data-dag="4"><th scope="row">Donderdag</th><td>08:30 tot 17:30</td></tr>
+          <tr data-dag="5"><th scope="row">Vrijdag</th><td>08:30 tot 17:30</td></tr>
+          <tr data-dag="6"><th scope="row">Zaterdag</th><td>08:30 tot 17:00</td></tr>
+          <tr data-dag="0"><th scope="row">Zondag</th><td>gesloten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="route" class="md:col-span-5">
+      <img class="w-full aspect-[4/5] object-cover rounded-t-[40px]" src="assets/stock-08.jpg" alt="Mand met croissants" style="object-position:58% 55%" loading="lazy">
+      <address class="not-italic font-bold mt-5">Nassaulaan 27, 6721 DW Bennekom</address>
+      <a class="knop knop-lijn mt-4" href="https://www.google.com/maps/search/?api=1&amp;query=Patisserie+van+Woerekom%2C+Nassaulaan+27%2C+6721+DW+Bennekom">Plan uw route</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--pruim);color:var(--poeder)">
+  <div class="wrap py-14 md:py-20">
+    <p class="kop" style="font-size:clamp(2.5rem,7vw,5.5rem)">Tot aan de Nassaulaan.</p>
+    <div class="mt-8 flex flex-col md:flex-row gap-x-10 gap-y-2">
+      <a class="underline underline-offset-4 py-1 tabular-nums" href="tel:0318414480">0318 414 480</a>
+      <a class="underline underline-offset-4 py-1" href="mailto:info@taart.nl">info@taart.nl</a>
+      <span class="py-1">Nassaulaan 27, 6721 DW Bennekom</span>
+    </div>
+    <p class="mt-8 text-base">Patisserie van Woerekom</p>
+  </div>
+</footer>
+
+<a class="belbalk" href="tel:0318414480">Bel 0318 414 480</a>
+
+<script>
+  (function(){
+    var rij = document.querySelector('[data-dag="' + new Date().getDay() + '"]');
+    if (rij) rij.classList.add('vandaag');
+    var balk = document.querySelector('.belbalk'), knop = document.getElementById('heroknop');
+    function kijk(){ balk.classList.toggle('toon', knop.getBoundingClientRect().bottom < 0); }
+    addEventListener('scroll', kijk, {passive:true}); addEventListener('resize', kijk); kijk();
+  })();
+</script>
+</body>
+</html>
