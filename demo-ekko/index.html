@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKKO | Poppodium en club in Utrecht</title>
+<meta name="description" content="Concerten, clubnachten en popquiz aan de Bemuurde Weerd in Utrecht.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232138C4'/%3E%3Cpath d='M19 14h27v8H29v6h15v8H29v6h17v8H19z' fill='%23ECE9DF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{kobalt:'#2138C4',creme:'#ECE9DF',lila:'#B9C7F7',licht:'#DDE4FC',roze:'#FF7AF0',ink:'#11143A'},fontFamily:{kop:['"Familjen Grotesk"','sans-serif'],sans:['"Instrument Sans"','sans-serif']}}}}</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<style type="text/tailwindcss">
+html{scroll-behavior:smooth}
+body{@apply bg-lila font-sans text-ink text-[17px] md:text-lg leading-[1.55]}
+.kop,h1,h2,h3{font-family:'Familjen Grotesk',sans-serif;font-weight:700;letter-spacing:-.04em;line-height:.92}
+h2{font-size:clamp(2.5rem,5vw,4.75rem);@apply text-kobalt text-balance}
+.wrap{@apply px-5 md:px-14 mx-auto max-w-[1440px]}
+.knop{@apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-[6px] font-semibold transition-colors hover:bg-ink hover:text-creme active:translate-y-px}
+a{@apply focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-kobalt}
+.donker a{@apply focus-visible:outline-roze}
+.link{@apply underline underline-offset-[5px] decoration-2 font-semibold inline-flex items-center min-h-[44px] hover:decoration-4}
+
+.hero{min-height:calc(100svh - 184px)}
+h1{font-size:clamp(3.5rem,8.5vw,8.5rem);-webkit-text-stroke:.22em #2138C4;paint-order:stroke fill}
+.ovaal{border-radius:50%;aspect-ratio:4/5;overflow:hidden;position:relative}
+.rings{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:277.8%;max-width:none;pointer-events:none}
+.anim .ring{animation:echo .35s ease-out both;animation-delay:calc(var(--i)*50ms)}
+@keyframes echo{from{opacity:0}}
+.beeld{position:relative;flex:1;min-height:360px;overflow:hidden}
+.houder{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:80%}
+@media(min-width:1024px){
+ .hero{height:calc(100svh - 108px);min-height:560px}
+ .beeld{position:absolute;inset:0;overflow:hidden}
+ .houder{left:76%;height:min(70svh,43vw,82vw - 510px,100% - 48px)}
+}
+
+.rij{@apply border-b-2 border-kobalt py-5 grid gap-x-6 gap-y-2 items-center px-3 transition-colors;grid-template-columns:1fr auto;grid-template-areas:"datum soort" "wat wat" "actie actie"}
+.datum{grid-area:datum;@apply font-semibold tabular-nums} .soort{grid-area:soort} .wat{grid-area:wat}
+.actie{grid-area:actie;@apply font-semibold justify-self-start}
+.tickets{@apply inline-flex items-center justify-center min-h-[52px] min-w-[8.5rem] rounded-[6px] border-2 border-current hover:bg-ink hover:border-ink hover:text-creme active:translate-y-px}
+.naam{font-size:clamp(1.75rem,3.6vw,3.25rem);@apply text-kobalt text-balance}
+.regel{@apply mt-1}
+.uit .naam{color:rgb(17 20 58/.6)}
+@media(min-width:900px){.rij{grid-template-columns:8.5rem 1fr 6rem 9rem;grid-template-areas:"datum wat soort actie"}.actie{justify-self:end}.actie:not(.tickets){width:9rem;text-align:center}}
+@media(hover:hover){.rij:hover{@apply bg-kobalt text-creme}.rij:hover .naam,.rij:hover .actie{color:#ECE9DF}.rij:hover .tickets:hover{@apply bg-ink}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="donker bg-ink text-creme text-sm h-9 flex items-center justify-center px-3 text-center">
+<p>Demo voor EKKO, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<div class="donker bg-kobalt text-creme overflow-hidden">
+<header class="wrap relative z-20 h-[72px] flex items-center justify-between">
+<a href="#" class="kop text-4xl" aria-label="EKKO, naar boven">EKKO</a>
+<nav class="flex gap-8 font-medium md:bg-kobalt md:rounded-[6px] md:px-4" aria-label="Hoofdmenu">
+<a class="link !font-medium !no-underline hover:!underline" href="#agenda">Agenda</a>
+<a class="link !font-medium !no-underline hover:!underline max-md:!hidden" href="#over">Over EKKO</a>
+<a class="link !font-medium !no-underline hover:!underline max-md:!hidden" href="#praktisch">Praktisch</a>
+<a class="link !font-medium !no-underline hover:!underline max-md:!hidden" href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero relative flex flex-col lg:justify-center">
+<div class="wrap relative z-10 w-full pt-3 lg:pt-0 lg:pointer-events-none">
+<div class="lg:w-[55%] lg:pointer-events-auto">
+<p class="font-medium mb-4 lg:mb-6">Poppodium en club in Utrecht</p>
+<h1>Dit galmt nog <br class="max-lg:hidden">dagen na.</h1>
+<div class="max-w-[24rem]">
+<p class="mt-4 lg:mt-7">Concerten, clubnachten en af en toe een popquiz, aan de Bemuurde Weerd. Kom voor een naam die je kent, of juist voor eentje die je nog niet kent.</p>
+<div class="mt-5 lg:mt-8 flex flex-wrap items-center gap-x-6 gap-y-1">
+<a href="#agenda" class="knop bg-roze text-ink">Bekijk de agenda</a>
+<a href="tel:+31302317457" class="link">Bel 030 231 7457</a>
+</div>
+<p class="mt-3 lg:mt-5 text-[15px]">4,4 op Google, 867 reviews</p>
+</div>
+</div>
+</div>
+<div class="beeld mt-5 lg:mt-0">
+<div class="houder ovaal !overflow-visible">
+<svg class="rings" viewBox="-700 -760 1400 1520" aria-hidden="true" fill="none" stroke="#ECE9DF" stroke-width="16"><ellipse class="ring" style="--i:0" rx="276" ry="339"/><ellipse class="ring" style="--i:1" rx="308" ry="371"/><ellipse class="ring" style="--i:2" rx="340" ry="403"/><ellipse class="ring" style="--i:3" rx="372" ry="435"/><ellipse class="ring" style="--i:4" rx="404" ry="467"/><ellipse class="ring" style="--i:5" rx="436" ry="499"/><ellipse class="ring" style="--i:6" rx="468" ry="531"/><ellipse class="ring" style="--i:7" rx="500" ry="563"/><ellipse class="ring" style="--i:8" rx="532" ry="595"/><ellipse class="ring" style="--i:9" rx="564" ry="627"/><ellipse class="ring" style="--i:10" rx="596" ry="659"/><ellipse class="ring" style="--i:11" rx="628" ry="691"/></svg>
+<div class="ovaal h-full w-full" style="isolation:isolate">
+<img src="assets/stock-10.jpg" alt="Publiek voor een podium met rook en licht" class="h-full w-full object-cover" style="object-position:42% 40%">
+<div class="absolute inset-0 bg-kobalt mix-blend-screen opacity-25"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<main>
+<section id="agenda" class="wrap py-20 md:py-28">
+<h2>Wat eraan komt</h2>
+<p class="mt-4">Een greep uit januari 2027.</p>
+<ul class="mt-10 -mx-3 border-t-2 border-kobalt">
+<li class="rij uit">
+<time datetime="2027-01-13" class="datum">wo 13 jan</time>
+<div class="wat"><h3 class="naam">Bleech 9:3</h3><p class="regel">Postpunk met gruis en een verhaal</p></div>
+<span class="soort">concert</span>
+<span class="actie text-ink/60">Uitverkocht</span>
+</li>
+<li class="rij">
+<time datetime="2027-01-14" class="datum">do 14 jan</time>
+<div class="wat"><h3 class="naam">Arkayla</h3><p class="regel">Indierock uit Manchester, vol samenzang</p></div>
+<span class="soort">concert</span>
+<a class="actie tickets" href="https://ekko.nl/agenda/" aria-label="Tickets voor Arkayla">Tickets</a>
+</li>
+<li class="rij">
+<time datetime="2027-01-22" class="datum">vr 22 jan</time>
+<div class="wat"><h3 class="naam">Diep in de Groef</h3><p class="regel">Festivalgevoel, maar dan binnen</p></div>
+<span class="soort">club</span>
+<a class="actie tickets" href="https://ekko.nl/agenda/" aria-label="Tickets voor Diep in de Groef">Tickets</a>
+</li>
+<li class="rij">
+<time datetime="2027-01-23" class="datum">za 23 jan</time>
+<div class="wat"><h3 class="naam">Get To It Soundsystem + Friends</h3><p class="regel">Een nacht van en met de community</p></div>
+<span class="soort">club</span>
+<a class="actie tickets" href="https://ekko.nl/agenda/" aria-label="Tickets voor Get To It Soundsystem + Friends">Tickets</a>
+</li>
+<li class="rij uit">
+<time datetime="2027-01-25" class="datum">ma 25 jan</time>
+<div class="wat"><h3 class="naam">Gilla Band + Makeshift Art Bar</h3><p class="regel">Ierse postpunk, dwars als altijd</p></div>
+<span class="soort">concert</span>
+<span class="actie text-ink/60">Uitverkocht</span>
+</li>
+<li class="rij">
+<time datetime="2027-01-30" class="datum">za 30 jan</time>
+<div class="wat"><h3 class="naam">Géonne Hartman</h3><p class="regel">Indie met een folkrandje</p></div>
+<span class="soort">concert</span>
+<a class="actie tickets" href="https://ekko.nl/agenda/" aria-label="Tickets voor Géonne Hartman">Tickets</a>
+</li>
+<li class="rij">
+<time datetime="2027-01-31" class="datum">zo 31 jan</time>
+<div class="wat"><h3 class="naam">Is This It? De popquiz (avond)</h3><p class="regel">Vragen in beeld en geluid</p></div>
+<span class="soort">overig</span>
+<a class="actie tickets" href="https://ekko.nl/agenda/" aria-label="Tickets voor Is This It? De popquiz (avond)">Tickets</a>
+</li>
+</ul>
+<a href="https://ekko.nl/agenda/" class="knop bg-kobalt text-creme mt-10 max-md:w-full">Hele agenda en tickets</a>
+</section>
+
+<section id="over" class="bg-licht">
+<div class="wrap py-20 md:py-32 grid md:grid-cols-12 gap-8">
+<h2 class="md:col-span-7 !text-[clamp(3rem,7vw,6.75rem)]">Al 40 jaar ruimte om te schuren.</h2>
+<div class="md:col-span-5 md:pt-40">
+<p class="max-w-[30rem]">Hier staat postpunk naast hyperpop en folk naast een zaal vol meezingers. Nieuw talent krijgt er een podium. Tussendoor hangt er kunst aan de muur en maken we ons eigen zine.</p>
+<a href="https://ekko.nl/zine/" class="link text-kobalt mt-4">Lees het zine</a>
+</div>
+</div>
+</section>
+
+<section class="wrap py-20 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+<div>
+<h2 class="!text-[clamp(2rem,3.2vw,3rem)]">Hier komen jullie eigen foto's</h2>
+<p class="mt-4 max-w-[24rem]">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+</div>
+<div class="grid grid-cols-3 gap-3 md:gap-6 items-start pb-10">
+<div class="ovaal mt-10"><svg viewBox="0 0 100 125" class="h-full w-full" style="background:#2138C4" fill="none" stroke="rgba(236,233,223,.3)" stroke-width="3" aria-hidden="true"><ellipse cx="50" cy="62.5" rx="42" ry="54"/><ellipse cx="50" cy="62.5" rx="32" ry="41"/><ellipse cx="50" cy="62.5" rx="22" ry="28"/><ellipse cx="50" cy="62.5" rx="12" ry="15"/></svg></div>
+<div class="ovaal" style="isolation:isolate">
+<img src="assets/stock-10.jpg" alt="" class="h-full w-full object-cover grayscale" style="object-position:78% 15%;transform:scale(1.6);transform-origin:78% 15%">
+<div class="absolute inset-0 bg-kobalt mix-blend-color"></div>
+</div>
+<div class="ovaal mt-20"><svg viewBox="0 0 100 125" class="h-full w-full" style="background:#ECE9DF" fill="none" stroke="rgba(33,56,196,.25)" stroke-width="3" aria-hidden="true"><ellipse cx="50" cy="62.5" rx="42" ry="54"/><ellipse cx="50" cy="62.5" rx="32" ry="41"/><ellipse cx="50" cy="62.5" rx="22" ry="28"/><ellipse cx="50" cy="62.5" rx="12" ry="15"/></svg></div>
+</div>
+</section>
+
+<section id="praktisch" class="bg-licht">
+<div class="wrap py-20 md:py-28">
+<h2>Voor je op de fiets stapt</h2>
+<dl class="mt-12 grid md:grid-cols-[3fr_2fr] gap-x-20 gap-y-10">
+<div class="border-t-2 border-kobalt pt-5"><dt class="kop text-3xl text-kobalt">New Gen-ticket</dt><dd class="mt-3">Verkrijgbaar bij alle concerten.</dd></div>
+<div class="border-t-2 border-kobalt pt-5"><dt class="kop text-3xl text-kobalt">Eten in EKKO</dt><dd class="mt-3">Vragen over eten bij je avond? <a class="underline underline-offset-4" href="tel:+31302317457">Bel</a> of <a class="underline underline-offset-4" href="mailto:info@ekko.nl">mail</a> even.</dd></div>
+<div class="border-t-2 border-kobalt pt-5"><dt class="kop text-3xl text-kobalt">Toegankelijkheid</dt><dd class="mt-3">Iets nodig om goed binnen te komen? Laat het weten.</dd></div>
+<div class="border-t-2 border-kobalt pt-5"><dt class="kop text-3xl text-kobalt">Zaal huren</dt><dd class="mt-3">Vertel wat je van plan bent via <a class="underline underline-offset-4" href="mailto:info@ekko.nl">info@ekko.nl</a>.</dd></div>
+</dl>
+</div>
+</section>
+</main>
+
+<footer id="contact" class="donker bg-kobalt text-creme overflow-hidden pb-[76px] md:pb-0">
+<div class="wrap pt-20 md:pt-28">
+<h2 class="!text-creme !text-[clamp(3.25rem,8vw,7.5rem)]">Tot in de zaal.</h2>
+<div class="mt-10 grid md:grid-cols-2 gap-10">
+<div>
+<address class="not-italic">Bemuurde Weerd Westzijde 3<br>3513 BH Utrecht</address>
+<a class="link mt-3" href="https://www.google.com/maps/search/?api=1&query=EKKO+Bemuurde+Weerd+Westzijde+3+Utrecht">Plan je route</a>
+<p class="mt-6 max-w-[24rem]">Bereikbaar ma t/m vr 10:00-18:00, za en zo gesloten. Concerten en clubnachten staan in de agenda.</p>
+</div>
+<div class="kop flex flex-col items-start gap-4 text-[clamp(2rem,4vw,3.5rem)] tabular-nums">
+<a class="hover:underline underline-offset-8" href="tel:+31302317457">030 231 7457</a>
+<a class="hover:underline underline-offset-8" href="mailto:info@ekko.nl">info@ekko.nl</a>
+</div>
+</div>
+<div class="mt-12 flex flex-wrap gap-x-8 text-[15px]">
+<a class="link !font-normal" href="https://ekko.nl/privacyverklaring/">Privacyverklaring</a>
+<a class="link !font-normal" href="https://ekko.nl/cookiebeleid-eu/">Cookiebeleid</a>
+</div>
+</div>
+<svg viewBox="0 -20 1200 350" class="block w-full mt-6 kop" aria-hidden="true" font-size="390" text-anchor="middle" stroke-linejoin="round"><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#ECE9DF" stroke-width="170" fill="#ECE9DF">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#2138C4" stroke-width="140" fill="#2138C4">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#ECE9DF" stroke-width="110" fill="#ECE9DF">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#2138C4" stroke-width="80" fill="#2138C4">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#ECE9DF" stroke-width="50" fill="#ECE9DF">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#2138C4" stroke-width="22" fill="#2138C4">EKKO</text><text x="600" y="345" textLength="1020" lengthAdjust="spacingAndGlyphs" stroke="#ECE9DF" stroke-width="0" fill="#ECE9DF">EKKO</text></svg>
+</footer>
+
+<div class="donker md:hidden fixed bottom-0 inset-x-0 z-50 bg-ink p-3 grid grid-cols-3 gap-3">
+<a href="#agenda" class="knop col-span-2 bg-roze text-ink">Agenda</a>
+<a href="tel:+31302317457" class="knop bg-creme text-ink">Bellen</a>
+</div>
+</body>
+</html>
