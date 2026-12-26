@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Timp | Snackwagens en catering uit Zieuwent</title>
+<meta name="description" content="Snackbuffet, snackwagens en eventcatering door heel Nederland. Bel De Timp in Zieuwent: 0544 351 269.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--groen:#12312B;--rood:#F03A2E;--knop:#D92E22;--knop-hover:#B92318;--creme:#F8E9DA;--limoen:#A9CF54}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--creme);color:var(--groen);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.6}
+  h1,h2,h3,.kop{font-family:'Lilita One',system-ui,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+  body h2{font-size:clamp(2.2rem,4.5vw,4rem)}
+  p{margin:0;max-width:60ch}
+  img{display:block}
+  .wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .sectie{padding-top:64px;padding-bottom:64px}
+  @media(min-width:1024px){.sectie{padding-top:112px;padding-bottom:112px}}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--limoen);outline-offset:3px}
+  .licht a:focus-visible,.licht input:focus-visible,.licht select:focus-visible,.licht textarea:focus-visible,.licht button:focus-visible{outline-color:var(--groen)}
+
+  .knop{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 30px;background:var(--knop);color:#fff;font-weight:700;border:0;border-radius:0;cursor:pointer;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:background-color .15s}
+  .knop:hover{background:var(--knop-hover)}
+  .knop:focus-visible{clip-path:none}
+  .snij{clip-path:polygon(0 0,100% 0,100% 78%,82% 100%,0 100%);object-fit:cover;width:100%}
+  .driehoek{display:inline-block;clip-path:polygon(0 0,100% 0,0 100%);background:var(--rood);flex:none}
+
+  /* Hero */
+  .scherm{display:flex;flex-direction:column;background:var(--groen);color:var(--creme)}
+  .hero-foto{position:relative;height:31svh;min-height:230px}
+  .hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+  .hero-drie{position:absolute;inset:0 0 0 0;background:var(--rood);clip-path:polygon(0 0,100% 0,0 18%);animation:schuif .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes schuif{from{transform:translateX(-60px)}to{transform:none}}
+  body h1{font-size:clamp(3rem,7vw,6.5rem)}
+  @media(min-width:1024px){
+    .scherm{height:100svh;max-height:860px;min-height:640px}
+    .hero{position:relative;flex:1;display:flex;align-items:center}
+    .hero-foto{position:absolute;top:0;bottom:0;right:0;width:58%;height:auto}
+    .hero-foto img{object-position:60% 50%;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
+    .hero-drie{clip-path:polygon(16% 0,34.2% 0,16% 53.5%)}
+    @keyframes schuif{from{transform:translateY(-120px)}to{transform:none}}
+  }
+  @media(prefers-reduced-motion:reduce){.hero-drie{animation:none}html{scroll-behavior:auto}}
+
+  .nav a:hover,.onderstreep:hover{color:var(--limoen)}
+  summary{list-style:none;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+
+  .bord a{display:block;padding:22px 0;border-top:2px solid var(--groen)}
+  .bord li:first-child a{border-top:0}
+  .bord h3{font-size:clamp(1.8rem,3vw,2.6rem);transition:color .15s}
+  .bord a:hover h3{color:var(--knop)}
+
+  .slinger{display:flex;width:100%}
+  .slinger i{flex:1;aspect-ratio:1/1.15;background:var(--creme);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+  .kader{position:relative;height:180px;background:var(--groen);isolation:isolate;clip-path:polygon(0 0,100% 0,100% 78%,82% 100%,0 100%)}
+  .kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(2.2) contrast(.9)}
+  .kader::after{content:"";position:absolute;inset:0;background:var(--groen);mix-blend-mode:multiply;opacity:.65}
+  @media(min-width:768px){.kader{height:280px}}
+
+  label{display:block;font-weight:700;font-size:16px}
+  .veld{display:block;width:100%;margin-top:4px;height:52px;padding:0 12px;border:2px solid var(--groen);border-radius:0;background:#fff;color:var(--groen);font:inherit;font-weight:400}
+  textarea.veld{height:120px;padding:10px 12px}
+
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--creme)}
+  .belbalk .knop{width:100%}
+  @media(max-width:1023px){body{padding-bottom:76px}}
+  @media(min-width:1024px){.belbalk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="scherm">
+  <div style="background:var(--creme);color:var(--groen)" class="text-center text-[14px] py-1.5 px-4 licht">
+    <a href="https://hagenweb.nl" class="underline underline-offset-2">Demo voor De Timp, gemaakt door Hagenweb</a>
+  </div>
+
+  <header class="relative z-30">
+    <div class="wrap flex items-center justify-between gap-6 h-[76px]">
+      <a href="#" class="flex items-center gap-3" aria-label="De Timp, naar boven">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M0 0H34L0 34Z" fill="#F03A2E"/></svg>
+        <span class="kop text-[34px]">de timp</span>
+      </a>
+      <nav class="nav hidden lg:flex items-center gap-8 font-medium text-[17px]" aria-label="Hoofdmenu">
+        <a href="#mogelijkheden">Mogelijkheden</a>
+        <a href="#werkwijze">Zo werkt het</a>
+        <a href="#geschiedenis">Geschiedenis</a>
+        <a href="#offerte">Contact</a>
+      </nav>
+      <a href="tel:0544351269" class="hidden lg:block kop text-[26px] whitespace-nowrap hover:underline">0544 351 269</a>
+      <details class="lg:hidden" id="menu">
+        <summary class="font-bold border-2 px-4 py-2" style="border-color:var(--creme)">Menu</summary>
+        <nav class="absolute left-0 right-0 top-full px-5 pb-5 pt-2 flex flex-col text-[22px] kop" style="background:var(--groen)" aria-label="Mobiel menu">
+          <a class="py-3" href="#mogelijkheden">Mogelijkheden</a>
+          <a class="py-3" href="#werkwijze">Zo werkt het</a>
+          <a class="py-3" href="#geschiedenis">Geschiedenis</a>
+          <a class="py-3" href="#offerte">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap relative z-10 pt-4 pb-8 lg:pt-0 lg:pb-16">
+      <p class="font-bold mb-3 lg:mb-5" style="color:var(--limoen)">Snackwagens en catering uit Zieuwent</p>
+      <h1>Jij het feest,<br>wij de friet.</h1>
+      <p class="mt-5 lg:mt-7 lg:!max-w-[440px]">Van een snackbuffet voor je jubileum tot snackwagens op een festival. De Timp komt door heel Nederland, met eten en drinken dat past bij jouw moment.</p>
+      <div class="mt-6 lg:mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a class="knop text-[20px]" href="tel:0544351269">Bel 0544 351 269</a>
+        <a class="onderstreep font-bold underline underline-offset-4 decoration-2" href="#offerte">Offerte aanvragen</a>
+      </div>
+      <p class="mt-4 lg:mt-6 text-[15px]">4 sterren uit 40 reviews op Google</p>
+    </div>
+    <div class="hero-foto">
+      <img src="assets/stock-04.jpg" alt="Hapjes op een lange houten plank tijdens een feest">
+      <div class="hero-drie" aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+
+<main class="licht">
+  <section id="mogelijkheden" class="sectie">
+    <div class="wrap">
+      <h2 class="mb-8 lg:mb-12">Wat mag het zijn?</h2>
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <ul class="bord bg-white px-5 sm:px-10 py-3 lg:col-span-7 order-2 lg:order-1 m-0 list-none">
+          <li><a href="#offerte" data-soort="Snackbuffet"><h3>Snackbuffet</h3><p class="mt-1">Warme snacks voor je feest of partij, geserveerd bij de snackwagen.</p></a></li>
+          <li><a href="#offerte" data-soort="Event catering"><h3>Event catering</h3><p class="mt-1">Snackwagens en verkooppunten voor festivals en grote evenementen.</p></a></li>
+          <li><a href="#offerte" data-soort="Zakelijke events"><h3>Zakelijke events</h3><p class="mt-1">Catering voor je bedrijfsfeest of zakelijke bijeenkomst.</p></a></li>
+          <li><a href="#offerte" data-soort="Dranken catering"><h3>Dranken catering</h3><p class="mt-1">Ook de drankjes geregeld, naast het eten of apart.</p></a></li>
+          <li><a href="#offerte" data-soort="Maatwerk catering"><h3>Maatwerk catering</h3><p class="mt-1">Iets anders in gedachten? We denken met je mee.</p></a></li>
+        </ul>
+        <div class="lg:col-span-5 order-1 lg:order-2 relative">
+          <img class="snij aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full" style="object-position:65% 50%" src="assets/stock-03.jpg" alt="Planken met sandwiches, gehaktballetjes en hartige taartjes">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--rood);color:#fff" aria-label="De Timp in cijfers">
+    <div class="slinger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap pt-12 pb-16 lg:pt-20 lg:pb-28">
+      <p class="kop !max-w-[20ch]" style="font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.05">19 verkoopunits. 80 teamleden. Meer dan 120 evenementen per jaar.</p>
+    </div>
+  </section>
+
+  <section id="werkwijze" class="sectie">
+    <div class="wrap">
+      <h2 class="mb-8 lg:mb-12">Van eerste idee tot warm buffet</h2>
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-5">
+          <img class="snij aspect-[4/5]" style="object-position:55% 50%" src="assets/stock-10.jpg" alt="Twee handen serveren een opgemaakt bord">
+        </div>
+        <ol class="lg:col-span-7 list-none p-0 m-0">
+          <li class="flex gap-6 py-6"><span class="kop text-[64px] w-10 flex-none" style="color:var(--knop)" aria-hidden="true">1</span><div><h3 class="text-[30px] mb-2">Vertel wat je zoekt</h3><p>Welk concept, hoeveel gasten, waar en hoe laat.</p></div></li>
+          <li class="flex gap-6 py-6 border-t-2" style="border-color:var(--groen)"><span class="kop text-[64px] w-10 flex-none" style="color:var(--knop)" aria-hidden="true">2</span><div><h3 class="text-[30px] mb-2">Je krijgt een offerte</h3><p>Met het assortiment en de kosten op een rij.</p></div></li>
+          <li class="flex gap-6 py-6 border-t-2" style="border-color:var(--groen)"><span class="kop text-[64px] w-10 flex-none" style="color:var(--knop)" aria-hidden="true">3</span><div><h3 class="text-[30px] mb-2">Wij zetten alles klaar</h3><p>Op de afgesproken plek en tijd.</p></div></li>
+          <li class="flex gap-6 py-6 border-t-2" style="border-color:var(--groen)"><span class="kop text-[64px] w-10 flex-none" style="color:var(--knop)" aria-hidden="true">4</span><div><h3 class="text-[30px] mb-2">Aan tafel</h3><p>Of beter gezegd: aan de snackwagen, samen met je gasten.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 lg:py-20">
+    <div class="wrap">
+      <h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Hier komen jullie eigen foto's</h2>
+      <p class="mt-2 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-5">
+        <div class="kader col-span-2 md:col-span-5"><img src="assets/stock-09.jpg" alt="Voorbeeldfoto van hapjes op planken"></div>
+        <div class="kader md:col-span-4"><img src="assets/stock-06.jpg" alt="Voorbeeldfoto van borrelhapjes op een schaal"></div>
+        <div class="kader md:col-span-3"><img src="assets/stock-11.jpg" alt="Voorbeeldfoto van een buffet"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="geschiedenis" class="sectie">
+    <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2>Het begon met één snackwagen op de kermis</h2>
+      </div>
+      <div class="lg:col-span-7">
+        <ul class="list-none p-0 m-0 space-y-10">
+          <li class="flex gap-5"><span class="driehoek w-7 h-7 mt-1" aria-hidden="true"></span><div><h3 class="text-[30px] mb-2">Jaren 60 en 70</h3><p>De gebroeders Nienhuis trekken met hun snackwagen langs de kermissen in de Achterhoek, met patat, braadworst en knakworst.</p></div></li>
+          <li class="flex gap-5"><span class="driehoek w-7 h-7 mt-1" aria-hidden="true"></span><div><h3 class="text-[30px] mb-2">Eind jaren 70</h3><p>Tonnie en José Peters nemen café en cafetaria De Timp in Zieuwent over.</p></div></li>
+          <li class="flex gap-5"><span class="driehoek w-7 h-7 mt-1" aria-hidden="true"></span><div><h3 class="text-[30px] mb-2">Sinds 1982</h3><p>Ook de snackwagen hoort bij De Timp. Daaruit groeide het cateringbedrijf van nu.</p></div></li>
+        </ul>
+        <p class="mt-12 pt-6 border-t-2" style="border-color:var(--groen)">Zelf bij De Timp werken? <a class="font-bold underline underline-offset-4" style="color:#B92318" href="mailto:info@detimp.nl?subject=Open%20sollicitatie">Mail ons gerust een open sollicitatie.</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="offerte" class="sectie" style="background:var(--groen);color:var(--creme)">
+  <div class="wrap">
+    <h2 class="mb-8 lg:mb-12">Wat valt er te vieren?</h2>
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-5">
+        <p>Bel ons even, of stuur je plannen alvast door.</p>
+        <a href="tel:0544351269" class="kop block mt-4 whitespace-nowrap hover:underline" style="font-size:clamp(2.8rem,5.4vw,4.5rem)">0544 351 269</a>
+        <a href="mailto:info@detimp.nl" class="inline-block mt-3 text-[22px] font-bold underline underline-offset-4">info@detimp.nl</a>
+        <address class="not-italic mt-8">Ruurloseweg 4B<br>7136 MD Zieuwent</address>
+        <p class="mt-6">Maandag t/m vrijdag 09:00 tot 17:00<br>zaterdag en zondag gesloten</p>
+      </div>
+      <form id="formulier" class="licht lg:col-span-7 bg-white p-5 sm:p-10 grid sm:grid-cols-2 gap-5" style="color:var(--groen)" action="mailto:info@detimp.nl" method="post" enctype="text/plain">
+        <label>Naam<input class="veld" name="Naam" autocomplete="name" required></label>
+        <label>Telefoon of e-mail<input class="veld" name="Telefoon of e-mail" required></label>
+        <label>Soort catering
+          <select class="veld" name="Soort catering" id="soort">
+            <option>Snackbuffet</option><option>Event catering</option><option>Zakelijke events</option><option>Dranken catering</option><option>Maatwerk catering</option>
+          </select>
+        </label>
+        <label>Aantal gasten<input class="veld" name="Aantal gasten" type="number" min="1" inputmode="numeric"></label>
+        <label>Datum<input class="veld" name="Datum" type="date"></label>
+        <label>Locatie<input class="veld" name="Locatie"></label>
+        <label class="sm:col-span-2">Bericht<textarea class="veld" name="Bericht"></textarea></label>
+        <div class="sm:col-span-2"><button class="knop w-full sm:w-auto" type="submit">Offerte aanvragen</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--groen);color:var(--creme)">
+  <div class="wrap">
+    <div class="border-t py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 text-[16px]" style="border-color:var(--creme)">
+      <div class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M0 0H34L0 34Z" fill="#F03A2E"/></svg>
+        <span class="kop text-[26px]">de timp</span>
+      </div>
+      <p>Ruurloseweg 4B, 7136 MD Zieuwent</p>
+      <p class="flex flex-wrap gap-x-5"><a href="tel:0544351269">0544 351 269</a><a href="mailto:info@detimp.nl">info@detimp.nl</a></p>
+      <p class="flex flex-wrap gap-x-5 underline underline-offset-4"><a href="https://www.detimp.nl/privacyverklaring/">Privacyverklaring</a><a href="https://www.detimp.nl/cookiebeleid/">Cookiebeleid</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="belbalk lg:hidden"><a class="knop" href="tel:0544351269">Bel 0544 351 269</a></div>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').open = false));
+  document.querySelectorAll('[data-soort]').forEach(a => a.addEventListener('click', () => document.getElementById('soort').value = a.dataset.soort));
+  document.getElementById('formulier').addEventListener('submit', e => {
+    e.preventDefault();
+    const regels = [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+    location.href = 'mailto:info@detimp.nl?subject=' + encodeURIComponent('Offerte aanvragen') + '&body=' + encodeURIComponent(regels);
+  });
+</script>
+</body>
+</html>
