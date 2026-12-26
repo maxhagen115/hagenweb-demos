@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariel Beautysalon in Culemborg | Schoonheidssalon en massage</title>
+<meta name="description" content="Gezichtsbehandelingen, suikerbehandeling, massage op maat en wenkbrauwen en wimpers bij Mariëlle in Culemborg. Bel 06 50584530.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Figtree:wght@400;500;600&family=Laila:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--perzik:#FBCDB7;--petrol:#0F6F72;--petrol-h:#0A5658;--aqua:#4DD2D6;--waas:#E6F7F7;--inkt:#17302F}
+  body{font-family:Figtree,system-ui,sans-serif;color:var(--inkt);background:#fff;font-size:17px;line-height:1.6}
+  @media(min-width:768px){body{font-size:18px}}
+  h1,h2,h3{font-family:Laila,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+  html h1{font-size:clamp(2.9rem,5.8vw,5.25rem)}
+  html h2{font-size:clamp(2rem,4vw,3.25rem)}
+  html h3{font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.15}
+  p{max-width:62ch}
+  .wrap{max-width:1248px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .sectie{padding-top:72px;padding-bottom:72px}
+  @media(min-width:1024px){.sectie{padding-top:128px;padding-bottom:128px}}
+  .merk{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.75rem;line-height:1;white-space:nowrap}
+  .blad{border-radius:45% 0 45% 0;overflow:hidden}
+  .blad img{width:100%;height:100%;object-fit:cover;display:block}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:14px 0 14px 0;background:var(--petrol);color:#fff;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s}
+  .knop:hover{background:var(--petrol-h)}
+  .link{color:var(--petrol);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .link:hover{color:var(--petrol-h);text-decoration-thickness:2px}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+  .petrolvlak a:focus-visible{outline-color:var(--aqua)}
+  summary{list-style:none;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  section[id]{scroll-margin-top:12px}
+
+  /* Hero */
+  @media(min-width:1024px){
+    .hero{display:grid;grid-template-columns:max(24px,calc((100% - 1200px)/2)) minmax(0,540px) minmax(0,1fr);height:calc(100svh - 122px);min-height:580px;max-height:820px}
+    .hero-tekst{grid-column:2;align-self:center}
+    .hero-foto{grid-column:3;margin:40px 0 0 32px;min-height:0}
+  }
+
+  /* Weekkalender */
+  .dag{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:14px 0;border-top:1px solid rgba(15,111,114,.25)}
+  .baan{grid-column:1/-1;position:relative;height:16px;background:var(--waas)}
+  .baan i{position:absolute;top:0;bottom:0;background:var(--aqua);transform-origin:left}
+  .baan i.avond{background:var(--petrol)}
+  .tijd{font-variant-numeric:tabular-nums;text-align:right}
+  .as{position:relative;height:28px;font-size:14px;font-variant-numeric:tabular-nums}
+  .as span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .as span:first-child{transform:none}
+  .as span:last-child{transform:translateX(-100%)}
+  @media(min-width:768px){
+    .dag,.asrij{display:grid;grid-template-columns:150px 1fr 130px;gap:24px}
+    .dag{padding:18px 0}
+    .baan{grid-column:2;grid-row:1;height:22px}
+    .dag .naam{grid-column:1;grid-row:1}
+    .dag .tijd{grid-column:3;grid-row:1}
+    .asrij .as{grid-column:2}
+  }
+  .anim .kalender .baan i{transform:scaleX(0);transition:transform .7s ease-out}
+  .anim .kalender .baan i.avond.na{transition-delay:.6s}
+  .anim .kalender.in .baan i{transform:scaleX(1)}
+  @media(prefers-reduced-motion:reduce){.anim .kalender .baan i{transform:none;transition:none}}
+  @media(max-width:767px){body{padding-bottom:84px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="text-white text-center text-sm px-4 py-2" style="background:var(--petrol)">
+  Demo voor Ariel Beautysalon, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2 font-semibold">Hagenweb</a>
+</div>
+
+<header class="relative bg-white z-20">
+  <div class="wrap flex items-center justify-between gap-4" style="min-height:80px">
+    <a href="#top" class="merk" aria-label="Ariel Beautysalon"><span style="color:var(--aqua)">Ariel</span> Beautysalon</a>
+    <nav class="hidden lg:flex gap-8 font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#behandelingen">Behandelingen</a>
+      <a class="hover:underline underline-offset-8" href="#eerste-bezoek">Eerste bezoek</a>
+      <a class="hover:underline underline-offset-8" href="#openingstijden">Openingstijden</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31650584530" class="link hidden lg:inline tabular-nums">06 50584530</a>
+    <details class="lg:hidden">
+      <summary class="font-semibold py-3 pl-4" style="color:var(--petrol)">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bg-white px-6 pb-4 font-medium" aria-label="Mobiel menu">
+        <a class="block py-3 border-t border-teal-900/15" href="#behandelingen">Behandelingen</a>
+        <a class="block py-3 border-t border-teal-900/15" href="#eerste-bezoek">Eerste bezoek</a>
+        <a class="block py-3 border-t border-teal-900/15" href="#openingstijden">Openingstijden</a>
+        <a class="block py-3 border-t border-teal-900/15" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" style="background:var(--perzik)">
+  <div class="hero-tekst px-6 pt-8 pb-8 lg:p-0">
+    <p class="font-medium mb-4">Schoonheidssalon en massage in Culemborg</p>
+    <h1>Ga maar even liggen.</h1>
+    <p class="mt-5 lg:mt-7" style="max-width:44ch">Ik ben Mariëlle. Ik zorg voor je huid en jij hoeft even niets. Kom overdag of 's avonds, voor een gezichtsbehandeling of een massage die bij je past.</p>
+    <div class="mt-6 lg:mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+      <a class="knop text-lg" href="tel:+31650584530">Bel 06 50584530</a>
+      <a class="link self-center" href="#behandelingen">Bekijk de behandelingen</a>
+    </div>
+    <p class="mt-5 lg:mt-8 text-base text-center sm:text-left">5 sterren op Google, uit 16 reviews</p>
+  </div>
+  <div class="hero-foto blad aspect-[4/3] lg:aspect-auto">
+    <img src="assets/stock-12.jpg" alt="Een tube en een potje crème voor een roze wand met de schaduw van palmbladeren" style="object-position:62% 50%">
+  </div>
+</section>
+
+<section id="behandelingen" class="sectie">
+  <div class="wrap">
+    <h2 class="mb-10 lg:mb-16">Waar heb je zin in?</h2>
+
+    <div class="grid lg:grid-cols-12 gap-3 lg:gap-6 py-10 border-t" style="border-color:var(--petrol)">
+      <h3 class="lg:col-span-5">Gezichtsbehandeling</h3>
+      <div class="lg:col-span-7">
+        <p>Om te ontspannen, te verzorgen of je huid te verbeteren.</p>
+        <p class="mt-3">Ook voor anti-aging, microdermabrasie, bindweefselmassage, buccal en sculpting kun je bij mij terecht. Wil je er iets extra's bij, dan overleggen we dat.</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-3 lg:gap-6 py-10 border-t" style="border-color:var(--petrol)">
+      <h3 class="lg:col-span-5">Suikerbehandeling</h3>
+      <div class="lg:col-span-7">
+        <p>Suiker kleeft, en juist dat maakt het bijzonder.</p>
+        <p class="mt-3">Bij de suikermassage wordt de huid van je gezicht en decolleté zacht opgetild. De suikerstempel is een milde peeling. Je boekt ze los of als kuur.</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-6 py-10 lg:py-16 px-6 lg:px-12 border-t" style="border-color:var(--petrol);background:var(--waas)">
+      <div class="lg:col-span-5 lg:pr-12">
+        <h3 style="font-size:clamp(2rem,3.6vw,3rem)">Massage op maat</h3>
+        <div class="blad aspect-[4/5] mt-8 max-w-sm">
+          <img src="assets/stock-08.jpg" alt="Handen met een pipet en een flesje olie" style="object-position:55% 50%">
+        </div>
+      </div>
+      <dl class="lg:col-span-7 self-center">
+        <div class="py-5"><dt class="font-semibold text-xl">Antistress</dt><dd>Voor nek, schouders en rug, met als afsluiter je hoofdhuid.</dd></div>
+        <div class="py-5 border-t border-teal-900/15"><dt class="font-semibold text-xl">Magnesium</dt><dd>50 minuten, voor- en achterzijde, met magnesiumgel.</dd></div>
+        <div class="py-5 border-t border-teal-900/15"><dt class="font-semibold text-xl">D-stress</dt><dd>60 minuten waarin massage en gezichtsbehandeling samenkomen.</dd></div>
+        <div class="py-5 border-t border-teal-900/15"><dt class="font-semibold text-xl">Zwangerschap</dt><dd>Een rustige massage, voor jou en je kindje.</dd></div>
+      </dl>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-3 lg:gap-6 py-10 border-y" style="border-color:var(--petrol)">
+      <h3 class="lg:col-span-5">Wenkbrauwen en wimpers</h3>
+      <p class="lg:col-span-7">Vertel wat je mooi vindt, dan bespreken we wat bij je past.</p>
+    </div>
+
+    <p class="mt-8"><a class="link" href="tel:+31650584530">Twijfel je? Bel even.</a></p>
+  </div>
+</section>
+
+<section id="eerste-bezoek" class="sectie" style="background:var(--waas)">
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-6 items-center">
+    <div class="order-2 lg:order-1 lg:col-span-5">
+      <div class="blad aspect-[4/5] max-w-md">
+        <img src="assets/stock-06.jpg" alt="Een handdoek naast flesjes en een kaars op een wastafel" style="object-position:22% 60%">
+      </div>
+    </div>
+    <div class="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+      <h2>Eerst kijken, dan pas smeren.</h2>
+      <p class="mt-6">Boek je voor het eerst een gezichtsbehandeling? Dan is de huidanalyse met behandelplan gratis.</p>
+      <ol class="mt-10">
+        <li class="flex gap-6 py-5 border-t border-teal-900/20"><span class="text-3xl leading-none w-6 shrink-0" style="font-family:Laila;color:var(--petrol)" aria-hidden="true">1</span><span>Kom liefst zonder make-up.</span></li>
+        <li class="flex gap-6 py-5 border-t border-teal-900/20"><span class="text-3xl leading-none w-6 shrink-0" style="font-family:Laila;color:var(--petrol)" aria-hidden="true">2</span><span>Ik reinig je gezicht met warme doeken en bekijk je huid.</span></li>
+        <li class="flex gap-6 py-5 border-y border-teal-900/20"><span class="text-3xl leading-none w-6 shrink-0" style="font-family:Laila;color:var(--petrol)" aria-hidden="true">3</span><span>Je krijgt een behandelplan dat past bij jouw huidtype.</span></li>
+      </ol>
+      <a class="knop mt-10 w-full sm:w-auto" href="tel:+31650584530">Bel voor je huidanalyse</a>
+    </div>
+  </div>
+</section>
+
+<section id="openingstijden" class="sectie">
+  <div class="wrap">
+    <h2 style="max-width:18ch">Ook als de kinderen op bed liggen.</h2>
+    <p class="mt-6 mb-10 lg:mb-14">Van maandag tot en met vrijdag kun je tot tien uur 's avonds terecht.</p>
+
+    <div class="kalender">
+      <div class="asrij" aria-hidden="true">
+        <div class="as">
+          <span style="left:0">09:00</span>
+          <span style="left:23.08%">12:00</span>
+          <span style="left:46.15%">15:00</span>
+          <span style="left:69.23%">18:00</span>
+          <span style="left:100%">22:00</span>
+        </div>
+      </div>
+      <ul>
+        <li class="dag"><span class="naam font-semibold">Maandag</span><span class="tijd">19:30 - 22:00</span><span class="baan" aria-hidden="true"><i class="avond" style="left:80.77%;width:19.23%"></i></span></li>
+        <li class="dag"><span class="naam font-semibold">Dinsdag</span><span class="tijd">17:30 - 22:00</span><span class="baan" aria-hidden="true"><i style="left:65.38%;width:3.85%"></i><i class="avond na" style="left:69.23%;width:30.77%"></i></span></li>
+        <li class="dag"><span class="naam font-semibold">Woensdag</span><span class="tijd">09:00 - 22:00</span><span class="baan" aria-hidden="true"><i style="left:0;width:69.23%"></i><i class="avond na" style="left:69.23%;width:30.77%"></i></span></li>
+        <li class="dag"><span class="naam font-semibold">Donderdag</span><span class="tijd">09:00 - 22:00</span><span class="baan" aria-hidden="true"><i style="left:0;width:69.23%"></i><i class="avond na" style="left:69.23%;width:30.77%"></i></span></li>
+        <li class="dag"><span class="naam font-semibold">Vrijdag</span><span class="tijd">09:00 - 22:00</span><span class="baan" aria-hidden="true"><i style="left:0;width:69.23%"></i><i class="avond na" style="left:69.23%;width:30.77%"></i></span></li>
+        <li class="dag"><span class="naam font-semibold">Zaterdag</span><span class="tijd">09:00 - 15:00</span><span class="baan" aria-hidden="true"><i style="left:0;width:46.15%"></i></span></li>
+        <li class="dag border-b" style="border-bottom-color:rgba(15,111,114,.25)"><span class="naam font-semibold">Zondag</span><span class="tijd">Gesloten</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sectie" style="background:var(--perzik)">
+  <div class="wrap">
+    <div class="lg:ml-[16.66%] max-w-xl">
+      <h2>Aandacht voor je huid, rust voor je hoofd.</h2>
+      <p class="mt-8 text-xl leading-relaxed">Ik ben Mariëlle van Herel, gediplomeerd schoonheidsspecialiste en masseuse. Huidverzorging en ontspanning horen voor mij bij elkaar. Je vindt me ook bij Thermen Soesterberg.</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-[72px] lg:py-24">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+    <div class="lg:col-span-5">
+      <h2 style="font-size:clamp(1.75rem,2.8vw,2.25rem)">Hier komen jullie eigen foto's</h2>
+      <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-3 gap-3 lg:gap-5 pb-8">
+      <div class="blad aspect-[4/5] relative">
+        <img src="assets/stock-03.jpg" alt="" style="object-position:70% 60%">
+        <span class="absolute inset-0" style="background:var(--aqua);opacity:.35"></span>
+      </div>
+      <div class="blad aspect-[4/5] translate-y-8" style="background:var(--perzik)"></div>
+      <div class="blad aspect-[4/5] relative">
+        <img src="assets/stock-02.jpg" alt="" style="object-position:45% 60%">
+        <span class="absolute inset-0" style="background:var(--petrol);opacity:.45"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="petrolvlak text-white" style="background:var(--petrol)">
+  <div class="wrap pt-[72px] lg:pt-32 pb-8">
+    <h2>Wanneer kom je langs?</h2>
+    <a href="tel:+31650584530" class="block w-fit mt-8 whitespace-nowrap tabular-nums hover:underline underline-offset-8" style="font-family:Laila;font-weight:600;font-size:clamp(2.4rem,9.5vw,8rem);line-height:1.1;letter-spacing:-.02em">06 50584530</a>
+    <div class="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+      <address class="not-italic lg:col-span-4">
+        Vianensestraat 6<br>4101 XA Culemborg<br>
+        <a class="inline-block py-1 underline underline-offset-4" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vianensestraat+6%2C+4101+XA+Culemborg" target="_blank" rel="noopener">Route in Google Maps</a>
+      </address>
+      <p class="lg:col-span-4">Liever mailen?<br><a class="inline-block py-1 underline underline-offset-4 break-all" href="mailto:info@arielbeautysalon.nl">info@arielbeautysalon.nl</a></p>
+      <div class="lg:col-span-4 lg:text-right">
+        <a href="tel:+31650584530" class="knop w-full sm:w-auto hover:!bg-white" style="background:var(--aqua);color:var(--inkt)">Bel voor een afspraak</a>
+      </div>
+    </div>
+    <div class="mt-16 pt-6 border-t border-white/30 flex justify-between gap-4 text-base">
+      <span>Ariel Beautysalon</span>
+      <a href="#top" class="underline underline-offset-4">Naar boven</a>
+    </div>
+  </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white px-4 py-3 border-t border-teal-900/15">
+  <a href="tel:+31650584530" class="knop w-full">Bel Mariëlle</a>
+</div>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    var k = document.querySelector('.kalender');
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { k.classList.add('in'); o.disconnect(); }
+    }, { threshold: 0.2 }).observe(k);
+  }
+</script>
+</body>
+</html>

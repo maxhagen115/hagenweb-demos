@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emma's Beautybar | Schoonheidssalon in Culemborg</title>
+<meta name="description" content="Schoonheidssalon aan de Kattenstraat 5 in Culemborg. Ook na het werk: maandag en dinsdag open tot 21:00, donderdag tot 22:00. Bel 06 13039162.">
+<link rel="icon" type="image/png" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(window.tailwind)tailwind.config={corePlugins:{preflight:false}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{--roze:#EFAAC6;--zacht:#FCEFF4;--framboos:#A3124A;--framboos-d:#860D3B;--pruim:#4A1230;--gedempt:#6E3A54}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--gedempt);background:#fff;overflow-x:clip}
+  img{display:block;max-width:100%}
+  h1,h2,.serif{font-family:'Yeseva One',Georgia,serif;font-weight:400;color:var(--pruim);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+  h1{font-size:clamp(3.25rem,8vw,7.5rem)}
+  h2{font-size:clamp(2.25rem,4.5vw,4rem)}
+  p{max-width:60ch}
+  a{color:var(--framboos);text-underline-offset:4px;text-decoration-thickness:1px}
+  a:hover{color:var(--framboos-d);text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--pruim);outline-offset:3px}
+  .wrap{width:100%;max-width:1288px;margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:60}
+  .skip:focus{left:8px}
+  .sectie{padding:72px 0}
+
+  .demo{background:var(--pruim);color:#fff;font-size:13px;line-height:1.4;text-align:center;padding:7px 12px}
+  .demo a{color:#fff;text-decoration:underline}
+
+  .roze{background:var(--roze);color:var(--pruim);overflow:hidden;overflow:clip}
+  .roze a:not(.knop){color:var(--pruim)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:10px}
+  .merk{text-decoration:none;display:inline-block;line-height:1}
+  .merk .serif{display:block;font-size:30px}
+  .merk small{display:block;font-size:13px;font-weight:500;margin-top:3px;color:var(--pruim)}
+  nav{display:none;gap:32px;align-items:center;font-size:16px;font-weight:500}
+  nav a{text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  nav a.tel{font-weight:600;font-variant-numeric:tabular-nums;text-decoration:underline}
+
+  .knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--framboos);color:#fff;font:600 18px/1.2 'Instrument Sans',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s}
+  .knop:hover{background:var(--framboos-d);color:#fff}
+  .knop svg{width:20px;height:20px;flex:none}
+
+  .druppel{border-radius:48% 48% 48% 0;overflow:hidden}
+  .hero-tekst{padding-top:18px}
+  .boven{font-weight:600}
+  .hero h1{margin:8px 0 14px}
+  .hero-intro{max-width:44ch}
+  .acties{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
+  .score{font-size:15px;margin-top:12px}
+  .hero-foto{margin:26px -24px 0 0;aspect-ratio:4/5;background:#f0d3cb}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+  .hero{padding-bottom:48px}
+
+  .week{margin-top:44px;list-style:none}
+  .week li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"dag tijd" "balk balk";row-gap:8px;padding:14px 0}
+  .dag{grid-area:dag;font-weight:600;color:var(--pruim)}
+  .tijd{grid-area:tijd;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .spoor{grid-area:balk;position:relative;height:16px;border-radius:999px;background:var(--zacht)}
+  .open{position:absolute;top:0;bottom:0;border-radius:999px;overflow:hidden;background:var(--roze)}
+  .avond{position:absolute;top:0;bottom:0;right:0;background:var(--framboos);transform-origin:left}
+  .js .week.wacht .avond{transform:scaleX(0)}
+  .week .avond{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .legenda{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px}
+  .legenda span{width:28px;height:14px;border-radius:999px;background:var(--framboos);flex:none}
+
+  .wensen{display:grid;gap:48px}
+  .sfeer{position:relative;aspect-ratio:5/6;width:100%;background:var(--zacht);isolation:isolate}
+  .sfeer img{width:100%;height:100%;object-fit:cover;object-position:48% 100%}
+  .sfeer::after{content:"";position:absolute;inset:0;background:var(--roze);opacity:.18;mix-blend-mode:multiply}
+  form{margin-top:32px;display:grid;gap:18px;max-width:520px}
+  label{display:block;font-weight:600;color:var(--pruim);font-size:16px;margin-bottom:6px}
+  input,select,textarea{width:100%;font:400 17px/1.4 'Instrument Sans',system-ui,sans-serif;color:var(--pruim);background:#fff;border:1px solid var(--gedempt);border-radius:10px;padding:13px 14px;min-height:52px}
+  textarea{resize:vertical}
+  form .knop{display:none;justify-self:start}
+  .js form .knop{display:inline-flex}
+  .uitleg{font-size:15px}
+
+  .fotos{background:var(--zacht);padding:64px 0}
+  .fotos h2{font-size:clamp(1.875rem,3vw,2.5rem);line-height:1.1;margin-bottom:12px}
+  .kaders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+  .kader{position:relative;height:180px;background:#fff;isolation:isolate}
+  .kader:first-child{grid-column:1/-1;height:240px}
+  .kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.05)}
+  .kader::after{content:"";position:absolute;inset:0;background:var(--roze);mix-blend-mode:multiply;opacity:.75}
+
+  .contact h2{font-size:clamp(3rem,7vw,6.5rem);margin-bottom:40px}
+  .contact-grid{display:grid;gap:36px}
+  address{font-style:normal;font-size:22px;line-height:1.5;margin-bottom:10px}
+  .mail{display:inline-block;margin-top:18px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+
+  footer{background:var(--pruim);color:#fff;font-size:14px;padding:24px 0}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px}
+  footer a{color:#fff}
+  footer a:hover{color:#fff}
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--framboos)}
+  .belbalk .knop{width:100%;min-height:52px}
+  footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  section[id]{scroll-margin-top:8px}
+
+  @media (min-width:640px){
+    .week li{grid-template-columns:130px 1fr 130px;grid-template-areas:"dag balk tijd";column-gap:28px;align-items:center;padding:11px 0}
+    .spoor{height:28px}
+    .kaders{grid-template-columns:5fr 4fr 3fr;gap:24px;align-items:end}
+    .kader,.kader:first-child{grid-column:auto;height:320px}
+  }
+  @media (min-width:900px){
+    body{font-size:18px}
+    footer{padding-bottom:24px}
+    .belbalk{display:none}
+    nav{display:flex}
+    .wrap{padding:0 40px}
+    .sectie{padding:128px 0}
+    .hero{padding-bottom:0}
+    .hero .wrap{position:relative;height:clamp(560px,calc(100svh - 128px),680px);margin-bottom:28px}
+    .hero-tekst{width:46%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 24px 24px 0;position:relative;z-index:1}
+    .hero h1{margin:14px 0 24px}
+    .acties{flex-direction:row;align-items:center;gap:28px;margin-top:32px}
+    .score{margin-top:28px}
+    /* rechts 6vw uit beeld */
+    .hero-foto{position:absolute;top:0;bottom:0;left:46%;right:calc(min(0px,(1288px - 100vw)/2) - 6vw);margin:0;aspect-ratio:auto}
+    .wensen{grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+    .wensen-tekst{padding-top:80px}
+    .contact-grid{grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .week .avond{transition:none}
+    .js .week.wacht .avond{transform:none}
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="demo">Demo voor Emma's Beautybar, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<div class="roze">
+  <header>
+    <div class="wrap">
+      <a class="merk" href="#inhoud" aria-label="Emma's Beautybar"><span class="serif">Emma's</span><small>Beautybar</small></a>
+      <nav aria-label="Hoofdmenu">
+        <a href="#tijden">Openingstijden</a>
+        <a href="#wensen">Uw wensen</a>
+        <a href="#contact">Contact</a>
+        <a class="tel" href="tel:+31613039162">06 13039162</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inhoud">
+    <div class="wrap">
+      <div class="hero-tekst">
+        <p class="boven">Schoonheidssalon in Culemborg</p>
+        <h1>De avond is van u.</h1>
+        <p class="hero-intro">Bij Emma's Beautybar aan de Kattenstraat kunt u ook na het werk terecht. Op maandag en dinsdag tot 21:00 uur, op donderdag zelfs tot 22:00 uur.</p>
+        <div class="acties">
+          <a class="knop" href="tel:+31613039162"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Bel 06 13039162</a>
+          <a href="#tijden">Bekijk de openingstijden</a>
+        </div>
+        <p class="score">5 sterren op Google, uit 12 reviews</p>
+      </div>
+      <div class="hero-foto druppel"><img src="assets/stock-09.jpg" alt="Een tube en een potje crème in zonlicht met schaduwen van palmbladeren"></div>
+    </div>
+  </section>
+</div>
+
+<main>
+  <section class="sectie" id="tijden" aria-labelledby="tijden-kop">
+    <div class="wrap">
+      <h2 id="tijden-kop">Overdag, of juist na het werk</h2>
+      <p style="margin-top:20px">Drie avonden per week gaat de deur later dicht. Handig als uw dagen al vol zitten.</p>
+      <!-- schaal 09:00-22:00 -->
+      <ul class="week">
+        <li><span class="dag">Maandag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:0;width:92.3%"><span class="avond" style="width:25%"></span></span></span><span class="tijd">09:00 – 21:00</span></li>
+        <li><span class="dag">Dinsdag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:0;width:92.3%"><span class="avond" style="width:25%"></span></span></span><span class="tijd">09:00 – 21:00</span></li>
+        <li><span class="dag">Woensdag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:0;width:69.2%"></span></span><span class="tijd">09:00 – 18:00</span></li>
+        <li><span class="dag">Donderdag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:0;width:100%"><span class="avond" style="width:30.8%"></span></span></span><span class="tijd">09:00 – 22:00</span></li>
+        <li><span class="dag">Vrijdag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:0;width:69.2%"></span></span><span class="tijd">09:00 – 18:00</span></li>
+        <li><span class="dag">Zaterdag</span><span class="spoor" aria-hidden="true"><span class="open" style="left:7.7%;width:61.5%"></span></span><span class="tijd">10:00 – 18:00</span></li>
+        <li><span class="dag">Zondag</span><span class="spoor" aria-hidden="true"></span><span class="tijd">Gesloten</span></li>
+      </ul>
+      <p class="legenda"><span aria-hidden="true"></span>Donkerroze: open na 18:00 uur</p>
+    </div>
+  </section>
+
+  <section id="wensen" aria-labelledby="wensen-kop" style="padding-bottom:96px">
+    <div class="wrap wensen">
+      <div class="sfeer druppel"><img src="assets/stock-10.jpg" alt="Verzorging van het gezicht, van bovenaf gezien" loading="lazy"></div>
+      <div class="wensen-tekst">
+        <h2 id="wensen-kop">Waar heeft u zin in?</h2>
+        <p style="margin-top:20px">Vertel kort wat u zoekt en wanneer het u uitkomt. Weet u het nog niet precies? Bel gerust, dan bespreekt u het samen.</p>
+        <form id="formulier">
+          <div><label for="naam">Naam</label><input id="naam" name="naam" autocomplete="name" required></div>
+          <div><label for="telefoon">Telefoonnummer</label><input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required></div>
+          <div><label for="voorkeur">Voorkeur</label><select id="voorkeur" name="voorkeur"><option>Overdag</option><option>'s Avonds</option><option selected>Maakt niet uit</option></select></div>
+          <div><label for="wens">Uw wens</label><textarea id="wens" name="wens" rows="4" required></textarea></div>
+          <button class="knop" type="submit">Zet klaar in e-mail</button>
+          <p class="uitleg js-only" hidden>Uw e-mailprogramma opent met het bericht. U verstuurt het zelf.</p>
+          <noscript><p>Mail uw wens naar <a href="mailto:emmasbeautybar5@outlook.com">emmasbeautybar5@outlook.com</a>.</p></noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="fotos" aria-labelledby="fotos-kop">
+    <div class="wrap">
+      <h2 id="fotos-kop">Hier komen jullie eigen foto's</h2>
+      <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <div class="kaders">
+        <div class="kader druppel"><img src="assets/stock-12.jpg" alt="Potjes, tube en handdoeken" style="object-position:55% 60%" loading="lazy"></div>
+        <div class="kader druppel"><img src="assets/stock-05.jpg" alt="Behandeltafel met een kussen" style="object-position:75% 60%" loading="lazy"></div>
+        <div class="kader druppel"><img src="assets/stock-01.jpg" alt="Flesjes verzorgingsproducten bij een wastafel" style="object-position:65% 50%" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie roze contact" id="contact" aria-labelledby="contact-kop">
+    <div class="wrap">
+      <h2 id="contact-kop">Tot in de Kattenstraat</h2>
+      <div class="contact-grid">
+        <div>
+          <address>Kattenstraat 5<br>4101 BL Culemborg</address>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Kattenstraat+5%2C+4101+BL+Culemborg">Route in Google Maps</a>
+        </div>
+        <div>
+          <a class="knop" href="tel:+31613039162"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Bel 06 13039162</a><br>
+          <a class="mail" href="mailto:emmasbeautybar5@outlook.com">emmasbeautybar5@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Emma's Beautybar</span>
+    <span>Kattenstraat 5, 4101 BL Culemborg</span>
+    <a href="tel:+31613039162">06 13039162</a>
+    <a href="mailto:emmasbeautybar5@outlook.com">emmasbeautybar5@outlook.com</a>
+  </div>
+</footer>
+
+<div class="belbalk"><a class="knop" href="tel:+31613039162"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Bel 06 13039162</a></div>
+
+<script>
+  document.querySelector('.js-only').hidden = false;
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target.elements;
+    var tekst = 'Naam: ' + f.naam.value + '\nTelefoonnummer: ' + f.telefoon.value + '\nVoorkeur: ' + f.voorkeur.value + '\n\n' + f.wens.value;
+    location.href = 'mailto:emmasbeautybar5@outlook.com?subject=' + encodeURIComponent('Vraag van ' + f.naam.value) + '&body=' + encodeURIComponent(tekst);
+  });
+  var week = document.querySelector('.week');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    week.classList.add('wacht');
+    new IntersectionObserver(function (items, o) {
+      if (items[0].isIntersecting) { week.classList.remove('wacht'); o.disconnect(); }
+    }, { threshold: .3 }).observe(week);
+  }
+</script>
+</body>
+</html>
