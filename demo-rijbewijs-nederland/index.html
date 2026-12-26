@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijbewijs Nederland | Rijschool in Arnhem</title>
+<meta name="description" content="Rijschool in Arnhem en omstreken. Begin met een gratis proefles. Bel 06 38745219.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E94E1B'/%3E%3Ctext x='32' y='47' font-family='Arial' font-size='44' font-weight='800' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{oranje:'#E94E1B',knop:'#C8400F',knophover:'#A8340A',antraciet:'#393937',grijs:'#5F5E5B',licht:'#F3F2F0',perzik:'#FFE4D8'},fontFamily:{sans:['"Hanken Grotesk"','sans-serif'],kop:['Archivo','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+@layer base{
+  body{@apply font-sans text-[17px] leading-[1.6] text-antraciet bg-white}
+  h1,h2,h3{text-wrap:balance}
+  h1,h2,h3,.kop{font-family:Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
+  h1{font-size:clamp(2.6rem,6vw,5.5rem);line-height:.98;font-weight:800}
+  h2{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.08;font-weight:800}
+  h3{font-weight:700;line-height:1.2}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #393937;outline-offset:3px}
+  section[id]{scroll-margin-top:1rem}
+}
+@layer components{
+  .btn{@apply inline-flex items-center justify-center min-h-[52px] px-6 rounded-[3px] bg-knop text-white font-semibold text-center transition-colors hover:bg-knophover}
+  .btn-lijn{@apply inline-flex items-center justify-center min-h-[52px] px-5 rounded-[3px] border-2 border-antraciet font-semibold text-center transition-colors hover:bg-antraciet hover:text-white}
+  .wrap{@apply mx-auto w-full max-w-[1200px] px-5 sm:px-8}
+  .veld{@apply mt-1 w-full min-h-[52px] rounded-[3px] border border-[#8d8c89] bg-white px-3}
+}
+</style>
+<style>
+/* Eén hoek: 38 graden uit het lood. x = y * 0.781 */
+.hap{--b:96px;--s:44px;clip-path:polygon(calc(var(--b)*.781) 0,100% 0,100% calc(100% - var(--s)),calc(100% - var(--s)*.781) 100%,0 100%,0 var(--b))}
+@media(min-width:1024px){.hap{--b:200px;--s:72px}}
+.balk{position:absolute;top:0;left:0;width:75px;height:96px;background:#E94E1B;clip-path:polygon(48% 0,80% 0,0 80%,0 48%)}
+@media(min-width:1024px){.balk{width:156px;height:200px}}
+.foto{filter:saturate(.85)}
+.strepen{display:grid;grid-template-columns:repeat(10,14px);gap:12px 10px;padding:0 12px}
+@media(min-width:1024px){.strepen{display:flex;flex-wrap:wrap;gap:12px 7px}.strepen i{width:10px}}
+.strepen i{display:block;width:14px;height:30px;background:#E94E1B;transform:skewX(-38deg)}
+@media(min-width:1024px){.strepen i{width:10px}}
+@media (prefers-reduced-motion:no-preference){
+  .anim .strepen i{background:#d9d7d3;transition:background-color .15s linear;transition-delay:calc(var(--n)*28ms)}
+  .anim .strepen.vol i{background:#E94E1B}
+}
+.schuin{clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}
+.duo{position:relative;background:#E94E1B;overflow:hidden;aspect-ratio:4/3}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.5)}
+.duo::after{content:"";position:absolute;inset:0;background:#E94E1B;mix-blend-mode:multiply;opacity:.72}
+summary::-webkit-details-marker{display:none}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] md:pb-0">
+
+<div class="bg-antraciet text-white text-center text-[13px] leading-5 py-1.5 px-3">Demo voor Rijbewijs Nederland, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></div>
+
+<header class="relative z-30 bg-white">
+  <div class="wrap h-[68px] lg:h-[84px] flex items-center justify-between gap-4">
+    <a href="#" class="shrink-0"><img src="assets/logo-oud.png" alt="Rijbewijs Nederland" class="w-[180px] lg:w-[230px] h-auto -ml-2"></a>
+    <nav class="hidden lg:flex items-center gap-8 font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#proefles">Proefles</a>
+      <a class="hover:underline underline-offset-4" href="#tarieven">Tarieven</a>
+      <a class="hover:underline underline-offset-4" href="#over">Over ons</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31638745219" class="hidden lg:block kop font-bold text-xl tabular-nums">06 38745219</a>
+    <details id="menu" class="lg:hidden">
+      <summary class="list-none cursor-pointer min-h-[44px] flex items-center gap-2 font-semibold">
+        <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 2h24M0 9h24M0 16h24" stroke="currentColor" stroke-width="2.5"/></svg>Menu
+      </summary>
+      <nav class="absolute inset-x-0 top-full bg-white border-t border-licht shadow-lg px-5 py-2 flex flex-col text-lg font-medium" aria-label="Menu">
+        <a class="py-3" href="#proefles">Proefles</a><a class="py-3" href="#tarieven">Tarieven</a><a class="py-3" href="#over">Over ons</a><a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="relative lg:h-[calc(100dvh-116px)] lg:min-h-[600px] lg:max-h-[860px]">
+  <div class="h-full px-5 sm:px-8 lg:pl-[max(2rem,calc((100%_-_1200px)/2_+_2rem))] flex items-center">
+    <div class="w-full lg:w-[500px] lg:shrink-0 pt-5 pb-7 lg:py-8">
+      <p class="font-semibold text-grijs">Rijschool in Arnhem en omstreken</p>
+      <h1 class="mt-3">Straks rij<br>je zelf.</h1>
+      <p class="mt-5 max-w-[30rem] lg:text-lg">Begin met een gratis proefles. Je maakt kennis met je instructeur, ontdekt hoe het rijden je afgaat en weet meteen wat je rijbewijs ongeveer gaat kosten.</p>
+      <div class="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-3">
+        <a href="tel:+31638745219" class="btn text-lg lg:min-h-[60px] lg:px-8">Bel voor je gratis proefles</a>
+        <a href="#tarieven" class="self-start sm:self-auto font-semibold underline underline-offset-4 decoration-2 decoration-oranje">Bekijk de tarieven</a>
+      </div>
+      <p class="mt-4 text-[15px] text-grijs">4,9 op Google uit 73 reviews</p>
+    </div>
+  </div>
+  <div class="relative mx-5 sm:mx-8 mb-10 lg:m-0 lg:absolute lg:top-2 lg:bottom-6 lg:right-0 lg:left-[max(46%,calc((100%_-_1200px)/2_+_540px))]">
+    <img src="assets/stock-06-web.jpg" alt="Handen aan het stuur tijdens het rijden" class="hap foto w-full aspect-[4/3] lg:aspect-auto lg:h-full object-cover object-[50%_30%]" fetchpriority="high">
+    <span class="balk" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section id="proefles" class="py-16 lg:py-28">
+  <div class="wrap grid md:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="md:col-span-5 relative order-2 md:order-1">
+      <img src="assets/stock-10-web.jpg" alt="Hand op het stuur van een auto" class="hap foto w-full aspect-[4/5] object-cover" loading="lazy">
+    </div>
+    <div class="md:col-span-7 order-1 md:order-2">
+      <h2>Eerst een proefles.<br>Gratis.</h2>
+      <ol class="mt-10 divide-y divide-[#dddbd7] border-y border-[#dddbd7]">
+        <li class="flex gap-5 sm:gap-8 py-7"><span class="kop text-6xl lg:text-7xl font-extrabold leading-none text-oranje w-14 lg:w-20 shrink-0" style="font-stretch:125%" aria-hidden="true">1</span><div><h3 class="text-2xl">Kennismaken</h3><p class="mt-1 text-grijs">Je ontmoet je instructeur. Vrijblijvend, je zit nergens aan vast.</p></div></li>
+        <li class="flex gap-5 sm:gap-8 py-7"><span class="kop text-6xl lg:text-7xl font-extrabold leading-none text-oranje w-14 lg:w-20 shrink-0" aria-hidden="true">2</span><div><h3 class="text-2xl">Rijden</h3><p class="mt-1 text-grijs">Je stapt achter het stuur en krijgt advies over je rijvaardigheid, inzicht en aanleg.</p></div></li>
+        <li class="flex gap-5 sm:gap-8 py-7"><span class="kop text-6xl lg:text-7xl font-extrabold leading-none text-oranje w-14 lg:w-20 shrink-0" aria-hidden="true">3</span><div><h3 class="text-2xl">Kosten bespreken</h3><p class="mt-1 text-grijs">Op basis van de proefles krijg je een indicatie van wat je rijbewijs gaat kosten.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="tarieven" class="bg-licht py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Elke streep is een les.</h2>
+    <p class="mt-3 max-w-xl text-lg text-grijs">Schakelpakketten met lessen van 60 minuten. Je ziet meteen hoeveel je rijdt en wat je betaalt.</p>
+    <div class="mt-10 space-y-3">
+
+      <article class="bg-white p-5 sm:p-8 grid gap-6 lg:grid-cols-[220px_1fr_230px] lg:items-center">
+        <div class="flex justify-between items-end gap-3 lg:block">
+          <div><h3 class="text-2xl">Pakket 1</h3><p class="text-grijs">5 lessen</p></div>
+          <p class="kop text-3xl font-extrabold tabular-nums lg:hidden">€300</p>
+        </div>
+        <div class="strepen" data-n="5" aria-hidden="true"></div>
+        <div class="lg:text-right">
+          <p class="kop text-4xl font-extrabold tabular-nums hidden lg:block">€300</p>
+          <p class="text-[15px] text-grijs">Introductie, nergens aan vast</p>
+          <a href="#contact" data-keuze="Pakket 1" class="btn-lijn mt-3 w-full lg:w-auto">Vraag pakket 1 aan</a>
+        </div>
+      </article>
+
+      <article class="bg-white p-5 sm:p-8 grid gap-6 lg:grid-cols-[220px_1fr_230px] lg:items-center">
+        <div class="flex justify-between items-end gap-3 lg:block">
+          <div><h3 class="text-2xl">Pakket 4</h3><p class="text-grijs">25 lessen</p></div>
+          <p class="kop text-3xl font-extrabold tabular-nums lg:hidden">€1.850</p>
+        </div>
+        <div>
+          <div class="strepen" data-n="25" aria-hidden="true"></div>
+          <p class="mt-5 text-[15px] text-grijs">Vrijblijvende proefles inbegrepen. Tussentijdse toets als optie. €50 korting als je in één keer betaalt.</p>
+        </div>
+        <div class="lg:text-right">
+          <p class="kop text-4xl font-extrabold tabular-nums hidden lg:block">€1.850</p>
+          <p class="font-semibold">Praktijkexamen inbegrepen</p>
+          <p class="text-[15px] text-grijs">of 5 termijnen van €370</p>
+          <a href="#contact" data-keuze="Pakket 4" class="btn mt-3 w-full lg:w-auto">Vraag pakket 4 aan</a>
+        </div>
+      </article>
+
+      <article class="bg-perzik p-5 sm:p-8 grid gap-6 lg:grid-cols-[220px_1fr_230px] lg:items-center">
+        <div class="flex justify-between items-end gap-3 lg:block">
+          <div><h3 class="text-2xl">Pakket 6</h3><p>35 lessen</p><p class="font-bold">Populair</p></div>
+          <p class="kop text-3xl font-extrabold tabular-nums lg:hidden">€2.450</p>
+        </div>
+        <div>
+          <div class="strepen" data-n="35" aria-hidden="true"></div>
+          <p class="mt-5 text-[15px]">Vrijblijvende proefles inbegrepen. Tussentijdse toets als optie. €50 korting als je in één keer betaalt.</p>
+        </div>
+        <div class="lg:text-right">
+          <p class="kop text-4xl font-extrabold tabular-nums hidden lg:block">€2.450</p>
+          <p class="font-semibold">Praktijkexamen inbegrepen</p>
+          <p class="text-[15px]">of 7 termijnen van €350</p>
+          <a href="#contact" data-keuze="Pakket 6" class="btn mt-3 w-full lg:w-auto">Vraag pakket 6 aan</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-licht">
+  <div class="schuin bg-oranje text-white pt-28 pb-16 lg:pb-20">
+    <div class="wrap">
+      <h2 class="max-w-3xl" style="font-size:clamp(2.2rem,5.5vw,4.5rem)">Studeren is al duur genoeg.</h2>
+      <p class="mt-5 max-w-2xl text-2xl lg:text-[1.75rem] leading-snug font-bold">Daarom is er een studentenpakket, en betalen in termijnen kan ook.</p>
+    </div>
+  </div>
+</section>
+<section class="py-14 lg:py-20">
+  <div class="wrap grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-7">
+      <h3 class="text-3xl lg:text-4xl">Liever snel klaar?</h3>
+      <p class="mt-3 max-w-lg text-lg">Dan plan je meerdere lessen per week. Zo blijft wat je leert vers en zit je sneller op het niveau voor je examen.</p>
+    </div>
+    <div class="md:col-span-5 bg-licht p-6 lg:p-8">
+      <h3 class="text-2xl">Ladies only</h3>
+      <p class="mt-2">Er zijn rijlessen speciaal voor vrouwen. Bel even, dan hoor je wat er mogelijk is.</p>
+      <a href="tel:+31638745219" class="inline-block mt-3 font-semibold underline underline-offset-4 decoration-2 decoration-oranje">Bel 06 38745219</a>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="py-14 lg:py-24">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="lg:col-span-5">
+      <h2>Sinds 2011 de weg op vanuit Arnhem.</h2>
+      <p class="mt-6">Rijbewijs Nederland begeleidt je van de eerste proefles tot en met je praktijkexamen. Je lest in nieuwe lesauto's, in Arnhem en omstreken.</p>
+      <p class="mt-4">Het roze pasje is niet het enige doel. We willen dat je ook na het slagen veilig en met vertrouwen aan het verkeer deelneemt.</p>
+    </div>
+    <div class="lg:col-span-7">
+      <img src="assets/stock-02.jpg" alt="Uitzicht vanuit een auto op een weg door het bos" class="hap foto w-full aspect-video object-cover" loading="lazy" style="--b:80px;--s:40px">
+    </div>
+  </div>
+</section>
+
+<section class="bg-licht py-12">
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <h2 style="font-size:clamp(1.35rem,2.4vw,1.75rem)">Hier komen jullie eigen foto's</h2>
+    <p class="mt-2 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
+      <div class="duo"><img src="assets/stock-07.jpg" alt="" loading="lazy"></div>
+      <div class="duo"><img src="assets/stock-12.jpg" alt="" loading="lazy"></div>
+      <div class="duo"><img src="assets/stock-04.jpg" alt="" loading="lazy" style="object-position:50% 100%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-16 lg:py-24">
+  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20">
+    <div>
+      <h2>Wanneer stap je in?</h2>
+      <a href="tel:+31638745219" class="kop block mt-6 font-extrabold tabular-nums whitespace-nowrap underline decoration-oranje decoration-4 underline-offset-8" style="font-size:clamp(2.1rem,4.6vw,3.6rem)">06 38745219</a>
+      <p class="mt-6"><a href="mailto:info@rijbewijsnld.nl" class="text-xl font-semibold underline underline-offset-4">info@rijbewijsnld.nl</a></p>
+      <address class="not-italic mt-4">Laan van Presikhaaf 98-2<br>6826 HC Arnhem</address>
+      <dl class="mt-8 max-w-sm divide-y divide-[#dddbd7] border-y border-[#dddbd7] tabular-nums">
+        <div class="flex justify-between py-3"><dt>Maandag t/m vrijdag</dt><dd>09:00-21:00</dd></div>
+        <div class="flex justify-between py-3"><dt>Zaterdag</dt><dd>09:00-15:00</dd></div>
+        <div class="flex justify-between py-3"><dt>Zondag</dt><dd>gesloten</dd></div>
+      </dl>
+    </div>
+    <form id="form" action="mailto:info@rijbewijsnld.nl" method="post" enctype="text/plain" class="bg-licht p-6 sm:p-8 space-y-4">
+      <label class="block font-semibold">Naam<input class="veld font-normal" name="Naam" autocomplete="name" required></label>
+      <label class="block font-semibold">Telefoon<input class="veld font-normal" type="tel" name="Telefoon" autocomplete="tel" required></label>
+      <label class="block font-semibold">Waar gaat het om?
+        <select class="veld font-normal" name="Keuze" id="keuze">
+          <option>Proefles</option><option>Pakket 1</option><option>Pakket 4</option><option>Pakket 6</option><option>Studentenpakket</option><option>Ladies only</option>
+        </select></label>
+      <label class="block font-semibold">Bericht<textarea class="veld font-normal py-2" name="Bericht" rows="4"></textarea></label>
+      <button class="btn w-full" type="submit">Verstuur aanvraag</button>
+      <p class="text-[14px] text-grijs">Je eigen mailprogramma opent met de aanvraag ingevuld.</p>
+    </form>
+  </div>
+</section>
+
+<div class="schuin">
+  <img src="assets/stock-11-web.jpg" alt="Auto op een landweg bij zonsondergang" width="1600" height="686" class="foto block w-full h-[240px] sm:h-auto sm:aspect-[21/9] object-cover object-[75%_100%]">
+</div>
+</main>
+
+<footer class="bg-antraciet text-white py-12">
+  <div class="wrap grid sm:grid-cols-3 gap-8">
+    <div>
+      <p class="kop text-2xl font-extrabold leading-tight">Rijbewijs<br>Nederland</p>
+      <p class="mt-3 text-white/75">Rijschool in Arnhem en omstreken</p>
+    </div>
+    <address class="not-italic leading-8">
+      Laan van Presikhaaf 98-2<br>6826 HC Arnhem<br>
+      <a class="underline underline-offset-4" href="tel:+31638745219">06 38745219</a><br>
+      <a class="underline underline-offset-4" href="mailto:info@rijbewijsnld.nl">info@rijbewijsnld.nl</a>
+    </address>
+    <nav class="flex flex-col leading-8 sm:items-end" aria-label="Voetmenu"><a href="#proefles">Proefles</a><a href="#tarieven">Tarieven</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-[#dddbd7] p-3">
+  <a href="tel:+31638745219" class="btn w-full text-lg">Bel 06 38745219</a>
+</div>
+
+<script>
+document.querySelectorAll('.strepen').forEach(el=>{for(let i=0;i<+el.dataset.n;i++){const s=document.createElement('i');s.style.setProperty('--n',i);el.appendChild(s)}});
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vol');io.unobserve(e.target)}}),{threshold:.3});
+  document.querySelectorAll('.strepen').forEach(el=>io.observe(el));
+}
+document.querySelectorAll('[data-keuze]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('keuze').value=a.dataset.keuze}));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').open=false));
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const body=[...d].map(([k,v])=>k+': '+v).join('\n');
+  location.href='mailto:info@rijbewijsnld.nl?subject='+encodeURIComponent('Aanvraag: '+d.get('Keuze'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

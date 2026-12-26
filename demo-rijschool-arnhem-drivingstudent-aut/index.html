@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrivingStudent | Rijschool in Arnhem, schakel en automaat</title>
+<meta name="description" content="Autorijles in Arnhem in schakel of automaat. Proefles van 90 minuten voor €50. Bel 06 28950858.">
+<link rel="icon" href="assets/logo-oud.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--roze:#F5328A;--marine:#071329;--licht:#FFE6F0;--koel:#F2F4F8;--grijs:#4A5570;--donkerroze:#B8175F}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--marine);background:#fff}
+@media(min-width:1024px){body{font-size:18px}}
+@media(max-width:1023px){body{padding-bottom:76px}}
+.kop,.h1,.h2,.h3{font-family:Gabarito,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+.h1{font-size:clamp(3.25rem,7.5vw,6.75rem)}
+.h2{font-size:clamp(2.25rem,4.5vw,3.75rem);text-wrap:balance}
+.h3{font-size:1.75rem;line-height:1.1}
+.wrap{max-width:1304px;margin:0 auto;padding-left:20px;padding-right:20px}
+@media(min-width:768px){.wrap{padding-left:32px;padding-right:32px}}
+.sec{padding-top:72px;padding-bottom:72px;scroll-margin-top:0}
+@media(min-width:1024px){.sec{padding-top:112px;padding-bottom:112px}}
+p{max-width:62ch}
+.sub{color:var(--grijs)}
+.dvorm{border-radius:6% 50% 50% 6% / 8% 50% 50% 8%;overflow:hidden}
+.dvorm img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px 0 26px;border-radius:8px 999px 999px 8px;background:var(--roze);color:var(--marine);font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--marine);color:#fff}
+.link{color:var(--donkerroze);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{color:var(--marine)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marine);outline-offset:3px}
+.opmarine a:focus-visible{outline-color:#fff}
+@media(min-width:1280px){.heldfoto{width:800px;margin-right:-70px}}
+/* tarieven */
+.rij{display:grid;grid-template-columns:1fr auto;grid-template-areas:"les prijs" "baan baan";align-items:center;column-gap:24px;row-gap:8px;padding:12px 0}
+@media(min-width:768px){.rij{grid-template-columns:130px 1fr 150px;grid-template-areas:"les baan prijs";padding:7px 0}}
+.rij .les{grid-area:les;font-weight:600}
+.rij .baan{grid-area:baan;display:block}
+.rij .prijs{grid-area:prijs;text-align:right;font-family:Gabarito,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:1.75rem;line-height:1.1}
+@media(min-width:768px){.rij .prijs{font-size:2.25rem}}
+.balk{display:flex;align-items:center;justify-content:flex-end;height:48px;padding-right:20px;min-width:92px;border-radius:8px 999px 999px 8px;background:var(--licht);font-weight:600;white-space:nowrap;transform-origin:left;transition:background-color .15s,color .15s}
+.vol .balk{background:var(--roze)}
+.rij:hover .balk{background:var(--marine);color:#fff}
+.rij:hover .les{text-decoration:underline;text-underline-offset:4px}
+.js .balk{clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.2,.7,.2,1),background-color .15s}
+.js .balk.zichtbaar{clip-path:inset(0 0 0 0)}
+.prijsrij{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #d9deea}
+.prijsrij b{font-family:Gabarito,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;font-size:1.35rem}
+/* foto's */
+.duo{position:relative;background:var(--roze);isolation:isolate}
+.duo img{filter:grayscale(1) contrast(1.05) brightness(1.08);mix-blend-mode:multiply}
+input,select,textarea{width:100%;border:1px solid #8a93ab;border-radius:6px;padding:12px 14px;background:#fff;color:var(--marine);font:inherit}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="opmarine" style="background:var(--marine)">
+  <p class="wrap py-2 text-white text-[13px] leading-snug" style="max-width:1304px">Demo voor Rijschool Arnhem Drivingstudent Auto, Motor, Bromfiets en Aanhanger, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="relative z-30" style="background:var(--licht)">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.svg" alt="" width="40" height="40">
+      <span class="kop text-[1.6rem]">DrivingStudent</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[16px] font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#proefles">Proefles</a>
+      <a class="hover:underline underline-offset-8" href="#tarieven">Tarieven</a>
+      <a class="hover:underline underline-offset-8" href="#automaat">Automaat</a>
+      <a class="hover:underline underline-offset-8" href="#aanhanger">Aanhanger</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31628950858" class="hidden lg:block kop text-2xl">06 28950858</a>
+    <details class="lg:hidden" id="menu">
+      <summary class="cursor-pointer font-semibold px-5 py-2 bg-white" style="border-radius:8px 999px 999px 8px">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bg-white px-5 py-3 flex flex-col text-lg font-medium" style="border-bottom:4px solid var(--roze)" aria-label="Mobiel menu">
+        <a class="py-3" href="#proefles">Proefles</a>
+        <a class="py-3" href="#tarieven">Tarieven</a>
+        <a class="py-3" href="#automaat">Automaat</a>
+        <a class="py-3" href="#aanhanger">Aanhanger</a>
+        <a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section style="background:var(--licht)" class="overflow-hidden">
+  <div class="wrap grid lg:grid-cols-12 gap-8 lg:gap-6 items-center pt-6 pb-14 lg:pt-10 lg:pb-20">
+    <div class="lg:col-span-5">
+      <p class="font-semibold mb-3">Rijschool in Arnhem, schakel en automaat</p>
+      <h1 class="h1">Straks rijd<br>je zelf.</h1>
+      <p class="mt-5 max-w-[46ch]">Begin met een proefles van 90 minuten voor €50. Samen met je instructeur bekijk je wat je al kunt, wat je nog wilt oefenen en welk pakket daarbij past.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a class="btn text-lg" href="tel:+31628950858">Bel voor je proefles</a>
+        <a class="link" href="#tarieven">Bekijk de tarieven</a>
+      </div>
+      <p class="mt-6 text-[15px] font-medium"><span aria-hidden="true" style="color:var(--donkerroze);letter-spacing:2px">★★★★★</span> 5 sterren op Google, uit 472 reviews</p>
+    </div>
+    <div class="lg:col-span-7 relative mr-4 lg:mr-0 heldfoto">
+      <div class="dvorm absolute inset-0 translate-x-4 lg:translate-x-7" style="background:var(--roze)" aria-hidden="true"></div>
+      <div class="dvorm relative aspect-[4/3]" style="background:var(--marine)">
+        <img src="assets/stock-03.jpg" alt="Twee mensen voorin een auto op een landweg, gezien vanaf de achterbank" style="object-position:100% 50%;filter:brightness(1.12)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proefles" class="sec">
+  <div class="wrap grid md:grid-cols-12 gap-10 lg:gap-6 items-center">
+    <div class="md:col-span-5">
+      <div class="dvorm aspect-[4/5] max-w-[480px]">
+        <img src="assets/stock-10.jpg" alt="Hand aan het stuur van een auto" style="object-position:70% 50%">
+      </div>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h2 class="h2">Eerst een keer samen rijden.</h2>
+      <p class="mt-5 sub">Je hoeft nog niet te weten hoeveel lessen je nodig hebt. Dat zien we pas als je achter het stuur hebt gezeten.</p>
+      <ol class="mt-10 pl-8" style="border-left:3px solid var(--roze)">
+        <li class="pb-8"><h3 class="h3">Proefles</h3><p>90 minuten rijden en kennismaken met je instructeur.</p></li>
+        <li class="pb-8"><h3 class="h3">Lesplan</h3><p>Samen bepalen we welke lessen bij je passen.</p></li>
+        <li class="pb-8"><h3 class="h3">De weg op</h3><p>Lessen in blokken van 90 minuten, ook 's avonds en op zaterdag.</p></li>
+        <li><h3 class="h3">Praktijkexamen</h3><p>We plannen het in overleg, als je eraan toe bent.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="tarieven" class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <h2 class="h2 max-w-[16ch]">Kies hoeveel uur je nodig hebt.</h2>
+    <p class="mt-5 sub">Hoe langer de balk, hoe meer lesuren. Tik op een pakket om het in je aanvraag te zetten.</p>
+
+    <h3 class="h3 mt-12 mb-3">Met praktijkexamen en online theorie</h3>
+    <div>
+      <a class="rij" href="#contact" data-pakket="6 lessen"><span class="les">6 lessen</span><span class="baan"><span class="balk" style="width:20%">9 uur</span></span><span class="prijs">€899</span></a>
+      <a class="rij" href="#contact" data-pakket="10 lessen"><span class="les">10 lessen<small class="block sub font-normal text-sm">2 termijnen</small></span><span class="baan"><span class="balk" style="width:33.33%">15 uur</span></span><span class="prijs">€1.299</span></a>
+      <a class="rij" href="#contact" data-pakket="14 lessen"><span class="les">14 lessen<small class="block sub font-normal text-sm">2 termijnen</small></span><span class="baan"><span class="balk" style="width:46.67%">21 uur</span></span><span class="prijs">€1.699</span></a>
+    </div>
+    <h3 class="h3 mt-10 mb-3">Ook de proefles inbegrepen</h3>
+    <div class="vol">
+      <a class="rij" href="#contact" data-pakket="18 lessen"><span class="les">18 lessen<small class="block sub font-normal text-sm">2 termijnen</small></span><span class="baan"><span class="balk" style="width:60%">27 uur</span></span><span class="prijs">€2.099</span></a>
+      <a class="rij" href="#contact" data-pakket="22 lessen"><span class="les">22 lessen<small class="block sub font-normal text-sm">4 termijnen</small></span><span class="baan"><span class="balk" style="width:73.33%">33 uur</span></span><span class="prijs">€2.499</span></a>
+      <a class="rij" href="#contact" data-pakket="26 lessen"><span class="les">26 lessen<small class="block sub font-normal text-sm">4 termijnen</small></span><span class="baan"><span class="balk" style="width:86.67%">39 uur</span></span><span class="prijs">€2.899</span></a>
+      <a class="rij" href="#contact" data-pakket="30 lessen"><span class="les">30 lessen<small class="block sub font-normal text-sm">4 termijnen</small></span><span class="baan"><span class="balk" style="width:100%">45 uur</span></span><span class="prijs">€3.299</span></a>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-4">
+        <h3 class="h3">Los te boeken</h3>
+        <p class="mt-3 sub">Extra oefenen, eerst kennismaken of alleen je examen.</p>
+      </div>
+      <ul class="md:col-span-7 md:col-start-6">
+        <li class="prijsrij" style="padding-top:0"><span>Proefles, 90 minuten</span><b>€50</b></li>
+        <li class="prijsrij"><span>Losse les, 90 minuten</span><b>€105</b></li>
+        <li class="prijsrij"><span>Tussentijdse toets</span><b>€260</b></li>
+        <li class="prijsrij"><span>Praktijkexamen</span><b>€320</b></li>
+        <li class="prijsrij"><span>Faalangstexamen</span><b>€380</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="automaat" class="sec" style="border-top:2px solid var(--marine)">
+  <div class="wrap">
+    <h2 class="h2">Zelf schakelen of gewoon D?</h2>
+    <div class="mt-12 grid md:grid-cols-12 gap-14 md:gap-6">
+      <div class="md:col-span-7 md:pr-12">
+        <svg viewBox="0 0 220 200" class="w-full max-w-[260px]" role="img" aria-label="Schakelpatroon van een handgeschakelde auto">
+          <path d="M30 45V155M110 45V155M190 45V100M30 100H190" fill="none" stroke="#071329" stroke-width="6" stroke-linecap="round"/>
+          <g font-family="Gabarito,sans-serif" font-weight="800" font-size="30" fill="#071329" text-anchor="middle">
+            <text x="30" y="30">1</text><text x="110" y="30">3</text><text x="190" y="30">5</text><text x="30" y="192">2</text><text x="110" y="192">4</text><text x="190" y="132">R</text>
+          </g>
+          <circle cx="110" cy="100" r="14" fill="#F5328A"/>
+        </svg>
+        <h3 class="h3 mt-8">Schakel</h3>
+        <p class="mt-3">Je leert koppelen en schakelen terwijl je meedoet in het verkeer. Tijdens de proefles kijken we wat je al kunt en wat je gaat oefenen.</p>
+      </div>
+      <div class="md:col-span-5">
+        <div class="kop flex flex-col items-start justify-center text-[2rem] h-[200px]" aria-label="Standen P, R, N en D van een automaat">
+          <span class="w-20 text-center sub">P</span><span class="w-20 text-center sub">R</span><span class="w-20 text-center sub">N</span>
+          <span class="w-20 h-20 flex items-center justify-center text-[3.5rem]" style="background:var(--roze);border-radius:8px 999px 999px 8px">D</span>
+        </div>
+        <h3 class="h3 mt-8">Automaat</h3>
+        <p class="mt-3">Geen koppelingspedaal. Vanaf je eerste les gaat al je aandacht naar sturen, kijken en het verkeer.</p>
+      </div>
+    </div>
+    <p class="mt-12 font-semibold">Goed om vooraf te weten: doe je examen in een automaat, dan mag je daarna in beginsel alleen automaat rijden.</p>
+  </div>
+</section>
+
+<section aria-label="Voorbeeldfoto's" class="pb-[72px] lg:pb-[112px]">
+  <div class="wrap">
+    <h2 class="h3">Hier komen jullie eigen foto's</h2>
+    <p class="mt-2 sub">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-[1fr_1.4fr_1fr] gap-3 md:gap-6 items-center max-w-[900px]">
+      <div class="dvorm duo aspect-[4/5]"><img src="assets/stock-02.jpg" alt="" style="object-position:right center"></div>
+      <div class="dvorm duo aspect-[4/5]"><img src="assets/stock-11.jpg" alt=""></div>
+      <div class="dvorm duo aspect-[4/5]"><img src="assets/stock-07.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section id="aanhanger" class="sec" style="background:var(--koel)">
+  <div class="wrap">
+    <h2 class="h2 max-w-[18ch]">Caravan, trailer of aanhanger erachter?</h2>
+    <p class="mt-5 sub">Welk rijbewijs je nodig hebt, hangt af van wat je wilt trekken.</p>
+    <dl class="mt-10">
+      <div class="grid md:grid-cols-[240px_1fr] gap-2 md:gap-6 py-6 items-center" style="border-top:2px solid var(--marine)">
+        <dt class="kop text-6xl">B</dt><dd class="max-w-[62ch]">Een aanhanger tot en met 750 kg mag. Een zwaardere ook, zolang auto en aanhanger samen maximaal 3.500 kg zijn.</dd>
+      </div>
+      <div class="grid md:grid-cols-[240px_1fr] gap-2 md:gap-6 py-6 items-center" style="border-top:2px solid var(--marine)">
+        <dt class="kop text-6xl">B+<span class="block text-lg mt-1">code 96</span></dt><dd class="max-w-[62ch]">Auto en aanhanger mogen samen maximaal 4.250 kg zijn.</dd>
+      </div>
+      <div class="grid md:grid-cols-[240px_1fr] gap-2 md:gap-6 py-6 items-center" style="border-top:2px solid var(--marine);border-bottom:2px solid var(--marine)">
+        <dt class="kop text-6xl">BE</dt><dd class="max-w-[62ch]">Met een rijbewijs BE van 19 januari 2013 of later mag de aanhanger doorgaans maximaal 3.500 kg zijn.</dd>
+      </div>
+    </dl>
+    <p class="mt-5 text-[15px] sub">Het gaat steeds om de toegestane maximale massa. Let ook op het trekgewicht van je auto. Voor oudere rijbewijzen en sommige combinaties gelden andere regels.</p>
+    <p class="mt-6"><a class="link" href="tel:+31628950858">Bel over aanhangerrijles</a></p>
+    <p class="mt-10 font-semibold">Liever op twee wielen? Motorrijles doen we via MotorStudent, scooterrijles via ScooterStudent. Bel voor info.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap grid md:grid-cols-12 gap-14 md:gap-6">
+    <div class="md:col-span-5">
+      <h2 class="h2">Dit regel je zelf.</h2>
+      <p class="mt-5 sub">Vraag je instructeur wat voor jou al nodig is.</p>
+      <ul class="mt-8 space-y-4">
+        <li class="pl-5" style="border-left:3px solid var(--roze)">De rijschool machtigen met je DigiD</li>
+        <li class="pl-5" style="border-left:3px solid var(--roze)">Je theorie-examen aanvragen</li>
+        <li class="pl-5" style="border-left:3px solid var(--roze)">De gezondheidsverklaring invullen</li>
+        <li class="pl-5" style="border-left:3px solid var(--roze)">Het zelfreflectieformulier invullen</li>
+      </ul>
+      <p class="mt-8"><a class="link" href="https://www.cbr.nl" target="_blank" rel="noopener">Naar de website van het CBR</a></p>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      <h2 class="h2">Veel gevraagd</h2>
+      <dl class="mt-8 space-y-8">
+        <div><dt class="h3">Vanaf welke leeftijd?</dt><dd class="mt-2">Rijles kan vanaf 16,5 jaar, via 2toDrive.</dd></div>
+        <div><dt class="h3">Hoeveel lessen heb ik nodig?</dt><dd class="mt-2">Dat bespreken we na je proefles.</dd></div>
+        <div><dt class="h3">Kan ik 's avonds of op zaterdag?</dt><dd class="mt-2">Ja, dat kan.</dd></div>
+        <div><dt class="h3">Kan ik in termijnen betalen?</dt><dd class="mt-2">Vanaf 10 lessen in 2 termijnen, vanaf 22 lessen in 4 termijnen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec" style="background:var(--roze)">
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-6 items-start">
+    <div class="lg:col-span-6">
+      <h2 class="h2">Zullen we een proefles plannen?</h2>
+      <a href="tel:+31628950858" class="kop block mt-10 whitespace-nowrap hover:underline" style="font-size:clamp(2.75rem,6.5vw,5.5rem)">06 28950858</a>
+      <p class="mt-6 text-xl font-semibold"><a class="underline underline-offset-4 break-all" href="mailto:info@drivingstudent.nl">info@drivingstudent.nl</a><br><a class="underline underline-offset-4" href="https://wa.me/31628950858" target="_blank" rel="noopener">Stuur een WhatsApp</a></p>
+      <address class="not-italic mt-8">Korianderstraat 67<br>6833 CN Arnhem</address>
+      <dl class="mt-6 grid grid-cols-[auto_auto] justify-start gap-x-8">
+        <dt class="font-semibold">Maandag t/m vrijdag</dt><dd>08.00 - 20.00</dd>
+        <dt class="font-semibold">Zaterdag</dt><dd>08.00 - 17.00</dd>
+      </dl>
+    </div>
+    <form id="form" class="lg:col-span-5 lg:col-start-8 bg-white p-6 md:p-8 rounded-lg space-y-4" action="mailto:info@drivingstudent.nl" method="post" enctype="text/plain">
+      <h3 class="h3">Vraag je proefles aan</h3>
+      <div><label for="naam">Naam</label><input id="naam" name="Naam" autocomplete="name" required></div>
+      <div><label for="tel">Telefoon</label><input id="tel" name="Telefoon" type="tel" autocomplete="tel" required></div>
+      <div><label for="voorkeur">Voorkeur</label><select id="voorkeur" name="Voorkeur"><option>Weet ik nog niet</option><option>Schakel</option><option>Automaat</option></select></div>
+      <div><label for="pakket">Pakket</label><select id="pakket" name="Pakket">
+        <option value="Nog geen pakket">Nog geen pakket</option>
+        <option value="Proefles">Proefles, €50</option>
+        <option value="6 lessen">6 lessen, €899</option><option value="10 lessen">10 lessen, €1.299</option><option value="14 lessen">14 lessen, €1.699</option><option value="18 lessen">18 lessen, €2.099</option><option value="22 lessen">22 lessen, €2.499</option><option value="26 lessen">26 lessen, €2.899</option><option value="30 lessen">30 lessen, €3.299</option>
+      </select></div>
+      <div><label for="bericht">Bericht (mag leeg)</label><textarea id="bericht" name="Bericht" rows="3"></textarea></div>
+      <button type="submit" class="btn w-full" style="background:var(--marine);color:#fff">Verstuur aanvraag</button>
+      <p class="text-sm sub">Je aanvraag is nog geen vaste afspraak.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="opmarine text-white" style="background:var(--marine)">
+  <div class="wrap py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3"><img src="assets/logo-oud.svg" alt="" width="40" height="40"><span class="kop text-2xl">DrivingStudent</span></a>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2" aria-label="Voettekstmenu"><a href="#proefles">Proefles</a><a href="#tarieven">Tarieven</a><a href="#automaat">Automaat</a><a href="#aanhanger">Aanhanger</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 flex gap-2 p-3 bg-white" style="border-top:1px solid #d9deea">
+  <a class="btn flex-1 whitespace-nowrap" style="min-height:52px;padding:0 18px" href="tel:+31628950858">Bel 06 28950858</a>
+  <a class="inline-flex items-center px-5 font-semibold" style="border:2px solid var(--marine);border-radius:8px 999px 999px 8px" href="https://wa.me/31628950858">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var menu=document.getElementById('menu');
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.open=false})});
+  document.querySelectorAll('[data-pakket]').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('pakket').value=a.dataset.pakket});
+  });
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var body=Array.from(new FormData(e.target)).map(function(r){return r[0]+': '+r[1]}).join('\n');
+    location.href='mailto:info@drivingstudent.nl?subject='+encodeURIComponent('Aanvraag proefles')+'&body='+encodeURIComponent(body);
+  });
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js');
+    var io=new IntersectionObserver(function(es){if(es.some(function(en){return en.isIntersecting})){document.querySelectorAll('.balk').forEach(function(b){b.classList.add('zichtbaar')});io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});
+    io.observe(document.querySelector('.rij'));
+  }
+})();
+</script>
+</body>
+</html>
