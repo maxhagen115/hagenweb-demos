@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trimselien | Hondentrimsalon in Doetinchem</title>
+<meta name="description" content="Hondentrimsalon van Seline Vels in Doetinchem. Alle honden welkom, één op één en op afspraak. Bel 06 40028668.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23C2256B'/%3E%3Cpath d='M16 16h32v9H37v25H27V25H16z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { licht: '#FFCCE3', framboos: '#C2256B', donker: '#9E1B56', merk: '#DE5E9A', pruim: '#3A1228', blauw: '#DDF1F8' },
+  fontFamily: { kop: ['"Bagel Fat One"', 'cursive'], sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style type="text/tailwindcss">
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-pruim font-sans text-[18px] leading-[1.6] antialiased; }
+  h1, h2, h3 { @apply font-kop font-normal; line-height: 1; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  p { max-width: 60ch; text-wrap: pretty; }
+  section[id] { scroll-margin-top: 1rem; }
+  :focus-visible { outline: 3px solid #3A1228; outline-offset: 3px; }
+  footer :focus-visible { outline-color: #fff; }
+}
+@layer components {
+  .wrap { @apply mx-auto max-w-[1304px] px-5 md:px-8; }
+  .knop { @apply inline-flex min-h-[56px] items-center justify-center rounded-full px-8 text-lg font-bold transition-colors; }
+  .knop-vol { @apply knop bg-framboos text-white hover:bg-donker; }
+  .link { @apply font-bold text-framboos underline decoration-2 underline-offset-4 hover:text-donker; }
+}
+</style>
+<style>
+  /* Krulrand: halve cirkels aan één zijde, de rest recht */
+  .krul-links, .krul-rechts, .krul-boven { --r: 18px; --d: 36px; }
+  .krul-links, .krul-rechts, .krul-boven {
+    -webkit-mask: radial-gradient(circle at var(--r) var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 0 0 / var(--d) var(--d) repeat-x, linear-gradient(#000 0 0) 0 var(--r) / 100% 100% no-repeat;
+            mask: radial-gradient(circle at var(--r) var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 0 0 / var(--d) var(--d) repeat-x, linear-gradient(#000 0 0) 0 var(--r) / 100% 100% no-repeat;
+  }
+  @media (min-width: 1024px) {
+    .krul-links, .krul-rechts { --r: 28px; --d: 56px; }
+    .krul-links {
+      -webkit-mask: radial-gradient(circle at 28px 28px, #000 27.5px, transparent 28px) 0 0 / 56px 56px repeat-y, linear-gradient(#000 0 0) 28px 0 / 100% 100% no-repeat;
+              mask: radial-gradient(circle at 28px 28px, #000 27.5px, transparent 28px) 0 0 / 56px 56px repeat-y, linear-gradient(#000 0 0) 28px 0 / 100% 100% no-repeat;
+    }
+    .krul-rechts {
+      -webkit-mask: radial-gradient(circle at 28px 28px, #000 27.5px, transparent 28px) 100% 0 / 56px 56px repeat-y, linear-gradient(#000 0 0) -28px 0 / 100% 100% no-repeat;
+              mask: radial-gradient(circle at 28px 28px, #000 27.5px, transparent 28px) 100% 0 / 56px 56px repeat-y, linear-gradient(#000 0 0) -28px 0 / 100% 100% no-repeat;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .schuif { animation: schuif .8s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes schuif { from { transform: translateX(24px); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bg-pruim px-4 py-2 text-center text-[14px] text-white">
+  Demo voor Trimselien, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="bg-licht">
+  <nav class="wrap flex h-20 items-center justify-between gap-4" aria-label="Hoofdmenu">
+    <a href="#top" class="flex items-center gap-2 font-kop text-[1.75rem] leading-none text-framboos md:text-[2rem]">
+      <svg class="h-7 w-7 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <circle cx="7" cy="8" r="4.5"/><circle cx="7" cy="24" r="4.5"/><path d="M11 10.5 29 23M11 21.5 29 9"/>
+      </svg>
+      Trimselien
+    </a>
+    <div class="flex items-center gap-8 font-medium">
+      <a href="#vachtwijzer" class="hidden hover:underline md:block">Vachtwijzer</a>
+      <a href="#seline" class="hidden hover:underline md:block">Over Seline</a>
+      <a href="#contact" class="hidden hover:underline md:block">Contact</a>
+      <a href="tel:+31640028668" class="whitespace-nowrap py-2 font-bold">06 40028668</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="overflow-hidden bg-licht lg:grid lg:h-[680px] lg:grid-cols-[42%_58%]">
+  <div class="flex flex-col justify-center px-5 pb-8 pt-3 md:px-8 lg:py-10 lg:pl-[max(2rem,calc((100vw-1240px)/2))] lg:pr-6">
+    <p class="mb-3 font-bold lg:mb-5">Hondentrimsalon in Doetinchem</p>
+    <h1 class="text-[clamp(2.75rem,6.2vw,6rem)]">Eén hond tegelijk. Die van u.</h1>
+    <p class="mt-5 max-w-[44ch] lg:mt-7">Groot of klein, kort of lang haar: in mijn salon krijgt uw hond alle tijd en aandacht. Dat scheelt stress, en u haalt een frisse, goed verzorgde hond weer op.</p>
+    <div class="mt-6 flex flex-col items-start gap-x-7 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-9">
+      <a href="tel:+31640028668" class="knop-vol w-full sm:w-auto">Bel 06 40028668</a>
+      <a href="https://wa.me/31640028668" class="link">Of stuur een WhatsApp</a>
+    </div>
+    <p class="mt-4 text-[16px] lg:mt-6">4,9 op Google uit 56 reviews</p>
+  </div>
+  <div class="schuif h-[320px] md:h-[440px] lg:h-full">
+    <img src="assets/stock-04.jpg" alt="Klein hondje met goudbruine vacht dat met de voorpoten op de rand van een bad leunt" class="krul-links h-full w-full object-cover object-[55%_40%]">
+  </div>
+</section>
+
+<!-- 2. Vachtwijzer -->
+<section id="vachtwijzer" class="py-[72px] lg:py-28">
+  <div class="wrap">
+    <h2>Welke vacht heeft uw hond?</h2>
+
+    <div class="mt-10 space-y-14 lg:mt-14 lg:space-y-20">
+      <article class="grid items-center gap-6 md:grid-cols-12 md:gap-12">
+        <img src="assets/stock-06.jpg" alt="Witte koningspoedel met een volle krulvacht" class="aspect-[3/2] w-full object-cover object-[55%_30%] md:col-span-5 md:aspect-[4/3]" loading="lazy">
+        <div class="md:col-span-7">
+          <h3 class="text-4xl lg:text-5xl">Krullen</h3>
+          <p class="mt-2 font-medium">Poedel en doodle</p>
+          <p class="mt-4">Krulhonden verharen niet, dus hun vacht moet geknipt worden. Ik doe dat met de rechte schaar, zodat het model strak en verzorgd wordt.</p>
+          <p class="mt-4 text-xl font-bold text-framboos">Elke 6 tot 10 weken</p>
+        </div>
+      </article>
+
+      <article class="grid items-center gap-6 md:grid-cols-12 md:gap-12">
+        <img src="assets/stock-11.jpg" alt="Jonge shih tzu met een borstel in de bek" class="aspect-[3/2] w-full object-cover object-[45%_50%] md:col-span-5 md:aspect-[4/3]" loading="lazy">
+        <div class="md:col-span-7">
+          <h3 class="text-4xl lg:text-5xl">Wollig</h3>
+          <p class="mt-2 font-medium">Shih tzu, boomer, maltezer, lhasa apso en pommeriaan</p>
+          <p class="mt-4">Met de effileerschaar breng ik de vacht op de lengte die u wilt. Bij een boomer of shih tzu komt daar vaak de tondeuse bij.</p>
+          <p class="mt-4 text-xl font-bold text-framboos">Elke 6 tot 10 weken</p>
+        </div>
+      </article>
+
+      <article class="grid items-center gap-6 md:grid-cols-12 md:gap-12">
+        <img src="assets/stock-07.jpg" alt="Twee witte honden met een dikke, pluizige vacht" class="aspect-[3/2] w-full object-cover object-[50%_25%] md:col-span-5 md:aspect-[4/3]" loading="lazy">
+        <div class="md:col-span-7">
+          <h3 class="text-4xl lg:text-5xl">Dikke ondervacht</h3>
+          <p class="mt-2 font-medium">Berner sennen, husky en sint-bernard</p>
+          <p class="mt-4">Losse en dode onderwol haal ik eruit met de bad-blaasmethode. De vacht gaat er weer van glanzen.</p>
+          <p class="mt-4 text-xl font-bold text-framboos">Hoe vaak: in overleg</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-16 grid border-t-2 border-licht md:grid-cols-3 lg:mt-24">
+      <div class="border-b-2 border-licht py-7 md:border-b-0 md:border-r-2 md:pr-8">
+        <h3 class="text-3xl">Ruwharig</h3>
+        <p class="mt-2 font-medium">Teckel, terriër en schnauzer</p>
+        <p class="mt-3">Ik pluk zodra de vacht rijp is. Zo krijgen nieuwe dekharen de ruimte en voorkomt u jeuk en irritatie.</p>
+        <p class="mt-3 font-bold text-framboos">Twee keer per jaar, stripvacht vier keer</p>
+      </div>
+      <div class="border-b-2 border-licht py-7 md:border-b-0 md:border-r-2 md:px-8">
+        <h3 class="text-3xl">Lang en vallend</h3>
+        <p class="mt-2 font-medium">Spaniël en retriever</p>
+        <p class="mt-3">Met een dubbele effileerschaar dun ik de vacht uit. De hond komt weer in model en het haar valt mooi langs het lijf.</p>
+      </div>
+      <div class="py-7 md:pl-8">
+        <h3 class="text-3xl">Kortharig</h3>
+        <p class="mt-2 font-medium">Ook kort haar vraagt onderhoud</p>
+        <p class="mt-3">Verhaart uw hond veel? Dan helpt de bad-blaasmethode ook bij een korte vacht.</p>
+      </div>
+    </div>
+
+    <p class="mt-8 text-xl font-medium">Staat uw hond er niet bij? <a href="tel:+31640028668" class="link">Bel gerust</a>, alle honden zijn welkom.</p>
+  </div>
+</section>
+
+<!-- 3. Bad-blaasmethode -->
+<section class="bg-blauw lg:grid lg:grid-cols-2">
+  <div class="h-[320px] pt-0 md:h-[440px] lg:h-auto lg:relative lg:min-h-[640px]">
+    <img src="assets/stock-05.jpg" alt="Natte, vrolijke hond met een roodbruine en witte vacht in een wasbak" class="krul-rechts h-full w-full object-cover object-[55%_35%] lg:absolute lg:inset-0" loading="lazy">
+  </div>
+  <div class="px-5 py-[72px] md:px-8 lg:py-28 lg:pl-20 lg:pr-[max(2rem,calc((100vw-1240px)/2))]">
+    <h2>Losse haren eruit, glans erin.</h2>
+    <p class="mt-5">Zo gaat de bad-blaasmethode. Als het nodig is, herhaal ik de behandeling.</p>
+    <ol class="mt-8">
+      <li class="flex gap-5 border-t-2 border-white py-4"><span class="w-8 shrink-0 font-kop text-3xl leading-none text-framboos" aria-hidden="true">1</span><p>Ruim tien minuten inweken met een shampoo voor verharende honden.</p></li>
+      <li class="flex gap-5 border-t-2 border-white py-4"><span class="w-8 shrink-0 font-kop text-3xl leading-none text-framboos" aria-hidden="true">2</span><p>Wassen met een verzorgende shampoo.</p></li>
+      <li class="flex gap-5 border-t-2 border-white py-4"><span class="w-8 shrink-0 font-kop text-3xl leading-none text-framboos" aria-hidden="true">3</span><p>Goed uitspoelen en afdrogen.</p></li>
+      <li class="flex gap-5 border-y-2 border-white py-4"><span class="w-8 shrink-0 font-kop text-3xl leading-none text-framboos" aria-hidden="true">4</span><p>De losse onderwol eruit blazen met de waterblazer, een krachtige föhn.</p></li>
+    </ol>
+    <p class="mt-6 font-medium">Ook de tanden van uw hond kan ik verzorgen.</p>
+  </div>
+</section>
+
+<!-- 4. Over Seline -->
+<section id="seline" class="py-[72px] lg:py-28">
+  <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+    <h2 class="lg:col-span-5 lg:!text-[5rem]">Van hobby naar beroep.</h2>
+    <div class="space-y-5 lg:col-span-6 lg:col-start-7">
+      <p>Ik ben Seline Vels, geboren en getogen in Doetinchem. Dieren zijn altijd mijn passie geweest. In 2018 haalde ik bij Helicon in Velp mijn mbo-diploma dier, gedrag en ondernemen.</p>
+      <p>Daarna volgde ik de trimopleiding in Harderwijk. Sinds maart 2019 ben ik gediplomeerd hondentrimster, en later behaalde ik ook mijn vakbekwaamheid voor houders van honden en katten. In mijn salon werk ik met één hond tegelijk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Eigen foto's -->
+<section class="pb-[72px] lg:pb-28">
+  <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <h2 class="lg:!text-[2.75rem]">Hier komen jullie eigen foto's</h2>
+      <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="grid grid-cols-3 items-start gap-3 pb-10 md:gap-6 lg:col-span-8">
+      <div class="krul-boven relative isolate aspect-[4/5] bg-merk">
+        <img src="assets/stock-08.jpg" alt="Witte poedel en een klein pluizig hondje op een boomstam" class="h-full w-full object-cover object-[65%_50%] grayscale brightness-[1.25]">
+        <div class="absolute inset-0 bg-merk mix-blend-multiply"></div>
+      </div>
+      <div class="krul-boven relative isolate top-10 aspect-[4/5] bg-merk">
+        <img src="assets/stock-10.jpg" alt="Lichte ruwharige hond die geborsteld wordt" class="h-full w-full object-cover object-[55%_50%] grayscale brightness-[1.25]">
+        <div class="absolute inset-0 bg-merk mix-blend-multiply"></div>
+      </div>
+      <div class="krul-boven relative isolate aspect-[4/5] bg-merk">
+        <img src="assets/stock-02.jpg" alt="Klein hondje vol schuim tijdens een wasbeurt" class="h-full w-full object-cover object-[45%_50%] grayscale brightness-[1.25]">
+        <div class="absolute inset-0 bg-merk mix-blend-multiply"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Afspraak en contact -->
+<section id="contact" class="bg-licht py-[72px] lg:py-28">
+  <div class="wrap">
+    <h2>Plan een afspraak.</h2>
+    <p class="mt-5">Komt uw hond elke 6 tot 10 weken? Plan dan meteen een paar afspraken vooruit, zo blijft de tijd ertussen steeds gelijk.</p>
+    <div class="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <a href="tel:+31640028668" class="whitespace-nowrap font-kop text-[clamp(2.5rem,7vw,5.5rem)] leading-none text-framboos hover:text-donker">06 40028668</a>
+        <div class="mt-7"><a href="https://wa.me/31640028668" class="knop-vol w-full sm:w-auto">Stuur een WhatsApp</a></div>
+        <p class="mt-8"><a href="mailto:info@trimselien.nl" class="link">info@trimselien.nl</a></p>
+        <address class="mt-4 not-italic">
+          De Jongstraat 11<br>7002 AH Doetinchem<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=De+Jongstraat+11,+7002+AH+Doetinchem" class="link">Bekijk op Google Maps</a>
+        </address>
+      </div>
+      <div class="lg:col-span-5">
+        <h3 class="text-3xl">Openingstijden</h3>
+        <table class="mt-5 w-full tabular-nums">
+          <tbody class="[&_td]:py-3 [&_td]:text-right [&_th]:py-3 [&_th]:text-left [&_th]:font-medium [&_tr]:border-t-2 [&_tr]:border-white">
+            <tr><th scope="row">Maandag</th><td>12:00 - 18:00</td></tr>
+            <tr><th scope="row">Dinsdag</th><td>09:00 - 18:00</td></tr>
+            <tr><th scope="row">Woensdag</th><td>09:00 - 18:00</td></tr>
+            <tr><th scope="row">Donderdag</th><td>09:00 - 18:00</td></tr>
+            <tr><th scope="row">Vrijdag</th><td>09:00 - 14:00</td></tr>
+            <tr><th scope="row">Zaterdag</th><td>Gesloten</td></tr>
+            <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-pruim pb-[132px] pt-14 text-white md:pb-14">
+  <div class="wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <p class="font-kop text-4xl leading-none">Trimselien</p>
+    <address class="not-italic md:text-right">
+      De Jongstraat 11, 7002 AH Doetinchem<br>
+      <a href="tel:+31640028668" class="underline underline-offset-4">06 40028668</a><br>
+      <a href="mailto:info@trimselien.nl" class="underline underline-offset-4">info@trimselien.nl</a>
+    </address>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-2 border-t-2 border-licht bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] md:hidden">
+  <a href="tel:+31640028668" class="knop-vol col-span-2">Bellen</a>
+  <a href="https://wa.me/31640028668" class="knop border-2 border-pruim bg-white !px-2">WhatsApp</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Rebel, kapper in Deventer</title>
+<meta name="description" content="Salon Rebel is een kapper aan het Waltorenpad in Deventer voor kleur, highlights, knippen en styling. Bel 0570 594 308 voor een afspraak.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{--salie:#82AD9E;--licht:#DCE8E2;--basis:#F3F7F4;--inkt:#1F2B2F;--geel:#DDD456;--diep:#3F6B5E}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--basis);color:var(--inkt);font:400 18px/1.6 'Hanken Grotesk',sans-serif}
+  h1,h2,h3,.slab{font-family:'Alfa Slab One',serif;font-weight:400;line-height:1;font-synthesis:none;text-wrap:balance}
+  body h1{font-size:clamp(2.9rem,6vw,5.4rem);line-height:1.02}
+  body h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.05}
+  body h2.eigen{font-size:clamp(1.8rem,2.6vw,2.3rem)}
+  p{max-width:60ch}
+  a{text-underline-offset:4px}
+  a:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+  footer a:focus-visible,.demo a:focus-visible{outline-color:var(--geel)}
+  .wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
+  .link{text-decoration:underline;text-decoration-thickness:2px}
+  .link:hover{text-decoration-thickness:4px}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;background:var(--geel);color:var(--inkt);border:2px solid var(--inkt);font-weight:700;font-size:1.1rem}
+  .knop:hover{background:var(--inkt);color:var(--geel)}
+  .knop:active{transform:translateY(1px)}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:8px;top:8px;z-index:60;background:var(--geel);padding:8px 16px}
+  /* De schuine knip: overal 12 graden (tan = 0.2126) */
+  .knip{container-type:size;overflow:hidden}
+  .knip>.vlak{position:relative;width:100%;height:100%}
+  .knip img{display:block;width:100%;height:100%;object-fit:cover}
+  .schuin-links{clip-path:polygon(21.26cqh 0,100% 0,100% 100%,0 100%)}
+  .schuin-rechts{clip-path:polygon(0 0,100% 0,calc(100% - 21.26cqh) 100%,0 100%)}
+  .schuin-boven{clip-path:polygon(0 21.26cqw,100% 0,100% 100%,0 100%)}
+  .schuin-beide{clip-path:polygon(21.26cqh 0,100% 0,calc(100% - 21.26cqh) 100%,0 100%)}
+
+  .hero{background:var(--salie);position:relative}
+  .hero-foto{height:calc(300px + 10vw);margin-top:8px}
+  .hero-foto img{object-position:45% 0%}
+  @media (min-width:1024px){
+    .hero-grid{min-height:max(600px,calc(85vh - 130px));display:flex;align-items:center}
+    .hero-tekst{width:47%;padding-block:32px 56px}
+    .hero-foto{position:absolute;right:0;top:0;bottom:0;width:55%;height:auto;margin:0}
+    .hero-foto .vlak{clip-path:polygon(21.26cqh 0,100% 0,100% 100%,0 100%)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js .hero-foto img{animation:knip .7s cubic-bezier(.7,0,.2,1) both}
+    @keyframes knip{from{clip-path:polygon(100% 0,100% 0,100% 100%,80% 100%)}to{clip-path:polygon(-30% 0,100% 0,100% 100%,-50% 100%)}}
+  }
+
+  .dienst{border-top:2px solid var(--salie);padding:26px 0}
+  .dienst:last-child{border-bottom:2px solid var(--salie)}
+
+  .kaders{display:flex;gap:0;height:200px}
+  .kaders .knip{flex:1;height:100%;margin-left:-26px}
+  .kaders .knip:first-child{margin-left:0}
+  .kaders img{filter:grayscale(1) contrast(.85) brightness(1.55)}
+  .kaders .vlak::after{content:"";position:absolute;inset:0;background:var(--salie);mix-blend-mode:multiply}
+  @media (min-width:768px){.kaders{height:340px}.kaders .knip{margin-left:-52px}}
+
+  .murphy{background:var(--geel);margin-top:-5vw;position:relative;clip-path:polygon(0 5vw,100% 0,100% 100%,0 100%);padding-top:5vw}
+
+  .tijden{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tijden th{text-align:left;font-weight:500}
+  .tijden td{text-align:right}
+  .tijden th,.tijden td{padding:9px 0;border-bottom:1px solid rgba(31,43,47,.4)}
+  .groot{font-size:clamp(2.4rem,6.2vw,5rem);white-space:nowrap}
+
+  @media (max-width:767px){body{padding-bottom:84px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<a href="#inhoud" class="skip">Naar de inhoud</a>
+
+<div class="demo" style="background:var(--inkt);color:var(--basis)">
+  <p class="wrap py-1.5 text-sm" style="max-width:1240px">Demo voor Salon Rebel, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header style="background:var(--salie)">
+  <nav class="wrap flex items-center justify-between gap-4 py-5" aria-label="Hoofdmenu">
+    <a href="#inhoud" class="slab text-2xl md:text-3xl whitespace-nowrap">Salon Rebel</a>
+    <div class="hidden lg:flex items-center gap-8 font-medium">
+      <a class="hover:underline" href="#kleur">Kleur en knippen</a>
+      <a class="hover:underline" href="#stylisten">Stylisten</a>
+      <a class="hover:underline" href="#contact">Tijden en adres</a>
+    </div>
+    <a class="link font-medium text-base lg:hidden" href="#contact">Tijden en adres</a>
+    <a class="link font-bold hidden lg:inline" href="tel:0570594308">0570 594 308</a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-tekst pt-4 lg:pt-8">
+      <p class="font-bold mb-4">Kapper in Deventer</p>
+      <h1>Braaf haar kan altijd nog.</h1>
+      <p class="mt-6 max-w-[44ch]">Een nieuwe kleur, een strakke coupe of eindelijk iets heel anders. Bij Salon Rebel zoeken we uit wat bij jou past, met goede koffie erbij.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a class="knop" href="tel:0570594308">Bel voor een afspraak</a>
+        <a class="link font-medium" href="mailto:info@salonrebel.nl">Of stuur een mail</a>
+      </div>
+      <p class="mt-6 text-base font-medium">4,9 op Google, uit 68 reviews</p>
+    </div>
+  </div>
+  <div class="hero-foto knip">
+    <div class="vlak schuin-boven"><img src="assets/stock-01.jpg" alt="Lang blond haar wordt recht afgeknipt met een schaar"></div>
+  </div>
+</section>
+
+<section id="kleur" class="py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="lg:ml-[41.666%] lg:pl-12">Waar we ons hart aan ophalen</h2>
+  </div>
+  <div class="mt-10 grid lg:grid-cols-12 items-start">
+    <div class="lg:col-span-5 lg:-mt-24 order-2 lg:order-1 mt-10 pr-8 lg:pr-0">
+      <div class="knip w-full" style="aspect-ratio:4/5">
+        <div class="vlak schuin-rechts"><img src="assets/stock-09.jpg" alt="Haar wordt met een stijltang gestyled" style="object-position:60% 50%"></div>
+      </div>
+    </div>
+    <div class="order-1 lg:order-2 lg:col-span-7 px-6 lg:pl-12" style="padding-right:max(24px,calc((100vw - 1240px)/2 + 24px))">
+      <div class="dienst"><h3 class="text-4xl lg:text-5xl">Kleur</h3><p class="mt-3">Van een zachte tint tot een kleur waar mensen voor omkijken. Marieke is colorspecialist.</p></div>
+      <div class="dienst"><h3 class="text-4xl lg:text-5xl">Highlights</h3><p class="mt-3">Fijn of juist opvallend. Hier is Marloes op haar best.</p></div>
+      <div class="dienst"><h3 class="text-4xl lg:text-5xl">Knippen</h3><p class="mt-3">Technisch geknipt, zodat je coupe klopt van elke kant.</p></div>
+      <div class="dienst"><h3 class="text-4xl lg:text-5xl">Styling</h3><p class="mt-3">Voor een spannende date, een festival of gewoon een goede dinsdag.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--licht)">
+  <div class="flex flex-col-reverse lg:flex-row lg:items-stretch">
+    <div class="lg:w-[40%] flex flex-col justify-end py-14 lg:py-20 px-6" style="padding-left:max(24px,calc((100vw - 1240px)/2 + 24px))">
+      <h2>Eerst even niks</h2>
+      <p class="mt-6 max-w-[40ch]">Je komt binnen, krijgt goede koffie en mag even landen. Vaak begint je afspraak met een hoofdhuidmassage. Daarna hebben we het over je haar.</p>
+    </div>
+    <div class="lg:w-[60%]">
+      <div class="knip w-full" style="aspect-ratio:3/2">
+        <div class="vlak schuin-links"><img src="assets/stock-06.jpg" alt="Haar wordt gewassen met een hoofdhuidmassage"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stylisten" class="py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="max-w-[18ch]">Twee stylisten, allebei een eigen kijk</h2>
+    <div class="mt-12 lg:mt-16 grid md:grid-cols-12 gap-12 lg:gap-20 items-start">
+      <article class="md:col-span-7">
+        <h3 style="font-size:clamp(2.3rem,4.8vw,4.2rem);color:var(--diep)">Marieke Ruijvekamp</h3>
+        <p class="mt-5 font-bold">Eigenaar, colorspecialist en Kevin Murphy-specialist</p>
+        <p class="mt-3 max-w-[46ch]">Ontdekker, gevoelsmens en levensgenieter. Kijkt eerst naar wie je bent en dan pas naar je haar.</p>
+      </article>
+      <article class="md:col-span-5 md:mt-20">
+        <h3 style="font-size:clamp(2.1rem,3.6vw,3.2rem);color:var(--diep)">Marloes Mulder</h3>
+        <p class="mt-5 font-bold">Allround stylist</p>
+        <p class="mt-3">Werkte in verschillende salons en is precies tot de laatste punt. Houdt van reizen en heeft een zwak voor schoenen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--licht)" class="pt-14 pb-[calc(3.5rem+5vw)]">
+  <div class="wrap grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5">
+      <h2 class="eigen">Hier komen jullie eigen foto's</h2>
+      <p class="mt-5">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <p class="mt-4"><a class="link font-bold" style="color:var(--diep)" href="https://www.instagram.com/salonrebeldeventer/">Volg Salon Rebel op Instagram</a></p>
+    </div>
+    <div class="lg:col-span-7 kaders">
+      <div class="knip"><div class="vlak schuin-beide"><img src="assets/stock-08.jpg" alt="Voorbeeldfoto: haar wordt opgestoken" style="object-position:60% 50%"></div></div>
+      <div class="knip"><div class="vlak schuin-beide"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto: nat haar wordt geknipt" style="object-position:55% 50%"></div></div>
+      <div class="knip"><div class="vlak schuin-beide"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto: blonde krullen worden vastgezet" style="object-position:35% 50%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="murphy">
+  <div class="wrap py-14 grid lg:grid-cols-12 gap-6 items-end">
+    <h2 class="lg:col-span-6">Goed voor je haar, zonder dierenleed</h2>
+    <p class="lg:col-span-6">We werken met Kevin Murphy: dierproefvrij, zonder sulfaten en parabenen, in verpakkingen van gerecycled oceaanplastic. Je vindt de producten ook in de salon.</p>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--salie)" class="py-20 lg:py-28">
+  <div class="wrap grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-7">
+      <h2>Zin in iets anders?</h2>
+      <p class="mt-5">Bel ons, mail of loop even binnen.</p>
+      <p class="mt-6"><a class="slab groot hover:underline" href="tel:0570594308">0570 594 308</a></p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a class="knop" href="tel:0570594308">Bel voor een afspraak</a>
+        <a class="link font-medium" href="mailto:info@salonrebel.nl">info@salonrebel.nl</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <table class="tijden">
+        <caption class="slab text-left text-2xl pb-3">Openingstijden</caption>
+        <tbody>
+          <tr><th scope="row">Maandag</th><td>09:00-16:00</td></tr>
+          <tr><th scope="row">Dinsdag</th><td>09:00-13:00</td></tr>
+          <tr><th scope="row">Woensdag</th><td>09:00-18:00</td></tr>
+          <tr><th scope="row">Donderdag</th><td>09:00-18:00</td></tr>
+          <tr><th scope="row">Vrijdag</th><td>09:00-18:00</td></tr>
+          <tr><th scope="row">Zaterdag</th><td>Gesloten</td></tr>
+          <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
+        </tbody>
+      </table>
+      <address class="not-italic mt-8">Waltorenpad 1<br>7411 GZ Deventer</address>
+      <p class="mt-2"><a class="link font-bold" href="https://www.google.com/maps/search/?api=1&query=Salon+Rebel+Waltorenpad+1+Deventer">Plan je route</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--inkt);color:var(--basis)" class="py-10 text-base">
+  <div class="wrap flex flex-col md:flex-row md:justify-between gap-3">
+    <span class="slab text-xl">Salon Rebel</span>
+    <span>Waltorenpad 1, 7411 GZ Deventer</span>
+    <a class="underline" href="tel:0570594308">0570 594 308</a>
+    <a class="underline" href="mailto:info@salonrebel.nl">info@salonrebel.nl</a>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 p-3" style="background:var(--basis);border-top:2px solid var(--inkt)">
+  <a class="knop w-full" style="min-height:56px" href="tel:0570594308">Bel 0570 594 308</a>
+</div>
+</body>
+</html>
