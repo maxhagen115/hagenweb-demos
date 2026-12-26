@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BliXem Nijmegen | Eetcafé, catering en vergaderen in Nijmegen-Oost</title>
+<meta name="description" content="Eetcafé, catering en vergaderruimte aan de Groesbeekseweg in Nijmegen-Oost. Bel 024 388 86 78 om te reserveren.">
+<link rel="icon" href="assets/logo-oud.png">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--geel:#F7C11A;--geel2:#E5AE08;--licht:#D5E9F4;--diep:#174A63;--inkt:#1B2529;--lijn:#C3D6E0;--c:96px}
+  html{scroll-behavior:smooth}
+  body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--inkt);background:#fff}
+  body h1,body h2,body h3,.kop{font-family:Gabarito,system-ui,sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em}
+  body h1{font-size:clamp(2.75rem,5.6vw,5rem)}
+  body h2{font-size:clamp(2rem,3.6vw,3.25rem);text-wrap:balance}
+  body h3{font-size:1.75rem}
+  p{max-width:60ch}
+  section[id]{scroll-margin-top:16px}
+  .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .sec{padding-top:72px;padding-bottom:72px}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--diep);outline-offset:3px}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--geel);color:var(--inkt);font-weight:700;text-align:center;line-height:1.25;transition:background .15s}
+  .knop:hover{background:var(--geel2)}
+  .link{color:var(--diep);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding:8px 0}
+  .link:hover{color:var(--inkt)}
+  .woordmerk{font-family:Gabarito,system-ui,sans-serif;font-weight:500;font-size:30px;line-height:1;display:inline-flex;align-items:center;gap:2px;letter-spacing:.01em}
+  .woordmerk img{height:30px;width:auto}
+  .snij-lo{clip-path:polygon(0 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+  .snij-rb{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+  .snij-lb{clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%,0 var(--c))}
+
+  /* Hero, gestapeld: punt omhoog */
+  .hero-beeld{position:relative;margin-top:24px}
+  .hero-beeld img{display:block;width:100%;height:max(420px,calc(50vw + 220px));object-fit:cover;object-position:55% 50%;clip-path:polygon(50% 0,100% 50vw,100% 100%,0 100%,0 50vw)}
+  .balken{position:absolute;pointer-events:none;overflow:visible;stroke:var(--geel);stroke-linecap:round}
+  .balken-mob{left:0;top:-30px;width:100%;height:50vw;stroke-width:24}
+  .balken-desk{display:none}
+  @media (min-width:768px){:root{--c:96px}.sec{padding-top:112px;padding-bottom:112px}}
+  @media (max-width:767px){:root{--c:56px}body{padding-bottom:84px}}
+  /* Hero, breed: punt naar links */
+  @media (min-width:1280px){
+    .hero{height:640px;position:relative}
+    .hero-tekst{height:640px;display:flex;flex-direction:column;justify-content:center}
+    .hero-kolom{max-width:520px}
+    .hero-beeld{position:absolute;margin:0;top:0;bottom:0;right:0;left:46%}
+    .hero-beeld img{height:640px;clip-path:polygon(320px 0,100% 0,100% 100%,320px 100%,0 50%)}
+    .balken-mob{display:none}
+    .balken-desk{display:block;left:0;top:0;width:320px;height:640px;stroke-width:44}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js .b1{animation:b1 .6s cubic-bezier(.2,.7,.2,1) both}
+    .js .b2{animation:b2 .6s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes b1{from{transform:translate(-60px,-60px)}}
+    @keyframes b2{from{transform:translate(-60px,60px)}}
+  }
+
+  .foto{position:relative;isolation:isolate;overflow:hidden}
+  .foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .foto::after{content:"";position:absolute;inset:0}
+  .blauw::after{background:var(--diep);mix-blend-mode:color}
+  .blauw img{filter:grayscale(1) brightness(1.05)}
+  .geel::after{background:var(--geel);mix-blend-mode:multiply}
+  .geel img{filter:grayscale(1) brightness(1.25)}
+
+  table{width:100%;border-collapse:collapse}
+  caption{text-align:left;font-family:Gabarito,system-ui,sans-serif;font-weight:700;font-size:1.5rem;padding-bottom:12px}
+  th,td{border-top:1px solid var(--lijn);padding:14px 0;vertical-align:top}
+  th{text-align:left;font-weight:400;padding-right:16px}
+  td{text-align:right;white-space:nowrap;color:var(--diep);font-weight:700;font-variant-numeric:tabular-nums}
+  tbody tr:last-child>*{border-bottom:1px solid var(--lijn)}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="flex items-center justify-center text-center px-3 text-white text-[14px] leading-tight min-h-[36px] py-1" style="background:var(--inkt)">
+  <span>Demo voor BliXem Nijmegen, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></span>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between h-[76px]">
+    <a href="#top" class="woordmerk" aria-label="BliXem Nijmegen, naar boven">BLI<img src="assets/logo-oud.png" alt="X">EM</a>
+    <nav class="hidden md:flex gap-6 lg:gap-9 text-[17px]" aria-label="Hoofdmenu">
+      <a class="py-2 hover:underline underline-offset-8" href="#eetcafe">Eetcafé</a>
+      <a class="py-2 hover:underline underline-offset-8" href="#catering">Catering</a>
+      <a class="py-2 hover:underline underline-offset-8" href="#vergaderen">Vergaderen</a>
+      <a class="py-2 hover:underline underline-offset-8" href="#over">Over BliXem</a>
+      <a class="py-2 hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <details class="md:hidden" id="menu">
+      <summary class="list-none cursor-pointer font-bold border-2 rounded-full px-5 py-2 [&::-webkit-details-marker]:hidden" style="border-color:var(--inkt)">Menu</summary>
+      <nav class="absolute left-0 right-0 z-30 bg-white px-6 pb-4 mt-3 border-b" style="border-color:var(--lijn)" aria-label="Hoofdmenu">
+        <a class="block py-3 border-t" style="border-color:var(--lijn)" href="#eetcafe">Eetcafé</a>
+        <a class="block py-3 border-t" style="border-color:var(--lijn)" href="#catering">Catering</a>
+        <a class="block py-3 border-t" style="border-color:var(--lijn)" href="#vergaderen">Vergaderen</a>
+        <a class="block py-3 border-t" style="border-color:var(--lijn)" href="#over">Over BliXem</a>
+        <a class="block py-3 border-t" style="border-color:var(--lijn)" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<div class="hero overflow-hidden" style="background:var(--licht)">
+  <div class="wrap hero-tekst pt-10 xl:pt-0">
+    <div class="hero-kolom">
+      <p class="font-bold mb-4" style="color:var(--diep)">Eetcafé en catering in Nijmegen-Oost</p>
+      <h1>Hier schuift<br>iedereen aan.</h1>
+      <p class="mt-5 max-w-[470px]">Voor lunch, diner of een borrel op het terras. Vers gekookt en geserveerd door mensen die bij BliXem ervaring opdoen voor hun volgende stap.</p>
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+        <a class="knop whitespace-nowrap !px-5 sm:!px-7" href="tel:0243888678">Bel en reserveer: 024 388 86 78</a>
+        <a class="link self-center whitespace-nowrap" href="#catering">Catering aanvragen</a>
+      </div>
+      <p class="mt-4 text-[16px] text-center sm:text-left"><strong>4,4</strong> op Google, 548 reviews</p>
+    </div>
+  </div>
+  <div class="hero-beeld">
+    <img src="assets/stock-07.jpg" alt="Gedekte tafel met hapjes, fruit en kannen limonade">
+    <svg class="balken balken-mob" aria-hidden="true">
+      <line class="b1" x1="14%" y1="72%" x2="37%" y2="26%"/>
+      <line class="b1" x1="63%" y1="26%" x2="86%" y2="72%"/>
+    </svg>
+    <svg class="balken balken-desk" aria-hidden="true" viewBox="0 0 320 640">
+      <line class="b1" x1="247" y1="22" x2="66" y2="203"/>
+      <line class="b2" x1="247" y1="618" x2="66" y2="437"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Eetcafé -->
+<section id="eetcafe" class="wrap sec">
+  <h2 class="mb-10 md:mb-14">Even lunchen, of blijven tot het dessert</h2>
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div class="lg:col-span-7">
+      <img class="snij-lo w-full aspect-[4/3] object-cover" style="object-position:55% 45%" src="assets/stock-01.jpg" alt="Bord met vlees, asperges, worteltjes en verse kruiden">
+    </div>
+    <div class="lg:col-span-5 space-y-5">
+      <p>Op de kaart staan gerechten voor de lunch en voor het diner. We koken met verse ingrediënten, vaak van dichtbij.</p>
+      <p>Na het werk iets drinken kan ook: er is een ruime keuze aan wijn en bier, met borrelplanken en kleine hapjes erbij. Onze koffie zetten we van Coffyn-bonen.</p>
+      <p>Buiten zit u op het terras, met parasols voor de zon en fleecedekens voor als het fris wordt. Geen tijd om te blijven? Neem uw maaltijd of koffie mee. Heeft u een allergie, vraag dan gerust naar de allergenenlijst.</p>
+      <div class="pt-2">
+        <p class="font-bold">Maandag t/m zaterdag 9.00 tot 21.00 uur, zondag gesloten</p>
+        <a class="link" href="tel:0243888678">Reserveer een tafel: 024 388 86 78</a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-14 md:mt-20 py-5 border-y flex flex-col md:flex-row md:items-baseline gap-1 md:gap-6" style="border-color:var(--lijn)">
+    <p class="kop text-2xl shrink-0">BliXembon</p>
+    <p>Iets leuks om te geven: de BliXembon is er voor elk bedrag vanaf € 5.</p>
+  </div>
+</section>
+
+<!-- Catering -->
+<section id="catering" class="overflow-hidden" style="background:var(--licht)">
+  <div class="sec">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-0 items-center">
+      <div class="px-6 lg:pr-16 w-full max-w-[620px] lg:justify-self-end">
+        <h2>Wij komen ook naar u toe</h2>
+        <p class="mt-6">Voor een bijeenkomst, congres, vergadering of feestje verzorgen we het eten en drinken bij u op locatie. Lokaal en gevarieerd, en we denken mee over uw wensen.</p>
+        <ul class="mt-8 border-b" style="border-color:#9fbfd1">
+          <li class="border-t py-4" style="border-color:#9fbfd1"><strong class="kop block text-2xl mb-1">Lunch op locatie</strong>Een verzorgde, afwisselende lunch voor uw hele gezelschap.</li>
+          <li class="border-t py-4" style="border-color:#9fbfd1"><strong class="kop block text-2xl mb-1">Borrelhapjes</strong>Hapjes voor bij de bedrijfsborrel of uw eigen feest.</li>
+          <li class="border-t py-4" style="border-color:#9fbfd1"><strong class="kop block text-2xl mb-1">Buffetten</strong>Uitgebreid tafelen, samengesteld in overleg met u.</li>
+        </ul>
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+          <a class="knop" href="mailto:catering@blixemnijmegen.nl">Vraag een offerte aan</a>
+          <a class="link self-center" href="tel:0243243149">024 324 31 49</a>
+        </div>
+      </div>
+      <img class="snij-rb w-full aspect-[4/3] object-cover" style="object-position:60% 60%" src="assets/stock-05.jpg" alt="Buffet met kaas, druiven, broodstengels en warme schalen">
+    </div>
+
+    <div class="wrap mt-16 md:mt-24">
+      <div class="border-t pt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8" style="border-color:#9fbfd1">
+        <div>
+          <h3>BliXem Kookt</h3>
+          <p class="mt-4">Na een werkdag toch gezond eten? We bezorgen dagverse maaltijden op verschillende openbare en besloten locaties, in verpakking die biologisch afbreekbaar is.</p>
+          <a class="link mt-2" href="tel:0243888678">Bel over BliXem Kookt</a>
+        </div>
+        <img class="snij-lb w-[280px] h-[280px] max-w-full object-cover shrink-0" src="assets/stock-06.jpg" alt="Kom met verse salade, tomaatjes en dille">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vergaderen -->
+<section id="vergaderen" class="wrap sec">
+  <h2 class="max-w-[18ch]">Vergaderen met een goede lunch erbij</h2>
+  <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-4 space-y-5">
+      <p>Onze vergaderruimte is er voor groepen van 2 tot 30 personen en huurt u per dagdeel.</p>
+      <p>Wifi, een groot whiteboard en een speakerphone voor wie inbelt zitten erbij. Een flip-over kost € 10 per dagdeel, een smart-tv € 50 per dag.</p>
+      <a class="link" href="mailto:eetcafe@blixemnijmegen.nl">Mail voor een offerte</a>
+    </div>
+    <div class="lg:col-span-8 grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <table>
+          <caption>Ruimte</caption>
+          <tbody>
+            <tr><th scope="row">Eén dagdeel</th><td>€ 95</td></tr>
+            <tr><th scope="row">Twee dagdelen</th><td>€ 160</td></tr>
+            <tr><th scope="row">Hele dag</th><td>€ 215</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-4 text-[16px]">Ochtend 9.00 tot 12.30 uur<br>Middag 13.00 tot 17.00 uur<br>Avond 17.00 tot 21.00 uur</p>
+      </div>
+      <table>
+        <caption>Erbij, p.p.</caption>
+        <tbody>
+          <tr><th scope="row">Koffie, thee en water, per dagdeel</th><td>€ 4,75</td></tr>
+          <tr><th scope="row">3-uurtje: hartige snacks en een frisdrank</th><td>€ 4,50</td></tr>
+          <tr><th scope="row">Luxe lunch met soep, broodjes, salade en fruit</th><td>€ 21</td></tr>
+          <tr><th scope="row">3 gangen shared dining</th><td>€ 29,75</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="wrap pb-[72px] md:pb-[112px]">
+  <h2 class="!text-[2rem]">Hier komen jullie eigen foto's</h2>
+  <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="mt-8 grid grid-cols-3 md:grid-cols-[5fr_3fr_5fr] gap-3 md:gap-5 items-end max-w-[940px]">
+    <div class="foto blauw aspect-[3/4] md:aspect-[5/4]"><img src="assets/stock-03.jpg" style="object-position:35% 60%" alt="Voorbeeldfoto van koks die borden opmaken"></div>
+    <div class="foto geel aspect-[3/4]"><img src="assets/stock-11.jpg" style="object-position:45% 50%" alt="Voorbeeldfoto van kleine hapjes op een bord"></div>
+    <div class="foto blauw aspect-[3/4] md:aspect-[5/4]"><img src="assets/stock-09.jpg" style="object-position:70% 40%" alt="Voorbeeldfoto van borrelprikkers"></div>
+  </div>
+</section>
+
+<!-- Over -->
+<section id="over" class="relative overflow-hidden" style="background:var(--geel)">
+  <svg class="hidden lg:block absolute top-1/2 -translate-y-1/2 w-[620px] h-[620px] pointer-events-none" style="left:max(calc(50% + 330px),900px)" viewBox="0 0 620 620" aria-hidden="true" stroke="#E5AE08" stroke-width="96" stroke-linecap="round">
+    <line x1="68" y1="68" x2="220" y2="220"/><line x1="552" y1="68" x2="400" y2="220"/>
+    <line x1="68" y1="552" x2="220" y2="400"/><line x1="552" y1="552" x2="400" y2="400"/>
+  </svg>
+  <div class="wrap sec relative">
+    <div class="lg:max-w-[820px]">
+      <h2>De X is een kruispunt</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-6 md:gap-10">
+        <div class="space-y-5">
+          <p>De grote X in onze naam staat voor wegen die elkaar kruisen. Bij ons ontmoeten mensen met en zonder beperking elkaar, en juist de verschillen maken het leuk.</p>
+          <p>Op 15 september 1997 gingen de deuren open. BliXem is een maatschappelijke onderneming van Pluryn en staat in het register van de Code Sociale Ondernemingen.</p>
+        </div>
+        <div class="space-y-5">
+          <p>Ongeveer 75 medewerkers met een afstand tot de arbeidsmarkt werken hier, met begeleiding. In de keuken, de bediening en de uitgifte.</p>
+          <p>Voor de een is dat een opstap naar een reguliere baan, voor de ander een stage of dagbesteding. U merkt het aan een gastvrije ontvangst.</p>
+        </div>
+      </div>
+      <div class="mt-12 border-t-2 pt-8" style="border-color:var(--inkt)">
+        <h3>Werken bij BliXem</h3>
+        <p class="mt-4">BliXem biedt plek aan medewerkers, stagiairs, vrijwilligers en begeleiders. Op dit moment zijn er geen vacatures, maar een open sollicitatie is altijd welkom.</p>
+        <a class="link !text-[color:var(--inkt)] mt-2" href="mailto:info@blixemnijmegen.nl">Stuur een open sollicitatie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="wrap sec">
+  <h2>Tot aan tafel</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-12 lg:gap-24">
+    <div>
+      <address class="not-italic kop text-[1.75rem] !leading-tight">Groesbeekseweg 75<br>6524 CS Nijmegen</address>
+      <a class="link mt-2" href="https://www.google.com/maps/dir/?api=1&destination=Groesbeekseweg+75,+6524+CS+Nijmegen" target="_blank" rel="noopener">Route in Google Maps</a>
+      <div class="mt-6"><a class="knop" href="tel:0243888678">Bel 024 388 86 78</a></div>
+      <a class="link mt-4 break-all" href="mailto:info@blixemnijmegen.nl">info@blixemnijmegen.nl</a>
+      <div class="mt-8 border-t pt-6" style="border-color:var(--lijn)">
+        <p class="font-bold">Catering</p>
+        <a class="link mr-6" href="tel:0243243149">024 324 31 49</a>
+        <a class="link break-all" href="mailto:catering@blixemnijmegen.nl">catering@blixemnijmegen.nl</a>
+      </div>
+    </div>
+    <div>
+      <table>
+        <caption>Openingstijden</caption>
+        <tbody>
+          <tr><th scope="row">Maandag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Dinsdag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Woensdag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Donderdag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Vrijdag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Zaterdag</th><td>9.00 tot 21.00</td></tr>
+          <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-4 text-[16px]">Rond de feestdagen kunnen de tijden afwijken. Bel gerust even.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t" style="border-color:var(--lijn)">
+  <div class="wrap py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <a href="#top" class="woordmerk" aria-label="BliXem Nijmegen, naar boven">BLI<img src="assets/logo-oud.png" alt="X">EM</a>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2 text-[16px]" aria-label="Onderaan">
+      <a class="py-1 underline underline-offset-4" href="#eetcafe">Eetcafé</a>
+      <a class="py-1 underline underline-offset-4" href="#catering">Catering</a>
+      <a class="py-1 underline underline-offset-4" href="#vergaderen">Vergaderen</a>
+      <a class="py-1 underline underline-offset-4" href="#over">Over BliXem</a>
+      <a class="py-1 underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white p-3 border-t" style="border-color:var(--lijn)">
+  <a class="knop w-full" href="tel:0243888678">Bel 024 388 86 78</a>
+</div>
+
+<script>
+  var m = document.getElementById('menu');
+  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') m.open = false; });
+</script>
+</body>
+</html>
