@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knettervers | Catering in Nijmegen</title>
+<meta name="description" content="Catering in Nijmegen: lunches op uw werk, buffetten, borrelplanken, tapas en high tea. Bel 06 18333537.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Sansita:wght@800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{groen:'#6FB47F',donker:'#12352A',licht:'#EAF5EC',curd:'#FFD043'},fontFamily:{sans:['"Hanken Grotesk"','system-ui','sans-serif'],kop:['Sansita','Georgia','serif']}}}}
+document.documentElement.classList.add('js')
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-size:18px;line-height:1.6}
+.kop{font-family:Sansita,Georgia,serif;font-weight:800;line-height:.98;letter-spacing:-.01em}
+h2.kop{font-size:clamp(2.25rem,4.5vw,3.75rem);text-wrap:balance}
+p{max-width:60ch}
+a,button,summary,label{transition:background-color .2s,color .2s,transform .1s}
+:focus-visible{outline:3px solid #12352A;outline-offset:3px}
+.opdonker :focus-visible{outline-color:#FFD043}
+.knop{display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:1rem 1.75rem;border-radius:4px}
+.knop:active{transform:translateY(2px)}
+.geel{background:#FFD043;color:#12352A}.geel:hover{background:#ffdc70}
+.groenvlak{background:#12352A;color:#fff}.groenvlak:hover{background:#1f4d3e}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{text-decoration-thickness:4px}
+.prijs{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* De snede: 12 graden uit het lood (tan 12 = .2126) */
+.snij{container-type:size}
+.snij>img{width:100%;height:100%;object-fit:cover;--s:21.26cqh}
+.links>img{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.rechts>img{clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+
+.foto{container-type:size;position:relative;aspect-ratio:4/3;width:100%;overflow:hidden}
+.half{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 60%;--s:21.26cqh;--c:54%}
+.half-l{clip-path:polygon(var(--s) 0,calc(var(--c) + var(--s)/2) 0,calc(var(--c) - var(--s)/2) 100%,0 100%)}
+.half-r{clip-path:polygon(calc(var(--c) + var(--s)/2 + 8px) 0,100% 0,100% 100%,calc(var(--c) - var(--s)/2 + 8px) 100%);transform:translateY(28px)}
+@media (min-width:1024px){
+  .herovak{height:clamp(540px,calc(88vh - 118px),820px)}
+  .foto{position:absolute;right:0;top:0;bottom:0;width:55%;height:100%;aspect-ratio:auto}
+  .half{--c:45%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .half-r{animation:snij .6s .15s cubic-bezier(.2,.8,.2,1) backwards}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@keyframes snij{from{transform:translate(-8px,0)}}
+
+.thee{clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%);margin-top:-1px}
+.trio{--h:150px;--s:calc(var(--h)*.2126);display:flex;height:var(--h)}
+@media (min-width:768px){.trio{--h:250px}}
+.trio>div{position:relative;height:100%;background:#6FB47F;min-width:0}
+.trio>div+div{margin-left:calc(8px - var(--s))}
+.trio img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.4);mix-blend-mode:multiply}
+.trio>div:nth-child(1){flex:5;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.trio>div:nth-child(2){flex:4;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.trio>div:nth-child(3){flex:3;clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+
+html:not(.js) .alleenjs{display:none}
+input:checked+.keus{background:#12352A;color:#fff}
+input:focus-visible+.keus{outline:3px solid #12352A;outline-offset:3px}
+details summary::-webkit-details-marker{display:none}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white text-donker font-sans pb-[76px] lg:pb-0">
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-curd focus:p-3">Naar de inhoud</a>
+
+<div class="opdonker bg-donker text-white text-center text-[14px] py-2 px-4">Demo voor Knettervers, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="bg-groen">
+  <div class="px-5 lg:px-[5vw] h-[80px] flex items-center justify-between gap-6">
+    <a href="#" class="kop text-[2rem] whitespace-nowrap">Knettervers</a>
+    <nav aria-label="Hoofdmenu" class="hidden lg:flex items-center gap-9 font-medium">
+      <a class="hover:underline underline-offset-8" href="#lunch">Lunch</a>
+      <a class="hover:underline underline-offset-8" href="#feest">Feest en borrel</a>
+      <a class="hover:underline underline-offset-8" href="#high-tea">High tea</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+      <a class="link whitespace-nowrap ml-6" href="tel:+31618333537">06 18333537</a>
+    </nav>
+    <details id="menu" class="lg:hidden relative">
+      <summary class="cursor-pointer list-none font-bold border-2 border-donker rounded px-4 py-1.5">Menu</summary>
+      <nav aria-label="Mobiel menu" class="absolute right-0 mt-2 w-56 bg-white border-2 border-donker rounded z-40 flex flex-col font-medium">
+        <a class="px-5 py-3 hover:bg-licht" href="#lunch">Lunch</a>
+        <a class="px-5 py-3 hover:bg-licht" href="#feest">Feest en borrel</a>
+        <a class="px-5 py-3 hover:bg-licht" href="#high-tea">High tea</a>
+        <a class="px-5 py-3 hover:bg-licht" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+<section class="bg-groen relative overflow-hidden">
+  <div class="herovak lg:flex lg:items-center">
+    <div class="px-5 pt-5 pb-8 lg:py-6 lg:pl-[5vw] lg:pr-0 lg:w-[47%] relative z-10">
+      <p class="font-bold mb-3">Catering in Nijmegen</p>
+      <h1 class="kop" style="font-size:clamp(3.25rem,min(8vw,13.5vh),7rem)">Zo vers <br class="hidden lg:block">dat het <br class="hidden lg:block">knettert.</h1>
+      <p class="mt-5 max-w-[30rem]">Van belegde broodjes voor de lunch op uw werk tot een buffet voor uw bruiloft. Vers gemaakt en afgestemd op uw wensen, in Nijmegen en omgeving.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a class="knop geel text-xl" href="tel:+31618333537">Bel 06 18333537</a>
+        <a class="link" href="#lunch">Bekijk de lunchkaart</a>
+      </div>
+      <p class="mt-6 text-[15px] font-medium">4,9 op Google, 17 reviews</p>
+    </div>
+    <div class="foto">
+      <img class="half half-l" src="assets/stock-12.jpg" alt="Hapjes op stokbrood met frisse salade op een houten plank">
+      <img class="half half-r" src="assets/stock-12.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="lunch" class="px-5 lg:px-[5vw] py-20 lg:py-28">
+  <h2 class="kop">Lunch voor de hele zaak</h2>
+  <p class="mt-4">Al meer dan 19 jaar verzorgen wij lunches bij bedrijven in de regio Nijmegen. Kies een combinatie, wij maken hem vers.</p>
+  <div class="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <ul class="lg:col-span-7 border-t-2 border-groen">
+      <li class="border-b-2 border-groen py-6 flex justify-between gap-5"><div><h3 class="kop text-2xl">Lunchcombinatie 1</h3><p class="mt-2">2 luxe broodjes, krentenbol met roomboter en seizoensfruit</p></div><span class="prijs text-xl">€ 12,50</span></li>
+      <li class="border-b-2 border-groen py-6 flex justify-between gap-5"><div><h3 class="kop text-2xl">Lunchcombinatie 2</h3><p class="mt-2">2 luxe broodjes en een warm saucijzen-, worsten- of kaasbroodje</p></div><span class="prijs text-xl">€ 14,10</span></li>
+      <li class="border-b-2 border-groen py-6 flex justify-between gap-5"><div><h3 class="kop text-2xl">Lunchcombinatie 3</h3><p class="mt-2">2 belegde broodjes en soep van de dag met soepstengels</p></div><span class="prijs text-xl">€ 14,95</span></li>
+      <li class="border-b-2 border-groen py-6 flex justify-between gap-5"><div><h3 class="kop text-2xl">Lunchcombinatie 4</h3><p class="mt-2">1 luxe broodje, 1 wrap en soep van de dag met soepstengel</p></div><span class="prijs text-xl">€ 15,45</span></li>
+    </ul>
+    <div class="lg:col-span-5 bg-licht p-6 sm:p-9 lg:sticky lg:top-6">
+      <h3 class="kop text-3xl">Wat kost uw lunch?</h3>
+      <fieldset class="alleenjs mt-6">
+        <legend class="font-bold mb-3">Combinatie</legend>
+        <div class="grid grid-cols-4 gap-2">
+          <label><input class="sr-only" type="radio" name="c" value="1" data-p="1250" checked><span class="keus block cursor-pointer text-center font-bold border-2 border-donker rounded py-2">1</span></label>
+          <label><input class="sr-only" type="radio" name="c" value="2" data-p="1410"><span class="keus block cursor-pointer text-center font-bold border-2 border-donker rounded py-2">2</span></label>
+          <label><input class="sr-only" type="radio" name="c" value="3" data-p="1495"><span class="keus block cursor-pointer text-center font-bold border-2 border-donker rounded py-2">3</span></label>
+          <label><input class="sr-only" type="radio" name="c" value="4" data-p="1545"><span class="keus block cursor-pointer text-center font-bold border-2 border-donker rounded py-2">4</span></label>
+        </div>
+      </fieldset>
+      <div class="alleenjs mt-6 flex items-center justify-between gap-4">
+        <label for="aantal" class="font-bold">Aantal personen<span class="block text-[14px] font-normal">minimaal 10</span></label>
+        <div class="flex items-stretch border-2 border-donker rounded bg-white">
+          <button type="button" id="min" class="w-12 text-2xl hover:bg-groen" aria-label="Eén persoon minder">−</button>
+          <input id="aantal" type="number" min="10" value="10" inputmode="numeric" class="w-16 text-center font-bold py-2 bg-white [appearance:textfield]">
+          <button type="button" id="plus" class="w-12 text-2xl hover:bg-groen" aria-label="Eén persoon meer">+</button>
+        </div>
+      </div>
+      <div class="mt-7 pt-6 border-t-2 border-donker" aria-live="polite">
+        <p id="regel">Combinatie 1 voor 10 personen</p>
+        <p class="kop text-6xl mt-2 tabular-nums" id="totaal">€ 125,00</p>
+      </div>
+      <a id="mail" class="knop groenvlak w-full mt-6" href="mailto:info@knettervers.nl?subject=Lunch%20aanvragen&body=Ik%20wil%20graag%20lunchcombinatie%201%20voor%2010%20personen.">Mail deze lunch</a>
+    </div>
+  </div>
+  <p class="mt-8 text-[15px]">Prijzen per persoon, exclusief 9% btw. Het totaal is een indicatie.</p>
+</section>
+
+<section class="bg-licht px-5 lg:px-[5vw] py-20 lg:py-28">
+  <h2 class="kop">Liever zelf kiezen?</h2>
+  <div class="mt-12 grid lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+    <div class="lg:col-span-7">
+      <h3 class="kop text-3xl mb-4">Broodjes en wraps</h3>
+      <ul class="[&>li]:flex [&>li]:justify-between [&>li]:gap-4 [&>li]:py-3 [&>li]:border-b [&>li]:border-donker/25">
+        <li><span>Luxe broodje</span><span class="prijs">€ 5,10</span></li>
+        <li><span>Waldkornsandwich</span><span class="prijs">€ 5,10</span></li>
+        <li><span>Wrap geroosterde paprika en humus</span><span class="prijs">€ 5,10</span></li>
+        <li><span>Wrap gerookte zalm</span><span class="prijs">€ 6,50</span></li>
+        <li><span>Vegan broodje jackfruit-kerrie</span><span class="prijs">€ 6,95</span></li>
+        <li><span>Empanada met gerookte kip <span class="block text-[15px]">vanaf 6 stuks</span></span><span class="prijs">€ 6,50</span></li>
+      </ul>
+      <p class="mt-3 text-[15px]">Wraps bestelt u met minimaal 2 per soort.</p>
+      <h3 class="kop text-3xl mt-10 mb-3">Beleg</h3>
+      <p>U kiest onder meer uit tonijnsalade, eiersalade, brie met honing, oude kaas, geitenkaas, humus, beenham en chorizo.</p>
+    </div>
+    <div class="lg:col-span-5">
+      <div class="snij links aspect-[4/3]"><img src="assets/stock-08.jpg" style="object-position:60% 85%" alt="Soep die met een lepel in een diep bord wordt geschept"></div>
+      <div class="mt-8 flex justify-between items-baseline gap-4"><h3 class="kop text-3xl">Soep</h3><p class="prijs">€ 5,15 p.p.</p></div>
+      <p class="mt-3">Vanaf 10 personen, met kommen, lepels, servetten en soepstengels. Altijd huisgemaakt en vegetarisch of vegan.</p>
+      <p class="mt-3 font-bold">Tomaat-basilicum, pompoen, Indiase linzen, Oosterse wortel of minestrone.</p>
+    </div>
+  </div>
+  <p class="mt-10 text-[15px]">Prijzen exclusief 9% btw.</p>
+</section>
+
+<section id="feest" class="px-5 lg:px-[5vw] py-20 lg:py-28">
+  <h2 class="kop max-w-3xl">Iets te vieren? Wij dekken de tafel.</h2>
+  <p class="mt-4">Verjaardag, jubileum, promotie of trouwerij: vertel wat u in gedachten heeft, dan stemmen wij de catering daarop af.</p>
+  <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-7">
+      <div class="snij rechts aspect-[4/3]"><img src="assets/stock-09.jpg" style="object-position:70% 60%" alt="Buffet met kaas, druiven, broodstengels en warme gerechten"></div>
+      <h3 class="kop text-3xl mt-5">Buffetten</h3>
+      <p class="mt-2">Alles staat klaar en uw gasten scheppen op waar ze zin in hebben.</p>
+    </div>
+    <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-8">
+      <div>
+        <div class="snij links aspect-[3/2]"><img src="assets/stock-06.jpg" style="object-position:40% 60%" alt="Schaal met kleine sandwiches en hartige bakjes op prikkers"></div>
+        <h3 class="kop text-3xl mt-4">Borrelplanken</h3>
+        <p class="mt-2">Lekker om te delen, met een drankje in de hand.</p>
+      </div>
+      <div>
+        <div class="snij links aspect-[3/2]"><img src="assets/stock-03.jpg" style="object-position:40% 70%" alt="Kleine gerechtjes in witte schaaltjes op een leisteen"></div>
+        <h3 class="kop text-3xl mt-4">Tapas</h3>
+        <p class="mt-2">Kleine gerechtjes, zodat iedereen van alles kan proeven.</p>
+      </div>
+    </div>
+  </div>
+  <p class="mt-10"><a class="link" href="tel:+31618333537">Bel om uw feest te bespreken</a></p>
+</section>
+
+<section id="high-tea" class="thee bg-curd px-5 lg:px-[5vw] pt-28 pb-20 lg:pt-36 lg:pb-28">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="kop">High tea, tot en met de pepermunt</h2>
+      <p class="mt-5">Rustig theetjes drinken met zoet en hartig erbij. Reserveren doet u even telefonisch.</p>
+      <a class="knop groenvlak mt-8" href="tel:+31618333537">Bel om te reserveren</a>
+    </div>
+    <ul class="kop lg:col-span-8 lg:pl-10 text-[1.75rem] sm:text-4xl xl:text-[2.7rem] [&>li]:py-4 [&>li]:border-b-2 [&>li]:border-donker" style="line-height:1.1">
+      <li class="ml-[52px] lg:ml-[68px]">Thee</li>
+      <li class="ml-[39px] lg:ml-[51px]">Sandwiches met zalm en roomkaas</li>
+      <li class="ml-[26px] lg:ml-[34px]">Bladerdeeg met pittige kipcurry</li>
+      <li class="ml-[13px] lg:ml-[17px]">Scones met lemoncurd en clotted cream</li>
+      <li>Pepermunt na</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bg-licht px-5 lg:px-[5vw] py-16">
+  <h2 class="kop" style="font-size:clamp(1.9rem,3vw,2.5rem)">Hier komen jullie eigen foto's</h2>
+  <p class="mt-3 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="trio">
+    <div><img src="assets/stock-07-klein.jpg" alt="Salades met peer en granaatappel in witte schaaltjes"></div>
+    <div><img src="assets/stock-10.jpg" alt="Kom met salade en garnalen"></div>
+    <div><img src="assets/stock-11.jpg" style="object-position:45% 70%" alt="Hartige taartjes op een witte schaal"></div>
+  </div>
+</section>
+</main>
+
+<div class="opdonker bg-donker text-white">
+<section id="contact" class="px-5 lg:px-[5vw] pt-20 lg:pt-28 pb-16">
+  <h2 class="kop max-w-3xl">Vertel ons wat er op tafel moet komen</h2>
+  <div class="mt-12 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-7">
+      <a class="knop geel kop whitespace-nowrap !px-6 sm:!px-10 !py-5" style="font-size:clamp(2rem,6vw,4.5rem)" href="tel:+31618333537">06 18333537</a>
+      <p class="mt-8 text-2xl"><a class="link" href="mailto:info@knettervers.nl">info@knettervers.nl</a></p>
+      <address class="not-italic mt-6">Professor Cornelissenstraat 2<br>6524 PJ Nijmegen</address>
+    </div>
+    <div class="lg:col-span-5">
+      <h3 class="kop text-3xl">Openingstijden</h3>
+      <p id="gesloten" class="mt-4 font-bold text-curd">Gesloten van 19 december 2026 t/m 3 januari 2027.</p>
+      <dl class="mt-4 tabular-nums [&>div]:flex [&>div]:justify-between [&>div]:gap-4 [&>div]:py-2.5 [&>div]:border-b [&>div]:border-white/25">
+        <div><dt>Maandag t/m donderdag</dt><dd class="whitespace-nowrap">09:30-17:30</dd></div>
+        <div><dt>Vrijdag</dt><dd>09:30-18:00</dd></div>
+        <div><dt>Zaterdag</dt><dd>09:30-17:30</dd></div>
+        <div><dt>Zondag</dt><dd>12:00-17:30</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<footer class="px-5 lg:px-[5vw] py-8 border-t border-white/25 flex flex-wrap items-center justify-between gap-5">
+  <span class="kop text-3xl whitespace-nowrap">Knettervers</span>
+  <nav aria-label="Voettekst" class="flex flex-wrap gap-x-7 gap-y-2 text-[16px]">
+    <a class="hover:underline" href="#lunch">Lunch</a><a class="hover:underline" href="#feest">Feest en borrel</a><a class="hover:underline" href="#high-tea">High tea</a><a class="hover:underline" href="#contact">Contact</a>
+  </nav>
+</footer>
+</div>
+
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white p-2.5 border-t border-donker/20">
+  <a class="knop geel w-full !py-3" href="tel:+31618333537">Bel 06 18333537</a>
+</div>
+
+<script>
+(function(){
+  if(new Date()>=new Date(2027,0,4)) document.getElementById('gesloten').hidden=true;
+  var menu=document.getElementById('menu');
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.open=false});
+  var n=document.getElementById('aantal');
+  function reken(fix){
+    var c=document.querySelector('input[name=c]:checked'),a=Math.max(10,parseInt(n.value,10)||10);
+    if(fix)n.value=a;
+    var t=a+' personen';
+    document.getElementById('regel').textContent='Combinatie '+c.value+' voor '+t;
+    document.getElementById('totaal').textContent='€ '+(c.dataset.p*a/100).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('mail').href='mailto:info@knettervers.nl?subject='+encodeURIComponent('Lunch aanvragen')+'&body='+encodeURIComponent('Ik wil graag lunchcombinatie '+c.value+' voor '+t+'.');
+  }
+  document.querySelectorAll('input[name=c]').forEach(function(r){r.addEventListener('change',function(){reken(true)})});
+  n.addEventListener('input',function(){reken(false)});
+  n.addEventListener('change',function(){reken(true)});
+  [['min',-1],['plus',1]].forEach(function(k){document.getElementById(k[0]).addEventListener('click',function(){n.value=(parseInt(n.value,10)||10)+k[1];reken(true)})});
+  reken(true);
+})();
+</script>
+</body>
+</html>

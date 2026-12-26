@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muziekstad Zevenaar | Muziekfestivals in het centrum</title>
+<meta name="description" content="Vrij toegankelijke muziekfestivals in het centrum van Zevenaar. Bekijk het programma van seizoen 2026.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--rood:#D91A1A;--blauw:#1C1A6E;--diep:#100F45;--licht:#E9EAF4}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--diep);background:#fff;font-size:17px;line-height:1.6}
+.kop,h1,h2,h3{font-family:'Bowlby One',sans-serif;font-weight:400;line-height:1}
+h1,h2,h3{color:var(--blauw);text-wrap:balance}
+body h2{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+p{max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+:focus-visible{outline:3px solid var(--rood);outline-offset:3px}
+.op-blauw :focus-visible{outline-color:#fff}
+.link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+.link:hover{text-decoration-thickness:3px}
+.knop{display:inline-flex;justify-content:center;align-items:center;border-radius:3px;font-weight:600;padding:16px 28px;border:2px solid transparent}
+.knop:active{transform:translateY(1px)}
+.rood{background:var(--rood);color:#fff} .rood:hover{background:#b51313}
+.wit{background:#fff;color:var(--blauw)} .wit:hover{background:var(--licht)}
+.rand{border-color:var(--blauw)}
+
+.beeld{position:relative;aspect-ratio:4/3}
+.foto{position:absolute;inset:0;background:var(--diep);clip-path:polygon(0 30px,100% 0,100% calc(100% - 30px),0 100%)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:38% 55%;filter:brightness(1.25)}
+.foto:after{content:"";position:absolute;inset:0;background:var(--blauw);opacity:.25;mix-blend-mode:multiply}
+.wig{position:absolute;left:0;right:0;height:80px;pointer-events:none}
+.wig-r{top:-8px;background:var(--rood);clip-path:polygon(0 24px,100% 0,100% 14px,0 80px)}
+.wig-b{bottom:-8px;background:var(--blauw);clip-path:polygon(0 66px,100% 0,100% 56px,0 80px)}
+@media(min-width:1024px){
+ .hero{display:grid;grid-template-columns:5fr 7fr;height:620px;margin-top:8px;max-width:none;padding-left:max(20px,calc((100% - 1200px)/2));padding-right:0}
+ .beeld{aspect-ratio:auto;height:100%}
+ .foto{clip-path:polygon(0 64px,100% 0,100% calc(100% - 64px),0 100%)}
+ .wig{height:112px;left:-44px}
+ .wig-r{top:-6px;clip-path:polygon(0 56px,100% 0,100% 18px,0 112px)}
+ .wig-b{bottom:-6px;clip-path:polygon(0 94px,100% 0,100% 70px,0 112px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .anim .wig{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+ .anim:not(.klaar) .wig-r{transform:translateX(-24px)}
+ .anim:not(.klaar) .wig-b{transform:translateX(24px)}
+}
+
+.rij{border-top:2px solid var(--licht)} .rij:last-child{border-bottom:2px solid var(--licht)}
+.regel{display:grid;grid-template-columns:92px 1fr;column-gap:16px;align-items:center;padding:24px 0;list-style:none}
+summary{cursor:pointer} summary::-webkit-details-marker{display:none}
+.datum{color:var(--rood);font-variant-numeric:tabular-nums}
+.dag{display:block;font-size:1.75rem;white-space:nowrap}
+.maand{display:block;font-weight:600;line-height:1.3;margin-top:4px}
+.naam{display:block;color:var(--blauw);font-size:1.25rem;line-height:1.15}
+.type{display:block;margin-top:6px;line-height:1.5}
+.actie{grid-column:2;justify-self:start;margin-top:10px;color:var(--blauw)}
+summary .actie{font-weight:600;border:2px solid var(--blauw);border-radius:3px;padding:6px 14px;font-size:15px}
+summary:hover .actie,details[open] summary .actie{background:var(--blauw);color:#fff}
+.uit{padding:4px 0 32px}
+.uit h4{font-weight:600;color:var(--blauw);border-bottom:2px solid var(--blauw);padding-bottom:6px}
+.uit li{padding:12px 0;border-bottom:1px solid var(--licht);line-height:1.45}
+.uit li>*{display:block} .uit li .link{white-space:nowrap}
+.tijd{font-variant-numeric:tabular-nums;color:var(--rood);font-weight:600}
+@media(min-width:768px){
+ .regel{grid-template-columns:200px 1fr 230px;column-gap:32px;padding:30px 0}
+ .dag{font-size:3rem} .naam{font-size:1.75rem}
+ .actie{grid-column:3;justify-self:end;margin:0}
+ .uit{padding-left:232px}
+}
+
+.kaders{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kader{position:relative;height:190px;background:var(--blauw);clip-path:polygon(0 12px,100% 0,100% calc(100% - 12px),0 100%)}
+.kader:first-child{grid-column:1/-1;height:230px}
+.kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.9) contrast(1.05)}
+.kader:after{content:"";position:absolute;inset:0;background:var(--blauw);opacity:.55}
+@media(min-width:768px){
+ .kaders{grid-template-columns:5fr 4fr 3fr;gap:20px}
+ .kader,.kader:first-child{grid-column:auto;height:260px;clip-path:polygon(0 22px,100% 0,100% calc(100% - 22px),0 100%)}
+}
+.sponsor{background:var(--blauw);color:#fff;clip-path:polygon(0 28px,100% 0,100% 100%,0 100%)}
+@media(min-width:1024px){.sponsor{clip-path:polygon(0 90px,100% 0,100% 100%,0 100%)}}
+.sponsor h2,.sponsor h3{color:#fff}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body id="top" class="pb-20 md:pb-0">
+<div style="background:var(--diep)" class="op-blauw text-white text-[13px] leading-snug"><div class="wrap py-2">Demo voor Stichting Muziekstad Zevenaar, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a></div></div>
+
+<header class="wrap flex items-center justify-between py-4 relative">
+ <a href="#top" class="flex items-center gap-3" aria-label="Muziekstad Zevenaar"><svg viewBox="0 0 40 40" class="h-10 w-10 shrink-0" aria-hidden="true"><path fill="#D91A1A" d="M0 3 40 9v7L0 19z"/><path fill="#1C1A6E" d="M0 24 40 21v16L0 31z"/></svg><span class="kop text-[1.15rem] leading-[1.02]"><span class="block" style="color:#D91A1A">Muziekstad</span><span class="block" style="color:#1C1A6E">Zevenaar</span></span></a>
+ <nav class="hidden md:flex items-center gap-9 font-medium"><a class="hover:underline underline-offset-8" href="#programma">Programma</a><a class="hover:underline underline-offset-8" href="#meedoen">Meedoen</a><a class="hover:underline underline-offset-8" href="#contact">Contact</a><a class="font-semibold tabular-nums" style="color:var(--blauw)" href="tel:+31615587717">06 15587717</a></nav>
+ <details class="md:hidden"><summary class="list-none border-2 rounded-[3px] px-4 py-2 font-semibold" style="border-color:var(--blauw);color:var(--blauw)">Menu</summary>
+  <nav class="absolute left-0 right-0 top-full z-30 bg-white border-y-2 px-5 pb-3 flex flex-col shadow-lg" style="border-color:var(--licht)"><a class="py-3 font-semibold" href="#programma">Programma</a><a class="py-3 font-semibold" href="#meedoen">Meedoen</a><a class="py-3 font-semibold" href="#contact">Contact</a><a class="py-3 font-semibold" href="tel:+31615587717">Bel 06 15587717</a></nav>
+ </details>
+</header>
+
+<main>
+<section class="hero wrap">
+ <div class="self-center pt-4 pb-8 lg:py-0 lg:pr-6 relative z-10">
+  <p class="font-semibold mb-4">Muziekfestivals in het centrum van Zevenaar</p>
+  <h1 style="font-size:clamp(2.35rem,5.3vw,4.9rem)">Kom maar naar het plein.</h1>
+  <p class="mt-5 max-w-[46ch]">Van ABBA tot blues en van country tot Hollandse hits: in 2026 stonden er vijf festivals op de kalender. Vrij toegankelijk, dankzij vrijwilligers en sponsors.</p>
+  <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+   <a href="#programma" class="knop rood text-lg w-full sm:w-auto">Bekijk het programma</a>
+   <a href="tel:+31615587717" class="link" style="color:var(--blauw)">Bel 06 15587717</a>
+  </div>
+  <p class="mt-5 text-[15px]">4,7 op Google, uit 9 reviews</p>
+ </div>
+ <div class="beeld -mx-5 lg:mx-0">
+  <div class="foto"><img src="assets/stock-08.jpg" alt="Publiek voor een podium met lampionnen"></div>
+  <div class="wig wig-r"></div><div class="wig wig-b"></div>
+ </div>
+</section>
+
+<section id="programma" class="wrap pt-20 lg:pt-28 pb-20 lg:pb-28">
+ <h2 class="mb-10">Seizoen 2026, vijf keer feest</h2>
+ <div><details class="rij"><summary class="regel"><span class="datum"><span class="kop dag">5</span><span class="maand">mei</span></span><span class="info"><span class="kop naam">Spikker Bevrijdingsfestival</span><span class="type">Dinsdag. De opening van het seizoen.</span></span><span class="actie">Tijden en artiesten</span></summary><div class="uit"><ul><li><span class="tijd">14:00-19:00</span><strong>New Leaf</strong><span>Raadhuisplein</span></li></ul></div></details><details class="rij" open><summary class="regel"><span class="datum"><span class="kop dag">22-24</span><span class="maand">mei</span></span><span class="info"><span class="kop naam">Lentefestival</span><span class="type">Vrijdag tot en met zondag. Pinksterweekend met film, gospel, tribute en blues.</span></span><span class="actie">Tijden en artiesten</span></summary><div class="uit"><div class="grid gap-8 md:grid-cols-3"><div><h4>Vrijdag 22 mei</h4><ul><li><span class="tijd">19:30-22:00</span><strong>ABBA-film Mamma Mia!</strong><span>Turmac Cultuurfabriek. Reserveren via <a class="link" href="https://filmhuiszevenaar.nl/">Filmhuis Zevenaar</a></span></li><li><span class="tijd">Omstreeks 22:00</span><strong>Duo Cappuccino</strong><span>Grand Café Hal12</span></li></ul></div><div><h4>Zaterdag 23 mei</h4><ul><li><span class="tijd">15:30-17:00</span><strong>Gospeldienst met Gospelkoor Promise en Jay Jay’s Border Jazzmen</strong><span>H. Andreaskerk</span></li><li><span class="tijd">20:30-23:45</span><strong>ABBA Experience en DJ Job</strong><span>Raadhuisplein</span></li></ul></div><div><h4>Zondag 24 mei</h4><ul><li><span class="tijd">13:30-17:00</span><strong>JC Cherry</strong><span>Raadhuisplein</span></li><li><span class="tijd">13:30-17:00</span><strong>Little Boogie Boy Blues Band</strong><span>Markt</span></li><li><span class="tijd">13:30-17:00</span><strong>Muziek in de tuin</strong><span>Eet-Lokaal</span></li></ul></div></div></div></details><details class="rij"><summary class="regel"><span class="datum"><span class="kop dag">11</span><span class="maand">juli</span></span><span class="info"><span class="kop naam">Zomerfestival</span><span class="type">Zaterdag. Een Hollandse Avond met talent uit de buurt.</span></span><span class="actie">Tijden en artiesten</span></summary><div class="uit"><ul><li><span class="tijd">20:30-23:45</span><strong>DJ Job, Dennis &amp; Faith Versluijs en Priscilla Jansen</strong><span>Raadhuisplein</span></li></ul></div></details><div class="rij"><div class="regel"><span class="datum"><span class="kop dag">7-9</span><span class="maand">augustus</span></span><span class="info"><span class="kop naam">Spikker Countryfestival</span><span class="type">Vrijdag tot en met zondag. In het centrum van Zevenaar.</span></span><a class="actie link" href="mailto:info@muziekstadzevenaar.nl?subject=Countryfestival">Vraag naar het programma</a></div></div><div class="rij"><div class="regel"><span class="datum"><span class="kop dag">12-13</span><span class="maand">september</span></span><span class="info"><span class="kop naam">Najaarsfestival</span><span class="type">Zaterdag en zondag. In het centrum van Zevenaar.</span></span><a class="actie link" href="mailto:info@muziekstadzevenaar.nl?subject=Najaarsfestival">Vraag naar het programma</a></div></div></div>
+ <p class="mt-8">Benieuwd naar het volgende seizoen? <a class="link" style="color:var(--blauw)" href="mailto:info@muziekstadzevenaar.nl?subject=Volgend%20seizoen">Mail ons.</a></p>
+</section>
+
+<section class="wrap pb-20 lg:pb-28">
+ <h2 class="!text-[clamp(1.6rem,2.6vw,2.3rem)]">Hier komen jullie eigen foto's</h2>
+ <p class="mt-3 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+ <div class="kaders">
+  <div class="kader"><img src="assets/stock-01.jpg" style="object-position:65% 35%;filter:grayscale(1) brightness(2.6)" alt="Voorbeeldfoto: confetti boven publiek"></div>
+  <div class="kader"><img src="assets/stock-10.jpg" style="object-position:50% 15%" alt="Voorbeeldfoto: lichtslingers in de avond"></div>
+  <div class="kader"><img src="assets/stock-02.jpg" style="object-position:50% 20%" alt="Voorbeeldfoto: tentdak met lampjes"></div>
+ </div>
+</section>
+
+<section id="meedoen" class="sponsor op-blauw">
+ <div class="wrap pt-24 lg:pt-44 pb-20 lg:pb-24">
+  <h2 class="max-w-[20ch]">Gratis voor jou, mogelijk gemaakt door de stad</h2>
+  <p class="mt-6">Bedrijven, de gemeente en particulieren betalen mee aan het programma. Vrijwilligers zorgen dat het er komt. Zo blijft de toegang vrij voor iedereen.</p>
+  <div class="mt-14 grid gap-12 md:grid-cols-[7fr_4fr] md:gap-20">
+   <div class="border-t-2 border-white/40 pt-7">
+    <h3 class="text-2xl lg:text-3xl">Word sponsor</h3>
+    <p class="mt-4 mb-7">Zet je bedrijf of jezelf achter de muziek in het centrum. Spikker Specials uit Zevenaar is bijvoorbeeld een van de sponsors die het Bevrijdingsfestival gratis maken.</p>
+    <a class="knop wit" href="mailto:info@muziekstadzevenaar.nl?subject=Sponsoring">Mail over sponsoring</a>
+   </div>
+   <div class="border-t-2 border-white/40 pt-7">
+    <h3 class="text-2xl lg:text-3xl">Help mee</h3>
+    <p class="mt-4 mb-5">Weet je iets van muziek of PR, kun je goed organiseren of heb je hart voor de stad? Dan is er werk voor je.</p>
+    <a class="link" href="mailto:info@muziekstadzevenaar.nl?subject=Aanmelden%20als%20vrijwilliger">Meld je aan als vrijwilliger</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="wrap py-20 lg:py-28 grid gap-12 lg:grid-cols-2 lg:gap-20">
+ <div>
+  <h2>Zo kom je er</h2>
+  <p class="mt-5">Alle podia staan in het centrum van Zevenaar, vlak bij het station. Kom je met de auto, dan is er genoeg parkeerplek.</p>
+  <ul class="mt-8 font-semibold text-lg" style="color:var(--blauw)">
+   <li class="py-3 border-t-2" style="border-color:var(--licht)">Raadhuisplein</li><li class="py-3 border-t-2" style="border-color:var(--licht)">Markt</li><li class="py-3 border-t-2" style="border-color:var(--licht)">H. Andreaskerk, Markt 1</li><li class="py-3 border-t-2" style="border-color:var(--licht)">Turmac Cultuurfabriek</li>
+  </ul>
+ </div>
+ <div class="p-7 lg:p-12" style="background:var(--licht)">
+  <h3 class="text-2xl">Contact</h3>
+  <address class="not-italic mt-5">Stichting Muziekstad Zevenaar<br>Raadhuisplein 1<br>6901 AA Zevenaar</address>
+  <a class="kop block mt-8 text-[1.7rem] lg:text-4xl tabular-nums hover:underline" style="color:var(--blauw)" href="tel:+31615587717">06 15587717</a>
+  <a class="link block mt-4 text-[1.05rem] sm:text-xl break-all" style="color:var(--blauw)" href="mailto:info@muziekstadzevenaar.nl">info@muziekstadzevenaar.nl</a>
+  <a class="knop rand mt-9" style="color:var(--blauw)" href="https://www.google.com/maps/search/?api=1&amp;query=Raadhuisplein+1%2C+6901+AA+Zevenaar">Open in Google Maps</a>
+ </div>
+</section>
+</main>
+
+<footer class="op-blauw text-white" style="background:var(--diep)">
+ <div class="wrap py-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+  <a href="#top" class="flex items-center gap-3" aria-label="Muziekstad Zevenaar"><svg viewBox="0 0 40 40" class="h-10 w-10 shrink-0" aria-hidden="true"><path fill="#fff" d="M0 3 40 9v7L0 19z"/><path fill="#fff" d="M0 24 40 21v16L0 31z"/></svg><span class="kop text-[1.15rem] leading-[1.02]"><span class="block" style="color:#fff">Muziekstad</span><span class="block" style="color:#fff">Zevenaar</span></span></a>
+  <nav class="flex gap-7"><a class="hover:underline underline-offset-4" href="#programma">Programma</a><a class="hover:underline underline-offset-4" href="#meedoen">Meedoen</a><a class="hover:underline underline-offset-4" href="#contact">Contact</a></nav>
+  <div class="flex flex-col sm:flex-row gap-x-7 gap-y-1"><a href="tel:+31615587717" class="hover:underline">06 15587717</a><a href="mailto:info@muziekstadzevenaar.nl" class="hover:underline">info@muziekstadzevenaar.nl</a></div>
+  <p class="text-[15px] text-white/75">© 2026 Muziekstad Zevenaar</p>
+ </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 gap-3 bg-white p-3 border-t" style="border-color:var(--licht)">
+ <a href="tel:+31615587717" class="knop rood !py-3">Bel ons</a>
+ <a href="#programma" class="knop rand wit !py-3">Programma</a>
+</div>
+<script>
+var d=document.documentElement;d.classList.add('anim');
+addEventListener('load',function(){requestAnimationFrame(function(){d.classList.add('klaar')})});
+document.querySelectorAll('header details a').forEach(function(a){a.onclick=function(){a.closest('details').open=false}});
+</script>
+</body>
+</html>
