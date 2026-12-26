@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>de Groot Verkeersopleidingen | Rijschool in Barneveld sinds 1975</title>
+<meta name="description" content="Rijschool in Barneveld voor auto, motor, tractor en bromfiets. Bekijk de prijzen en bel 0342 765 034.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--oranje:#F7931E;--oranje-d:#E07F0A;--asfalt:#303234;--tekst:#1E1F20;--zacht:#55585A;--beton:#ECEDED;--lijn:#D3D5D6;--balk:8px;--bocht:90px}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:Overpass,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--tekst);background:#fff;padding-bottom:80px}
+  .kop{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;line-height:.92}
+  h1.kop{font-size:clamp(4rem,9vw,8.5rem)}
+  h2.kop{font-size:clamp(2.5rem,5vw,4.25rem)}
+  h3.kop{font-size:2.5rem;font-weight:800}
+  p{max-width:62ch}
+  .wrap{max-width:1288px;margin-inline:auto;padding-inline:20px}
+  .sectie{padding-block:72px}
+  section[id]{scroll-margin-top:8px}
+  a{text-underline-offset:4px}
+  :focus-visible{outline:3px solid var(--tekst);outline-offset:3px}
+  .donker :focus-visible{outline-color:#fff}
+  .link{font-weight:700;text-decoration:underline;text-decoration-color:var(--oranje);text-decoration-thickness:3px}
+  .link:hover{text-decoration-color:var(--tekst)}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:4px;font-weight:700;font-size:1.125rem;border:2px solid transparent}
+  .knop-oranje{background:var(--oranje);color:var(--tekst)} .knop-oranje:hover{background:var(--oranje-d)}
+  .knop-lijn{border-color:var(--tekst)} .knop-lijn:hover{background:var(--tekst);color:#fff}
+  .knop-donker{background:var(--tekst);color:#fff} .knop-donker:hover{background:#000}
+
+  /* de bocht: foto met oranje balk die de ronding volgt */
+  .bocht{position:relative;padding:0 0 var(--balk) var(--balk)}
+  .bocht::before{content:"";position:absolute;inset:var(--balk) var(--balk) 0 0;background:var(--oranje);border-bottom-left-radius:var(--bocht)}
+  .bocht img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-bottom-left-radius:var(--bocht)}
+
+  .prijs{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:12px 0;border-top:1px solid var(--lijn)}
+  .prijs b{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .prijs.los b{font-size:1.5rem}
+  .prijs small{display:block;font-size:.875rem;line-height:1.45;color:var(--zacht)}
+
+  /* wegstrook */
+  .weg{background:var(--asfalt);color:#fff;display:flex;flex-direction:column;align-items:center;margin-inline:-20px;padding:30px 0 26px}
+  .letter{display:block;font-size:150px;line-height:.8;height:150px;padding-top:14px;transform:scaleY(1.25)}
+  .streep{display:none;width:10px;flex:1;min-height:60px;background:repeating-linear-gradient(#fff 0 36px,transparent 36px 64px)}
+
+  .foto{position:relative;overflow:hidden;height:180px;background:var(--oranje)}
+  .foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.1)}
+  .foto::after{content:"";position:absolute;inset:0;background:var(--oranje);mix-blend-mode:multiply}
+
+  label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:4px}
+  input,select,textarea{width:100%;border:1px solid #8b8f92;border-radius:4px;padding:11px 12px;background:#fff;font:inherit;min-height:50px}
+
+  @media (min-width:900px){
+    :root{--balk:14px;--bocht:220px}
+    body{padding-bottom:0}
+    .wrap{padding-inline:24px}
+    .sectie{padding-block:112px}
+    .hero{min-height:min(760px,calc(100vh - 124px));display:flex;align-items:center;position:relative}
+    .hero-foto{position:absolute;top:0;bottom:0;right:0;left:calc(46% - var(--balk))}
+    .rij{display:grid;grid-template-columns:300px 1fr;column-gap:72px}
+    .weg{margin:0;padding:36px 0 0}
+    .rij:first-of-type .weg{border-top-left-radius:150px;padding-top:72px}
+    .rij:last-of-type .weg{padding-bottom:40px}
+    .letter{font-size:220px;height:220px;padding-top:20px;margin-bottom:28px}
+    .letter.am{font-size:168px;height:168px;padding-top:16px}
+    .streep{display:block}
+    .foto{height:260px}
+    .foto.eerste{border-bottom-left-radius:var(--bocht)}
+  }
+  @media (max-width:899px){
+    .hero-foto{height:25vh;height:25dvh;min-height:180px}
+    .hero h1{font-size:3.75rem}
+    .foto.eerste{border-bottom-left-radius:var(--bocht)}
+  }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker text-center text-[11px] min-[900px]:text-sm px-2 py-1.5" style="background:var(--asfalt);color:#fff">
+  Demo voor de Groot Verkeersopleidingen, gemaakt door <a class="underline font-bold" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="border-b" style="border-color:var(--lijn)">
+  <div class="wrap flex items-center justify-between gap-6 py-3 relative">
+    <a href="#top" aria-label="de Groot Verkeersopleidingen, naar boven" class="shrink-0">
+      <span class="kop block w-max px-3 pt-1 pb-3 text-[2.25rem] text-white" style="background:var(--tekst)">de Groot</span>
+      <span class="block w-max -mt-2 ml-7 relative px-2 text-[.8125rem] font-bold leading-5" style="background:var(--oranje)">Verkeersopleidingen</span>
+    </a>
+    <nav class="hidden min-[900px]:flex gap-8 font-semibold mr-auto ml-10" aria-label="Hoofdmenu">
+      <a class="hover:underline" href="#opleidingen">Opleidingen</a>
+      <a class="hover:underline" href="#theorie">Theorie</a>
+      <a class="hover:underline" href="#over-ons">Over ons</a>
+      <a class="hover:underline" href="#aanmelden">Contact</a>
+    </nav>
+    <a class="hidden min-[900px]:block kop text-[2rem] hover:underline" href="tel:+31342765034">0342 765 034</a>
+    <details class="min-[900px]:hidden" id="menu">
+      <summary class="list-none cursor-pointer font-bold border-2 rounded px-4 py-2 [&::-webkit-details-marker]:hidden" style="border-color:var(--tekst)">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full z-30 bg-white border-b-4 px-5 pb-3 font-semibold text-lg" style="border-color:var(--oranje)" aria-label="Menu">
+        <a class="block py-3" href="#opleidingen">Opleidingen</a>
+        <a class="block py-3 border-t" href="#theorie">Theorie</a>
+        <a class="block py-3 border-t" href="#over-ons">Over ons</a>
+        <a class="block py-3 border-t" href="#aanmelden">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-foto bocht">
+      <img src="assets/stock-01.jpg" alt="Auto op een landweg bij ondergaande zon" style="object-position:68% 70%" fetchpriority="high">
+    </div>
+    <div class="wrap w-full relative pointer-events-none">
+      <div class="pointer-events-auto pt-3 pb-10 min-[900px]:py-12 min-[900px]:w-[43%]">
+        <p class="font-semibold" style="color:var(--zacht)">Rijschool in Barneveld, sinds 1975</p>
+        <h1 class="kop mt-2 mb-3 min-[900px]:mb-6">Straks rijd<br>je zelf.</h1>
+        <p class="max-w-[30rem] leading-normal min-[900px]:leading-relaxed min-[900px]:text-xl">Auto, motor, tractor of bromfiets: je leert het van ervaren instructeurs bij wie je je op je gemak voelt. Bel ons, dan kijken we samen wat bij je past.</p>
+        <div class="mt-4 min-[900px]:mt-8 flex flex-col min-[900px]:items-start gap-2 min-[900px]:gap-3">
+          <a class="knop knop-oranje min-[900px]:text-xl min-[900px]:min-h-[64px] min-[900px]:px-9" href="tel:+31342765034">Bel 0342 765 034</a>
+          <a class="link self-center min-[900px]:self-start" href="#opleidingen">Bekijk opleidingen en prijzen</a>
+        </div>
+        <p class="mt-2 min-[900px]:mt-8 text-[.9375rem] text-center min-[900px]:text-left" style="color:var(--zacht)"><strong style="color:var(--tekst)">4,8 op Google</strong> uit 368 reviews</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="opleidingen" class="sectie" style="background:var(--beton)">
+    <div class="wrap">
+      <h2 class="kop">Kies je letter.</h2>
+      <p class="mt-3 mb-10 min-[900px]:mb-14 text-lg">Vier rijbewijzen, met de prijzen er gewoon bij.</p>
+
+      <article class="rij">
+        <div class="weg"><span class="kop letter" aria-hidden="true">B</span><span class="streep" aria-hidden="true"></span></div>
+        <div class="max-w-2xl pt-8 pb-14 min-[900px]:pt-12 min-[900px]:pb-20">
+          <h3 class="kop">Auto, rijbewijs B</h3>
+          <p class="mt-2 mb-5">Van je eerste meters tot je praktijkexamen, schakel of automaat. Bij elk pakket zit 6 uur online videorijles.</p>
+          <div class="prijs"><span><strong>Budget</strong><small>Heb je al rijervaring: 25 uur les en praktijkexamen</small></span><b>€2182</b></div>
+          <div class="prijs"><span><strong>Basis</strong><small>30 uur les, tussentijdse toets en praktijkexamen</small></span><b>€2866</b></div>
+          <div class="prijs"><span><strong>All-in</strong><small>40 uur les, tussentijdse toets en praktijkexamen</small></span><b>€3576</b></div>
+          <div class="prijs los"><span>Losse les, per uur</span><b>€73</b></div>
+          <div class="prijs los"><span>Intakeles van 1,5 uur</span><b>€110</b></div>
+          <div class="prijs los border-b"><span>Toeslag automaat, per uur</span><b>+ €5</b></div>
+          <a class="link inline-block mt-6" href="#aanmelden" data-keuze="Auto (B)">Aanmelden voor auto</a>
+        </div>
+      </article>
+
+      <article class="rij">
+        <div class="weg"><span class="kop letter" aria-hidden="true">A</span><span class="streep" aria-hidden="true"></span></div>
+        <div class="max-w-2xl pt-8 pb-14 min-[900px]:pt-9 min-[900px]:pb-20">
+          <h3 class="kop">Motor, rijbewijs A</h3>
+          <p class="mt-2 mb-5">Eerst de voertuigbeheersing, daarna de weg op. Elk pakket heeft het AVB- en AVD-examen en 6,5 uur online videorijles.</p>
+          <div class="prijs"><span><strong>Budget</strong><small>24 uur les</small></span><b>€2263</b></div>
+          <div class="prijs"><span><strong>Basis</strong><small>28 uur les</small></span><b>€2559</b></div>
+          <div class="prijs"><span><strong>All-in</strong><small>34 uur les</small></span><b>€3003</b></div>
+          <div class="prijs los"><span>Losse les, per uur</span><b>€79</b></div>
+          <div class="prijs los border-b"><span>Intakeles van 1,5 uur</span><b>€115</b></div>
+          <a class="link inline-block mt-6" href="#aanmelden" data-keuze="Motor (A)">Aanmelden voor motor</a>
+        </div>
+      </article>
+
+      <article class="rij">
+        <div class="weg"><span class="kop letter" aria-hidden="true">T</span><span class="streep" aria-hidden="true"></span></div>
+        <div class="max-w-2xl pt-8 pb-14 min-[900px]:pt-9 min-[900px]:pb-20">
+          <h3 class="kop">Tractor, rijbewijs T</h3>
+          <p class="mt-2 mb-5">Leer met een grote combinatie rustig en veilig door het verkeer te rijden. Elk pakket is met praktijkexamen. <strong>Alle tractorprijzen zijn exclusief btw.</strong></p>
+          <div class="prijs"><span><strong>12 uur les</strong><small>en praktijkexamen</small></span><b>€1639</b></div>
+          <div class="prijs"><span><strong>14 uur les</strong><small>en praktijkexamen</small></span><b>€1819</b></div>
+          <div class="prijs"><span><strong>16 uur les</strong><small>en praktijkexamen</small></span><b>€1999</b></div>
+          <div class="prijs los"><span>Losse les, per uur (excl. btw)</span><b>€120</b></div>
+          <div class="prijs los border-b"><span>Intakeles van 2 uur (excl. btw)</span><b>€240</b></div>
+          <a class="link inline-block mt-6" href="#aanmelden" data-keuze="Tractor (T)">Aanmelden voor tractor</a>
+        </div>
+      </article>
+
+      <article class="rij">
+        <div class="weg"><span class="kop letter am" aria-hidden="true">AM2</span><span class="streep" aria-hidden="true"></span></div>
+        <div class="max-w-2xl pt-8 min-[900px]:pt-9">
+          <h3 class="kop">Bromfiets, rijbewijs AM2</h3>
+          <p class="mt-2 mb-5">Met de dagcursus doe je praktijkles en examen in één keer.</p>
+          <div class="prijs"><span><strong>Dagcursus</strong><small>5 uur les, CBR-examen en 2 uur online videorijles</small></span><b>€498</b></div>
+          <div class="prijs los border-b"><span>Losse les, per uur</span><b>€55</b></div>
+          <a class="link inline-block mt-6" href="#aanmelden" data-keuze="Bromfiets (AM2)">Aanmelden voor bromfiets</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="theorie" class="sectie">
+    <div class="wrap grid gap-10 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:gap-20">
+      <div>
+        <h2 class="kop">Eerst de theorie,<br>gewoon thuis.</h2>
+        <p class="mt-5 max-w-sm">Volg de theorie online en oefen wanneer het jou uitkomt. Liever met een boek erbij? Dat kan ook.</p>
+        <a class="knop knop-lijn mt-7" href="mailto:info@degrootverkeersopleidingen.nl?subject=Vraag%20over%20theorie">Vraag naar theorie</a>
+      </div>
+      <div>
+        <h3 class="kop mb-1">Online</h3>
+        <p class="mb-4" style="color:var(--zacht)">Voor auto, motor en bromfiets.</p>
+        <div class="prijs"><span><strong>Budget</strong><small>1 theoriecursus, 3 maanden oefenen en 1 examentraining</small></span><b>€25</b></div>
+        <div class="prijs"><span><strong>1 maand onbeperkt</strong><small>Theoriecursussen, oefenexamens en examentrainingen</small></span><b>€49</b></div>
+        <div class="prijs border-b"><span><strong>3 maanden onbeperkt</strong><small>Theoriecursussen, oefenexamens en examentrainingen</small></span><b>€74</b></div>
+        <h3 class="kop mt-12 mb-4">Boeken</h3>
+        <div class="prijs los"><span>Auto, met online cursus</span><b>€41,50</b></div>
+        <div class="prijs los"><span>Motor</span><b>€26,50</b></div>
+        <div class="prijs los"><span>Scooter</span><b>€26,50</b></div>
+        <div class="prijs los"><span>Tractor</span><b>€59,95</b></div>
+        <div class="prijs los border-b"><span>Tractor, met online training</span><b>€89,90</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="over-ons" class="pb-[72px] min-[900px]:pb-[112px] grid gap-10 min-[900px]:grid-cols-[58fr_42fr] min-[900px]:gap-20 items-center">
+    <div class="bocht aspect-[4/3]">
+      <img class="absolute" src="assets/stock-09.jpg" alt="Zicht vanaf de achterbank op een bestuurder die over een bosweg rijdt" style="object-position:35% 50%;position:absolute;top:0;left:var(--balk);width:calc(100% - var(--balk));height:calc(100% - var(--balk))">
+    </div>
+    <div class="px-5 min-[900px]:pl-0 min-[900px]:pr-[max(24px,calc((100vw-1240px)/2))]">
+      <h2 class="kop">Rustig leren rijden kan ook.</h2>
+      <p class="mt-5">Onze instructeurs zijn gediplomeerd en hebben veel ervaring. Ze nemen de les serieus, maar de sfeer in de auto blijft ontspannen. Zo leer je het meest.</p>
+      <dl class="mt-8 border-b" style="border-color:var(--lijn)">
+        <div class="py-4 border-t" style="border-color:var(--lijn)"><dt class="font-bold">Autisme of faalangst</dt><dd>Dan passen we onze aanpak op jou aan.</dd></div>
+        <div class="py-4 border-t" style="border-color:var(--lijn)"><dt class="font-bold">Automaat</dt><dd>Je kunt je opleiding ook in een automaat volgen.</dd></div>
+        <div class="py-4 border-t" style="border-color:var(--lijn)"><dt class="font-bold">Liever een instructrice</dt><dd>Geef het aan, dan regelen we dat op verzoek.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="py-14 min-[900px]:py-20" style="background:var(--beton)">
+    <div class="wrap">
+      <h2 class="kop">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <div class="grid grid-cols-2 min-[900px]:grid-cols-[2fr_1fr_1fr] gap-3">
+        <div class="foto eerste col-span-2 min-[900px]:col-span-1"><img src="assets/stock-12.jpg" alt="Voorbeeldfoto van een snelweg met viaduct" style="object-position:50% 68%"></div>
+        <div class="foto"><img src="assets/stock-04.jpg" alt="Voorbeeldfoto van een L-bord op een lesauto" style="object-position:72% 50%;transform:scale(1.3);transform-origin:66% 52%"></div>
+        <div class="foto"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto van een hand aan het stuur" style="object-position:60% 40%;filter:grayscale(1) contrast(1.05) brightness(1.6)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aanmelden" class="sectie" style="background:var(--oranje)">
+    <div class="wrap grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-20">
+      <div>
+        <h2 class="kop">Zin om te beginnen?</h2>
+        <p class="mt-4 text-lg max-w-md">Aanmelden is vrijblijvend. We nemen contact met je op en kijken samen naar je wensen.</p>
+        <a class="kop block mt-8 text-[clamp(3.75rem,8vw,7rem)] hover:underline whitespace-nowrap" href="tel:+31342765034">0342 765 034</a>
+        <a class="block mt-4 font-bold underline break-all" href="mailto:info@degrootverkeersopleidingen.nl">info@degrootverkeersopleidingen.nl</a>
+        <address class="not-italic mt-4">Gildeweg 17 F<br>3771 NB Barneveld</address>
+        <dl class="mt-8 max-w-xs">
+          <div class="flex justify-between py-2 border-t border-black/30"><dt>Maandag t/m vrijdag</dt><dd class="tabular-nums">08:00-17:00</dd></div>
+          <div class="flex justify-between py-2 border-t border-black/30"><dt>Zaterdag</dt><dd class="tabular-nums">08:00-13:00</dd></div>
+          <div class="flex justify-between py-2 border-y border-black/30"><dt>Zondag</dt><dd>Gesloten</dd></div>
+        </dl>
+      </div>
+      <form id="formulier" class="bg-white p-6 min-[900px]:p-10 grid gap-4 content-start self-start rounded" action="mailto:info@degrootverkeersopleidingen.nl" method="post" enctype="text/plain">
+        <div><label for="opleiding">Opleiding</label>
+          <select id="opleiding" name="Opleiding"><option>Auto (B)</option><option>Motor (A)</option><option>Tractor (T)</option><option>Bromfiets (AM2)</option></select></div>
+        <div><label for="naam">Naam</label><input id="naam" name="Naam" autocomplete="name" required></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label for="telefoon">Telefoon</label><input id="telefoon" name="Telefoon" type="tel" autocomplete="tel" required></div>
+          <div><label for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email"></div>
+        </div>
+        <div><label for="opmerking">Opmerking</label><textarea id="opmerking" name="Opmerking" rows="4"></textarea></div>
+        <button class="knop knop-donker w-full mt-2" type="submit">Open aanmelding in je mail</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="donker py-14 text-white" style="background:var(--asfalt)">
+  <div class="wrap grid gap-8 min-[900px]:grid-cols-[1fr_1fr_1fr]">
+    <div>
+      <span class="kop block w-max px-3 pt-1 pb-3 text-[2.25rem]" style="background:var(--tekst)">de Groot</span>
+      <span class="block w-max -mt-2 ml-7 relative px-2 text-[.8125rem] font-bold leading-5" style="background:var(--oranje);color:var(--tekst)">Verkeersopleidingen</span>
+    </div>
+    <address class="not-italic">Gildeweg 17 F<br>3771 NB Barneveld<br>
+      <a class="hover:underline" href="tel:+31342765034">0342 765 034</a><br>
+      <a class="hover:underline break-all" href="mailto:info@degrootverkeersopleidingen.nl">info@degrootverkeersopleidingen.nl</a></address>
+    <nav class="grid gap-1 content-start" aria-label="Onderaan">
+      <a class="hover:underline" href="#opleidingen">Opleidingen</a>
+      <a class="hover:underline" href="#theorie">Theorie</a>
+      <a class="hover:underline" href="#over-ons">Over ons</a>
+      <a class="hover:underline" href="#aanmelden">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="min-[900px]:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t flex items-center gap-4 px-4 py-3" style="border-color:var(--lijn)">
+  <a class="knop knop-oranje flex-1" href="tel:+31342765034">Bel 0342 765 034</a>
+  <a class="link pr-1" href="#aanmelden">Aanmelden</a>
+</div>
+
+<script>
+  document.querySelectorAll('[data-keuze]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('opleiding').value = a.dataset.keuze; });
+  });
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('menu').open = false; });
+  });
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var regels = [];
+    new FormData(this).forEach(function (waarde, naam) { regels.push(naam + ': ' + waarde); });
+    location.href = 'mailto:info@degrootverkeersopleidingen.nl?subject=' +
+      encodeURIComponent('Aanmelding ' + document.getElementById('opleiding').value) +
+      '&body=' + encodeURIComponent(regels.join('\n'));
+  });
+</script>
+</body>
+</html>
