@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roken&Stoken | Barbecuecatering in Zwolle en omgeving</title>
+<meta name="description" content="Barbecuecatering uit Zwolle: live koken boven het vuur op jouw verjaardag, borrel of bruiloft. Bereken wat jouw feest kost of bel 06 19523675.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Passion+One:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { oven:'#1E302B', salie:'#8DB5A6', rook:'#EDF2EC', creme:'#FFF6DF', vuur:'#F26B2E' },
+  fontFamily: { kop:['"Passion One"','Impact','sans-serif'], sans:['"Hanken Grotesk"','system-ui','sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior:smooth; }
+  body { font-size:18px; line-height:1.6; }
+  .kop { font-family:"Passion One",Impact,sans-serif; font-weight:700; line-height:.92; text-wrap:balance; }
+  .h2 { font-size:clamp(2.5rem,5vw,4.5rem); }
+  .wrap { width:100%; max-width:80rem; margin:0 auto; padding-left:clamp(1.25rem,4vw,3rem); padding-right:clamp(1.25rem,4vw,3rem); }
+  .schuin { position:relative; margin-top:-3vw; padding-top:3vw; clip-path:polygon(0 3vw,100% 0,100% 100%,0 100%); }
+  .foto { border:6px solid #FFF6DF; border-radius:14px; overflow:hidden; transform:rotate(var(--r)); }
+  .foto img { display:block; width:100%; height:100%; object-fit:cover; }
+  .foto-groen { border-color:#1E302B; }
+  @media (min-width:768px){ .foto { border-width:10px; } }
+  .knop { display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:.75rem 1.75rem; border-radius:10px; font-weight:700; font-size:1.2rem; transition:transform .15s ease; }
+  .knop:hover { transform:rotate(-1.5deg); }
+  .knop:active { transform:translateY(1px); }
+  a:focus-visible, button:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+  .stap { display:none; width:48px; height:48px; flex:none; border-radius:10px; background:#1E302B; color:#FFF6DF; font-size:1.6rem; font-weight:700; line-height:1; }
+  .js .stap { display:inline-block; }
+  .stap:active { transform:translateY(1px); }
+  .stap:disabled { opacity:.35; cursor:not-allowed; }
+  @media (prefers-reduced-motion:no-preference){
+    .js .plak { animation:plak .8s cubic-bezier(.2,.8,.2,1) both .15s; }
+    @keyframes plak { from { transform:scale(1.04) rotate(0deg); } to { transform:scale(1) rotate(var(--r)); } }
+  }
+  @media (prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } .knop { transition:none; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-oven text-oven font-sans pb-[84px] md:pb-0">
+
+<div class="bg-creme text-center text-sm py-1.5 px-3">Demo voor Roken&amp;Stoken, gemaakt door <a class="underline font-bold" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="bg-oven text-creme">
+  <div class="wrap flex items-center justify-between gap-6 py-5">
+    <a href="#top" class="kop inline-block -rotate-3 rounded-[10px] border-4 border-creme bg-salie text-oven px-3 pt-1.5 pb-1 text-3xl">Roken&amp;Stoken</a>
+    <nav class="hidden md:flex items-center gap-8 font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#buffet">Buffet</a>
+      <a class="hover:underline underline-offset-4" href="#prijs">Prijs berekenen</a>
+      <a class="hover:underline underline-offset-4" href="#verhaal">Ons verhaal</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:0619523675" class="hidden lg:block font-bold underline underline-offset-4 decoration-salie">06 19523675</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="bg-oven text-creme overflow-hidden" style="overflow-x:clip">
+  <div class="wrap grid md:grid-cols-12 md:items-center gap-y-10 md:gap-x-10 pt-4 md:pt-6 pb-16 md:pb-[calc(3vw+4rem)]">
+    <div class="md:col-span-5 relative z-10">
+      <p class="font-medium text-salie mb-3">Barbecuecatering in Zwolle en omgeving</p>
+      <h1 class="kop text-[clamp(3.75rem,9vw,8.5rem)] whitespace-nowrap [text-shadow:0_2px_24px_rgba(30,48,43,.6)]">Waar rook is,<br>is feest.</h1>
+      <p class="mt-5 max-w-[26rem]">Wij koken live boven het vuur op jouw verjaardag, borrel of bruiloft. Met een menu dat we samen met jou bedenken.</p>
+      <div class="mt-7 flex flex-col sm:flex-row md:flex-col xl:flex-row items-start sm:items-center md:items-start xl:items-center gap-4 sm:gap-6">
+        <a href="tel:0619523675" class="knop bg-vuur text-oven whitespace-nowrap w-full sm:w-auto">Bel 06 19523675</a>
+        <a href="#prijs" class="font-medium underline underline-offset-4 decoration-salie decoration-2">Bereken wat jouw feest kost</a>
+      </div>
+    </div>
+    <div class="md:col-span-7 md:-mr-[6vw]">
+      <div class="foto plak aspect-[4/3] md:aspect-[5/4]" style="--r:-2.5deg">
+        <img src="assets/stock-05.jpg" alt="Houten plank met kleine hapjes: zalm, ham en gegrilde groente" style="object-position:45% 60%" width="1880" height="1253">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buffet" class="schuin bg-rook">
+  <div class="wrap py-16 md:py-24">
+    <div class="grid md:grid-cols-12 gap-12 md:items-center">
+      <div class="md:col-span-7">
+        <h2 class="kop h2">Wij nemen het vuur mee</h2>
+        <p class="mt-6 max-w-[33rem]">Ons driegangenbuffet heet <strong>Eem stoer doen op locatie</strong>. Onze pitmasters en de bediening komen naar je toe en koken waar je gasten bij staan.</p>
+        <p class="mt-4 max-w-[33rem]">Een keuzelijst hebben we niet. We stellen het menu samen met jou op, passend bij jouw stijl of thema. Voor oma's verjaardag, de vrijmibo, een netwerkevent of een bruiloft.</p>
+        <div class="mt-10 grid sm:grid-cols-[3fr_2fr] gap-8 border-t-2 border-oven pt-8">
+          <div>
+            <h3 class="kop text-3xl mb-3">Wij regelen</h3>
+            <ul class="space-y-1">
+              <li>Een driegangenbuffet</li>
+              <li>2,5 tot 3 uur live cooking</li>
+              <li>Opbouwen en afbouwen</li>
+              <li>Bediening</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="kop text-3xl mb-3">Regel je zelf</h3>
+            <ul class="space-y-1">
+              <li>Drank</li>
+              <li>Borden</li>
+              <li>Bestek</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="foto foto-groen aspect-[4/5] max-w-md mx-auto" style="--r:2deg">
+          <img src="assets/stock-09.jpg" alt="Plank met kaas en soepstengels op een houten tuintafel" style="object-position:58% 50%" width="1880" height="1253">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prijs" class="schuin bg-salie">
+  <div class="wrap py-16 md:py-24">
+    <h2 class="kop h2">Reken je feest vast uit</h2>
+    <p class="mt-4 max-w-[33rem]">Voor ons driegangenbuffet op locatie, vanaf 15 volwassenen.</p>
+    <div class="mt-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <div id="stappers" class="divide-y-2 divide-oven/25">
+        <div class="flex items-center justify-between gap-3 py-4" data-k="v" data-min="15" data-max="500" data-step="1">
+          <div><p class="font-bold">Volwassenen en kinderen vanaf 12</p><p class="text-base">€41,50 per persoon</p></div>
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0"><button type="button" class="stap" data-d="-1" aria-label="Minder volwassenen">−</button><output class="kop text-4xl w-12 sm:w-20 text-center">25</output><button type="button" class="stap" data-d="1" aria-label="Meer volwassenen">+</button></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-4" data-k="k" data-min="0" data-max="200" data-step="1">
+          <div><p class="font-bold">Kinderen 5 t/m 11</p><p class="text-base">€21,50 per kind</p></div>
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0"><button type="button" class="stap" data-d="-1" aria-label="Minder kinderen van 5 tot en met 11">−</button><output class="kop text-4xl w-12 sm:w-20 text-center">4</output><button type="button" class="stap" data-d="1" aria-label="Meer kinderen van 5 tot en met 11">+</button></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-4" data-k="p" data-min="0" data-max="200" data-step="1">
+          <div><p class="font-bold">Kinderen 0 t/m 4</p><p class="text-base">Gratis</p></div>
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0"><button type="button" class="stap" data-d="-1" aria-label="Minder kinderen van 0 tot en met 4">−</button><output class="kop text-4xl w-12 sm:w-20 text-center">0</output><button type="button" class="stap" data-d="1" aria-label="Meer kinderen van 0 tot en met 4">+</button></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-4" data-k="u" data-min="2.5" data-max="3" data-step="0.5">
+          <div><p class="font-bold">Uren live cooking</p><p class="text-base">€52 per uur, met op- en afbouw</p></div>
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0"><button type="button" class="stap" data-d="-1" aria-label="Korter">−</button><output class="kop text-4xl w-12 sm:w-20 text-center">3</output><button type="button" class="stap" data-d="1" aria-label="Langer">+</button></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-4" data-k="km" data-min="0" data-max="300" data-step="5">
+          <div><p class="font-bold">Kilometers buiten Zwolle</p><p class="text-base">€0,50 per km, binnen Zwolle gratis</p></div>
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0"><button type="button" class="stap" data-d="-1" aria-label="Minder kilometers">−</button><output class="kop text-4xl w-12 sm:w-20 text-center">0</output><button type="button" class="stap" data-d="1" aria-label="Meer kilometers">+</button></div>
+        </div>
+      </div>
+
+      <div class="rotate-2 rounded-[14px] bg-creme p-6 sm:p-8 shadow-[0_18px_40px_-18px_rgba(30,48,43,.55)] w-full max-w-lg mx-auto">
+        <p class="kop text-3xl">Jouw feest</p>
+        <dl class="mt-4 tabular-nums [&>div]:flex [&>div]:justify-between [&>div]:gap-4 [&>div]:py-2 [&>div]:border-b [&>div]:border-dashed [&>div]:border-oven/40">
+          <div><dt><span id="l-v">25</span> x vanaf 12 jaar</dt><dd id="b-v">€1.037,50</dd></div>
+          <div><dt><span id="l-k">4</span> x 5 t/m 11 jaar</dt><dd id="b-k">€86,00</dd></div>
+          <div><dt><span id="l-p">0</span> x 0 t/m 4 jaar</dt><dd>gratis</dd></div>
+          <div><dt><span id="l-u">3</span> uur live cooking</dt><dd id="b-u">€156,00</dd></div>
+          <div><dt><span id="l-km">0</span> km reiskosten</dt><dd id="b-km">€0,00</dd></div>
+        </dl>
+        <div class="mt-5 rounded-[10px] bg-vuur p-4" aria-live="polite">
+          <p class="font-bold">Vanaf, inclusief btw</p>
+          <p id="totaal" class="kop text-6xl sm:text-7xl tabular-nums">€1.279,50</p>
+        </div>
+        <p id="veel" class="mt-4 text-base font-medium" hidden>Vanaf 40 personen komt er extra personeel mee. Het uurtarief ligt dan hoger, bel ons voor de prijs.</p>
+        <a href="tel:0619523675" class="knop bg-oven text-creme w-full mt-5 text-center">Bel om je datum te bespreken</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schuin bg-rook">
+  <div class="wrap py-16 md:py-24 grid md:grid-cols-12 gap-12 md:items-center">
+    <div class="md:col-span-5">
+      <div class="foto foto-groen aspect-square max-w-md mx-auto" style="--r:-2deg">
+        <img src="assets/stock-04.jpg" alt="Gehaktballetjes, mini quiches en sandwiches op houten planken" style="object-position:60% 55%" width="1880" height="1253">
+      </div>
+    </div>
+    <div class="md:col-span-7">
+      <h2 class="kop h2">Liever iets anders op het vuur?</h2>
+      <ul class="mt-8 divide-y divide-oven/40 border-y border-oven/40">
+        <li class="py-5"><h3 class="kop text-[2rem]">Barbecuepakketten</h3><p>Grillklaar geleverd, jij staat zelf aan het rooster.</p></li>
+        <li class="py-5"><h3 class="kop text-[2rem]">Fingerfood</h3><p>Makkelijk uit de hand, past goed bij een borrel.</p></li>
+        <li class="py-5"><h3 class="kop text-[2rem]">Barbecuehapjes</h3><p>Klein van formaat, met de smaak van de barbecue.</p></li>
+      </ul>
+      <p class="mt-6">Staat jouw idee er niet bij? <a class="font-bold underline underline-offset-4" href="mailto:info@rokenenstoken.nl?subject=Voorstel%20op%20maat">We maken een voorstel op maat.</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-rook">
+  <div class="wrap pb-16 md:pb-24">
+    <div class="grid grid-cols-[5fr_3fr_4fr] gap-3 sm:gap-6 max-w-3xl mx-auto items-center" aria-hidden="true">
+      <div class="h-28 sm:h-44 -rotate-2 rounded-[14px] border-[6px] border-oven bg-salie"></div>
+      <div class="h-32 sm:h-52 rotate-2 rounded-[14px] border-[6px] border-oven bg-oven"></div>
+      <div class="h-24 sm:h-40 -rotate-1 rounded-[14px] border-[6px] border-oven bg-[#5F8A7B]"></div>
+    </div>
+    <p class="mt-8 text-center">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  </div>
+</section>
+
+<section id="verhaal" class="schuin bg-oven text-creme">
+  <div class="wrap py-16 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16 md:items-center">
+    <div>
+      <h2 class="kop h2">Van deeg naar vuur</h2>
+      <div class="mt-6 space-y-4 max-w-[33rem]">
+        <p>Ik groeide op tussen het ambacht, in de bedrijven van mijn opa en oma. Door de verhalen van opa over bakkerijen wist ik het: ik word bakker.</p>
+        <p>Ik liep stage bij Van Orsouw en deed mijn BBL bij De Kruyter. Bij De Verwennerij combineerde ik bakken met het begeleiden van mensen.</p>
+        <p>Toch bleven vuur en rook trekken. Nu heb ik mijn eigen barbecuecatering, waarin ambacht, smaak en beleving samenkomen.</p>
+      </div>
+    </div>
+    <div class="foto aspect-video" style="--r:2deg">
+      <div class="relative h-full">
+        <img src="assets/stock-06.jpg" alt="Kok bij een dampende pan" style="object-position:65% 45%" width="1880" height="1255">
+        <div class="absolute inset-0 bg-[#5F8A7B] mix-blend-multiply opacity-45"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-oven text-creme">
+  <div class="wrap pt-4 pb-20 md:pb-28">
+    <h2 class="kop h2">Wanneer steken we aan?</h2>
+    <a href="tel:0619523675" class="kop block w-fit mt-6 text-[clamp(3.5rem,13vw,11rem)] text-salie hover:underline underline-offset-8 whitespace-nowrap">06 19523675</a>
+    <a href="mailto:info@rokenenstoken.nl" class="inline-block mt-4 text-xl sm:text-2xl font-bold underline underline-offset-4 break-all">info@rokenenstoken.nl</a>
+    <dl class="mt-12 grid sm:grid-cols-3 gap-8 border-t border-salie/50 pt-8">
+      <div><dt class="font-bold text-salie">Adres</dt><dd>Rousemate<br>8014 JZ Zwolle</dd></div>
+      <div><dt class="font-bold text-salie">Openingstijden</dt><dd>Alle dagen 24 uur geopend</dd></div>
+      <div><dt class="font-bold text-salie">Google</dt><dd>5 sterren uit 2 reviews</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="bg-oven text-creme border-t border-salie/30">
+  <div class="wrap py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5 text-base">
+    <p class="kop text-3xl">Roken&amp;Stoken</p>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footermenu">
+      <a href="#buffet">Buffet</a><a href="#prijs">Prijs berekenen</a><a href="#verhaal">Ons verhaal</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="flex flex-wrap gap-x-6 gap-y-2"><a class="underline" href="tel:0619523675">06 19523675</a><a class="underline" href="mailto:info@rokenenstoken.nl">info@rokenenstoken.nl</a></p>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 bg-oven p-3 border-t-2 border-creme">
+  <a href="tel:0619523675" class="knop bg-vuur text-oven w-full">Bel 06 19523675</a>
+</div>
+
+<script>
+(function () {
+  var s = { v:25, k:4, p:0, u:3, km:0 };
+  var prijs = { v:41.5, k:21.5, u:52, km:0.5 };
+  var euro = function (n) { return '€' + n.toLocaleString('nl-NL', { minimumFractionDigits:2, maximumFractionDigits:2 }); };
+  var rijen = document.querySelectorAll('#stappers [data-k]');
+  function teken() {
+    rijen.forEach(function (r) {
+      var k = r.dataset.k, tekst = String(s[k]).replace('.', ',');
+      r.querySelector('output').textContent = tekst;
+      document.getElementById('l-' + k).textContent = tekst;
+      r.querySelector('[data-d="-1"]').disabled = s[k] <= +r.dataset.min;
+      r.querySelector('[data-d="1"]').disabled = s[k] >= +r.dataset.max;
+    });
+    var totaal = 0;
+    for (var k in prijs) { var b = s[k] * prijs[k]; totaal += b; document.getElementById('b-' + k).textContent = euro(b); }
+    document.getElementById('totaal').textContent = euro(totaal);
+    document.getElementById('veel').hidden = s.v + s.k + s.p < 40;
+  }
+  rijen.forEach(function (r) {
+    r.addEventListener('click', function (e) {
+      var knop = e.target.closest('button'); if (!knop) return;
+      var k = r.dataset.k;
+      s[k] = Math.min(+r.dataset.max, Math.max(+r.dataset.min, s[k] + knop.dataset.d * r.dataset.step));
+      teken();
+    });
+  });
+  teken();
+})();
+</script>
+</body>
+</html>
