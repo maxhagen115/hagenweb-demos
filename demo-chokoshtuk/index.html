@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chokoshtuk | Stukadoor en schilder in Arnhem</title>
+<meta name="description" content="Chokoshtuk stuct en schildert in Arnhem en daarbuiten. Bel 06 57166639.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23123F4E'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{petrol:'#123F4E',blauw:'#4CAAC9',hover:'#6CC0DB',inkt:'#0E2A35',muur:'#F3F5F5',pleister:'#DDE3E4',zacht:'#CFE3EA'},fontFamily:{sans:['Figtree','system-ui','sans-serif'],kop:['"Young Serif"','Georgia','serif']}}}}
+document.documentElement.classList.add('js')
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-size:17px;line-height:1.6}
+h1,h2,h3{line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+body h2{font-size:clamp(2rem,3.5vw,3rem)}
+:focus-visible{outline:3px solid #4CAAC9;outline-offset:3px}
+img{filter:saturate(.75)}
+.knop{display:inline-block;background:#4CAAC9;color:#0E2A35;font-weight:600;border-radius:4px;padding:1.05rem 2rem;font-size:1.2rem}
+.knop:hover{background:#6CC0DB}
+
+/* hero: mobiel */
+.vlak{position:relative;background:#4CAAC9;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%);padding-bottom:12px}
+.vlak-in{background:#123F4E;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+.hero-foto{margin-top:-44px}
+@media (min-width:1024px){
+  .hero{height:min(680px,calc(100vh - 108px));height:min(680px,calc(100dvh - 108px));min-height:560px}
+  .hero-foto{margin-top:0}
+  /* schuine rand van 42% boven naar 64% onder */
+  .vlak{position:absolute;inset:0;padding:0;clip-path:polygon(0 0,calc(42% + 12px) 0,calc(64% + 12px) 100%,0 100%)}
+  .vlak-in{position:absolute;inset:0;clip-path:polygon(0 0,42% 0,64% 100%,0 100%)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .vlak{animation:baan .7s cubic-bezier(.3,.7,.2,1) backwards}
+}
+@keyframes baan{from{transform:translateX(-100%)}}
+
+/* stalen */
+.staal{position:relative;overflow:hidden;height:150px}
+.staal img{width:100%;height:100%;object-fit:cover}
+@media (min-width:1024px){
+  .muurrij{--s:180px;display:flex}
+  .staal-kolom{position:relative;min-width:0}
+  .staal{height:420px;width:calc(100% + var(--s) - 6px);clip-path:polygon(0 0,calc(100% - var(--s)) 0,100% 100%,var(--s) 100%)}
+  .staal-kolom:first-child .staal{clip-path:polygon(0 0,calc(100% - var(--s)) 0,100% 100%,0 100%)}
+  .staal-kolom:last-child .staal{width:100%;clip-path:polygon(0 0,100% 0,100% 100%,var(--s) 100%)}
+  .staal-tekst{position:relative;left:var(--s);padding-right:1rem}
+  .staal-kolom:last-child .staal-tekst{left:0;margin-left:var(--s);padding-right:0}
+  .staal-kolom:first-child .staal-tekst{left:0}
+}
+
+/* voorbeeldkaders */
+.kader{position:relative;overflow:hidden;height:240px;isolation:isolate;clip-path:polygon(0 0,calc(100% - 56px) 0,100% 100%,56px 100%)}
+.kader img{width:100%;height:100%;object-fit:cover}
+.kader::before,.kader::after{content:"";position:absolute;inset:0;background:#123F4E;z-index:1}
+.kader::before{mix-blend-mode:color}
+.kader::after{opacity:.35}
+.contact{clip-path:polygon(0 0,100% 72px,100% 100%,0 100%)}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-muur text-inkt font-sans pb-[76px] md:pb-0">
+
+<div class="bg-inkt text-white text-sm text-center px-4 py-1.5">Demo voor Chokoshtuk, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="max-w-[1280px] mx-auto px-5 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+  <a href="#top" class="font-kop text-[1.7rem] text-petrol leading-none">Chokoshtuk</a>
+  <nav class="flex items-center gap-8 font-medium" aria-label="Hoofdmenu">
+    <a class="hidden md:inline hover:underline underline-offset-4" href="#afwerkingen">Afwerkingen</a>
+    <a class="hidden md:inline hover:underline underline-offset-4" href="#schilderwerk">Schilderwerk</a>
+    <a class="hidden md:inline hover:underline underline-offset-4" href="#werkwijze">Zo werkt het</a>
+    <a class="hidden md:inline hover:underline underline-offset-4" href="#contact">Contact</a>
+    <a class="font-semibold text-petrol underline decoration-blauw decoration-2 underline-offset-4 whitespace-nowrap" href="tel:+31657166639">06 57166639</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero relative overflow-hidden flex flex-col lg:block">
+  <div class="hero-foto order-2 aspect-[4/3] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:left-[40%]">
+    <img src="assets/stock-07.jpg" alt="Stukadoor in witte werkkleding trekt een muur glad met een lange spaan" class="w-full h-full object-cover object-[35%_center] lg:object-left">
+  </div>
+  <div class="vlak order-1 z-10">
+    <div class="vlak-in">
+      <div class="relative h-full max-w-[1280px] mx-auto px-5 lg:px-10 pt-8 pb-[72px] lg:py-0 flex flex-col justify-center text-white">
+        <div class="lg:w-[38vw] lg:max-w-[480px]">
+          <p class="text-zacht font-medium">Stukadoor en schilder in Arnhem</p>
+          <h1 class="font-kop mt-3 text-[clamp(2.6rem,5vw,4.5rem)]">Muren waar u even aan wilt voelen.</h1>
+          <p class="mt-5 text-zacht text-lg max-w-[44ch]">Chokoshtuk stuct en schildert, binnen en buiten. We zijn een klein bedrijf en werken netjes, tot in de hoeken. Bel gerust, dan komen we bij u kijken.</p>
+          <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+            <a class="knop text-center" href="tel:+31657166639">Bel 06 57166639</a>
+            <a class="underline underline-offset-4 self-center" href="mailto:info@chokoshtuk.nl">Of stuur een mail</a>
+          </div>
+          <p class="mt-6 text-sm text-zacht">5 sterren op Google, uit 2 reviews</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="afwerkingen" class="max-w-[1280px] mx-auto px-5 lg:px-10 py-20 lg:py-28">
+  <h2 class="font-kop text-petrol max-w-[20ch]">Glad, korrelig of ruw. Welke muur wordt het?</h2>
+  <div class="muurrij mt-10 lg:mt-14 space-y-6 lg:space-y-0">
+    <figure class="staal-kolom" style="flex:5 1 0">
+      <div class="staal"><img src="assets/stock-09.jpg" alt="Hand met een plamuurmes op een egale wand" class="object-[55%_75%]"></div>
+      <figcaption class="staal-tekst mt-3"><h3 class="font-kop text-petrol text-2xl">Strak pleisterwerk</h3><p class="mt-1">Egaal en rustig, klaar om te schilderen.</p></figcaption>
+    </figure>
+    <figure class="staal-kolom" style="flex:3 1 0">
+      <div class="staal"><img src="assets/stock-10.jpg" alt="Sierpleister met grillig reliëf"></div>
+      <figcaption class="staal-tekst mt-3"><h3 class="font-kop text-petrol text-2xl">Sierpleister</h3><p class="mt-1">Reliëf dat met het licht meebeweegt.</p></figcaption>
+    </figure>
+    <figure class="staal-kolom" style="flex:3 1 0">
+      <div class="staal"><img src="assets/stock-01.jpg" alt="Lichte wand met fijne korrelstructuur" class="object-top origin-top scale-[1.5]" style="filter:saturate(.75) brightness(.68) contrast(2.4)"></div>
+      <figcaption class="staal-tekst mt-3"><h3 class="font-kop text-petrol text-2xl">Spachtelputz</h3><p class="mt-1">Een fijne korrel met structuur.</p></figcaption>
+    </figure>
+    <figure class="staal-kolom" style="flex:4 1 180px">
+      <div class="staal"><img src="assets/stock-03.jpg" alt="Grijze wand met een wolkig betonoppervlak" class="object-right origin-right scale-[2.3]"></div>
+      <figcaption class="staal-tekst mt-3"><h3 class="font-kop text-petrol text-2xl">Betonlook</h3><p class="mt-1">Stoer grijs, met een levendig oppervlak.</p></figcaption>
+    </figure>
+  </div>
+  <p class="mt-10 font-kop text-2xl text-petrol">Ook stucwerk buiten.</p>
+</section>
+
+<section id="schilderwerk" class="bg-pleister">
+  <div class="grid lg:grid-cols-12 items-center">
+    <div class="lg:col-span-7 aspect-[4/3]">
+      <img src="assets/stock-06.jpg" alt="Hand met een kwast schildert proefvlakken op een wand" class="w-full h-full object-cover">
+    </div>
+    <div class="lg:col-span-5 px-5 lg:pl-16 lg:pr-10 py-14 max-w-[620px]">
+      <h2 class="font-kop text-petrol">Stucwerk droog? Dan pakken we de kwast.</h2>
+      <p class="mt-5">Stucen en schilderen bij hetzelfde bedrijf.</p>
+      <ul class="mt-8 font-kop text-petrol text-3xl lg:text-4xl border-t border-petrol/25">
+        <li class="border-b border-petrol/25 py-4">Binnenmuren</li>
+        <li class="border-b border-petrol/25 py-4">Buitengevels</li>
+        <li class="border-b border-petrol/25 py-4">Kozijnen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-[1280px] mx-auto px-5 lg:px-10 py-20 lg:py-24">
+  <h2 class="font-kop text-petrol">Hier komen jullie eigen foto's</h2>
+  <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="mt-8 grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr] gap-2 md:gap-0 md:[&>*+*]:-ml-12">
+    <div class="kader col-span-2 md:col-span-1"><img src="assets/stock-11.jpg" alt=""></div>
+    <div class="kader"><img src="assets/stock-05.jpg" alt=""></div>
+    <div class="kader"><img src="assets/stock-12.jpg" alt="" class="object-[20%_center]"></div>
+  </div>
+</section>
+
+<section id="werkwijze" class="border-t border-pleister">
+  <div class="max-w-[1280px] mx-auto px-5 lg:px-10 py-20 lg:py-28 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6">
+      <h2 class="font-kop text-petrol">Eerst kijken, dan een prijs.</h2>
+      <ol class="mt-10 divide-y divide-pleister border-y border-pleister">
+        <li class="flex gap-6 py-7"><span class="font-kop text-4xl text-blauw w-8 leading-none" aria-hidden="true">1</span><div><h3 class="font-kop text-2xl text-petrol">U belt of mailt</h3><p class="mt-2">Vertel kort wat er moet gebeuren.</p></div></li>
+        <li class="flex gap-6 py-7"><span class="font-kop text-4xl text-blauw w-8 leading-none" aria-hidden="true">2</span><div><h3 class="font-kop text-2xl text-petrol">We komen langs</h3><p class="mt-2">We bekijken de muren en geven advies.</p></div></li>
+        <li class="flex gap-6 py-7"><span class="font-kop text-4xl text-blauw w-8 leading-none" aria-hidden="true">3</span><div><h3 class="font-kop text-2xl text-petrol">U krijgt een offerte</h3><p class="mt-2">Vrijblijvend, passend bij uw klus.</p></div></li>
+      </ol>
+      <p class="mt-8 max-w-[52ch]">Grote, rechte wanden gaan sneller dan kleine stukken met veel hoeken. Dat ziet u terug in de prijs per m².</p>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+      <div class="aspect-[4/5]"><img src="assets/stock-02.jpg" alt="Hand in werkhandschoen meet een plaat af met een duimstok" class="w-full h-full object-cover object-[68%_center]"></div>
+      <h3 class="font-kop text-2xl text-petrol mt-8">Handig om te weten als u belt</h3>
+      <ul class="mt-3 divide-y divide-pleister">
+        <li class="py-2">De oppervlakte in m²</li>
+        <li class="py-2">De staat van de muren</li>
+        <li class="py-2">Bijzondere wensen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-[1280px] mx-auto px-5 lg:px-10 pt-6 pb-24 lg:pb-32 grid lg:grid-cols-12">
+  <div class="lg:col-start-5 lg:col-span-6">
+    <h2 class="font-kop text-petrol">Klein bedrijf, bewuste keuzes.</h2>
+    <p class="mt-6 text-xl max-w-[52ch]">Chokoshtuk komt uit Arnhem en werkt voor woningen en bedrijfspanden, ook daarbuiten. We kiezen graag verf en stucmateriaal die het milieu minder belasten.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="contact bg-petrol text-white">
+  <div class="max-w-[1280px] mx-auto px-5 lg:px-10 pt-32 pb-20 grid lg:grid-cols-12 gap-14">
+    <div class="lg:col-span-8">
+      <h2 class="font-kop">Welke muur mag glad?</h2>
+      <a class="block font-kop mt-6 leading-none whitespace-nowrap text-[clamp(2.6rem,8vw,6.5rem)] hover:text-zacht" href="tel:+31657166639">06 57166639</a>
+      <a class="knop mt-9" href="mailto:info@chokoshtuk.nl?subject=Offerte%20aanvragen&body=Oppervlakte%20in%20m%C2%B2%3A%20%0D%0AStaat%20van%20de%20muren%3A%20%0D%0AWensen%3A%20">Mail uw klus</a>
+    </div>
+    <div class="lg:col-span-4 space-y-7">
+      <address class="not-italic">Voetiuslaan 2 3<br>6828 TE Arnhem<br><a class="underline underline-offset-4" href="mailto:info@chokoshtuk.nl">info@chokoshtuk.nl</a></address>
+      <dl class="grid grid-cols-[auto_auto] justify-start gap-x-8 gap-y-1">
+        <dt class="text-zacht">maandag</dt><dd>12:00-17:00</dd>
+        <dt class="text-zacht">dinsdag t/m vrijdag</dt><dd>09:00-17:00</dd>
+        <dt class="text-zacht">zaterdag en zondag</dt><dd>gesloten</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+
+<a class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-blauw text-inkt font-semibold text-lg text-center py-4" href="tel:+31657166639">Bel 06 57166639</a>
+</body>
+</html>
