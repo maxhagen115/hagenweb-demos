@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goya Barbers | Barbier in het centrum van Culemborg</title>
+<meta name="description" content="Goya Barbers, barbier in de Zandstraat in Culemborg. Knippen € 25. Bel 06 47966878 voor een afspraak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2336421C'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='46' font-weight='700' text-anchor='middle' fill='%23EDB83D'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { olijf:'#36421C', diep:'#222B10', mosterd:'#EDB83D', mist:'#E9EDE0', midden:'#5E7030' },
+  fontFamily: { kop:['Grenze','Georgia','serif'], sans:['"Hanken Grotesk"','system-ui','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior:smooth; }
+    body { @apply font-sans bg-white text-diep text-[17px] md:text-[18px] leading-[1.6] antialiased; }
+    h1,h2,h3 { @apply font-kop font-bold leading-[0.95] tracking-[-0.01em]; text-wrap:balance; }
+    h2 { font-size:clamp(2.25rem,4.5vw,4rem); }
+    a:focus-visible { outline:3px solid #5E7030; outline-offset:3px; }
+    .op-olijf a:focus-visible { outline-color:#EDB83D; }
+  }
+  @layer components {
+    .knop { @apply inline-flex min-h-[56px] items-center justify-center rounded-[4px] bg-mosterd px-8 text-[18px] font-semibold text-diep transition-colors hover:bg-[#f6c85a]; }
+    .link { @apply underline decoration-1 underline-offset-[6px] hover:decoration-2; }
+    .wrap { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10; }
+    .prijs { @apply font-kop font-semibold tabular-nums whitespace-nowrap leading-none; }
+  }
+</style>
+<style>
+  /* De fade: foto loopt uit in steeds dunnere banen */
+  .fade {
+    --fade: linear-gradient(to bottom,
+      #000 0 70%, transparent 70% 71%,
+      #000 71% 76%, transparent 76% 77.5%,
+      #000 77.5% 81.5%, transparent 81.5% 83.5%,
+      #000 83.5% 86.5%, transparent 86.5% 89%,
+      #000 89% 91%, transparent 91% 94%,
+      #000 94% 95.2%, transparent 95.2% 99.4%,
+      #000 99.4% 100%);
+    -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  }
+  .tint { isolation:isolate; position:relative; background:#fff; }
+  .tint img { filter:grayscale(1) contrast(1.05) brightness(1.6); }
+  .tint::after { content:""; position:absolute; inset:0; background:#36421C; mix-blend-mode:multiply; opacity:.65; }
+  .hero { min-height:min(860px, calc(100dvh - 32px)); }
+  @media (prefers-reduced-motion:no-preference) {
+    .js .schuif { animation:schuif .9s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes schuif { from { transform:translateX(48px); } to { transform:none; } }
+  }
+  .vandaag { font-weight:600; }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[64px] lg:pb-0">
+
+<div class="op-olijf flex min-h-[32px] items-center justify-center bg-diep px-4 py-1 text-center text-[13px] text-mist">
+  <p>Demo voor Goya Barbers, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<div class="hero op-olijf relative flex flex-col overflow-x-clip bg-olijf text-mist">
+  <header class="relative z-10 flex h-16 shrink-0 items-center justify-between px-5 md:px-10 lg:h-20">
+    <a href="#" class="font-kop text-[30px] font-bold leading-none text-white lg:text-[34px]">Goya Barbers</a>
+    <nav class="flex items-center gap-8 text-[16px] font-medium">
+      <a class="py-3 hover:underline underline-offset-[6px]" href="#tarieven">Tarieven</a>
+      <a class="hidden py-3 hover:underline underline-offset-[6px] md:block" href="#scheren">Scheren</a>
+      <a class="hidden py-3 hover:underline underline-offset-[6px] md:block" href="#openingstijden">Openingstijden</a>
+      <a class="link hidden py-3 font-semibold text-white md:block" href="tel:+31647966878">06 47966878</a>
+    </nav>
+  </header>
+
+  <main class="flex flex-1 flex-col lg:relative lg:justify-center">
+    <div class="px-5 pt-4 md:px-10 lg:w-[44%] lg:py-10 lg:pr-0">
+      <p class="font-medium text-mist">Barbier in het centrum van Culemborg</p>
+      <h1 class="mt-3 text-[3.25rem] text-white md:text-[clamp(3.25rem,6.4vw,7.25rem)] lg:mt-5">Scherp geknipt, zacht geprijsd.</h1>
+      <p class="mt-4 max-w-[30rem] lg:mt-7 lg:text-[19px]">Een strakke fade, een klassieke coupe of een baard die weer in model zit. Knippen kost bij ons 25&nbsp;euro. Bel even en kies uw moment.</p>
+      <div class="mt-6 flex flex-col items-start gap-x-8 gap-y-3 sm:flex-row sm:items-center lg:mt-9">
+        <a class="knop w-full sm:w-auto" href="tel:+31647966878">Bel voor een afspraak</a>
+        <a class="link py-2 font-medium" href="#tarieven">Bekijk de tarieven</a>
+      </div>
+      <p class="mt-3 text-[15px] lg:mt-8">4,9 op Google, 42 reviews</p>
+    </div>
+    <div class="mt-7 aspect-[4/5] w-full overflow-hidden md:aspect-[4/3] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%]">
+      <img class="schuif fade h-full w-full object-cover" style="object-position:40% 45%" src="assets/stock-07.jpg" alt="Een barbier in zwarte handschoen bij een vers geknipte fade">
+    </div>
+  </main>
+</div>
+
+<section id="tarieven" class="py-20 lg:py-32">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-12">
+        <h2>Dit kost het</h2>
+        <p class="mt-4">Zo weet u vooraf waar u aan toe bent.</p>
+      </div>
+    </div>
+    <ul class="border-t border-midden/40 lg:col-span-8">
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Knippen</span><span class="prijs text-[2rem]">€&nbsp;25</span></li>
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Wassen, knippen en drogen</span><span class="prijs text-[2rem]">€&nbsp;30</span></li>
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Knippen en baard trimmen</span><span class="prijs text-[2rem]">€&nbsp;35</span></li>
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Baard of snor stylen</span><span class="prijs text-[2rem]">€&nbsp;20</span></li>
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Kinderen t/m 16 jaar</span><span class="prijs text-[2rem]">€&nbsp;20</span></li>
+      <li class="flex items-center justify-between gap-6 border-b border-midden/40 py-5 md:py-6"><span class="text-[19px] font-medium md:text-[22px]">Senioren 65+</span><span class="prijs text-[2rem]">€&nbsp;20</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="scheren" class="bg-mist py-20 lg:py-32">
+  <div class="wrap">
+    <h2>Ga er eens goed voor zitten</h2>
+    <div class="mt-10 grid items-start gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <div class="fade aspect-[4/3] w-full overflow-hidden">
+          <img class="h-full w-full origin-[25%_100%] scale-[1.18] object-cover" style="object-position:25% 60%" src="assets/stock-02.jpg" alt="Scheerkwast in een kom naast twee klassieke scheermessen">
+        </div>
+      </div>
+      <div class="space-y-12 lg:col-span-5">
+        <div>
+          <h3 class="text-[2rem] md:text-[2.25rem]">Klassiek Italiaans scheren</h3>
+          <p class="prijs mt-3 text-[4rem] text-olijf">€&nbsp;55</p>
+          <p class="mt-3 max-w-[28rem]">Een warme handdoek, een glad geschoren gezicht en daarna tonic en verzorgende lotion.</p>
+        </div>
+        <div>
+          <h3 class="text-[2rem] md:text-[2.25rem]">Gezichtsbehandeling</h3>
+          <p class="prijs mt-3 text-[4rem] text-olijf">€&nbsp;45</p>
+          <p class="mt-3 max-w-[28rem]">Scrub, warme handdoek en gezichtsmasker, afgemaakt met tonic en lotion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-32">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-6">
+      <h2>Klassiek of modern, wij denken met u mee</h2>
+      <p class="mt-6 max-w-[34rem]">Weet u nog niet precies wat u wilt? Dan kijken we samen wat past bij uw haar en uw baard. Onze barbers hebben jaren ervaring met knippen, scheren en stylen.</p>
+      <p class="mt-10 font-medium">We werken met</p>
+      <p class="mt-2 max-w-[32rem] font-kop text-[1.75rem] font-semibold leading-[1.25] text-olijf">American Crew, Uppercut, Proraso, KIS&nbsp;Kera&nbsp;men en&nbsp;Reuzel</p>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+      <img class="fade aspect-[4/5] w-full object-cover" style="object-position:60% 50%;filter:brightness(1.15)" src="assets/stock-09.jpg" alt="Tondeuse langs het oor bij het knippen van een fade">
+    </div>
+  </div>
+</section>
+
+<section class="pb-20 lg:pb-28">
+  <div class="wrap">
+    <h2 class="!text-[2rem] md:!text-[2.5rem]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid h-[160px] grid-cols-[5fr_4fr_3fr] gap-2 md:gap-4 lg:h-[300px]">
+      <div class="fade min-h-0"><div class="tint h-full"><img class="h-full w-full object-cover" src="assets/stock-06.jpg" alt="Voorbeeldfoto van barbiersgereedschap"></div></div>
+      <div class="fade min-h-0"><div class="tint h-full"><img class="h-full w-full object-cover" style="object-position:70% 50%" src="assets/stock-12.jpg" alt="Voorbeeldfoto van een knipbeurt"></div></div>
+      <div class="fade min-h-0"><div class="tint h-full"><img class="h-full w-full object-cover" src="assets/stock-10.jpg" alt="Voorbeeldfoto van een barbierszaak"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="openingstijden" class="op-olijf bg-olijf py-20 text-mist lg:py-32">
+  <div class="wrap">
+    <h2 class="text-white">Tot ziens in de Zandstraat</h2>
+    <div class="mt-10 grid gap-14 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <dl class="border-t border-mist/30 tabular-nums">
+          <div data-dag="1" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>maandag</dt><dd>gesloten</dd></div>
+          <div data-dag="2" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>dinsdag</dt><dd>09:00-18:00</dd></div>
+          <div data-dag="3" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>woensdag</dt><dd>09:00-18:00</dd></div>
+          <div data-dag="4" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>donderdag</dt><dd>10:00-20:00</dd></div>
+          <div data-dag="5" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>vrijdag</dt><dd>09:00-21:00</dd></div>
+          <div data-dag="6" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>zaterdag</dt><dd>10:00-21:00</dd></div>
+          <div data-dag="0" class="flex justify-between gap-4 border-b border-mist/30 py-3"><dt>zondag</dt><dd>gesloten</dd></div>
+        </dl>
+        <p class="mt-5">Donderdag, vrijdag en zaterdag kunt u ook 's avonds terecht.</p>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <address class="text-[20px] not-italic">Zandstraat 36<br>4101 EH Culemborg</address>
+        <a class="mt-6 block whitespace-nowrap font-kop text-[clamp(3rem,8vw,6.5rem)] font-bold leading-none tabular-nums text-white" href="tel:+31647966878">06 47966878</a>
+        <div class="mt-8 flex flex-col items-start gap-x-8 gap-y-4 sm:flex-row sm:items-center">
+          <a class="knop w-full sm:w-auto" href="tel:+31647966878">Bel voor een afspraak</a>
+          <a class="link py-2 font-medium" href="https://www.google.com/maps/search/?api=1&query=Zandstraat+36%2C+4101+EH+Culemborg" target="_blank" rel="noopener">Plan uw route</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="op-olijf bg-diep py-10 text-mist">
+  <div class="wrap flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+    <p class="font-kop text-[30px] font-bold leading-none text-white">Goya Barbers</p>
+    <p>Zandstraat 36, 4101 EH Culemborg</p>
+    <a class="link py-1" href="tel:+31647966878">06 47966878</a>
+  </div>
+</footer>
+
+<div class="op-olijf fixed inset-x-0 bottom-0 z-50 bg-diep lg:hidden">
+  <a class="knop w-full !min-h-[64px] !rounded-none" href="tel:+31647966878">Bel 06 47966878</a>
+</div>
+
+<script>
+  var rij = document.querySelector('[data-dag="' + new Date().getDay() + '"]');
+  if (rij) rij.classList.add('vandaag', 'text-white');
+</script>
+</body>
+</html>
