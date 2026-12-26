@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da's Genieten | Speciaalzaak in Winterswijk</title>
+<meta name="description" content="Speciaalzaak in de Misterstraat in Winterswijk. Hollands en mediterraans, hartig en zoet. Bestel kip, vlees of vis vooruit.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { wijn:'#7F2624', donker:'#5E1A19', lei:'#2B3032', boter:'#F0C25A', boterdiep:'#E3B040', kalk:'#EEF0EF', hout:'#CBC5BF', blos:'#F6E9E7' },
+  fontFamily: { kop:['Marcellus','Georgia','serif'], tekst:['"Hanken Grotesk"','system-ui','sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style>
+  :root { --v: clamp(32px, 5vw, 64px); }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  @media (min-width: 768px) { body { font-size: 18px; } }
+  h1, h2, h3, .kop { font-family: Marcellus, Georgia, serif; font-weight: 400; line-height: 1.05; font-synthesis: none; text-wrap: balance; }
+  html h1 { font-size: clamp(2.75rem, 7vw, 6rem); }
+  html h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  p { max-width: 62ch; text-wrap: pretty; }
+  .v-onder { clip-path: polygon(0 0,100% 0,100% calc(100% - var(--v)),60% calc(100% - var(--v)),50% 100%,40% calc(100% - var(--v)),0 calc(100% - var(--v))); }
+  /* V die van boven in het volgende vlak prikt */
+  .v-boven { position: relative; }
+  .v-boven::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--v); background: #EEF0EF;
+    clip-path: polygon(0 0,100% 0,60% 0,50% 100%,40% 0); }
+  @media (min-width: 768px) {
+    .v-onder { clip-path: polygon(0 0,100% 0,100% calc(100% - var(--v)),56% calc(100% - var(--v)),50% 100%,44% calc(100% - var(--v)),0 calc(100% - var(--v))); }
+    .v-boven::before { clip-path: polygon(44% 0,56% 0,50% 100%); }
+  }
+  .knop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 1.75rem; border-radius: 4px; font-weight: 600; transition: background-color .15s, color .15s, transform .1s; }
+  .knop:active { transform: translateY(1px); }
+  .knop-boter { background: #F0C25A; color: #2B3032; }
+  .knop-boter:hover { background: #E3B040; }
+  .knop-lijn { border: 1.5px solid #2B3032; color: #2B3032; }
+  .knop-lijn:hover { background: #2B3032; color: #fff; }
+  .link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .foto-laag { position: relative; overflow: hidden; background: #7F2624; }
+  .foto-laag img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.7) contrast(.95); }
+  .foto-laag.v-onder { --v: 24px; }
+  .foto-laag::after { content: ""; position: absolute; inset: 0; background: #7F2624; opacity: .65; mix-blend-mode: multiply; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .zak { animation: zak .7s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes zak { from { transform: translateY(-24px); } to { transform: none; } }
+  @media (max-width: 767px) { body { padding-bottom: 80px; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-lei antialiased">
+
+<div class="relative z-30 bg-donker text-white text-center text-sm px-4 py-2">
+  Demo voor Da's Genieten, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<!-- Uithangbord: header en hero in één wijnrood vlak -->
+<div class="zak v-onder relative z-10 bg-wijn text-white">
+  <header class="mx-auto max-w-6xl px-5 pt-5 md:pt-6 flex items-center justify-between gap-4">
+    <a href="#" class="inline-block w-40 md:w-48 text-center leading-none" aria-label="Da's Genieten, naar boven">
+      <span class="kop block text-lg">Da's</span>
+      <span class="kop block text-2xl md:text-[1.75rem] tracking-[.08em]">GENIETEN</span>
+      <span class="logolijn mt-1"></span>
+    </a>
+    <nav class="hidden lg:flex gap-8 text-base" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#assortiment">Assortiment</a>
+      <a class="hover:underline underline-offset-8" href="#bestellen">Bestellen</a>
+      <a class="hover:underline underline-offset-8" href="#kadobon">Kadobon</a>
+      <a class="hover:underline underline-offset-8" href="#langskomen">Openingstijden</a>
+    </nav>
+    <a href="tel:0543745032" class="text-base font-medium tabular-nums whitespace-nowrap py-2 lg:w-48 text-right hover:underline underline-offset-8">0543 745 032</a>
+  </header>
+
+  <section class="mx-auto max-w-5xl px-5 text-center flex flex-col items-center pt-8 md:pt-10" style="padding-bottom: calc(var(--v) + 1.75rem)">
+    <p class="text-blos">Speciaalzaak in Winterswijk</p>
+    <h1 class="mt-2 md:mt-3 lg:whitespace-nowrap">Vanavond eten we lekker.</h1>
+    <p class="mt-4 md:mt-5 max-w-[37rem] text-blos">Hollands en mediterraans, hartig en zoet. Kom langs in de Misterstraat voor iets bijzonders op tafel, en bestel uw kip, vlees of vis gewoon vooruit.</p>
+    <a href="tel:0543745032" class="knop knop-boter mt-6 text-lg tabular-nums">Bel 0543 745 032</a>
+    <div class="mt-4 flex flex-col sm:flex-row items-center gap-1 sm:gap-8 text-base">
+      <a href="#langskomen" class="link py-1">Bekijk de openingstijden</a>
+      <span class="text-blos text-[15px]">4,8 op Google, 132 reviews</span>
+    </div>
+  </section>
+</div>
+
+<div style="margin-top: calc(var(--v) * -1 - 2px)">
+  <img src="assets/stock-04.jpg" width="1820" height="1300" alt="Verschillende broden van bovenaf op een grijze ondergrond" class="block w-full h-[340px] md:h-[560px] object-cover" style="object-position: 50% 60%">
+</div>
+
+<main>
+  <section id="assortiment" class="mx-auto max-w-6xl px-5 py-16 md:py-28 grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+    <div class="md:col-span-7">
+      <h2>Van alles wat, als het maar lekker is</h2>
+      <ul class="mt-8 md:mt-10 border-y border-hout divide-y divide-hout">
+        <li class="py-5 md:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-6">
+          <h3 class="text-[1.75rem] md:text-3xl shrink-0">Zoet &amp; hartig</h3>
+          <p class="lg:text-right lg:max-w-[15rem]">Iets voor bij de koffie, iets voor bij de borrel.</p>
+        </li>
+        <li class="py-5 md:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-6">
+          <h3 class="text-[1.75rem] md:text-3xl shrink-0">Hollands &amp; mediterraans</h3>
+          <p class="lg:text-right lg:max-w-[15rem]">Vertrouwde smaken naast die van de vakantie.</p>
+        </li>
+        <li class="py-5 md:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1 lg:gap-6">
+          <h3 class="text-[1.75rem] md:text-3xl shrink-0">Koken &amp; wonen</h3>
+          <p class="lg:text-right lg:max-w-[15rem]">Voor in de keuken en de rest van het huis.</p>
+        </li>
+      </ul>
+      <p class="mt-6">Ons aanbod wisselt steeds. Zoekt u iets speciaals? <a class="link text-wijn" href="tel:0543745032">Bel even</a>, dan weet u of het er is.</p>
+    </div>
+    <div class="md:col-span-5">
+      <img src="assets/stock-12.jpg" width="1880" height="1253" loading="lazy" alt="Opengesneden stokbrood op een houten plank" class="v-onder block w-full aspect-[4/3] md:aspect-[4/5] object-cover" style="object-position: 45% 50%">
+    </div>
+  </section>
+
+  <section id="bestellen" class="bg-hout">
+    <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <h2>Bestel vooruit, dan ligt het klaar</h2>
+      <div class="mt-10 md:mt-14 grid md:grid-cols-12">
+        <div class="md:col-span-7 md:pr-14 flex flex-col items-start">
+          <h3 class="text-4xl md:text-5xl">Kip, vlees en vis</h3>
+          <p class="mt-4 mb-8 text-xl md:text-2xl leading-snug max-w-[26ch]">Kip, rund, lam of vis: geef door wat u wilt hebben.</p>
+          <a class="knop knop-boter md:mt-auto w-full sm:w-auto" href="https://www.dasgenieten.nl/kip-vlees-vis-bestel">Bestel kip, vlees of vis</a>
+        </div>
+        <div class="md:col-span-5 mt-12 pt-10 border-t md:mt-0 md:pt-0 md:border-t-0 md:border-l border-lei/40 md:pl-14 flex flex-col items-start">
+          <h3 class="text-3xl">Specialiteiten voor december</h3>
+          <p class="mt-4 mb-8">Voor de feestdagen hebben we een aparte bestellijst.</p>
+          <a class="knop knop-lijn mt-auto w-full sm:w-auto" href="https://www.dasgenieten.nl/december-bestel">Bekijk de decemberlijst</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kadobon" class="mx-auto max-w-6xl px-5 py-16 md:py-28 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div class="md:col-span-5">
+      <h2>Geef iets lekkers cadeau</h2>
+      <p class="mt-5">Een kadokaart uit de winkel of een digitale kadobon. Dan kiest de ander zelf.</p>
+      <p class="mt-5"><a class="link text-wijn font-semibold inline-block py-1" href="https://www.dasgenieten.nl/assortiment/kadobonnen">Naar de kadobonnen</a></p>
+      <p class="mt-6 text-base">Komt u vaker? Vraag in de winkel naar de spaarkaart.</p>
+    </div>
+    <div class="md:col-span-7 md:pl-8">
+      <div class="relative bg-wijn text-white aspect-[8/5] flex flex-col items-center justify-center gap-5 md:gap-10 p-6" style="clip-path: polygon(0 0,42% 0,50% 11%,58% 0,100% 0,100% 100%,0 100%)" role="img" aria-label="Voorbeeld van een kadobon van Da's Genieten">
+        <div class="absolute inset-3 md:inset-5 border border-white/35" style="top: 17%"></div>
+        <div class="w-44 md:w-60 text-center leading-none mt-6">
+          <span class="kop block text-lg md:text-2xl">Da's</span>
+          <span class="kop block text-2xl md:text-4xl tracking-[.08em]">GENIETEN</span>
+          <span class="logolijn mt-2"></span>
+        </div>
+        <span class="kop text-4xl md:text-6xl">Kadobon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+    <div class="border-t border-hout pt-10 md:pt-12">
+      <h2>Hier komen jullie eigen foto's</h2>
+      <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <div class="mt-7 grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4">
+        <div class="foto-laag v-onder col-span-2 md:col-span-5 h-[220px] md:h-[260px]"><img src="assets/stock-06.jpg" loading="lazy" alt="Rond brood op een plank, van bovenaf" style="object-position: 50% 50%"></div>
+        <div class="foto-laag v-onder md:col-span-4 h-[180px] md:h-[260px]"><img src="assets/stock-09.jpg" loading="lazy" alt="Ronde, met meel bestoven broden in een mand" style="object-position: 50% 40%"></div>
+        <div class="foto-laag v-onder md:col-span-3 h-[180px] md:h-[260px]"><img src="assets/stock-10.jpg" loading="lazy" alt="Croissants in een rieten mand" style="object-position: 60% 55%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="langskomen" class="v-boven bg-wijn text-white">
+    <div class="mx-auto max-w-6xl px-5 pb-16 md:pb-24" style="padding-top: calc(var(--v) + 3rem)">
+      <h2>Tot in de Misterstraat</h2>
+      <div class="mt-9 md:mt-12 grid md:grid-cols-12 gap-12">
+        <div class="md:col-span-5 flex flex-col items-start">
+          <address class="not-italic text-xl md:text-2xl leading-snug">Misterstraat 70<br>7101 EZ Winterswijk</address>
+          <a class="knop knop-boter mt-7 text-lg tabular-nums w-full sm:w-auto" href="tel:0543745032">Bel 0543 745 032</a>
+          <a class="link mt-6 py-1" href="mailto:info@dasgenieten.nl">info@dasgenieten.nl</a>
+          <a class="link mt-2 py-1" href="https://www.google.com/maps/search/?api=1&amp;query=Misterstraat+70%2C+7101+EZ+Winterswijk">Plan uw route</a>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
+          <table class="w-full text-left tabular-nums">
+            <caption class="sr-only">Openingstijden</caption>
+            <tbody class="border-y border-white/25 divide-y divide-white/25">
+              <tr data-dag="1"><th scope="row" class="py-3 font-[inherit]">Maandag</th><td class="py-3 text-right">13:30-17:30</td></tr>
+              <tr data-dag="2"><th scope="row" class="py-3 font-[inherit]">Dinsdag</th><td class="py-3 text-right">09:30-17:30</td></tr>
+              <tr data-dag="3"><th scope="row" class="py-3 font-[inherit]">Woensdag</th><td class="py-3 text-right">09:30-17:30</td></tr>
+              <tr data-dag="4"><th scope="row" class="py-3 font-[inherit]">Donderdag</th><td class="py-3 text-right">09:30-17:30</td></tr>
+              <tr data-dag="5"><th scope="row" class="py-3 font-[inherit]">Vrijdag</th><td class="py-3 text-right">09:30-17:30</td></tr>
+              <tr data-dag="6"><th scope="row" class="py-3 font-[inherit]">Zaterdag</th><td class="py-3 text-right">09:00-17:00</td></tr>
+              <tr data-dag="0"><th scope="row" class="py-3 font-[inherit]">Zondag</th><td class="py-3 text-right">Gesloten</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-lei text-white">
+  <div class="mx-auto max-w-6xl px-5 py-12 text-center text-base">
+    <span class="logolijn text-hout"></span>
+    <p class="kop text-2xl mt-6 mx-auto">Da's Genieten</p>
+    <p class="mt-2 mx-auto">Misterstraat 70, 7101 EZ Winterswijk</p>
+    <p class="mt-1 mx-auto flex flex-col sm:flex-row justify-center sm:gap-8">
+      <a class="link py-1 tabular-nums" href="tel:0543745032">0543 745 032</a>
+      <a class="link py-1" href="mailto:info@dasgenieten.nl">info@dasgenieten.nl</a>
+    </p>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-hout px-4 py-3 flex items-center gap-5">
+  <a class="knop knop-boter flex-1" style="min-height:52px" href="tel:0543745032">Bel ons</a>
+  <a class="link text-base py-2" href="#langskomen">Openingstijden</a>
+</div>
+
+<template id="lijn">
+  <span class="flex items-start" aria-hidden="true">
+    <span class="flex-1 border-t-[3px] border-current relative"><span class="absolute inset-x-0 top-[2px] border-t border-current"></span></span>
+    <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" class="shrink-0"><path d="M0 1.5h3L11 11l8-9.500h3" stroke-width="3"/><path d="M0 5.500h2L11 13.500l9-8h2" stroke-width="1"/></svg>
+    <span class="flex-1 border-t-[3px] border-current relative"><span class="absolute inset-x-0 top-[2px] border-t border-current"></span></span>
+  </span>
+</template>
+<script>
+  // Zonder JavaScript vallen alleen de sierlijn en de markering van vandaag weg.
+  document.querySelectorAll('.logolijn').forEach(function (el) {
+    el.style.display = 'block';
+    el.appendChild(document.getElementById('lijn').content.cloneNode(true));
+  });
+  var rij = document.querySelector('[data-dag="' + new Date().getDay() + '"]');
+  if (rij) { rij.classList.add('font-semibold', 'text-boter'); rij.setAttribute('aria-current', 'date'); }
+</script>
+</body>
+</html>
