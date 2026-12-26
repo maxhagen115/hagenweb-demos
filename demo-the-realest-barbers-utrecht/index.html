@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Realest Barbers Utrecht | Barbershop aan de Amsterdamsestraatweg</title>
+<meta name="description" content="Barbershop voor mannen in Utrecht: knippen, fades en baard. Zeven dagen per week open. Bel 030 227 4901.">
+<link rel="icon" href="assets/logo-oud.webp">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Oranienbaum&display=swap" rel="stylesheet">
+<style>
+  :root{--bordeaux:#5C2E2C;--diep:#3A1917;--goud:#C8994B;--grijs:#E4E2E0;--inkt:#241211}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--inkt);background:#fff}
+  @media(min-width:1024px){body{font-size:18px}}
+  p{max-width:62ch}
+  .kop{font-family:'Oranienbaum',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+  .h1{font-size:clamp(3rem,7vw,6.75rem)}
+  .h2{font-size:clamp(2.25rem,4.5vw,4rem)}
+  .cijfers{font-variant-numeric:tabular-nums}
+  .wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .sectie{padding-top:72px;padding-bottom:72px}
+  @media(min-width:1024px){.sectie{padding-top:128px;padding-bottom:128px}}
+
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:3px;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;transition:background-color .15s}
+  .knop-goud{background:var(--goud);color:var(--inkt)}
+  .knop-goud:hover{background:#D9AD63}
+  .knop-bordeaux{background:var(--bordeaux);color:#fff}
+  .knop-bordeaux:hover{background:var(--diep)}
+  .link{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+  .link:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:3px solid var(--bordeaux);outline-offset:3px}
+  .donker a:focus-visible{outline-color:var(--goud)}
+
+  .woordmerk{display:inline-block;text-align:center;color:var(--goud)}
+  .woordmerk b{display:block;font-family:'Oranienbaum',serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1;padding:.28em 0 .24em;border-top:1px solid var(--goud);border-bottom:1px solid var(--goud);white-space:nowrap}
+  .woordmerk span{display:block;margin-top:.45em;font-size:12px;letter-spacing:.22em;text-transform:uppercase;line-height:1}
+
+  .foto{position:relative;overflow:hidden}
+  .foto img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+  .foto::after{content:"";position:absolute;inset:0;background:var(--diep);opacity:.18;mix-blend-mode:multiply;pointer-events:none}
+
+  /* Hero: foto lost onderaan op in zeven banen */
+  .fade{
+    --v:linear-gradient(#000,#000);
+    -webkit-mask-image:var(--v),var(--v),var(--v),var(--v),var(--v),var(--v),var(--v),var(--v);
+            mask-image:var(--v),var(--v),var(--v),var(--v),var(--v),var(--v),var(--v),var(--v);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:left top,left bottom 132px,left bottom 104px,left bottom 79px,left bottom 57px,left bottom 37px,left bottom 18px,left bottom 0;
+            mask-position:left top,left bottom 132px,left bottom 104px,left bottom 79px,left bottom 57px,left bottom 37px,left bottom 18px,left bottom 0;
+    -webkit-mask-size:100% calc(100% - 163px),100% 28px,100% 22px,100% 17px,100% 12px,100% 8px,100% 5px,100% 2px;
+            mask-size:100% calc(100% - 163px),100% 28px,100% 22px,100% 17px,100% 12px,100% 8px,100% 5px,100% 2px;
+  }
+  @keyframes banen{from{-webkit-mask-size:100% calc(100% - 163px),0 28px,0 22px,0 17px,0 12px,0 8px,0 5px,0 2px;mask-size:100% calc(100% - 163px),0 28px,0 22px,0 17px,0 12px,0 8px,0 5px,0 2px}}
+  @media(prefers-reduced-motion:no-preference){.js .fade{animation:banen .7s ease-out}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .hero-tekst{padding-left:24px;padding-right:24px}
+  .hero-img img{object-position:40% 60%;transform:scale(1.05);transform-origin:40% 40%}
+  @media(min-width:1024px){
+    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:max(640px,calc(100vh - 128px));max-height:820px}
+    .hero-tekst{padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:48px}
+    .hero-img img{position:absolute;inset:0;transform:scale(1.12)}
+  }
+
+  /* Footerrand: banen van dun naar dik */
+  .rand{height:176px;border-bottom:4px solid var(--diep);background-color:var(--grijs);background-repeat:no-repeat;
+    background-image:linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep)),linear-gradient(var(--diep),var(--diep));
+    background-size:100% 2px,100% 5px,100% 8px,100% 12px,100% 17px,100% 22px,100% 28px;
+    background-position:0 16px,0 32px,0 49px,0 69px,0 91px,0 116px,0 144px}
+
+  .duo img{filter:grayscale(1) brightness(1.8) contrast(1.05)}
+  .duo::after{background:var(--bordeaux);opacity:.6}
+
+  @media(max-width:1023px){body{padding-bottom:74px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker bg-[#241211] text-white text-center text-[13px] leading-snug px-4 py-2">
+  Demo voor The Realest Barbers Utrecht, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="donker bg-[#3A1917] text-white">
+  <div class="wrap flex items-center justify-center lg:justify-between py-4">
+    <a href="#top" class="woordmerk" aria-label="The Realest Barbers Utrecht"><b class="text-[26px]">The Realest</b><span>Barbers Utrecht</span></a>
+    <nav class="hidden lg:flex items-center gap-10 text-[16px]" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#tarieven">Tarieven</a>
+      <a class="hover:underline underline-offset-8" href="#fades">Fades</a>
+      <a class="hover:underline underline-offset-8" href="#openingstijden">Openingstijden</a>
+      <a class="cijfers font-bold text-[#C8994B]" href="tel:+31302274901">030 227 4901</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero donker bg-[#3A1917] text-white">
+  <div class="hero-tekst flex flex-col justify-center items-start pt-6 pb-10 lg:py-16">
+    <p class="text-[15px] lg:text-[17px] font-medium text-[#C8994B]">Barbershop aan de Amsterdamsestraatweg in Utrecht</p>
+    <h1 class="kop h1 mt-4">Een fade die klopt tot in je nek.</h1>
+    <p class="mt-5 lg:mt-7 max-w-[46ch] text-white/90">Je vertelt hoe je je haar draagt, je barber kijkt wat bij je past. Daarna wordt er rustig en strak geknipt, tot de laatste overgang goed zit.</p>
+    <div class="mt-7 lg:mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 w-full">
+      <a class="knop knop-goud w-full sm:w-auto" href="tel:+31302274901">Bel 030 227 4901</a>
+      <a class="link font-medium" href="#tarieven">Bekijk de tarieven</a>
+    </div>
+    <p class="mt-6 lg:mt-10 text-[15px] text-white/80 cijfers">5 sterren op Google uit 507 reviews</p>
+  </div>
+  <div class="hero-img foto fade aspect-[4/5] lg:aspect-auto lg:h-full">
+    <img src="assets/stock-03.jpg" alt="Achterhoofd met een strakke fade, een hand in een zwarte handschoen op het haar">
+  </div>
+</section>
+
+<section id="tarieven" class="sectie bg-[#E4E2E0]">
+  <div class="wrap">
+    <h2 class="kop h2 text-[#5C2E2C]">Wat het kost</h2>
+    <ul class="mt-10 lg:mt-14 border-t border-[#5C2E2C]">
+      <li class="grid grid-cols-[1fr_auto] lg:grid-cols-12 gap-x-6 gap-y-2 items-baseline py-7 lg:py-10 border-b border-[#5C2E2C]">
+        <h3 class="kop text-[1.9rem] lg:text-[2.6rem] lg:col-span-4">Knippen</h3>
+        <p class="row-start-2 col-span-2 lg:row-start-1 lg:col-start-5 lg:col-span-5">Knipbeurt, afgewerkt met een stylingproduct dat jij kiest.</p>
+        <p class="row-start-1 col-start-2 lg:col-start-10 lg:col-span-3 justify-self-end whitespace-nowrap text-[#5C2E2C] cijfers"><span class="text-[15px] mr-2">vanaf</span><span class="kop text-[2.4rem] lg:text-[3.5rem]">€ 33</span></p>
+      </li>
+      <li class="grid grid-cols-[1fr_auto] lg:grid-cols-12 gap-x-6 gap-y-2 items-baseline py-7 lg:py-10 border-b border-[#5C2E2C]">
+        <h3 class="kop text-[1.9rem] lg:text-[2.6rem] lg:col-span-4">Baard trimmen</h3>
+        <p class="row-start-2 col-span-2 lg:row-start-1 lg:col-start-5 lg:col-span-5">Hele baard in model, met styling erna.</p>
+        <p class="row-start-1 col-start-2 lg:col-start-10 lg:col-span-3 justify-self-end whitespace-nowrap text-[#5C2E2C] cijfers"><span class="text-[15px] mr-2">vanaf</span><span class="kop text-[2.4rem] lg:text-[3.5rem]">€ 22</span></p>
+      </li>
+      <li class="grid grid-cols-[1fr_auto] lg:grid-cols-12 gap-x-6 gap-y-2 items-baseline py-7 lg:py-10 border-b border-[#5C2E2C]">
+        <h3 class="kop text-[1.9rem] lg:text-[2.6rem] lg:col-span-4">Knippen en baard</h3>
+        <p class="row-start-2 col-span-2 lg:row-start-1 lg:col-start-5 lg:col-span-5">Haar en baard in één afspraak, inclusief styling.</p>
+        <p class="row-start-1 col-start-2 lg:col-start-10 lg:col-span-3 justify-self-end whitespace-nowrap text-[#5C2E2C] cijfers"><span class="text-[15px] mr-2">vanaf</span><span class="kop text-[2.4rem] lg:text-[3.5rem]">€ 44</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="fades" class="sectie">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-6 items-start">
+    <div class="foto aspect-[4/5] lg:col-span-5">
+      <img src="assets/stock-10.jpg" style="object-position:68% 50%;filter:saturate(.8) brightness(1.15)" alt="Tondeuse langs het oor bij het scheren van een fade">
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 lg:pt-20">
+      <h2 class="kop h2 text-[#5C2E2C]">Skin fade of taper?</h2>
+      <dl class="mt-10 space-y-8">
+        <div><dt class="kop text-[1.75rem]">Skin fade</dt><dd class="mt-2 max-w-[52ch]">Onderaan tot op de huid geschoren.</dd></div>
+        <div><dt class="kop text-[1.75rem]">Taper fade</dt><dd class="mt-2 max-w-[52ch]">Subtieler, vooral bij slapen en nek.</dd></div>
+        <div><dt class="kop text-[1.75rem]">Low of mid fade</dt><dd class="mt-2 max-w-[52ch]">Het verschil is hoe hoog de overgang begint.</dd></div>
+      </dl>
+      <p class="mt-10 pt-6 border-t border-[#5C2E2C] font-bold text-[#5C2E2C]">Twijfel je? Neem een foto mee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="donker bg-[#5C2E2C] text-white overflow-hidden">
+  <div class="sectie grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+    <div class="px-6 lg:pr-8 lg:col-span-5 lg:pl-[max(24px,calc((100vw-1240px)/2))] lg:[grid-column:1/span_6]">
+      <h2 class="kop h2 text-[#C8994B]">Eerst praten, dan knippen</h2>
+      <p class="mt-8 max-w-[50ch]">Hoe draag je je haar op een gewone dag? Hoeveel tijd heb je 's ochtends, en wat moet er anders? Daarna kijkt je barber naar je haarstructuur, je gezichtsvorm en de afwerking.</p>
+      <p class="mt-5 max-w-[50ch]">Oprichter Ali Riza Tumer was acht toen hij het vak ontdekte. Persoonlijk contact staat bij ons nog altijd centraal.</p>
+      <p class="mt-10 pt-6 border-t border-[#C8994B] max-w-[50ch] text-[15px] text-white/85">Fresha Best in Class 2026, op basis van beoordelingen en online boekingen in 2025.</p>
+    </div>
+    <div class="foto aspect-[3/2] ml-6 lg:ml-0 lg:[grid-column:7/span_6]">
+      <img src="assets/stock-12.jpg" style="object-position:50% 45%" alt="Tondeuses, schaar, scheermes en kam op een zwarte doek">
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24">
+  <div class="wrap">
+    <h2 class="kop text-[2rem] lg:text-[2.5rem] text-[#5C2E2C]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-12 gap-2 lg:gap-4">
+      <div class="foto duo col-span-5 h-[120px] lg:h-[260px]"><img src="assets/stock-06.jpg" alt="Voorbeeldfoto: rij barbierstoelen"></div>
+      <div class="foto duo col-span-4 h-[120px] lg:h-[260px]"><img src="assets/stock-07.jpg" alt="Voorbeeldfoto: tondeuses"></div>
+      <div class="foto duo col-span-3 h-[120px] lg:h-[260px]"><img src="assets/stock-04.jpg" style="object-position:left center" alt="Voorbeeldfoto: scharen in een leren holster"></div>
+    </div>
+  </div>
+</section>
+
+<section id="openingstijden" class="sectie bg-[#E4E2E0]">
+  <div class="wrap">
+    <h2 class="kop h2 text-[#5C2E2C]">Zeven dagen per week open</h2>
+    <div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-14 lg:gap-6 items-start">
+      <table class="lg:col-span-5 w-full cijfers border-t border-[#5C2E2C]">
+        <caption class="sr-only">Openingstijden</caption>
+        <tbody class="[&_tr]:border-b [&_tr]:border-[#5C2E2C]/35 [&_th]:py-3 [&_th]:text-left [&_th]:font-medium [&_td]:text-right">
+          <tr><th scope="row">Maandag</th><td>10:00 - 18:00</td></tr>
+          <tr><th scope="row">Dinsdag</th><td>10:00 - 18:00</td></tr>
+          <tr><th scope="row">Woensdag</th><td>10:00 - 18:00</td></tr>
+          <tr><th scope="row">Donderdag</th><td>10:00 - 20:00</td></tr>
+          <tr><th scope="row">Vrijdag</th><td>10:00 - 20:00</td></tr>
+          <tr><th scope="row">Zaterdag</th><td>10:00 - 18:00</td></tr>
+          <tr><th scope="row">Zondag</th><td>12:00 - 18:00</td></tr>
+        </tbody>
+      </table>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <address class="kop not-italic text-[2.1rem] lg:text-[3.25rem] text-[#5C2E2C]" style="line-height:1.08">Amsterdamsestraatweg&nbsp;224<br>3551 CP Utrecht</address>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a class="knop knop-bordeaux w-full sm:w-auto" href="tel:+31302274901">Bel 030 227 4901</a>
+          <a class="link font-medium text-[#5C2E2C]" href="https://www.google.com/maps/search/?api=1&amp;query=Amsterdamsestraatweg+224%2C+3551+CP+Utrecht">Route</a>
+        </div>
+        <p class="mt-6"><a class="link break-all" href="mailto:info@therealestbarbershop.nl">info@therealestbarbershop.nl</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="rand" aria-hidden="true"></div>
+<footer class="donker bg-[#3A1917] text-white">
+  <div class="wrap pt-10 pb-12 lg:pb-16">
+    <div class="woordmerk"><b class="text-[clamp(2.6rem,8vw,6rem)]">The Realest</b><span>Barbers Utrecht</span></div>
+    <div class="mt-10 flex flex-col lg:flex-row gap-3 lg:gap-12">
+      <a class="cijfers" href="tel:+31302274901">030 227 4901</a>
+      <a class="break-all" href="mailto:info@therealestbarbershop.nl">info@therealestbarbershop.nl</a>
+      <span>Amsterdamsestraatweg 224, 3551 CP Utrecht</span>
+    </div>
+    <p class="mt-8 pt-6 border-t border-white/20 text-[15px] text-white/75">The Realest Barbers vind je ook in Leidsche Rijn, Rotterdam en Amersfoort.</p>
+  </div>
+</footer>
+
+<div class="donker lg:hidden fixed inset-x-0 bottom-0 z-50 p-2 bg-[#3A1917]">
+  <a class="knop knop-goud w-full" href="tel:+31302274901">Bel 030 227 4901</a>
+</div>
+
+</body>
+</html>
