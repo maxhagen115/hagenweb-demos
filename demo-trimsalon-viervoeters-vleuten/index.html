@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trimsalon Viervoeters Vleuten | Hondentrimsalon in Vleuten</title>
+<meta name="description" content="Hondentrimsalon in Vleuten. Twee keer wassen, drogen, kammen en een model dat bij de vacht past. App voor een afspraak: 06 41604295.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) tailwind.config = { corePlugins: { preflight: false } };
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  :root{--wit:#fff;--water:#E3F2F7;--blauw:#5DB9D4;--inkt:#12262E;--gedempt:#48616B;--roze:#C2185B;--roze2:#9F124A}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{margin:0;background:var(--wit);color:var(--inkt);font:400 18px/1.6 'Hanken Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+  img{display:block;max-width:100%}
+  h1,h2,h3,.corben{font-family:'Corben',Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+  h3{font-size:1.3rem}
+  p{margin:0 0 1em;max-width:62ch}
+  p:last-child{margin-bottom:0}
+  a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  .sectie{padding-block:72px}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:background-color .2s,transform .1s}
+  .knop:hover{text-decoration:none}
+  .knop:active{transform:translateY(1px)}
+  .roze{background:var(--roze);color:#fff}
+  .roze:hover{background:var(--roze2)}
+  .lijn{border-color:var(--inkt)}
+  .lijn:hover{background:var(--water)}
+  .link{display:inline-block;padding:10px 0;font-weight:700;text-decoration:underline}
+  .rond{border-radius:45% 12px 12px 12px;object-fit:cover;width:100%}
+
+  .demo{background:var(--inkt);color:#fff;font-size:14px;text-align:center;padding:7px 16px;line-height:1.45}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;position:relative;z-index:20}
+  .merk{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .merk img{width:44px;height:44px;object-fit:contain}
+  .merk b{display:block;font:700 1.35rem/1.1 'Corben',Georgia,serif;letter-spacing:-.02em}
+  .merk span{display:block;font-size:14px;line-height:1.3;color:var(--gedempt)}
+  .menu{display:none;gap:32px}
+  .menu a,.klap nav a{text-decoration:none;font-weight:500}
+  .menu a:hover{text-decoration:underline}
+  .klap summary{list-style:none;cursor:pointer;font-weight:700;border:2px solid var(--inkt);border-radius:999px;padding:8px 20px}
+  .klap summary::-webkit-details-marker{display:none}
+  .klap nav{position:absolute;left:-20px;right:-20px;top:100%;background:var(--water);padding:8px 40px 16px;border-radius:0 0 20px 20px}
+  .klap nav a{display:block;padding:11px 0}
+
+  .hero{display:flex;flex-direction:column}
+  .herofoto{order:-1;position:relative;height:270px}
+  .herofoto img{width:100%;height:100%;object-fit:cover;object-position:40% 40%;border-radius:0 0 50% 50% / 0 0 18% 18%}
+  .herofoto svg{display:none}
+  .herotekst{width:min(1200px,100% - 40px);margin-inline:auto;padding:14px 0 56px}
+  .herotekst .boven{font-weight:700;margin-bottom:6px;font-size:16px}
+  h1{font-size:clamp(2.25rem,10.2vw,2.5rem)}
+  .herotekst .intro{margin:10px 0 14px;font-size:17px;line-height:1.5;max-width:40ch}
+  .breek{display:none}
+  .acties{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .acties .knop{align-self:stretch}
+  .score{font-size:16px;color:var(--gedempt);margin-top:4px}
+
+  .altijd{background:var(--water);border-radius:20px;padding:28px 24px;margin-top:32px}
+  .altijd p{font-weight:700;margin-bottom:8px;font-size:16px}
+  .altijd .corben{font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.35;max-width:36ch;font-weight:700;margin:0}
+  .behandel{display:grid;gap:32px;margin-top:40px}
+  .behandel img{aspect-ratio:4/5;object-position:45% 40%}
+  .rijen{margin:0}
+  .rijen>div{padding:24px 0;border-top:1px solid rgba(18,38,46,.22)}
+  .rijen>div:first-child{border-top:0;padding-top:0}
+  .rijen h3{margin-bottom:8px}
+
+  .blauw{background:var(--blauw)}
+  .salon{display:grid;gap:40px}
+  .salon img{aspect-ratio:4/3;object-position:45% 60%}
+  .salon h3{margin:32px 0 6px}
+
+  .pup{display:grid;gap:32px}
+  .pup img{aspect-ratio:4/5;object-position:55% 40%}
+
+  .tarief{display:grid;gap:40px;margin-top:40px}
+  .prijzen{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--inkt)}
+  .prijzen li{border-top:2px solid var(--inkt);padding:22px 0;display:grid;gap:6px}
+  .prijs{font:700 clamp(2.1rem,4vw,3rem)/1.1 'Corben',Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+  .prijs small{font:500 16px 'Hanken Grotesk',sans-serif;letter-spacing:0;margin-right:8px}
+  .tarief img{aspect-ratio:3/4;object-position:15% 40%}
+  .klein{margin-top:24px;color:var(--gedempt);font-size:16px}
+
+  .eigen p{font-weight:500;margin-bottom:20px}
+  .kaders{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kaders div{height:130px;background:var(--blauw);border-radius:12px;overflow:hidden;isolation:isolate}
+  .kaders div:first-child{border-top-left-radius:45%}
+  .kaders img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.25);mix-blend-mode:multiply}
+
+  .water{background:var(--water)}
+  .twee{display:grid;gap:32px}
+  .regels{list-style:none;margin:28px 0 0;padding:0}
+  .regels li{padding:14px 0;border-top:1px solid rgba(18,38,46,.22)}
+  .meer details{background:var(--water);border-radius:20px;margin-bottom:16px}
+  .meer summary{cursor:pointer;padding:22px 24px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .meer summary::-webkit-details-marker{display:none}
+  .meer summary::after{content:"+";font-size:26px;line-height:1}
+  .meer details[open] summary::after{content:"\2212"}
+  .meer summary:hover{text-decoration:underline}
+  .meer details div{padding:0 24px 24px}
+
+  .contact{border-radius:50% 50% 0 0 / 56px 56px 0 0;padding-top:96px}
+  .bel{display:block;font:700 clamp(1.7rem,3vw,2.4rem)/1.2 'Corben',Georgia,serif;text-decoration:none;margin-top:28px;padding:4px 0}
+  .mail{display:inline-block;overflow-wrap:anywhere;padding:8px 0}
+  .tijden{width:100%;border-collapse:collapse;margin-bottom:32px}
+  .tijden th,.tijden td{padding:9px 0;border-bottom:1px solid rgba(18,38,46,.35);text-align:left;font-weight:500}
+  .tijden td{text-align:right}
+  address{font-style:normal}
+
+  footer{background:var(--inkt);color:#fff;padding:40px 0;font-size:16px}
+  footer :focus-visible,.demo :focus-visible{outline-color:#fff}
+
+  .vast{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(18,38,46,.18)}
+  .vast .knop{min-height:56px}
+  body{padding-bottom:calc(77px + env(safe-area-inset-bottom))}
+
+  @media (min-width:900px){
+    body{padding-bottom:0}
+    .vast,.klap{display:none}
+    .menu{display:flex}
+    .sectie{padding-block:112px}
+    .wrap{width:min(1200px,100% - 64px)}
+    .hero{display:grid;grid-template-columns:42% 58%;height:620px}
+    .herofoto{order:0;grid-column:2;grid-row:1;height:620px}
+    .herofoto img{border-radius:0;clip-path:url(#halfhart)}
+    .herofoto svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+    .herotekst{grid-column:1;grid-row:1;align-self:center;width:auto;margin:0;padding:16px 12px 16px 0;margin-left:max(32px,calc((100vw - 1200px)/2))}
+    h1{font-size:clamp(2.25rem,3.7vw,3.5rem)}
+    .breek{display:inline}
+    .herotekst .boven{font-size:18px;margin-bottom:14px}
+    .herotekst .intro{font-size:18px;line-height:1.6;margin:20px 0 28px}
+    .acties{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 28px}
+    .acties .knop{align-self:auto}
+    .score{margin-top:24px}
+    .altijd{padding:44px 56px;margin-top:48px}
+    .behandel{grid-template-columns:5fr 6fr;gap:80px;margin-top:64px;align-items:start}
+    .behandel img{position:sticky;top:32px}
+    .salon{grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+    .salon img{order:2}
+    .pupsectie{padding-top:0}
+    .pup{grid-template-columns:40% 1fr;gap:80px;align-items:center}
+    .pup img{margin-top:-60px;position:relative}
+    .pup>div{padding-top:52px}
+    .tarief{grid-template-columns:1fr 30%;gap:64px;align-items:start}
+    .prijzen li{grid-template-columns:250px 1fr;gap:32px;align-items:center;padding:28px 0}
+    .kaders{grid-template-columns:5fr 3fr 4fr;gap:20px}
+    .kaders div{height:280px}
+    .twee{grid-template-columns:5fr 6fr;gap:80px}
+    .huis{grid-template-columns:7fr 5fr;align-items:start}
+    .contact{padding-top:128px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js .herofoto svg{animation:teken 1.4s .2s cubic-bezier(.6,0,.3,1) backwards}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @keyframes teken{from{clip-path:inset(-5% -5% 105% -5%)}to{clip-path:inset(-5% -5% -5% -5%)}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="demo">Demo voor Trimsalon Viervoeters Vleuten, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="wrap">
+  <a class="merk" href="#top">
+    <img src="assets/logo-oud.png" alt="" width="44" height="44">
+    <div><b>Viervoeters</b><span>Trimsalon Vleuten</span></div>
+  </a>
+  <nav class="menu" aria-label="Hoofdmenu">
+    <a href="#behandelingen">Behandelingen</a><a href="#tarieven">Tarieven</a><a href="#petra">Over Petra</a><a href="#huisregels">Huisregels</a><a href="#contact">Contact</a>
+  </nav>
+  <details class="klap">
+    <summary>Menu</summary>
+    <nav aria-label="Menu">
+      <a href="#behandelingen">Behandelingen</a><a href="#tarieven">Tarieven</a><a href="#petra">Over Petra</a><a href="#huisregels">Huisregels</a><a href="#contact">Contact</a>
+    </nav>
+  </details>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="halfhart" clipPathUnits="objectBoundingBox">
+    <path d="M1,0 L0.36,0 C0.14,0 0,0.16 0,0.38 C0,0.66 0.3,0.86 1,1 Z"/>
+  </clipPath>
+</svg>
+
+<main id="top">
+
+<section class="hero">
+  <div class="herotekst">
+    <p class="boven">Hondentrimsalon in Vleuten</p>
+    <h1>Eerst in bad, <br class="breek">dan in de watten.</h1>
+    <p class="intro">Twee keer wassen, drogen, kammen en een model dat bij de vacht past. Petra geeft jouw hond de hele behandeling lang de volle aandacht.</p>
+    <div class="acties">
+      <a class="knop roze" href="https://wa.me/31641604295">App voor een afspraak</a>
+      <a class="link" href="tel:+31641604295">Of bel 06 41604295</a>
+    </div>
+    <p class="score">5 sterren uit 49 Google-reviews</p>
+  </div>
+  <div class="herofoto">
+    <img src="assets/stock-01.jpg" alt="Vrolijke natte hond in een roestvrijstalen trimbad" fetchpriority="high">
+    <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#12262E" d="M0.36,0 C0.14,0 0,0.16 0,0.38 C0,0.66 0.3,0.86 1,1 C0.29,0.872 -0.018,0.68 -0.018,0.38 C-0.018,0.15 0.128,-0.012 0.36,0 Z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="sectie" id="behandelingen">
+  <div class="wrap">
+    <h2>Wat heeft de vacht nodig?</h2>
+    <div class="altijd">
+      <p>Altijd inbegrepen</p>
+      <div class="corben">Minstens twee keer wassen met shampoo en conditioner, drogen, kammen, nagels knippen en de voetjes en oogjes vrij knippen.</div>
+    </div>
+    <div class="behandel">
+      <img class="rond" src="assets/stock-12.jpg" alt="Kleine hond wordt voorzichtig gekamd">
+      <div class="rijen">
+        <div><h3>Knippen</h3><p>Met een rechte schaar breng ik de vacht op de lengte en in het model dat jij graag ziet.</p></div>
+        <div><h3>Scheren</h3><p>Korter met de tondeuse en opzetkam, wat hetzelfde effect geeft als knippen. Daarna werk ik het model bij met de effileerschaar.</p></div>
+        <div><h3>Effileren</h3><p>Uitdunnen en modelleren met een getande schaar. Zo blijft de vacht er heel natuurlijk uitzien.</p></div>
+        <div><h3>Plukken</h3><p>Ik haal de dekharen met de hand uit de vacht. Dat kan alleen als de vacht plukrijp is. Ik neem een beperkt aantal plukhonden aan.</p></div>
+        <div><h3>Ontwollen</h3><p>Na een paar wasbeurten blaas ik de losse wol eruit met de waterblazer, föhn ik de vacht droog en kam ik de rest weg. Ook fijn voor labradors in de rui.</p></div>
+        <div><h3>Ontklitten</h3><p>Met kammen, harkjes en klittenspray haal ik klitten en vilt eruit. Is de vacht zwaar vervilt, dan is kort scheren soms het vriendelijkst voor je hond.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie blauw">
+  <div class="wrap salon">
+    <img class="rond" src="assets/stock-10.jpg" alt="Kleine natte hond krijgt een wasbeurt">
+    <div>
+      <h2>Alles voor een ontspannen hond</h2>
+      <h3>In bad</h3>
+      <p>Het roestvrijstalen bad en de trimtafel stel ik op de juiste hoogte in. Daar horen zachte handdoeken en goede verzorgingsproducten bij.</p>
+      <h3>Even wachten</h3>
+      <p>Is je hond nog niet aan de beurt? Dan is er een puppyren met loungekussens om lekker te chillen. Airco en vloerverwarming houden het prettig.</p>
+      <h3>Bang voor de waterblazer?</h3>
+      <p>Dan mag je hond eerst voordrogen in een badjasje. Ik heb ook een droogcabine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sectie pupsectie">
+  <div class="wrap pup">
+    <img class="rond" src="assets/stock-04.jpg" alt="Jong hondje kijkt over de rand van een bad">
+    <div>
+      <h2>Pup? Kom eerst gratis wennen.</h2>
+      <p style="margin-top:24px">Voor pups van 9 tot 16 weken is er een gratis wenmoment. We snuffelen, knuffelen en laten je pup rustig kennismaken met de geluiden in de salon.</p>
+      <p>Dat doen we op afspraak, en jij mag er gewoon bij blijven.</p>
+      <a class="link" href="https://wa.me/31641604295">Plan een wenmoment</a>
+    </div>
+  </div>
+</section>
+
+<section class="sectie water" id="tarieven">
+  <div class="wrap">
+    <h2>Wat kost een trimbeurt?</h2>
+    <p style="margin-top:20px">Dit zijn vanafprijzen inclusief 21% btw, met twee keer wassen, drogen en nagels knippen. De eindprijs hangt af van de vacht, de grootte en het gedrag van je hond.</p>
+    <div class="tarief">
+      <div>
+        <ul class="prijzen">
+          <li><div class="prijs"><small>v.a.</small>€ 95</div><div>Labrador, Boomer, kleine (poedel)kruising, Friese Stabij, langharige teckel</div></li>
+          <li><div class="prijs"><small>v.a.</small>€ 125</div><div>Golden Retriever, Duck Tolling Retriever, Flatcoated Retriever, kleine en middelgrote doodle, Pomeriaan, spaniëls, waterhonden, ruwharige teckel</div></li>
+          <li><div class="prijs"><small>v.a.</small>€ 135</div><div>Berner Sennen, Samojeed</div></li>
+          <li><div class="prijs"><small>v.a.</small>€ 155</div><div>Grote doodle</div></li>
+        </ul>
+        <div class="klein">
+          <p>Bij veel klitten of vervilting komt er € 30 bij, bij vlooien ook € 30. De prijzen gaan uit van een vacht die regelmatig onderhouden wordt.</p>
+          <p>Staat het ras van jouw hond er niet bij? <a href="https://wa.me/31641604295">App me even</a>.</p>
+        </div>
+      </div>
+      <img class="rond" src="assets/stock-09.jpg" alt="Witte samojeed met een volle, verzorgde vacht">
+    </div>
+  </div>
+</section>
+
+<section class="sectie eigen">
+  <div class="wrap">
+    <h2 style="font-size:1.6rem;margin-bottom:8px">Hier komen jullie eigen foto's</h2>
+    <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="kaders">
+      <div><img src="assets/stock-06.jpg" alt="" style="object-position:45% 40%"></div>
+      <div><img src="assets/stock-02.jpg" alt="" style="object-position:60% 30%"></div>
+      <div><img src="assets/stock-07.jpg" alt="" style="object-position:75% 45%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie water" id="petra">
+  <div class="wrap twee">
+    <h2>Eén vertrouwd gezicht, elke keer</h2>
+    <div>
+      <p>Ik ben Petra Miltenburg. Van kleins af aan ben ik gek op dieren: verzorgpaarden, katten thuis en later een golden retriever. Ik deed een opleiding diermanagement en werkte daarna jarenlang op kantoor.</p>
+      <p>Tot ik me afvroeg waar ik nu echt blij van word. Toen heb ik mijn hart gevolgd en ben ik Viervoeters Vleuten begonnen. Ik ben opgeleid via de Martin Gaus Academie en het Huisdier Kennis Instituut.</p>
+      <p>Ik run de salon alleen. Jij hebt dus altijd hetzelfde aanspreekpunt en je hond ziet steeds hetzelfde gezicht. Ik woon in Vleuten met mijn man, mijn zoon en onze konijnen Stamper en Bianco.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sectie" id="huisregels">
+  <div class="wrap twee huis">
+    <div>
+      <h2>Voor je komt</h2>
+      <ul class="regels">
+        <li>Laat je hond eerst goed uit, want een behandeling kan een paar uur duren. Ruim in de buurt wel even op.</li>
+        <li>Geef gewoon de normale maaltijden. Getrimd worden kost energie.</li>
+        <li>Kom op tijd en breng je hond aangelijnd. Soms moet je hond even wachten, omdat een vacht of hond tegenzit.</li>
+        <li>Zorg dat je hond vrij is van vlooien en parasieten.</li>
+        <li>Vertel het me vooraf als er iets speelt met huid of vacht, gezondheid, medicijnen, loopsheid, castratie of gedrag.</li>
+        <li>De honden lopen los in de salon, met een hekje bij de ingang. Is jouw hond niet sociaal met andere honden? Meld het even.</li>
+        <li>Liever blijf je niet tijdens de behandeling, dan blijft je hond rustiger. Bij een wenmoment mag het wel.</li>
+      </ul>
+    </div>
+    <div class="meer">
+      <details>
+        <summary>Verzetten of annuleren</summary>
+        <div>
+          <p>Je afspraak wordt bevestigd via WhatsApp. Wijzigen of afzeggen kan ook alleen via WhatsApp.</p>
+          <p>Binnen 5 werkdagen voor de afspraak betaal je 50% van de opgegeven kosten. Binnen 2 werkdagen, of als je niet komt, is dat 75%. Je plek was immers vrijgehouden.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Welke honden niet</summary>
+        <div>
+          <p>Mijn salon is niet geschikt voor honden die bijten en voor hoog-risicohonden, hoe lief ze thuis ook zijn.</p>
+          <p>Blijkt tijdens de behandeling dat een hond niet goed te behandelen is, dan stop ik en reken ik het volledige bedrag.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sectie contact blauw" id="contact">
+  <div class="wrap twee">
+    <div>
+      <h2>Tijd voor een wasbeurt?</h2>
+      <p style="margin:20px 0 28px">Stuur me een appje met het ras van je hond en wat de vacht nodig heeft. Dan plannen we een moment.</p>
+      <a class="knop roze" href="https://wa.me/31641604295">App voor een afspraak</a>
+      <a class="bel" href="tel:+31641604295">06 41604295</a>
+      <a class="mail" href="mailto:petra.miltenburg2020@gmail.com">petra.miltenburg2020@gmail.com</a>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Openingstijden</h3>
+      <table class="tijden">
+        <tr><th scope="row">Maandag</th><td>09:00 – 18:00</td></tr>
+        <tr><th scope="row">Dinsdag</th><td>09:00 – 18:00</td></tr>
+        <tr><th scope="row">Woensdag</th><td>09:00 – 18:00</td></tr>
+        <tr><th scope="row">Donderdag</th><td>Gesloten</td></tr>
+        <tr><th scope="row">Vrijdag</th><td>09:00 – 18:00</td></tr>
+        <tr><th scope="row">Zaterdag</th><td>Gesloten</td></tr>
+        <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
+      </table>
+      <address>Hazenhof 70<br>3451 LL Utrecht</address>
+      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hazenhof+70%2C+3451+LL+Utrecht">Plan je route in Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Trimsalon Viervoeters Vleuten, Hazenhof 70, 3451 LL Utrecht. <a href="tel:+31641604295">06 41604295</a></div>
+</footer>
+
+<div class="vast">
+  <a class="knop roze" href="https://wa.me/31641604295">App</a>
+  <a class="knop lijn" href="tel:+31641604295">Bel</a>
+</div>
+
+<script>
+  document.querySelectorAll('.klap a').forEach(function (a) {
+    a.addEventListener('click', function () { a.closest('details').open = false; });
+  });
+</script>
+</body>
+</html>
