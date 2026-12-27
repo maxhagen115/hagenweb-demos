@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IJzer's Barbier | Barbier in Deventer</title>
+<meta name="description" content="Barbier aan de Zwaluwenburg in Deventer. Knippen, baard trimmen en scheren met het mes. Bel 0570 546 792.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2315181A'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23D9A23B'%3EIJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { staal: { licht:'#E3E6E7', midden:'#C5CACC', donker:'#858D91' }, ijzer:'#15181A', goud:{ DEFAULT:'#D9A23B', hover:'#C48D28', diep:'#694707' } },
+  fontFamily: { kop:['Michroma','sans-serif'], sans:['Barlow','sans-serif'] }
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-size:18px;line-height:1.6}
+  .kop{font-family:Michroma,sans-serif;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+  .h2{font-size:clamp(1.5rem,3vw,2.5rem)}
+  :focus-visible{outline:3px solid #15181A;outline-offset:3px}
+  .donker :focus-visible,.donker:focus-visible{outline-color:#D9A23B}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:4px;background:#D9A23B;color:#15181A;font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;transition:background-color .15s}
+  .knop:hover{background:#C48D28}
+  .knop:active{transform:translateY(1px)}
+  .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .link:hover{text-decoration-thickness:2px}
+
+  /* Scheermes-snede: overal 8 graden (tan 8 = 0.1405) */
+  .hero-foto{height:36vh;min-height:230px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 14.05vw))}
+  @media (min-width:1024px){
+    .hero{--h:clamp(560px,85vh,780px);height:var(--h)}
+    .hero-foto{height:100%;clip-path:polygon(calc(var(--h)*.1405) 0,100% 0,100% 100%,0 100%)}
+  }
+  .snede-r{clip-path:polygon(0 0,100% 0,calc(100% - 10.54%) 100%,0 100%)} /* 4:3 */
+  .snede-l{clip-path:polygon(17.56% 0,100% 0,100% 100%,0 100%)}          /* 4:5 */
+  .kader{height:160px}
+  .kader-eerste{clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+  .kader-laatste{clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+  @media (min-width:768px){
+    .kader{height:260px}
+    .kader-eerste{clip-path:polygon(37px 0,100% 0,100% 100%,0 100%)}
+    .kader-laatste{clip-path:polygon(0 0,100% 0,calc(100% - 37px) 100%,0 100%)}
+  }
+  .kader{isolation:isolate}
+  .kader::after{content:"";position:absolute;inset:0;background:#858D91;mix-blend-mode:multiply}
+  .voet{clip-path:polygon(0 14.05vw,100% 0,100% 100%,0 100%);padding-top:calc(14.05vw + 24px)}
+
+  /* De stalen plaat */
+  .plaat{position:relative;border-radius:20px;overflow:hidden;
+    background:
+      repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px,rgba(21,24,26,.035) 3px 4px),
+      linear-gradient(115deg,#bfc4c7 0%,#d3d7d9 28%,#eef0f1 43%,#cdd1d3 58%,#b9bfc2 100%);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #858D91,0 0 0 1px #858D91,0 24px 48px -20px rgba(21,24,26,.45)}
+  .schroef{position:absolute;width:14px;height:14px;border-radius:50%;
+    background:linear-gradient(40deg,transparent 43%,#3d4346 45% 55%,transparent 57%),radial-gradient(circle at 35% 30%,#f7f8f8,#959da1 55%,#5d656a);
+    box-shadow:0 1px 1px rgba(255,255,255,.8),inset 0 0 1px #15181A}
+  .gravure{text-shadow:0 1px 0 rgba(255,255,255,.75)}
+  .glans{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);transform:translateX(-110%)}
+  @media (prefers-reduced-motion:no-preference){ .js .plaat.gezien .glans{animation:glans 1.5s ease-out 1 both} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  @keyframes glans{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+
+  .belbalk{transition:transform .2s}
+  .js .belbalk:not(.toon){transform:translateY(100%);visibility:hidden}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-staal-licht text-ijzer font-sans overflow-x-hidden">
+
+<div class="donker bg-ijzer text-staal-licht text-center text-[14px] py-1.5 px-3">
+  Demo voor IJzer's Barbier, gemaakt door <a href="https://hagenweb.nl" class="link text-goud">Hagenweb</a>
+</div>
+
+<header class="max-w-[1200px] mx-auto px-6 xl:px-0 h-[68px] lg:h-[88px] flex items-center justify-between gap-6">
+  <a href="#" class="kop text-[14px] lg:text-[17px] whitespace-nowrap border-y border-ijzer py-2">IJzer's Barbier</a>
+  <nav class="hidden lg:flex gap-9 font-medium">
+    <a href="#prijzen" class="hover:underline underline-offset-8">Prijzen</a>
+    <a href="#vak" class="hover:underline underline-offset-8">Het vak</a>
+    <a href="#tijden" class="hover:underline underline-offset-8">Openingstijden</a>
+    <a href="#contact" class="hover:underline underline-offset-8">Contact</a>
+  </nav>
+  <a href="tel:+31570546792" class="hidden lg:block link font-semibold tabular-nums">0570 546 792</a>
+  <a href="#prijzen" class="lg:hidden link font-semibold py-2">Prijzen</a>
+</header>
+
+<main>
+<section id="hero" class="hero relative flex flex-col lg:block">
+  <div class="hero-foto bg-ijzer lg:absolute lg:right-0 lg:top-0 lg:w-[58%]">
+    <img src="assets/stock-10.jpg" alt="Tondeuse werkt een fade bij langs de slaap" class="w-full h-full object-cover object-[48%_45%] lg:object-[50%_45%]">
+  </div>
+  <div class="relative max-w-[1200px] mx-auto w-full px-6 xl:px-0 -mt-6 lg:mt-0 pb-10 lg:pb-0 lg:h-full lg:flex lg:items-center">
+    <div class="lg:w-[43%] lg:pb-8">
+      <p class="font-semibold text-goud-diep">Barbier in Deventer</p>
+      <h1 class="kop mt-2 lg:mt-4 text-[2.3rem] sm:text-[3rem] lg:text-[clamp(2.6rem,4.9vw,4.4rem)]">IJzersterk<br>geknipt.</h1>
+      <p class="mt-3 lg:mt-7 max-w-[30rem] leading-[1.5] lg:text-[20px]">Een strakke coupe, een nette baard of glad geschoren met het mes. Bij IJzer's Barbier aan de Zwaluwenburg weet u vooraf wat het kost.</p>
+      <div class="mt-5 lg:mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8">
+        <a href="tel:+31570546792" class="knop lg:min-h-[64px] lg:text-[22px]">Bel 0570 546 792</a>
+        <a href="#prijzen" class="link font-medium self-center">Bekijk de prijzen</a>
+      </div>
+      <p class="mt-3 lg:mt-8 text-center sm:text-left text-[16px]"><strong class="font-semibold">4,9 op Google</strong>, 65 reviews</p>
+    </div>
+  </div>
+</section>
+
+<section id="prijzen" class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 xl:px-0 mt-6 lg:-mt-[50px] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,860px)] gap-8 lg:gap-14 items-start scroll-mt-4">
+  <p class="px-2 lg:px-0 lg:pt-[150px] text-[22px] leading-[1.45] font-medium max-w-[26rem]">Alles staat erop. Haar en baard in één keer? Dat vindt u hier ook.</p>
+  <div class="plaat px-6 py-12 sm:px-16 sm:py-16">
+    <span class="schroef left-4 top-4"></span><span class="schroef right-4 top-4"></span>
+    <span class="schroef left-4 bottom-4"></span><span class="schroef right-4 bottom-4"></span>
+    <h2 class="kop h2 gravure mb-6">Prijzen</h2>
+    <ul class="gravure text-[20px] sm:text-[23px] leading-[1.35] tabular-nums font-medium [&>li]:flex [&>li]:justify-between [&>li]:items-baseline [&>li]:gap-4 [&>li]:py-4 [&>li]:border-t [&>li]:border-staal-donker">
+      <li><span>Knippen</span><span class="whitespace-nowrap">€ 25</span></li>
+      <li><span>Knippen, kinderen t/m 12 jaar</span><span class="whitespace-nowrap">€ 20</span></li>
+      <li><span>Knippen en baard contouren</span><span class="whitespace-nowrap">€ 30</span></li>
+      <li><span>Knippen en baard trimmen</span><span class="whitespace-nowrap">€ 35</span></li>
+      <li><span>Knippen en baard scheren met het mes</span><span class="whitespace-nowrap">€ 40</span></li>
+      <li><span>Baard trimmen</span><span class="whitespace-nowrap">€ 10</span></li>
+      <li><span>Scheren met het mes</span><span class="whitespace-nowrap">€ 15</span></li>
+      <li class="border-b"><span>Contouren</span><span class="whitespace-nowrap">€ 5</span></li>
+    </ul>
+    <span class="glans" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section id="vak" class="max-w-[1200px] mx-auto px-6 xl:px-0 pt-24 lg:pt-36 scroll-mt-4">
+  <h2 class="kop h2 mb-10 lg:mb-14">Schaar, tondeuse, mes.</h2>
+  <div class="grid lg:grid-cols-12 gap-x-12 gap-y-10 lg:gap-y-24 items-center">
+    <img src="assets/stock-05.jpg" alt="Baard wordt met de schaar bijgewerkt" class="snede-r lg:col-span-7 w-full aspect-[4/3] object-cover object-[60%_50%]">
+    <div class="lg:col-span-5 space-y-10">
+      <div class="border-t border-staal-donker pt-5">
+        <h3 class="kop text-[1.25rem] mb-3">Knippen</h3>
+        <p class="max-w-[26rem]">Kort, lang of strak opgeschoren. U zegt hoe u het wilt, wij pakken de schaar of de tondeuse.</p>
+      </div>
+      <div class="border-t border-staal-donker pt-5">
+        <h3 class="kop text-[1.25rem] mb-3">Baard</h3>
+        <p class="max-w-[26rem]">Trimmen houdt de lengte in toom. Contouren zet de lijnen op wang en hals weer scherp.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-1 space-y-10">
+      <div class="border-t border-staal-donker pt-5">
+        <h3 class="kop text-[1.25rem] mb-3">Scheren</h3>
+        <p class="max-w-[26rem]">Met het mes, voor een glad resultaat. Los of samen met een knipbeurt.</p>
+      </div>
+      <div class="border-t border-staal-donker pt-5">
+        <h3 class="kop text-[1.25rem] mb-3">Kinderen</h3>
+        <p class="max-w-[26rem]">Tot en met 12 jaar knippen we voor € 20.</p>
+      </div>
+    </div>
+    <img src="assets/stock-11.jpg" alt="Scheermessen, kwast en opzetkammen op een handdoek" class="snede-l lg:col-span-5 lg:col-start-8 w-full aspect-[4/5] object-cover object-[25%_50%]">
+  </div>
+</section>
+
+<section class="max-w-[1200px] mx-auto px-6 xl:px-0 py-24 lg:py-32">
+  <h2 class="kop text-[1.4rem] lg:text-[1.75rem]">Hier komen jullie eigen foto's</h2>
+  <p class="mt-3 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="grid grid-cols-2 md:grid-cols-[5fr_4fr_3fr] gap-3">
+    <div class="kader kader-eerste relative col-span-2 md:col-span-1"><img src="assets/stock-03.jpg" alt="Voorbeeldfoto van een rij kappersstoelen" class="w-full h-full object-cover grayscale brightness-[1.7] contrast-[.9]"></div>
+    <div class="kader relative"><img src="assets/stock-04.jpg" alt="Voorbeeldfoto van kappersscharen in een leren holster" class="w-full h-full object-cover object-[50%_40%] grayscale brightness-[1.7] contrast-[.9]"></div>
+    <div class="kader kader-laatste relative"><img src="assets/stock-09.jpg" alt="Voorbeeldfoto van een fade van achteren" class="w-full h-full object-cover object-[40%_40%] grayscale brightness-[1.7] contrast-[.9]"></div>
+  </div>
+</section>
+
+<section class="bg-staal-midden">
+  <div class="max-w-[1200px] mx-auto px-6 xl:px-0 pt-20 pb-8 lg:pt-28 lg:pb-4 grid lg:grid-cols-[7fr_5fr] gap-16 lg:gap-24">
+    <div id="tijden" class="scroll-mt-6">
+      <h2 class="kop h2 mb-8">Openingstijden</h2>
+      <dl class="[&>div]:flex [&>div]:flex-col sm:[&>div]:flex-row sm:[&>div]:items-baseline [&>div]:justify-between [&>div]:gap-x-4 [&>div]:py-4 [&>div]:border-t [&>div]:border-staal-donker [&_dd]:font-kop [&_dd]:tracking-[-.03em] [&_dd]:text-[1.15rem] lg:[&_dd]:text-[1.4rem]">
+        <div><dt>Maandag</dt><dd>11:00 tot 18:00</dd></div>
+        <div><dt>Dinsdag t/m donderdag</dt><dd>09:00 tot 18:00</dd></div>
+        <div><dt>Vrijdag</dt><dd>09:00 tot 20:00</dd></div>
+        <div><dt>Zaterdag</dt><dd>09:00 tot 16:30</dd></div>
+        <div><dt>Zondag</dt><dd>gesloten</dd></div>
+      </dl>
+      <p class="mt-5 font-medium">Overdag geen tijd? Op vrijdag zijn we tot acht uur open.</p>
+    </div>
+    <div id="contact" class="scroll-mt-6">
+      <h2 class="kop h2 mb-8">Tot aan de Zwaluwenburg</h2>
+      <address class="not-italic text-[22px] leading-[1.5]">Zwaluwenburg 17<br>7423 DW Deventer</address>
+      <a href="tel:+31570546792" class="knop mt-8 w-full sm:w-auto">Bel 0570 546 792</a>
+      <p class="mt-6"><a href="mailto:info@ijzersbarbier.nl" class="link">info@ijzersbarbier.nl</a></p>
+      <p class="mt-3"><a href="https://www.google.com/maps/search/?api=1&query=Zwaluwenburg+17%2C+7423+DW+Deventer" class="link font-medium">Plan uw route</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-staal-midden">
+  <div class="voet donker bg-ijzer text-staal-midden">
+    <div class="max-w-[1200px] mx-auto px-6 xl:px-0 pb-[112px] lg:pb-14">
+      <p class="kop text-[clamp(1.6rem,6.4vw,5rem)] whitespace-nowrap">IJzer's Barbier</p>
+      <div class="mt-8 pt-6 border-t border-staal-donker/50 flex flex-col md:flex-row gap-2 md:gap-12">
+        <span>Zwaluwenburg 17, 7423 DW Deventer</span>
+        <a href="tel:+31570546792" class="link tabular-nums">0570 546 792</a>
+        <a href="mailto:info@ijzersbarbier.nl" class="link">info@ijzersbarbier.nl</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="belbalk" class="belbalk donker lg:hidden fixed inset-x-0 bottom-0 z-50 bg-ijzer p-3">
+  <a href="tel:+31570546792" class="knop w-full">Bel 0570 546 792</a>
+</div>
+
+<script>
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const balk = document.getElementById('belbalk');
+  new IntersectionObserver(([e]) => balk.classList.toggle('toon', !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(document.getElementById('hero'));
+  const plaat = document.querySelector('.plaat');
+  const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { plaat.classList.add('gezien'); o.disconnect(); } }, { threshold: .35 });
+  o.observe(plaat);
+}
+</script>
+</body>
+</html>

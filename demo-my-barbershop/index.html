@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Barbershop, barbier in Deventer</title>
+<meta name="description" content="MY Barbershop aan het Mariënburghplein 7 in Deventer. Knippen, scheren en trimmen. Bel 0570 442 364.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%237D0A33'/%3E%3Ctext x='32' y='45' font-family='cursive' font-weight='700' font-size='38' text-anchor='middle' fill='%23E0C88F'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Zilla+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--bordeaux:#7D0A33;--diep:#5A0624;--goud:#E0C88F;--inkt:#2A2423;--grijs:#EDF0F2;--rand:clamp(20px,6vw,96px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Zilla Slab',Rockwell,serif;font-size:18px;line-height:1.55;color:var(--inkt);background:#fff;overflow-x:hidden}
+  @media(min-width:900px){body{font-size:19px}}
+  a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+  a:focus-visible{outline:3px solid #2196CF;outline-offset:3px}
+  .script{font-family:'Oleo Script',cursive;font-weight:700;line-height:1}
+  .kop{font-size:clamp(2.4rem,4.5vw,4rem);text-wrap:balance}
+  .merk{font-size:1.9rem;color:var(--goud);text-decoration:none;white-space:nowrap}
+  p{max-width:60ch}
+  img{display:block}
+  .foto{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+
+  .demo{background:var(--diep);color:#fff;text-align:center;font-size:14px;line-height:1.3;padding:8px 12px}
+
+  .top{background:var(--bordeaux);color:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .kopbalk{display:flex;justify-content:space-between;align-items:center;padding:18px var(--rand)}
+  .nav{display:none;gap:34px;align-items:center}
+  .nav a{text-decoration:none}
+  .nav a:hover{text-decoration:underline}
+  .hero{display:flex;flex-direction:column}
+  .hero-tekst{padding:14px var(--rand) 0}
+  .plek{font-weight:500;line-height:1.35;max-width:44ch;text-wrap:balance}
+  .h1{font-size:clamp(3.5rem,8vw,7.5rem);margin:14px 0 16px;max-width:8.5em;text-wrap:balance}
+  .intro{max-width:34ch}
+  .knop{display:inline-flex;justify-content:center;align-items:center;background:var(--goud);color:var(--inkt);font-weight:600;font-size:1.3rem;border-radius:999px;padding:17px 38px;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .2s}
+  .knop:hover{background:#ecd9aa}
+  .acties{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
+  .score{font-size:16px;margin-top:14px}
+  .embleem{width:115vw;height:auto;display:block;margin-top:14px}
+  @media(min-width:900px){
+    .nav{display:flex}
+    .top{height:calc(100dvh - 35px);min-height:600px;max-height:1000px}
+    .hero{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:24px;padding-right:calc(var(--rand) / 2)}
+    .hero-tekst{padding:0 0 4vh var(--rand)}
+    .embleem{width:min(48vw, calc((100dvh - 120px) * .93), 850px);margin:0 0 2vh}
+  }
+
+  .sectie{padding:clamp(64px,9vw,128px) 0}
+  .binnen{padding-left:var(--rand);padding-right:var(--rand)}
+  .dienst{display:flex;flex-direction:column;gap:28px;margin-top:56px}
+  .naam{font-size:clamp(4.2rem,11vw,10rem);color:var(--bordeaux)}
+  .dienst p{margin-top:14px;max-width:30ch;font-size:1.15em}
+  .half{width:min(62vw,340px);aspect-ratio:1/2;overflow:hidden;flex:none;align-self:flex-end;border-radius:999px 0 0 999px}
+  .rond{border-radius:50%;overflow:hidden;aspect-ratio:1;width:min(78vw,380px);flex:none;align-self:flex-start}
+  .slot{margin-top:64px;font-size:1.15em}
+  .slot a{color:var(--bordeaux);font-weight:600;white-space:nowrap}
+  @media(min-width:900px){
+    .dienst{flex-direction:row;align-items:center;justify-content:space-between;margin-top:24px}
+    .half{width:min(27vw,350px);align-self:center}
+    .dienst .tekst{flex:0 1 auto;min-width:0}
+    .knippen{margin-top:8px}
+    .knippen .tekst{padding-left:var(--rand);align-self:flex-start;padding-top:80px}
+    .scheren{flex-direction:row-reverse;justify-content:flex-end;gap:8vw;margin-top:-40px;padding-left:12vw}
+    .rond{width:min(26vw,360px);align-self:center}
+    .trimmen{margin-top:-20px}
+    .trimmen .tekst{padding-left:18vw}
+    .trimmen .half{width:min(26vw,340px)}
+  }
+
+  .tijden{background:var(--grijs)}
+  .tijden .binnen{display:grid;gap:44px}
+  .tijden h2{color:var(--bordeaux)}
+  .week{list-style:none;font-variant-numeric:tabular-nums}
+  .week li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;padding:11px 0}
+  .dag{font-weight:600}
+  .tijd{text-align:right}
+  .as{grid-column:1/-1;height:16px;display:block}
+  .balk{display:block;height:100%;background:var(--bordeaux)}
+  .vrijdag{background:repeating-linear-gradient(45deg,#D9272E 0 10px,#fff 10px 20px,#2196CF 20px 30px,#fff 30px 40px)}
+  @media(min-width:900px){
+    .tijden .binnen{grid-template-columns:5fr 7fr;gap:6vw;align-items:center}
+    .week li{grid-template-columns:8.5em 1fr 7.5em}
+    .week li>.as{grid-column:2;grid-row:1;height:22px}
+    .week li>.tijd{grid-column:3;grid-row:1}
+  }
+
+  .eigen{text-align:center;padding:clamp(56px,7vw,96px) 16px}
+  .eigen h2{font-size:clamp(2rem,3vw,2.6rem);color:var(--bordeaux)}
+  .eigen p{margin:10px auto 0}
+  .drie{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,40px);margin-top:36px}
+  .kader{position:relative;width:min(28vw,200px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bordeaux);isolation:isolate}
+  .kader.groot{width:min(36vw,270px)}
+  .kader::after{content:"";position:absolute;inset:0;background:var(--bordeaux);mix-blend-mode:screen;opacity:.75}
+  .kader img{filter:grayscale(1) contrast(1.08) brightness(.95)}
+
+  .contact{background:var(--bordeaux);color:#fff}
+  .contact .binnen{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+  .contact-grid{display:grid;gap:40px;margin-top:44px}
+  address{font-style:normal;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.3;font-weight:500}
+  .route{display:inline-block;margin-top:18px}
+  .bel{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+  @media(min-width:900px){.contact-grid{grid-template-columns:7fr 5fr;align-items:center}}
+  .paal{height:28px;background:repeating-linear-gradient(45deg,#D9272E 0 18px,#fff 18px 36px,#2196CF 36px 54px,#fff 54px 72px)}
+
+  footer{background:var(--diep);color:#fff;font-size:16px;padding:28px var(--rand);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+  .belbalk{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:0;padding:16px}
+  .belbalk.weg{display:none}
+  @media(max-width:899px){footer{padding-bottom:100px}}
+  @media(min-width:900px){.belbalk{display:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="demo">Demo voor MY Barbershop, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+
+<div class="top">
+  <header class="kopbalk">
+    <a class="merk script" href="#">My Barbershop</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#diensten">Diensten</a>
+      <a href="#openingstijden">Openingstijden</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:0570442364">0570 442 364</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tekst">
+      <p class="plek">Barbier aan het Mariënburghplein in Deventer</p>
+      <h1 class="h1 script">Scherp de deur uit.</h1>
+      <p class="intro">Uw haar netjes geknipt, uw baard strak in vorm. Bel ons, kies een moment dat u uitkomt en neem plaats in de stoel.</p>
+      <div class="acties">
+        <a class="knop" id="heroknop" href="tel:0570442364">Bel 0570 442 364</a>
+        <a href="#openingstijden">Bekijk de openingstijden</a>
+      </div>
+      <p class="score">4,9 op Google uit 77 reviews</p>
+    </div>
+
+    <svg class="embleem" viewBox="0 0 700 700" role="img" aria-label="Scheermes langs een baard, tussen twee barberpalen">
+      <defs>
+        <clipPath id="cirkel"><circle cx="350" cy="350" r="270"/></clipPath>
+        <pattern id="paalL" class="banen" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="64" height="64" fill="#fff"/><rect width="16" height="64" fill="#D9272E"/><rect x="32" width="16" height="64" fill="#2196CF"/>
+        </pattern>
+        <pattern id="paalR" class="banen" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="64" height="64" fill="#fff"/><rect width="16" height="64" fill="#D9272E"/><rect x="32" width="16" height="64" fill="#2196CF"/>
+        </pattern>
+      </defs>
+      <image href="assets/stock-02.jpg" x="13.6" y="80" width="805.7" height="540" clip-path="url(#cirkel)" preserveAspectRatio="none" style="filter:grayscale(1) contrast(1.08)"/>
+      <path d="M145.6 593.6 A318 318 0 0 1 145.6 106.4" fill="none" stroke="url(#paalL)" stroke-width="40"/>
+      <path d="M554.4 106.4 A318 318 0 0 1 554.4 593.6" fill="none" stroke="url(#paalR)" stroke-width="40"/>
+      <g fill="#2A2423" stroke="#E0C88F" stroke-width="2">
+        <rect transform="rotate(130 350 350)" x="640" y="327" width="56" height="24" rx="7"/>
+        <rect transform="rotate(230 350 350)" x="640" y="349" width="56" height="24" rx="7"/>
+        <rect transform="rotate(-50 350 350)" x="640" y="327" width="56" height="24" rx="7"/>
+        <rect transform="rotate(50 350 350)" x="640" y="349" width="56" height="24" rx="7"/>
+      </g>
+    </svg>
+  </section>
+</div>
+
+<main>
+  <section id="diensten" class="sectie">
+    <h2 class="kop script binnen" style="color:var(--bordeaux)">Waar komt u voor?</h2>
+
+    <article class="dienst knippen">
+      <div class="tekst binnen">
+        <h3 class="naam script">Knippen</h3>
+        <p>Kort, opgeschoren of juist wat langer. U vertelt hoe u het wilt, wij pakken de schaar en de tondeuse.</p>
+      </div>
+      <div class="half"><img class="foto" src="assets/stock-03.jpg" alt="Haarlijn die met een mes wordt bijgewerkt" style="object-position:60% 50%"></div>
+    </article>
+
+    <article class="dienst scheren">
+      <div class="tekst binnen">
+        <h3 class="naam script">Scheren</h3>
+        <p>Glad of met strakke lijnen. Even achterover en het mes doet de rest.</p>
+      </div>
+      <div class="rond"><img class="foto" src="assets/stock-05.jpg" alt="Scheerkom, kwast en scheermessen" style="object-position:25% 55%"></div>
+    </article>
+
+    <article class="dienst trimmen">
+      <div class="tekst binnen">
+        <h3 class="naam script">Trimmen</h3>
+        <p>Uw baard op lengte en weer in model. Ook als hij een tijdje zijn eigen gang is gegaan.</p>
+      </div>
+      <div class="half"><img class="foto" src="assets/stock-04.jpg" alt="Baard die met een schaar wordt getrimd" style="object-position:65% 55%"></div>
+    </article>
+
+    <p class="slot binnen">Benieuwd naar de prijs? Bel ons gerust: <a href="tel:0570442364">0570 442 364</a></p>
+  </section>
+
+  <section id="openingstijden" class="sectie tijden">
+    <div class="binnen">
+      <div>
+        <h2 class="kop script">Op vrijdag knippen we door tot acht uur</h2>
+        <p style="margin-top:22px">Handig na het werk. Op zaterdag kunt u tot vijf uur terecht.</p>
+      </div>
+      <ul class="week">
+        <li><span class="dag">maandag</span><span class="tijd">09:00–18:00</span><span class="as" aria-hidden="true"><span class="balk" style="width:81.8%"></span></span></li>
+        <li><span class="dag">dinsdag</span><span class="tijd">09:00–18:00</span><span class="as" aria-hidden="true"><span class="balk" style="width:81.8%"></span></span></li>
+        <li><span class="dag">woensdag</span><span class="tijd">09:00–18:00</span><span class="as" aria-hidden="true"><span class="balk" style="width:81.8%"></span></span></li>
+        <li><span class="dag">donderdag</span><span class="tijd">09:00–18:00</span><span class="as" aria-hidden="true"><span class="balk" style="width:81.8%"></span></span></li>
+        <li><span class="dag">vrijdag</span><span class="tijd">09:00–20:00</span><span class="as" aria-hidden="true"><span class="balk vrijdag" style="width:100%"></span></span></li>
+        <li><span class="dag">zaterdag</span><span class="tijd">09:00–17:00</span><span class="as" aria-hidden="true"><span class="balk" style="width:72.7%"></span></span></li>
+        <li><span class="dag">zondag</span><span class="tijd">gesloten</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="eigen">
+    <h2 class="script">Hier komen jullie eigen foto's</h2>
+    <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="drie">
+      <div class="kader"><img class="foto" src="assets/stock-10.jpg" alt="" style="object-position:62% 50%"></div>
+      <div class="kader groot"><img class="foto" src="assets/stock-07.jpg" alt="" style="object-position:55% 55%"></div>
+      <div class="kader"><img class="foto" src="assets/stock-11.jpg" alt="" style="object-position:50% 45%"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="binnen">
+      <h2 class="kop script">Tot zo, op het Mariënburghplein.</h2>
+      <div class="contact-grid">
+        <div>
+          <address>Mariënburghplein 7<br>7415 BR Deventer</address>
+          <a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mari%C3%ABnburghplein+7%2C+7415+BR+Deventer" target="_blank" rel="noopener">Plan uw route</a>
+        </div>
+        <div class="bel">
+          <a class="knop" href="tel:0570442364">Bel 0570 442 364</a>
+          <a href="mailto:info@mybarbershop.nl">info@mybarbershop.nl</a>
+        </div>
+      </div>
+    </div>
+    <div class="paal" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="merk script">My Barbershop</span>
+  <span>Mariënburghplein 7, 7415 BR Deventer</span>
+  <a href="tel:0570442364">0570 442 364</a>
+  <a href="mailto:info@mybarbershop.nl">info@mybarbershop.nl</a>
+</footer>
+
+<a class="knop belbalk" id="belbalk" href="tel:0570442364">Bel 0570 442 364</a>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.getElementById('belbalk').classList.toggle('weg', e[0].isIntersecting);
+    }).observe(document.getElementById('heroknop'));
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var banen = document.querySelectorAll('.banen'), start;
+    requestAnimationFrame(function stap(t) {
+      start = start || t;
+      var p = Math.min((t - start) / 3000, 1), x = 128 * (1 - Math.pow(1 - p, 3));
+      banen.forEach(function (b, i) { b.setAttribute('patternTransform', 'rotate(' + (i ? -45 : 45) + ') translate(' + x + ')'); });
+      if (p < 1) requestAnimationFrame(stap);
+    });
+  }
+</script>
+</body>
+</html>
