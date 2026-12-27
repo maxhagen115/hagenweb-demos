@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Naeva | Kapper in de Krommestraat, Amersfoort</title>
+<meta name="description" content="Studio Naeva, kapper in de Krommestraat in Amersfoort. Knippen, highlights, balayage en full bleach. Maak een afspraak.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bordeaux:#661D25;--diep:#451117;--roze:#FFE6E5;--licht:#FFF5F4;--midden:#F3C6C6;--tekst:#3A1418}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--tekst);background:var(--licht)}
+p{max-width:60ch}
+.kop{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+.h1{font-size:clamp(2.3rem,11.4vw,4.6rem)}
+.h2{font-size:clamp(2.1rem,4vw,3.6rem);margin-bottom:24px}
+.h3{font-size:1.75rem;line-height:1.1;margin-bottom:8px}
+.wrap{width:100%;max-width:1288px;margin:0 auto;padding:0 24px}
+.sectie{padding:72px 0}
+.donker{background:var(--bordeaux);color:var(--roze)}
+.link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:500}
+.link:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:2px;font-weight:600;font-size:18px;cursor:pointer;transition:background-color .2s,color .2s}
+.btn.op-donker{background:var(--roze);color:var(--bordeaux)}
+.btn.op-donker:hover{background:#fff}
+.btn.op-licht{background:var(--bordeaux);color:var(--roze)}
+.btn.op-licht:hover{background:var(--diep)}
+
+.demo{background:var(--diep);color:var(--roze);font-size:13px;text-align:center;padding:7px 16px}
+header a.menu:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* hero */
+.eerste{display:flex;flex-direction:column}
+.hero{display:flex;flex-direction:column;flex:1}
+.hero-tekst{padding-top:20px;padding-bottom:28px}
+.hero-foto{position:relative;height:300px;overflow:hidden;clip-path:polygon(0 0,100% 56px,100% 100%,0 100%)}
+.hero-foto img,.band img{width:100%;height:100%;object-fit:cover}
+.hero-foto img{object-position:72% 40%}
+.hero-foto::after,.band-foto::after{content:"";position:absolute;inset:0;background:var(--bordeaux);mix-blend-mode:multiply;opacity:.15;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero-foto img{animation:schuif .9s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes schuif{from{transform:translateX(48px) scale(1.08)}to{transform:none}}
+
+/* foto's met schuine onderrand */
+.knip{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 86%)}
+
+/* kleurkaart */
+.kaart{display:grid;gap:40px;margin-top:40px}
+.lok{height:88px;width:var(--mob);margin-bottom:16px;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 100%,0 100%);
+  background-image:
+    repeating-linear-gradient(var(--draai),transparent 0 3px,var(--streep) 3px 4px,transparent 4px 9px),
+    repeating-linear-gradient(var(--draai),transparent 0 11px,rgba(0,0,0,.14) 11px 13px,transparent 13px 17px),
+    repeating-linear-gradient(var(--draai),transparent 0 19px,var(--glans) 19px 23px,transparent 23px 31px),
+    linear-gradient(var(--loop),var(--van),var(--tot))}
+.lok{--draai:180deg;--loop:90deg;--streep:rgba(255,230,210,.13);--glans:rgba(255,230,210,.07)}
+
+/* band */
+.band-foto{position:relative;height:340px}
+.band img{object-position:40% 45%}
+.band-foto::after{opacity:.25}
+.band-vlak{position:relative;z-index:1;margin-top:-48px;padding:36px 28px 40px;max-width:600px}
+
+.kader{position:relative;aspect-ratio:3/5;max-height:300px;width:100%;overflow:hidden;background:var(--bordeaux);clip-path:polygon(0 0,100% 0,100% 100%,0 86%);isolation:isolate}
+.kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.78) contrast(1.35);mix-blend-mode:screen}
+.kader::after{content:"";position:absolute;inset:0;background:var(--roze);mix-blend-mode:multiply}
+
+label{display:block;font-weight:500;font-size:15px;margin-bottom:4px}
+.veld{display:block;width:100%;background:var(--licht);color:var(--tekst);border:2px solid transparent;border-radius:2px;padding:12px 14px;font:inherit}
+.veld:focus{border-color:var(--midden);outline:3px solid var(--roze);outline-offset:2px}
+
+.woordmerk{font-size:clamp(3rem,14.2vw,11.6rem);white-space:nowrap;line-height:1.1}
+.onderbalk.weg{visibility:hidden}
+.onderbalk{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--diep)}
+body{padding-bottom:76px}
+
+@media (min-width:640px){
+  .kader{aspect-ratio:4/5}
+}
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .onderbalk{display:none}
+  .wrap{padding:0 40px}
+  .sectie{padding:112px 0}
+}
+@media (min-width:1024px){
+  .eerste{height:100svh;min-height:620px;max-height:940px}
+  .hero{position:relative;justify-content:center;min-height:0}
+  .hero-tekst{padding-top:0;padding-bottom:32px}
+  .hero-tekst>div{max-width:min(560px,43vw)}
+  .h1{font-size:clamp(2.9rem,5.3vw,5.1rem)}
+  .hero-foto{position:absolute;top:0;right:0;bottom:0;width:58%;height:auto;clip-path:polygon(0 0,100% 0,100% 100%,26% 100%)}
+  .hero-foto img{object-position:85% 50%}
+  .kaart{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;align-items:start}
+  .lok{width:100%;height:var(--lang);margin-bottom:24px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 88px));--draai:91deg;--loop:180deg}
+  .band-foto{height:520px}
+  .band-vlak{margin-top:-80px;padding:48px 56px 52px 40px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="eerste donker">
+  <div class="demo">Demo voor Studio Naeva, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></div>
+  <header class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 md:py-4">
+    <a href="#" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" width="44" height="44" alt="" class="rounded-full ring-1 ring-[#FFE6E5]/50">
+      <span class="kop text-[26px]">Studio Naeva</span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="flex gap-4 sm:gap-6 md:gap-9 whitespace-nowrap text-[15px] md:text-base">
+      <a class="menu py-1" href="#behandelingen">Behandelingen</a>
+      <a class="menu py-1" href="#team">Simone en Jade</a>
+      <a class="menu py-1" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="wrap hero-tekst">
+      <div>
+        <p class="font-medium mb-3 md:mb-5">Kapper in de Krommestraat, Amersfoort</p>
+        <h1 class="kop h1"><span class="block">Jij droomt het,</span> <span class="block">wij kleuren het.</span></h1>
+        <p class="mt-4 md:mt-7 max-w-[46ch]">Van een frisse coupe tot highlights, balayage of helemaal wit. Bij Studio Naeva kijken we eerst samen naar je haar en kiezen we daarna wat bij je past.</p>
+        <div class="mt-6 md:mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a class="btn op-donker w-full sm:w-auto" href="mailto:info@studionaeva.nl?subject=Afspraak%20maken">Maak een afspraak</a>
+          <a class="link" href="#behandelingen">Bekijk de behandelingen</a>
+        </div>
+        <p class="mt-5 text-[15px]">4,9 op Google, uit 86 reviews</p>
+      </div>
+    </div>
+    <div class="hero-foto"><img src="assets/stock-12.jpg" alt="Handen van een kapper die lang bruin haar opsteken" fetchpriority="high"></div>
+  </main>
+</div>
+
+<section id="behandelingen" class="sectie">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-20 items-center">
+    <div class="lg:col-span-5"><img class="knip" src="assets/stock-08.jpg" alt="Nat donker haar wordt met kam en schaar geknipt"></div>
+    <div class="lg:col-span-7">
+      <h2 class="kop h2">Kort, lang of vol krullen</h2>
+      <p class="text-[19px] !max-w-[46ch]">We knippen dames en heren. In de stoel kijken we eerst samen naar wat je wilt met je coupe. Welk haartype je ook hebt: schuif gezellig aan.</p>
+      <p class="mt-8"><a class="btn op-licht" href="mailto:info@studionaeva.nl?subject=Afspraak%20maken">Maak een afspraak</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="pb-[72px] md:pb-[112px]" aria-labelledby="kleur">
+  <div class="wrap">
+    <h2 id="kleur" class="kop h2">Hoe ver wil je gaan met kleur?</h2>
+    <p>Van je uitgroei bijwerken tot een wit canvas. Twijfel je nog? Dan kiezen we samen.</p>
+    <div class="kaart">
+      <article>
+        <div class="lok" aria-hidden="true" style="--van:#2E1A17;--tot:#5A2F25;--lang:260px;--mob:55%"></div>
+        <h3 class="kop h3">Verfbehandeling</h3>
+        <p>Voor het bijwerken van je uitgroei, een volledige kleuring of het opfrissen van je toner.</p>
+      </article>
+      <article>
+        <div class="lok" aria-hidden="true" style="--van:#5B3A29;--tot:#6E4A34;--streep:#D9B380;--glans:rgba(217,179,128,.45);--lang:320px;--mob:70%"></div>
+        <h3 class="kop h3">Highlights</h3>
+        <p>Een verzamelnaam voor meerdere technieken. We kijken samen welke jou naar je haardroom brengt.</p>
+      </article>
+      <article>
+        <div class="lok" aria-hidden="true" style="--van:#4A2C20;--tot:#DDAF77;--lang:380px;--mob:85%"></div>
+        <h3 class="kop h3">Freehand</h3>
+        <p>Balayage en painting, uit de vrije hand gezet. Een zomers effect waar je weinig onderhoud aan hebt.</p>
+      </article>
+      <article>
+        <div class="lok" aria-hidden="true" style="--van:#F4EEE6;--tot:#EDB7C4;--streep:rgba(150,100,90,.18);--glans:rgba(255,255,255,.55);--lang:440px;--mob:100%"></div>
+        <h3 class="kop h3">Full bleach</h3>
+        <p>Van aanzet tot punt wit, of liever roze. Ook voor je uitgroei. De prijs is op maat en hangt af van lengte en dikte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-foto"><img src="assets/stock-10.jpg" alt="Kleuring wordt pluk voor pluk in het haar aangebracht" loading="lazy"></div>
+  <div class="wrap">
+    <div class="band-vlak donker">
+      <h2 class="kop h2">Eerst kijken, dan pas kleuren</h2>
+      <p>Vertel wat je in je hoofd hebt. We bespreken je haarwens, bepalen wat jouw haar daarvoor nodig heeft en kiezen dan pas de techniek.</p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sectie mt-12 md:mt-16" style="background:var(--midden)">
+  <div class="wrap">
+    <h2 class="kop h2">Bij wie zit je in de stoel?</h2>
+    <div class="grid gap-14 md:grid-cols-12 md:gap-16 mt-12">
+      <article class="md:col-span-7 border-t border-[#661D25] pt-8">
+        <h3 class="kop text-[clamp(2.4rem,4.6vw,4.2rem)] text-[#661D25]">Simone den Ouden</h3>
+        <p class="mt-6 text-[19px] !max-w-[48ch]">Simone is kleurspecialist met jarenlange ervaring. Met painting- en folietechnieken maakt Simone een kleur die bij jou past, van een zachte nuance tot een uitgesproken colorblock.</p>
+      </article>
+      <article lang="en" class="md:col-span-5 md:mt-[72px] border-t border-[#661D25] pt-8">
+        <h3 class="kop text-[clamp(2.4rem,4.6vw,4.2rem)] text-[#661D25]">Jade Minor</h3>
+        <p class="mt-6">Moved from Florida to the Netherlands. Expats, neighbours and new Dutch friends are all welcome in her chair.</p>
+        <p class="mt-5"><a class="link" href="mailto:info@studionaeva.nl?subject=Appointment">Book in English</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16 items-center">
+    <div class="lg:col-span-5">
+      <h2 class="kop h2 lg:!text-[2.9rem]">Hier komen jullie eigen foto's</h2>
+      <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-3 gap-3 md:gap-5">
+      <div class="kader"><img src="assets/stock-01.jpg" alt="Voorbeeldfoto van opgestoken blond haar" style="object-position:35% 50%"></div>
+      <div class="kader"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto van föhnen met een ronde borstel" style="object-position:60% 50%"></div>
+      <div class="kader"><img src="assets/stock-06.jpg" alt="Voorbeeldfoto van kappersscharen en kammen" style="object-position:50% 60%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie donker">
+  <div class="wrap">
+    <h2 class="kop h2">Tot in de Krommestraat</h2>
+    <div class="grid gap-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-16 mt-12">
+      <form id="formulier" class="md:col-span-2 lg:col-span-6 space-y-4" action="mailto:info@studionaeva.nl?subject=Afspraak%20maken" method="post" enctype="text/plain">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label for="naam">Naam</label><input class="veld" id="naam" name="Naam" autocomplete="name" required></div>
+          <div><label for="email">E-mail</label><input class="veld" id="email" name="E-mail" type="email" autocomplete="email" required></div>
+        </div>
+        <div><label for="wens">Je haarwens</label><textarea class="veld" id="wens" name="Haarwens" rows="4" required></textarea></div>
+        <button class="btn op-donker w-full sm:w-auto" type="submit">Verstuur je aanvraag</button>
+        <p class="text-[14px]">Met deze knop opent je eigen mailprogramma. Verstuur daar het bericht om je aanvraag af te ronden.</p>
+      </form>
+      <div class="lg:col-span-3">
+        <h3 class="kop h3 !mb-4">Openingstijden</h3>
+        <dl class="grid grid-cols-[auto_auto] justify-start gap-x-6 gap-y-1 tabular-nums">
+          <dt>Maandag</dt><dd>gesloten</dd>
+          <dt>Dinsdag</dt><dd>09:00-18:00</dd>
+          <dt>Woensdag</dt><dd>09:00-18:00</dd>
+          <dt>Donderdag</dt><dd>09:00-20:00</dd>
+          <dt>Vrijdag</dt><dd>09:00-18:00</dd>
+          <dt>Zaterdag</dt><dd>09:00-18:00</dd>
+          <dt>Zondag</dt><dd>gesloten</dd>
+        </dl>
+      </div>
+      <div class="lg:col-span-3">
+        <h3 class="kop h3 !mb-4">Adres</h3>
+        <address class="not-italic">Krommestraat 73<br>3811 CB Amersfoort</address>
+        <p class="mt-3"><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Krommestraat+73%2C+3811+CB+Amersfoort">Plan je route</a></p>
+        <p class="mt-3"><a class="link break-all" href="mailto:info@studionaeva.nl">info@studionaeva.nl</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#451117] text-[#FFE6E5] pt-12 pb-8 overflow-hidden">
+  <div class="wrap">
+    <p class="kop woordmerk !max-w-none">Studio Naeva</p>
+    <div class="mt-6 flex flex-wrap gap-x-10 gap-y-2 text-[15px] border-t border-[#FFE6E5]/30 pt-6">
+      <span>Krommestraat 73, 3811 CB Amersfoort</span>
+      <a class="link" href="mailto:info@studionaeva.nl">info@studionaeva.nl</a>
+      <a class="link" href="https://studionaeva.nl/privacybeleid/">Privacybeleid</a>
+    </div>
+  </div>
+</footer>
+
+<div class="onderbalk"><a class="btn op-donker w-full" href="mailto:info@studionaeva.nl?subject=Afspraak%20maken">Maak een afspraak</a></div>
+
+<script>
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (e) {
+    document.querySelector('.onderbalk').classList.toggle('weg', e[0].isIntersecting);
+  }).observe(document.querySelector('.hero .btn'));
+}
+document.getElementById('formulier').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = f.wens.value + '\n\nGroet,\n' + f.naam.value + '\n' + f.email.value;
+  location.href = 'mailto:info@studionaeva.nl?subject=Afspraak%20maken&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

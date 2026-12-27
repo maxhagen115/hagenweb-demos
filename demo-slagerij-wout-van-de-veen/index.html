@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slagerij Wout van de Veen, meesterslager in Ederveen</title>
+<meta name="description" content="Zelf slachtende slager aan de Hoofdweg 150 in Ederveen. Bekijk de openingstijden of bel 0318 572 206.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { zwart:'#100F0A', rood:'#A31B32', rooddonker:'#861328', vet:'#F6E9E7', inkt:'#2A2320', blos:'#E9D6D3' },
+  fontFamily: { kop:['"League Gothic"','"Arial Narrow"','sans-serif'], tekst:['"Libre Franklin"','system-ui','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  html { scroll-behavior:smooth; }
+  body { @apply font-tekst text-inkt bg-white text-[17px] md:text-[18px] leading-[1.6] overflow-x-hidden; }
+  h1,h2,h3,.kop { @apply font-kop font-normal; line-height:.95; }
+  h2 { font-size:clamp(2.75rem,5vw,4.5rem); text-wrap:balance; }
+  .wrap { @apply max-w-[1240px] mx-auto px-5 md:px-8; }
+  .sectie { @apply py-[72px] lg:py-[128px]; }
+  .knop { @apply inline-flex items-center justify-center min-h-[56px] px-8 rounded-[2px] bg-rood text-white font-semibold transition-colors hover:bg-rooddonker; }
+  .link { @apply underline underline-offset-[6px] decoration-2 decoration-rood hover:decoration-current; }
+  .boog { border-radius:50% 50% 0 0 / 12% 12% 0 0; overflow:hidden; }
+  .logo { filter:invert(1); mix-blend-mode:screen; }
+  a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+  .duo { @apply relative boog bg-rood; }
+  .duo img { @apply w-full h-full object-cover; filter:grayscale(1) contrast(1.15) brightness(1.9); }
+  .duo::after { content:""; position:absolute; inset:0; background:#A31B32; mix-blend-mode:multiply; }
+
+  /* Worsten: 32px per uur, bovenkant = 07:30. --van en --duur in uren. */
+  .worst { @apply absolute bg-rood rounded-full; background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.14) 34%,rgba(255,255,255,0) 55%,rgba(0,0,0,.3)); }
+  .touw { @apply absolute bg-inkt; }
+  @screen lg {
+    .worst { left:50%; width:64px; margin-left:-32px; top:calc(var(--van) * 32px); height:calc(var(--duur) * 32px); }
+    .touw { left:50%; width:2px; margin-left:-1px; top:calc(var(--van) * 32px); height:calc(var(--duur) * 32px); }
+  }
+  @media (max-width:1023px) {
+    .worst { top:2px; height:24px; left:calc(var(--van) / 10.5 * 100%); width:calc(var(--duur) / 10.5 * 100%); background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.3)); }
+    .touw { top:13px; height:2px; left:calc(var(--van) / 10.5 * 100%); width:calc(var(--duur) / 10.5 * 100%); }
+  }
+  .zwaai .sliert { animation:zwaai 1.8s ease-out 1; transform-origin:top center; }
+  @keyframes zwaai { 0%{transform:rotate(2deg)} 25%{transform:rotate(-1.5deg)} 50%{transform:rotate(1deg)} 75%{transform:rotate(-.4deg)} 100%{transform:rotate(0)} }
+  @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} .zwaai .sliert{animation:none} }
+  .vandaag .dag, .vandaag .tijd { font-weight:600; }
+  .vandaag .dag { text-decoration:underline; text-decoration-color:#A31B32; text-decoration-thickness:3px; text-underline-offset:8px; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[80px] md:pb-0">
+
+<div class="bg-vet text-inkt text-[14px] text-center px-4 py-2 leading-snug">
+  Demo voor Slagerij Wout van de Veen, gemaakt door <a class="underline font-semibold" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="bg-zwart text-white">
+  <div class="wrap flex items-center justify-between h-[76px]">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.jpg" alt="" width="44" height="44" class="logo w-11 h-11">
+      <span class="kop text-[1.9rem] md:text-[2.1rem] pt-1">Wout van de Veen</span>
+    </a>
+    <nav class="hidden lg:flex gap-9 text-[16px]" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#vak">Het vak</a>
+      <a class="hover:underline underline-offset-8" href="#bereiden">Bereiden</a>
+      <a class="hover:underline underline-offset-8" href="#tijden">Openingstijden</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:0318572206" class="hidden md:block kop text-[2rem] tabular-nums pt-1">0318 572 206</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="bg-zwart text-white relative lg:h-[min(788px,calc(100svh-112px))] lg:min-h-[600px]">
+  <div class="wrap relative z-10 pt-8 pb-10 lg:py-0 lg:h-full lg:flex lg:items-center pointer-events-none">
+    <div class="relative w-full pointer-events-auto">
+      <!-- open kader, loopt achter de foto door -->
+      <p class="lg:hidden font-semibold text-blos mb-3">Meesterslager in Ederveen</p>
+      <div class="lg:pl-10 lg:py-12">
+        <h1 class="text-[clamp(4rem,9vw,8.5rem)] [@media(max-height:820px)_and_(min-width:1024px)]:text-[7rem]">Zelf geslacht.<br>Dat proeft u.</h1>
+        <p class="mt-5 max-w-[25rem] text-blos">Wout van de Veen is een slager die nog zelf slacht. Kom langs aan de Hoofdweg in Ederveen, of bel even als u vooraf iets wilt vragen.</p>
+        <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+          <a class="knop text-[19px] tabular-nums" href="tel:0318572206">Bel 0318 572 206</a>
+          <a class="link self-start sm:self-auto" href="https://www.google.com/maps/search/?api=1&query=Hoofdweg+150,+6744+WP+Ederveen">Route naar de winkel</a>
+        </div>
+        <p class="mt-6 text-[15px] text-blos">4,8 op Google, uit 58 reviews</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- kader achter de foto -->
+  <div class="hidden lg:block absolute inset-0" aria-hidden="true">
+    <div class="wrap h-full flex items-center">
+      <fieldset class="w-[62%] h-[calc(100%-56px)] max-h-[640px] border-[3px] border-rood min-w-0">
+        <legend class="ml-7 px-3 font-semibold text-blos whitespace-nowrap">Meesterslager in Ederveen</legend>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="boog relative aspect-[3/2] lg:aspect-auto lg:absolute lg:right-0 lg:bottom-0 lg:top-6 lg:w-[56%]">
+    <img src="assets/stock-10.jpg" alt="Groot stuk rundvlees met rib op een houten plank" class="w-full h-full object-cover object-[70%_60%] lg:object-[65%_60%]">
+    <div class="hidden lg:block absolute inset-y-0 left-0 w-[15%] bg-gradient-to-r from-zwart to-transparent"></div>
+  </div>
+</section>
+
+<!-- Het vak -->
+<section id="vak" class="sectie">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+    <div class="lg:col-span-7 boog aspect-[4/3]">
+      <img src="assets/stock-02.jpg" alt="Twee handen draaien verse worst uit de worstmachine" class="w-full h-full object-cover object-[25%_50%]" loading="lazy">
+    </div>
+    <div class="lg:col-span-5 px-5 md:px-8 lg:pl-0 lg:pr-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:translate-y-10">
+      <h2>Een slager die zijn vak van begin af aan doet</h2>
+      <p class="mt-6 max-w-[30rem]">Zelf slachten zie je niet meer overal. Bij Wout van de Veen hoort het gewoon bij het werk.</p>
+      <p class="mt-4 max-w-[30rem]">Wilt u weten waar een stuk vlees vandaan komt of hoe u het klaarmaakt? Vraag het aan de toonbank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bereiden -->
+<section id="bereiden" class="sectie bg-vet">
+  <div class="wrap">
+    <h2>Goed vlees verdient een goede pan</h2>
+    <div class="mt-10 lg:mt-14 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <article>
+        <div class="boog aspect-[4/5]"><img src="assets/stock-05.jpg" alt="Dikke biefstukken met rozemarijn op een plank" class="w-full h-full object-cover object-[45%_55%]" loading="lazy"></div>
+        <h3 class="text-[2.5rem] mt-5">In de pan</h3>
+        <p class="mt-2 max-w-[30rem]">Haal het vlees op tijd uit de koelkast en dep het droog. Pas bakken als de pan echt heet is.</p>
+      </article>
+      <div class="space-y-10 lg:space-y-16 lg:pt-24">
+        <article class="grid grid-cols-5 gap-5 md:gap-8 items-start sm:items-center">
+          <div class="col-span-2 boog aspect-square"><img src="assets/stock-06.jpg" alt="Stukken vlees op een rokende barbecue" class="w-full h-full object-cover object-[55%_60%]" loading="lazy"></div>
+          <div class="col-span-3">
+            <h3 class="text-[2.25rem]">Op de barbecue</h3>
+            <p class="mt-2">Wacht tot de vlammen weg zijn en de kolen grijs kleuren. Houd één kant van het rooster vrij om rustig te garen.</p>
+          </div>
+        </article>
+        <article class="grid grid-cols-5 gap-5 md:gap-8 items-start sm:items-center">
+          <div class="col-span-2 boog aspect-square"><img src="assets/stock-12.jpg" alt="Gemarmerd stuk rundvlees met rozemarijn en pepers" class="w-full h-full object-cover object-[40%_40%]" loading="lazy"></div>
+          <div class="col-span-3">
+            <h3 class="text-[2.25rem]">Op het bord</h3>
+            <p class="mt-2">Laat het vlees een paar minuten rusten. Snijd daarna dwars op de draad.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="py-[72px] lg:py-[96px]">
+  <div class="wrap">
+    <h2 class="!text-[clamp(2.5rem,3.5vw,3.25rem)]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-[5fr_4fr_3fr] gap-3 md:gap-6 h-[150px] lg:h-[260px]">
+      <div class="duo min-h-0"><img src="assets/stock-03.jpg" alt="" loading="lazy"></div>
+      <div class="duo min-h-0"><img src="assets/stock-08.jpg" alt="" loading="lazy"></div>
+      <div class="duo min-h-0"><img src="assets/stock-07.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Openingstijden -->
+<section id="tijden" class="sectie bg-vet">
+  <div class="wrap">
+    <h2>Zes dagen open, zondag rust</h2>
+    <ul id="rail" class="mt-10 lg:mt-14 lg:grid lg:grid-cols-7 tabular-nums">
+      <li data-dag="1" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Maandag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="touw" style="--van:0;--duur:0.5"></span><span class="worst" style="--van:0.5;--duur:4.5"></span><span class="touw" style="--van:5;--duur:1"></span><span class="worst" style="--van:6;--duur:4.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">08:00-12:30<br class="hidden lg:block"><span class="lg:hidden"> en </span>13:30-18:00</span>
+      </li>
+      <li data-dag="2" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Dinsdag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="touw" style="--van:0;--duur:0.5"></span><span class="worst" style="--van:0.5;--duur:4.5"></span><span class="touw" style="--van:5;--duur:1"></span><span class="worst" style="--van:6;--duur:4.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">08:00-12:30<br class="hidden lg:block"><span class="lg:hidden"> en </span>13:30-18:00</span>
+      </li>
+      <li data-dag="3" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Woensdag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="touw" style="--van:0;--duur:0.5"></span><span class="worst" style="--van:0.5;--duur:4.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">08:00-12:30</span>
+      </li>
+      <li data-dag="4" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Donderdag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="touw" style="--van:0;--duur:0.5"></span><span class="worst" style="--van:0.5;--duur:4.5"></span><span class="touw" style="--van:5;--duur:1"></span><span class="worst" style="--van:6;--duur:4.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">08:00-12:30<br class="hidden lg:block"><span class="lg:hidden"> en </span>13:30-18:00</span>
+      </li>
+      <li data-dag="5" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Vrijdag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="touw" style="--van:0;--duur:0.5"></span><span class="worst" style="--van:0.5;--duur:4.5"></span><span class="touw" style="--van:5;--duur:1"></span><span class="worst" style="--van:6;--duur:4.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">08:00-12:30<br class="hidden lg:block"><span class="lg:hidden"> en </span>13:30-18:00</span>
+      </li>
+      <li data-dag="6" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Zaterdag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"><span class="worst" style="--van:0;--duur:8.5"></span></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">07:30-16:00</span>
+      </li>
+      <li data-dag="0" class="py-4 border-b border-inkt/15 lg:border-0 lg:py-0 lg:text-center flex flex-col">
+        <span class="dag block lg:pb-4">Zondag</span>
+        <div class="hidden lg:block h-[6px] bg-zwart"></div>
+        <div class="relative h-7 my-2 lg:my-0 lg:h-[380px]" aria-hidden="true"><svg class="hidden lg:block absolute left-1/2 -ml-[12px] -top-[12px]" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#100F0A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 13C4 1 18 0 17 11C16 20 7 21 7 31C7 43 19 43 18 34"/></svg><div class="sliert absolute inset-0 lg:top-[30px]"></div></div>
+        <span class="tijd block text-[16px] lg:text-[17px]">Gesloten</span>
+      </li>
+    </ul>
+    <p class="mt-12 max-w-[34rem]">Op zondag is de winkel dicht. Vanuit ons christelijk geloof is dat voor ons een rustdag.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-zwart text-white pt-[72px] lg:pt-[112px] pb-12">
+  <div class="wrap">
+    <fieldset class="border-[3px] border-rood px-5 md:px-12 pt-6 pb-10 lg:pb-14 min-w-0">
+      <legend class="px-3"><h2>Tot in de winkel</h2></legend>
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <a href="tel:0318572206" class="kop block text-[clamp(4rem,8vw,7rem)] tabular-nums whitespace-nowrap">0318 572 206</a>
+          <a href="tel:0318572206" class="knop mt-6">Bel de slagerij</a>
+        </div>
+        <div class="lg:self-center space-y-4">
+          <address class="not-italic">Hoofdweg 150<br>6744 WP Ederveen</address>
+          <p><a class="link break-all" href="mailto:info@slagerijwoutvandeveen.nl">info@slagerijwoutvandeveen.nl</a></p>
+          <p><a class="link" href="https://www.google.com/maps/search/?api=1&query=Hoofdweg+150,+6744+WP+Ederveen">Route naar de winkel</a></p>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</section>
+</main>
+
+<footer class="bg-zwart text-blos pb-10">
+  <div class="wrap flex items-center gap-3">
+    <img src="assets/logo-oud.jpg" alt="" width="40" height="40" class="logo w-10 h-10">
+    <span>Slagerij Wout van de Veen</span>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 bg-white p-3 shadow-[0_-2px_12px_rgba(16,15,10,.2)]">
+  <a href="tel:0318572206" class="knop w-full tabular-nums">Bel 0318 572 206</a>
+</div>
+
+<script>
+document.querySelectorAll('#rail [data-dag]').forEach(function (li) {
+  if (+li.dataset.dag === new Date().getDay()) li.classList.add('vandaag');
+});
+var rail = document.getElementById('rail');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (e, o) {
+    if (e[0].isIntersecting) { rail.classList.add('zwaai'); o.disconnect(); }
+  }, { threshold: .35 }).observe(rail);
+}
+</script>
+</body>
+</html>
