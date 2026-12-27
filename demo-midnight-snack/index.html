@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Snack | Döner en pizza in Amersfoort</title>
+<meta name="description" content="Nachtsnackbar aan de Lavendelstraat 10A in Amersfoort. Open op vrijdag- en zaterdagnacht van 22:00 tot 05:30.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shrikhand&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--nacht:#12143A;--avond:#1D2057;--gedoofd:#3A3E7E;--oranje:#F58232;--lamp:#FFD08A;--melk:#F6F3FF;--tekst:#CBCBE6}
+html{scroll-behavior:smooth}
+body{background:var(--nacht);color:var(--tekst);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.6;font-variant-numeric:tabular-nums}
+.shrik,h1,h2{font-family:'Shrikhand',Georgia,serif;font-weight:400;line-height:1;color:var(--melk)}
+body h2{font-size:clamp(2.25rem,5vw,4rem)}
+p{max-width:58ch}
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+@media(min-width:768px){.wrap{padding-left:48px;padding-right:48px}}
+a{text-underline-offset:5px}
+a:hover{color:var(--lamp)}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:999px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border-radius:999px;background:var(--oranje);color:var(--nacht);font-weight:700}
+.knop:hover{background:var(--lamp);color:var(--nacht)}
+.knop:active{transform:translateY(1px)}
+.hero{position:relative;overflow:hidden}
+.klok{position:relative;width:80vw;max-width:440px;aspect-ratio:1;margin-left:auto;margin-right:-11vw;margin-top:0}
+.klok svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lampjes{position:absolute;inset:22%;border-radius:50%;overflow:hidden}
+.lampjes img{position:absolute;width:330%;max-width:none;left:-121%;top:0}
+.lampjes::after{content:"";position:absolute;inset:0;background:rgba(18,20,58,.35)}
+.boog{filter:drop-shadow(0 0 7px #F58232) drop-shadow(0 0 20px rgba(245,130,50,.6))}
+.anim .boog{animation:teken 1.4s cubic-bezier(.3,.6,.2,1) both}
+@keyframes teken{from{stroke-dasharray:0 360}to{stroke-dasharray:225 135}}
+.herotekst{position:relative;z-index:2;margin-top:-28px;padding-bottom:112px}
+body h1{font-size:clamp(2.4rem,12.2vw,3.5rem);text-shadow:0 2px 18px rgba(18,20,58,.9)}
+h1 span{display:block;white-space:nowrap}
+@media(min-width:900px){
+ .hero{height:calc(100dvh - 36px - 96px);min-height:600px;display:flex;align-items:center}
+ .klok{position:absolute;width:min(46vw,80vh);max-width:none;right:-6vw;top:50%;transform:translateY(-50%);margin:0}
+ .herotekst{margin:0 auto;padding-bottom:24px;width:100%}
+ body h1{font-size:clamp(3.5rem,6.8vw,7.5rem)}
+}
+.rij{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-bottom:1px solid var(--gedoofd)}
+.rij:first-child{border-top:1px solid var(--gedoofd)}
+.gerecht{font-size:clamp(2rem,3.4vw,3rem)}
+@media(min-width:640px){.rij{flex-direction:row;justify-content:space-between;align-items:baseline;gap:24px}.uitleg{text-align:right}}
+.neonring{position:relative;width:60vw;flex:none;max-width:360px;aspect-ratio:1;border-radius:50%;border:3px solid var(--oranje);padding:12px}
+.foto{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.foto img{position:absolute;width:313%;max-width:none;left:-20%;top:-100%}
+.favoriet{position:relative;overflow:hidden;background:var(--avond)}
+.pizza{position:absolute;width:380px;right:-190px;bottom:-210px;fill:none;stroke:var(--oranje)}
+@media(min-width:900px){.pizza{width:640px;right:-270px;top:50%;bottom:auto;transform:translateY(-50%)}}
+.zon{display:block;width:100%;height:clamp(48px,8vw,120px);fill:var(--oranje)}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="h-9 flex items-center justify-center text-[13px] px-3" style="background:var(--avond)">
+  <p>Demo voor Midnight snack, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="wrap h-20 md:h-24 flex items-center justify-between relative z-10">
+  <a href="#top" class="shrik text-[24px] leading-none">Midnight<br>Snack</a>
+  <nav class="hidden md:flex gap-10 font-medium" style="color:var(--melk)">
+    <a href="#eten">Eten</a><a href="#tijden">Openingstijden</a><a href="#route">Route</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="klok" role="img" aria-label="Klok met een verlichte boog van 22:00 tot 05:30, onze openingstijden">
+    <div class="lampjes"><img src="assets/stock-01.jpg" alt=""></div>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#3A3E7E" stroke-width="10"/>
+      <g stroke="#3A3E7E" stroke-width="4" stroke-linecap="round"><line x1="200" y1="28" x2="200" y2="40" transform="rotate(0 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(30 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(60 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(90 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(120 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(150 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(180 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(210 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(240 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(270 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(300 200 200)"/><line x1="200" y1="28" x2="200" y2="40" transform="rotate(330 200 200)"/></g>
+      <circle class="boog" cx="200" cy="200" r="180" fill="none" stroke="#F58232" stroke-width="10" stroke-linecap="round" pathLength="360" stroke-dasharray="225 135" transform="rotate(210 200 200)"/>
+      <g stroke="#F6F3FF" stroke-linecap="round"><line x1="200" y1="200" x2="200" y2="96" stroke-width="4"/><line x1="200" y1="200" x2="200" y2="130" stroke-width="8"/></g>
+      <circle cx="200" cy="200" r="8" fill="#F58232"/>
+      <g fill="#FFD08A" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="17" text-anchor="middle"><text x="86" y="140">22:00</text><text x="235" y="335">05:30</text></g>
+    </svg>
+  </div>
+  <div class="wrap herotekst">
+    <p class="font-bold mb-3" style="color:var(--lamp)">Döner en pizza in Amersfoort</p>
+    <h1><span>Eerst stappen,</span> <span>dan happen.</span></h1>
+    <p class="mt-3 md:mt-6 !max-w-[30rem] leading-normal">Uitgedanst en trek? Op vrijdag- en zaterdagnacht staan we tot half zes voor je klaar met broodjes döner, Turkse pizza en Italiaanse pizza.</p>
+    <div class="mt-4 md:mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+      <a class="knop" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lavendelstraat+10A+3811+CN+Amersfoort">Route naar Midnight Snack</a>
+      <a class="underline font-medium py-2" style="color:var(--melk)" href="#eten">Bekijk wat we maken</a>
+    </div>
+  </div>
+</section>
+
+<section class="favoriet">
+  <svg class="pizza" viewBox="0 0 600 600" aria-hidden="true"><path d="M589.4 300.0C588.9 356.6 565.2 422.0 532.1 468.6C499.0 515.3 444.3 562.6 390.9 579.8C337.5 597.0 266.3 589.7 211.7 571.8C157.1 553.8 97.0 517.2 63.3 471.9C29.7 426.6 9.0 356.6 10.0 300.0C10.9 243.4 35.7 178.5 69.0 132.2C102.3 85.9 156.5 39.4 209.7 22.2C262.9 4.9 333.9 10.9 388.1 28.7C442.4 46.5 501.9 83.7 535.4 128.9C569.0 174.2 590.0 243.4 589.4 300.0Z" stroke-width="4"/><path d="M562.2 300.0C561.7 351.8 542.3 412.0 512.4 454.3C482.4 496.6 431.9 536.5 382.5 553.9C333.1 571.4 265.0 575.6 215.8 559.0C166.6 542.5 117.3 497.7 87.3 454.6C57.2 411.4 36.6 352.2 35.7 300.0C34.8 247.8 51.9 184.9 81.8 141.5C111.7 98.0 165.1 55.6 215.3 39.4C265.6 23.2 333.1 26.8 383.1 44.1C433.2 61.4 485.8 100.6 515.7 143.3C545.5 185.9 562.8 248.2 562.2 300.0Z" stroke-width="2.5"/><path d="M527.3 300.0C526.5 343.1 501.8 391.7 475.5 427.5C449.3 463.3 410.4 501.4 369.8 514.9C329.3 528.5 273.2 523.4 232.1 508.9C191.1 494.5 148.6 463.0 123.6 428.2C98.6 393.3 82.5 342.9 82.2 300.0C82.0 257.1 97.4 206.5 122.1 170.8C146.8 135.0 189.4 98.6 230.3 85.5C271.2 72.4 325.8 78.3 367.5 92.2C409.2 106.1 453.7 134.4 480.3 169.0C507.0 203.6 528.1 256.9 527.3 300.0Z" stroke-width="2"/><path d="M471.2 300.0C470.9 333.3 456.4 372.3 436.7 399.3C416.9 426.3 384.0 452.3 352.7 462.1C321.3 471.9 279.8 468.9 248.6 458.1C217.4 447.4 184.8 424.1 165.5 397.7C146.1 371.4 133.2 333.1 132.5 300.0C131.8 266.9 142.0 226.0 161.2 199.2C180.4 172.3 215.9 148.8 247.7 138.9C279.5 129.0 320.3 129.7 352.0 139.8C383.8 149.9 418.3 173.0 438.1 199.6C458.0 226.3 471.4 266.7 471.2 300.0Z" stroke-width="2"/><path d="M417.7 300.0C417.7 322.9 408.0 349.7 394.5 368.7C381.1 387.6 358.9 406.4 337.0 413.9C315.1 421.3 285.0 420.9 263.2 413.3C241.3 405.8 219.4 387.4 205.8 368.5C192.2 349.6 181.8 323.0 181.6 300.0C181.3 277.0 190.9 249.6 204.4 230.6C218.0 211.5 240.8 193.0 262.9 185.7C284.9 178.3 314.9 178.9 336.9 186.5C358.8 194.1 381.0 212.5 394.5 231.4C407.9 250.3 417.7 277.1 417.7 300.0Z" stroke-width="1.5"/><path d="M367.6 300.0C367.4 312.8 360.3 327.6 352.4 338.1C344.5 348.5 332.5 358.3 320.3 362.5C308.1 366.8 291.5 367.6 279.3 363.6C267.2 359.5 255.1 348.7 247.5 338.1C240.0 327.5 234.0 312.7 234.0 300.0C234.1 287.3 240.3 272.6 247.8 262.1C255.4 251.6 267.3 241.0 279.4 236.7C291.6 232.4 308.3 232.3 320.7 236.4C333.0 240.5 345.8 250.5 353.6 261.1C361.4 271.7 367.8 287.2 367.6 300.0Z" stroke-width="1.5"/><path d="M322.4 300.0C322.4 304.3 320.2 309.3 317.6 312.8C315.0 316.3 310.9 319.8 306.9 321.1C302.8 322.5 297.3 322.4 293.2 321.0C289.0 319.7 284.7 316.5 282.1 313.0C279.6 309.5 278.1 304.4 278.0 300.0C278.0 295.6 279.4 290.4 281.9 286.8C284.4 283.3 288.9 279.9 293.1 278.6C297.2 277.3 302.6 277.7 306.8 279.1C310.9 280.5 315.3 283.5 317.9 287.0C320.5 290.4 322.5 295.7 322.4 300.0Z" stroke-width="1.5"/></svg>
+  <div class="wrap relative py-24 md:py-40 pb-52 md:pb-40">
+    <h2 style="font-size:clamp(3rem,9vw,7.5rem);max-width:10.5em">Turkse pizza met döner</h2>
+    <p class="mt-6 text-xl !max-w-[28rem]">Hier komen de meeste mensen voor. Nooit gehad? Begin dan hiermee.</p>
+  </div>
+</section>
+
+<section id="eten" class="wrap py-24 md:py-32">
+  <h2 class="mb-12">Waar heb je trek in?</h2>
+  <div class="grid gap-14 lg:grid-cols-12 lg:gap-16 items-center">
+    <div class="lg:col-span-8">
+      <ul><li class="rij"><span class="shrik gerecht">Broodje döner</span><span class="uitleg">Warm, uit het vuistje</span></li><li class="rij"><span class="shrik gerecht">Turkse pizza</span><span class="uitleg">Ook met döner, de favoriet</span></li><li class="rij"><span class="shrik gerecht">Italiaanse pizza</span><span class="uitleg">Voor als je echt honger hebt</span></li><li class="rij"><span class="shrik gerecht">Belegde broodjes</span><span class="uitleg">Verschillende soorten</span></li><li class="rij"><span class="shrik gerecht">Losse snacks</span><span class="uitleg">Voor erbij, of gewoon als eerste</span></li></ul>
+      <p class="mt-8">Geen vlees? We hebben ook vegetarische opties. En iets te drinken pak je er zo bij.</p>
+    </div>
+    <div class="lg:col-span-4 flex justify-center lg:justify-end">
+      <div class="neonring"><div class="foto"><img src="assets/stock-08.jpg" alt="Belegde sandwiches met sla en tomaat"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap pb-24" aria-label="Voorbeeldfoto's">
+  <div class="grid grid-cols-3 gap-4 md:gap-8 max-w-[724px]">
+    <div class="aspect-square rounded-full" style="background:var(--oranje)"></div>
+    <div class="aspect-square rounded-full" style="background:var(--gedoofd)"></div>
+    <div class="aspect-square rounded-full" style="background:var(--lamp)"></div>
+  </div>
+  <p class="mt-6">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+</section>
+
+<section id="tijden" style="background:var(--avond)">
+  <div class="wrap py-24 md:py-32">
+    <h2 class="mb-12">Twee nachten per week</h2>
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="border-t-[3px] pt-6" style="border-color:var(--gedoofd)"><h3 class="font-bold text-xl" style="color:var(--melk)">Vrijdagnacht</h3><p class="shrik mt-3 whitespace-nowrap" style="color:var(--lamp);font-size:clamp(2.1rem,4.4vw,3.75rem)">22:00 tot 05:30</p></div><div class="border-t-[3px] pt-6" style="border-color:var(--gedoofd)"><h3 class="font-bold text-xl" style="color:var(--melk)">Zaterdagnacht</h3><p class="shrik mt-3 whitespace-nowrap" style="color:var(--lamp);font-size:clamp(2.1rem,4.4vw,3.75rem)">22:00 tot 05:30</p></div>
+    </div>
+    <p class="mt-10 font-bold" style="color:var(--melk)">Zondag tot en met donderdag zijn we dicht.</p>
+    <p class="mt-3">Blijf gerust even hangen voor een praatje en een drankje. Lekker eten voor een goede prijs, en gezellig is het hier ook.</p>
+  </div>
+</section>
+
+<section id="route">
+  <svg class="zon" style="background:var(--avond);margin-bottom:-1px" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120Q720 -110 1440 120Z"/></svg>
+  <div style="background:var(--oranje);color:var(--nacht)">
+    <div class="wrap pt-12 pb-24 md:pb-32">
+      <h2 style="color:var(--nacht);font-size:clamp(3rem,8vw,6.5rem)">Tot in de nacht.</h2>
+      <address class="not-italic mt-8 font-bold leading-tight" style="font-size:clamp(1.75rem,3.6vw,2.75rem)">Lavendelstraat 10A<br>3811 CN Amersfoort</address>
+      <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
+        <a class="knop" style="background:var(--nacht);color:var(--melk)" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lavendelstraat+10A+3811+CN+Amersfoort">Route naar Midnight Snack</a>
+        <a class="underline font-bold py-2 hover:!text-[#12143A] hover:decoration-4" href="mailto:info@midnight-snack.nl">info@midnight-snack.nl</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap py-8 pb-28 md:pb-8 text-[15px]">
+  <p class="!max-w-none">Midnight Snack, Lavendelstraat 10A, 3811 CN Amersfoort, <a class="underline" href="mailto:info@midnight-snack.nl">info@midnight-snack.nl</a></p>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-20 flex items-center justify-between gap-3 px-4 py-3 border-t" style="background:var(--avond);border-color:var(--gedoofd)">
+  <p class="text-[15px] font-medium leading-tight" style="color:var(--melk)">Vr en za<br>22:00 tot 05:30</p>
+  <a class="knop !min-h-[48px]" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lavendelstraat+10A+3811+CN+Amersfoort">Route</a>
+</div>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+</body>
+</html>
