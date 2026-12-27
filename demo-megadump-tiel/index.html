@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megadump Tiel | Tegels en sanitair met showroom</title>
+<meta name="description" content="Tegels en sanitair in Tiel. Bekijk en vergelijk in de showroom aan de Lutterveldweg 4 of bel 0344 621 186.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 62C24 50 2 46 2 30a30 30 0 0 1 60 0c0 16-22 20-30 32Z' fill='%231D2C74'/%3E%3Cpath d='M17 43V18h7l8 12 8-12h7v25h-7V30l-8 11-8-11v13Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { blauw:'#1D2C74', diep:'#131D4F', oranje:'#F7901E', glazuur:'#DCE5F3', voeg:'#C3CFE4' },
+  fontFamily: { kop:['Gabarito','system-ui','sans-serif'], tekst:['"Hanken Grotesk"','system-ui','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior:smooth; }
+    body { @apply font-tekst text-diep bg-white text-[17px] leading-[1.6] md:text-[18px]; }
+    h1,h2,h3 { @apply font-kop text-blauw; letter-spacing:-.02em; line-height:1; text-wrap:balance; }
+    h2 { font-size:clamp(2rem,4vw,3.5rem); font-weight:800; }
+    section[id] { scroll-margin-top:16px; }
+    :focus-visible { outline:3px solid #F7901E; outline-offset:3px; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto max-w-[1240px] px-5 md:px-10; }
+    .knop { @apply inline-flex items-center justify-center rounded-[10px] bg-oranje px-8 py-4 font-kop text-xl font-bold text-diep transition-colors hover:bg-[#FFA53F]; }
+    .link { @apply font-semibold underline decoration-2 underline-offset-[6px] decoration-voeg hover:decoration-blauw transition-colors; }
+  }
+</style>
+<style>
+  .hero-kop { font-size:clamp(2.75rem,12.5vw,4.5rem); }
+  @media (min-width:1024px) { .hero-kop { font-size:clamp(3rem,5.8vw,6rem); } }
+  .boog { border-radius:999px 999px 0 0; }
+  /* schubrand: links */
+  .schulp-links {
+    --r: clamp(40px,7vw,108px);
+    -webkit-mask: radial-gradient(circle at var(--r) 50%, #000 calc(var(--r) - .5px), transparent var(--r)) 0 0 / var(--r) calc(var(--r) * 2) repeat-y, linear-gradient(#000 0 0) 100% 0 / calc(100% - var(--r) + 1px) 100% no-repeat;
+            mask: radial-gradient(circle at var(--r) 50%, #000 calc(var(--r) - .5px), transparent var(--r)) 0 0 / var(--r) calc(var(--r) * 2) repeat-y, linear-gradient(#000 0 0) 100% 0 / calc(100% - var(--r) + 1px) 100% no-repeat;
+  }
+  .schulp-boven, .schulp-mobiel-boven { --r:24px; }
+  .schulp-boven {
+    -webkit-mask: radial-gradient(circle at 50% var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 50% 0 / calc(var(--r) * 2) var(--r) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--r) + 1px) no-repeat;
+            mask: radial-gradient(circle at 50% var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 50% 0 / calc(var(--r) * 2) var(--r) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--r) + 1px) no-repeat;
+  }
+  @media (max-width:1023px) {
+    .hero-foto, .tegel-foto {
+      --r:24px;
+      -webkit-mask: radial-gradient(circle at 50% var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 50% 0 / calc(var(--r) * 2) var(--r) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--r) + 1px) no-repeat;
+              mask: radial-gradient(circle at 50% var(--r), #000 calc(var(--r) - .5px), transparent var(--r)) 50% 0 / calc(var(--r) * 2) var(--r) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--r) + 1px) no-repeat;
+    }
+  }
+  @media (min-width:1024px) { .hero { height:min(calc(100dvh - 120px),760px); min-height:540px; } }
+  @keyframes schuif { from { transform:translateX(24px); } to { transform:none; } }
+  @media (prefers-reduced-motion:no-preference) { .hero-foto img { animation:schuif .9s cubic-bezier(.2,.7,.2,1) both; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto !important; } }
+  summary::-webkit-details-marker { display:none; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] lg:pb-0">
+
+<div class="bg-diep px-5 py-2 text-center text-[13px] leading-snug text-white">
+  Demo voor Megadump Tiel, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="relative z-30 bg-white">
+  <div class="mx-auto flex h-20 items-center justify-between gap-6 px-5 md:px-10 lg:px-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))]">
+    <a href="#top" class="font-kop text-[27px] leading-none tracking-tight text-blauw" aria-label="Megadump Tiel, naar boven"><span class="font-extrabold">Megadump</span> <span class="font-medium">Tiel</span></a>
+    <nav class="hidden gap-9 font-medium lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#assortiment">Assortiment</a>
+      <a class="hover:underline underline-offset-8" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-8" href="#showroom">Showroom</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:0344621186" class="hidden font-kop text-xl font-bold text-blauw hover:underline underline-offset-8 lg:block">0344 621 186</a>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none rounded-[10px] border-2 border-blauw px-4 py-2 font-semibold text-blauw">Menu</summary>
+      <nav class="absolute inset-x-0 top-full border-y border-voeg bg-white px-5 py-2 font-kop text-2xl font-bold text-blauw" aria-label="Mobiel menu">
+        <a class="block border-b border-voeg py-3" href="#assortiment">Assortiment</a>
+        <a class="block border-b border-voeg py-3" href="#prijzen">Prijzen</a>
+        <a class="block border-b border-voeg py-3" href="#showroom">Showroom</a>
+        <a class="block py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero relative flex flex-col lg:block">
+  <div class="px-5 pb-10 pt-6 md:px-10 lg:flex lg:h-full lg:w-[48%] lg:flex-col lg:justify-center lg:pb-12 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))] lg:pr-8">
+    <p class="mb-4 font-semibold text-blauw">Tegels en sanitair in Tiel</p>
+    <h1 class="hero-kop font-extrabold"><span class="block">Eerst voelen,</span> <span class="block">dan tegelen.</span></h1>
+    <p class="mt-6 max-w-[31rem]">Een badkamer kiest u niet van een plaatje. Kom naar de showroom aan de Lutterveldweg, leg tegels naast elkaar en bekijk kranen, douches en meubels in het echt.</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a class="knop" href="tel:0344621186">Bel 0344 621 186</a>
+      <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Lutterveldweg+4%2C+4005+LD+Tiel" target="_blank" rel="noopener">Plan uw route</a>
+    </div>
+  </div>
+  <div class="hero-foto schulp-links h-[300px] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
+    <img src="assets/stock-09.jpg" alt="Wand met blauwe en witte schubvormige tegels boven blauw mozaïek" class="h-[135%] w-full object-cover" style="object-position:60% 30%">
+  </div>
+</section>
+
+<section id="assortiment" class="wrap py-20 lg:py-32">
+  <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-8">
+        <img src="assets/stock-10.jpg" alt="Badkamer met vrijhangend toilet, ligbad en waskom tegen houtlook en zwarte marmerlook tegels" class="boog aspect-[4/5] w-full object-cover" style="object-position:53% 50%">
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <h2>Van vloertegel tot douchekop</h2>
+      <ul class="mt-10 border-t border-voeg">
+        <!-- regels -->
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group flex flex-col py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Tegels</span><span class="sm:text-right">voor vloer en wand</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/douche/" class="group flex flex-col py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Douches</span><span class="sm:text-right">cabines, deuren, wanden, douchebakken en garnituur</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group flex flex-col py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Toiletten</span><span class="sm:text-right">complete sets en inbouwreservoirs</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group block py-5"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Baden</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group block py-5"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Badkamermeubels en spiegels</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group block py-5"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Wastafels en kranen</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group block py-5"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Radiatoren</span></a></li>
+        <li class="border-b border-voeg"><a href="https://www.megadumptiel.nl/" class="group block py-5"><span class="font-kop text-[1.75rem] font-bold leading-tight text-blauw group-hover:underline underline-offset-4">Stoomcabines, sunshowers en sauna's</span></a></li>
+      </ul>
+      <p class="mt-8 max-w-[62ch]">U vindt bij ons onder meer Geberit, Wiesbaden, Tres, Hotbath, Sanicare, Sapho, Best Design, Boss &amp; Wessing en Aqua Splash.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prijzen" class="schulp-boven bg-blauw pb-20 pt-24 text-white lg:pb-28 lg:pt-32">
+  <div class="wrap">
+    <h2 class="max-w-[18ch] !text-white">Goed sanitair hoeft niet duur te zijn</h2>
+    <ul class="mt-12 grid border-t border-white/25 lg:grid-cols-2 lg:gap-x-16">
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Inbouwreservoir UP100 Basic</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>180,29</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">149,00</strong></span></li>
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Inbouwreservoir Duofix Sigma UP320</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>277,09</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">229,00</strong></span></li>
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Toiletset UP320 Megasplash Basic Smart</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>458,59</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">379,00</strong></span></li>
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Wiesbaden Eco douchewand 8 mm</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>145,08</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">119,90</strong></span></li>
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Hardstenen fonteinset Aiko</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>143,99</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">109,00</strong></span></li>
+      <li class="flex items-center justify-between gap-4 border-b border-white/25 py-5"><span class="font-medium">Handdoekenrek industrieel zwart, 95 cm</span><span class="shrink-0 text-right tabular-nums"><s class="block text-sm text-white/70"><span class="sr-only">Was </span>119,95</s><span class="sr-only">Nu </span><strong class="font-kop text-3xl font-extrabold leading-none text-oranje">39,95</strong></span></li>
+    </ul>
+    <div class="mt-8 flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-white/80">Prijzen uit de webshop, ze kunnen intussen gewijzigd zijn.</p>
+      <a href="https://www.megadumptiel.nl/" class="rounded-[10px] border-2 border-white px-7 py-3 font-kop text-lg font-bold transition-colors hover:bg-white hover:text-blauw">Bekijk de webshop</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-12 lg:py-28">
+  <div class="px-5 md:px-10 lg:col-span-5 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))] lg:pr-0">
+    <h2>Twijfelt u? Vraag een monster aan</h2>
+    <p class="mt-6 max-w-[34rem]">Thuis valt het licht anders dan in de winkel. Daarom sturen we u graag een tegelmonster toe, ook als u buiten de regio woont. Dan ziet u de kleur op uw eigen vloer of wand voordat u bestelt.</p>
+    <p class="mt-4 max-w-[34rem]">Komt u liever zelf kijken? Klanten weten ons te vinden vanuit Tiel, Geldermalsen, Beneden-Leeuwen en IJzendoorn.</p>
+    <p class="mt-8"><a class="link text-blauw" href="mailto:info@megadumptiel.nl?subject=Tegelmonster">Vraag een monster aan</a></p>
+  </div>
+  <div class="tegel-foto schulp-links aspect-[4/3] overflow-hidden lg:col-span-7">
+    <img src="assets/stock-06.jpg" alt="Tegellijm wordt met een troffel op de vloer aangebracht naast grijze vloertegels" class="h-full w-full object-cover" style="object-position:60% 50%" loading="lazy">
+  </div>
+</section>
+
+<section class="bg-glazuur pt-20 lg:pt-28">
+  <div class="wrap">
+    <h2>Hier komen jullie eigen foto's</h2>
+    <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mx-auto mt-12 grid max-w-[900px] grid-cols-3 items-end gap-3 md:gap-6">
+      <div class="boog relative aspect-[3/4] overflow-hidden"><img src="assets/stock-04.jpg" alt="Inloopdouche met wastafel en verlichte spiegel" class="h-full w-full object-cover grayscale" style="object-position:60% 50%" loading="lazy"><div class="absolute inset-0 bg-blauw/60 mix-blend-color"></div></div>
+      <div class="boog relative aspect-[3/5] overflow-hidden"><img src="assets/stock-02.jpg" alt="Badkamer met marmerlook tegels en een douche achter glas" class="h-full w-full object-cover grayscale" style="object-position:35% 50%" loading="lazy"><div class="absolute inset-0 bg-blauw/60 mix-blend-color"></div></div>
+      <div class="boog relative aspect-[3/4] overflow-hidden"><img src="assets/stock-12.jpg" alt="Zwart badkamermeubel met twee wastafels en ronde spiegels" class="h-full w-full object-cover grayscale" style="object-position:60% 50%" loading="lazy"><div class="absolute inset-0 bg-blauw/60 mix-blend-color"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="showroom" class="wrap py-20 lg:py-32">
+  <div class="grid gap-14 lg:grid-cols-2 lg:gap-24">
+    <div id="contact">
+      <h2>Kom langs, neem uw maten mee</h2>
+      <p class="mt-6 max-w-[34rem]">Meet thuis even de ruimte op en maak een paar foto's van uw badkamer. Dan kijken we in de showroom veel gerichter met u mee.</p>
+      <address class="mt-8 not-italic">
+        <p class="font-kop text-2xl font-bold leading-snug text-blauw">Lutterveldweg 4<br>4005 LD Tiel</p>
+        <p class="mt-4"><a class="hover:underline" href="tel:0344621186">0344 621 186</a><br><a class="hover:underline" href="mailto:info@megadumptiel.nl">info@megadumptiel.nl</a></p>
+      </address>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a class="knop" href="tel:0344621186">Bel 0344 621 186</a>
+        <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Lutterveldweg+4%2C+4005+LD+Tiel" target="_blank" rel="noopener">Plan uw route</a>
+      </div>
+    </div>
+    <div>
+      <table class="w-full text-left text-lg tabular-nums md:text-xl">
+        <caption class="mb-4 text-left font-kop text-2xl font-bold text-blauw">Openingstijden showroom</caption>
+        <tbody class="border-t border-voeg [&_tr]:border-b [&_tr]:border-voeg [&_th]:py-3 [&_th]:font-normal [&_td]:py-3 [&_td]:text-right">
+          <tr><th scope="row">Maandag</th><td>09:00-17:30</td></tr>
+          <tr><th scope="row">Dinsdag</th><td>09:00-17:30</td></tr>
+          <tr><th scope="row">Woensdag</th><td>09:00-17:30</td></tr>
+          <tr class="bg-glazuur"><th scope="row" class="pl-3 !font-semibold">Donderdag, koopavond</th><td class="pr-3 font-semibold">09:00-21:00</td></tr>
+          <tr><th scope="row">Vrijdag</th><td>09:00-17:30</td></tr>
+          <tr><th scope="row">Zaterdag</th><td>09:00-17:00</td></tr>
+          <tr><th scope="row">Zondag</th><td>Gesloten</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-[15px]">3,9 uit 5 op Google, 294 reviews</p>
+      <h3 class="mt-12 text-2xl font-bold">Liever laten bezorgen?</h3>
+      <p class="mt-3">We leveren in heel Nederland, gratis vanaf € 150. U heeft 14 dagen bedenktijd.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-diep py-12 text-[16px] text-white">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <p class="font-kop text-2xl leading-none"><span class="font-extrabold">Megadump</span> <span class="font-medium">Tiel</span></p>
+      <p class="flex flex-col gap-2 lg:flex-row lg:gap-8">
+        <span>Lutterveldweg 4, 4005 LD Tiel</span>
+        <a class="hover:underline" href="tel:0344621186">0344 621 186</a>
+        <a class="hover:underline" href="mailto:info@megadumptiel.nl">info@megadumptiel.nl</a>
+        <a class="underline underline-offset-4" href="https://www.megadumptiel.nl/">Webshop</a>
+      </p>
+    </div>
+    <p class="mt-8 border-t border-white/20 pt-6 text-white/75">Ook showrooms in Dalen, Wormer en Eindhoven.</p>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-voeg bg-white p-3 lg:hidden">
+  <a class="knop flex-1 !px-3 !py-3 !text-lg" href="tel:0344621186">Bel 0344 621 186</a>
+  <a class="rounded-[10px] bg-blauw px-6 py-3 font-kop text-lg font-bold text-white" href="https://www.google.com/maps/dir/?api=1&destination=Lutterveldweg+4%2C+4005+LD+Tiel" target="_blank" rel="noopener">Route</a>
+</div>
+<script>document.querySelectorAll("details a").forEach(a=>a.addEventListener("click",()=>a.closest("details").removeAttribute("open")));</script>
+</body>
+</html>
