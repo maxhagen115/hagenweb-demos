@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim4Dogs | Hondentrimsalon in Ede</title>
+<meta name="description" content="Hondentrimsalon van Liza in Ede. Rustig en met geduld wassen, knippen, scheren en ontwollen. App voor een afspraak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2398583D'/%3E%3Ctext x='32' y='46' font-family='Verdana' font-size='40' font-weight='700' text-anchor='middle' fill='%23F4DDA8'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Overlock:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;color:#3B2016;background:#F6F4F2}
+@media(min-width:1024px){body{font-size:18px}}
+h1,h2,h3{font-family:Overlock,Georgia,serif;font-weight:900;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+html h1{font-size:clamp(3rem,6.5vw,6.25rem)}
+html h2{font-size:clamp(2.1rem,4vw,3.5rem)}
+p{max-width:62ch;text-wrap:pretty}
+section[id]{scroll-margin-top:16px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:22px;padding-right:22px}
+.bruin{background:#98583D;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;font-weight:600;font-size:1.0625rem;transition:background-color .2s}
+.btn-zand{background:#F4DDA8;color:#3B2016}.btn-zand:hover{background:#EACB84}
+.btn-bruin{background:#98583D;color:#fff}.btn-bruin:hover{background:#7C452E}
+a:focus-visible,summary:focus-visible{outline:3px solid #F4DDA8;outline-offset:3px;border-radius:4px}
+main a:focus-visible{box-shadow:0 0 0 6px #3B2016}
+.link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.link:hover{text-decoration-thickness:2px}
+.wm{display:inline-flex;flex-direction:column;align-items:center;font-family:Overlock,serif;font-weight:700;letter-spacing:.04em;font-size:1.75rem;line-height:1;color:#fff}
+.wm svg{width:100%;height:11px;margin-bottom:2px}.wm b{color:#F4DDA8;font-weight:700}
+.wm-donker{color:#98583D}.wm-donker b{color:#B98F4A}
+footer .wm{color:#fff}footer .wm b{color:#F4DDA8}
+.foto{border-radius:6px 72px 6px 6px;object-fit:cover;width:100%;display:block}
+@media(min-width:768px){.foto{border-radius:6px 120px 6px 6px}}
+
+/* hero */
+.hero-foto{position:relative;aspect-ratio:4/5;width:100%}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;clip-path:url(#zwier-boven)}
+.hero-foto svg.rand{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-foto .d{display:none}
+@media(min-width:900px){
+ .hero{display:grid;grid-template-columns:54% 46%;height:min(780px,calc(100svh - 124px));min-height:580px}
+ .hero-foto{order:-1;aspect-ratio:auto;height:100%;min-height:0}
+ .hero-foto img{object-position:80% 30%;clip-path:url(#zwier-rechts)}
+ .hero-foto .d{display:block}.hero-foto .m{display:none}
+}
+
+/* verloop */
+.halte{position:relative;padding:0 0 34px 48px}
+.halte i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#F6F4F2;border:5px solid #98583D;z-index:1}
+.halte h3{font-size:1.65rem;margin-bottom:8px}
+.seg{position:absolute;left:0;top:14px;width:24px;height:100%}
+.teken{fill:none;stroke:#98583D;stroke-width:5;stroke-linecap:round}
+.lijn-d{display:none}
+@media(min-width:768px){
+ .halte{padding:66px 28px 0 0}.halte i{left:0;top:21px}
+ .lijn-d{display:block;position:absolute;left:8px;top:0;width:calc(100% - 8px);height:60px;overflow:visible}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js .gezien .teken{animation:teken 1.8s ease-out both}
+}
+@keyframes teken{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+
+.golf{display:block;width:100%;height:48px;margin-bottom:-1px}
+@media(min-width:768px){.golf{height:80px}}
+@media(min-width:1024px){.pupfoto{margin-top:-118px}}
+
+.eigen{position:relative;height:140px;overflow:hidden;background:#98583D;border-radius:6px 36px 6px 6px}
+@media(min-width:768px){.eigen{height:280px;border-radius:6px 120px 6px 6px}}
+.eigen img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.45)}
+.eigen::after{content:"";position:absolute;inset:0;background:#98583D;opacity:.55;mix-blend-mode:multiply}
+
+.kopnav a:hover{text-decoration:underline;text-underline-offset:6px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+@media(max-width:767px){body{padding-bottom:84px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="zwier-rechts" clipPathUnits="objectBoundingBox"><path d="M0,0 H0.86 C1.04,0.28 0.78,0.55 0.88,0.78 C0.92,0.88 0.98,0.94 1,1 H0 Z"/></clipPath>
+<clipPath id="zwier-boven" clipPathUnits="objectBoundingBox"><path d="M0,0.08 C0.22,-0.02 0.42,0.01 0.6,0.05 C0.78,0.09 0.9,0.07 1,0.01 V1 H0 Z"/></clipPath>
+</defs></svg>
+
+<div class="bg-[#3B2016] text-[#F6F4F2] text-center text-[13px] leading-snug px-4 py-2">Demo voor Trim4Dogs, trimsalon in Ede, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="bruin relative z-20">
+ <div class="flex items-center justify-between px-[22px] lg:px-12 h-[76px] md:h-[88px]">
+  <a href="#top" class="wm " aria-label="Trim4Dogs, naar boven"><svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 10C28-2 50 2 64 7s34 8 54-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>TRIM<b>4</b>DOGS</span></a>
+  <nav class="kopnav hidden md:flex gap-6 lg:gap-9 font-medium text-base" aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#puppys">Puppy's</a><a href="#weten">Goed om te weten</a><a href="#contact">Contact</a></nav>
+  <details class="md:hidden" id="menu">
+   <summary class="font-semibold border border-white/60 rounded-[14px] px-4 py-2">Menu</summary>
+   <nav class="absolute left-0 right-0 top-full bg-[#3B2016] flex flex-col px-[22px] py-3 text-lg" aria-label="Menu"><a class="py-3" href="#behandelingen">Behandelingen</a><a class="py-3" href="#puppys">Puppy's</a><a class="py-3" href="#weten">Goed om te weten</a><a class="py-3" href="#contact">Contact</a></nav>
+  </details>
+ </div>
+</header>
+
+<main>
+<section class="bruin hero overflow-hidden">
+ <div class="flex flex-col justify-center px-[22px] pt-3 pb-8 min-[900px]:pl-6 min-[900px]:pr-10 min-[900px]:py-8 lg:pl-12">
+  <p class="font-medium text-[#F4DDA8] text-lg">Hondentrimsalon in Ede</p>
+  <h1 class="mt-3 lg:mt-5 max-w-[10ch]">Eerst een klik, dan de schaar.</h1>
+  <p class="mt-4 lg:mt-6 max-w-[44ch]">Ik ben Liza. In mijn rustige salon in Ede stel ik uw hond eerst op zijn gemak. Daarna was, föhn en knip ik tot hij er weer fris bij loopt.</p>
+  <div class="mt-5 lg:mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+   <a class="btn btn-zand" href="https://wa.me/31631309130">App voor een afspraak</a>
+   <a class="link font-medium self-center py-1" href="tel:+31631309130">Of bel 06&nbsp;31309130</a>
+  </div>
+  <p class="mt-3 lg:mt-7 text-[15px] text-center sm:text-left">4,6 op Google, 11 reviews</p>
+ </div>
+ <div class="hero-foto">
+  <img src="assets/stock-09.jpg" alt="Witte poedel met een verzorgde, volle vacht">
+  <svg class="rand d" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0.86,0 C1.04,0.28 0.78,0.55 0.88,0.78 C0.92,0.88 0.98,0.94 1,1" fill="none" stroke="#F4DDA8" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="rand m" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0.08 C0.22,-0.02 0.42,0.01 0.6,0.05 C0.78,0.09 0.9,0.07 1,0.01" fill="none" stroke="#F4DDA8" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+ </div>
+</section>
+
+<section class="py-16 lg:py-28" aria-labelledby="h-verloop">
+ <div class="wrap">
+  <h2 id="h-verloop">Zo gaat een trimbeurt</h2>
+  <div class="relative mt-10 lg:mt-14" data-teken>
+   <svg class="lijn-d" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="teken" pathLength="1" d="M0 30C80 0 170 60 250 30S420 0 500 30S670 60 750 30S920 0 1000 30"/></svg>
+   <ol class="relative grid md:grid-cols-4"><li class="halte"><svg class="seg md:hidden" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path class="teken" pathLength="1" d="M12 0C26 25-2 75 12 100"/></svg><i aria-hidden="true"></i><h3>Brengen</h3><p>Breng uw hond aan de lijn en goed uitgelaten. We bespreken samen de lengte, de kop en de staart. Houd het afscheid kort, dat helpt.</p></li><li class="halte"><svg class="seg md:hidden" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path class="teken" pathLength="1" d="M12 0C26 25-2 75 12 100"/></svg><i aria-hidden="true"></i><h3>Wassen</h3><p>Achterin de salon gaat uw hond in bad. Dat bad is elektrisch verstelbaar, dus ook grote honden passen er prima in.</p></li><li class="halte"><svg class="seg md:hidden" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path class="teken" pathLength="1" d="M12 0C26 25-2 75 12 100"/></svg><i aria-hidden="true"></i><h3>Föhnen en knippen</h3><p>Voorin, op een verstelbare trimtafel, föhn, borstel en knip ik uw hond rustig in model.</p></li><li class="halte"><i aria-hidden="true"></i><h3>Ophalen</h3><p>Kom op de afgesproken tijd en niet eerder. Ziet uw hond u, dan heeft hij alleen nog oog voor u.</p></li></ol>
+  </div>
+  <p class="mt-4 md:mt-14 text-[1.15rem] lg:text-[1.3rem] leading-relaxed">Reken op een paar uur. Ik werk zonder eigenaar erbij, omdat honden dan rustiger zijn. Bij nagels of oogjes knippen mag u wel blijven.</p>
+ </div>
+</section>
+
+<section id="behandelingen" class="pb-16 lg:pb-28">
+ <div class="wrap">
+  <h2 class="max-w-[18ch]">Wat past bij de vacht van uw hond?</h2>
+  <div class="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
+   <div class="lg:col-span-7">
+    <div class="py-6 border-t border-[#3B2016]/20"><h3 class="text-[1.9rem]">Knippen</h3><p class="mt-2">Voor de krulvacht die vol en pluizig uit de kam komt, zoals bij een poedel, boomer of labradoodle. Ik knip met de hand in model.</p></div><div class="py-6 border-t border-[#3B2016]/20"><h3 class="text-[1.9rem]">Scheren</h3><p class="mt-2">Met de machine op de lengte die u kiest. Liever wat meer haar aan kop en staart? Dan laat ik dat langer.</p></div><div class="py-6 border-t border-[#3B2016]/20"><h3 class="text-[1.9rem]">Effileren</h3><p class="mt-2">Uw hond houdt zijn mooie lange haren. Ik kort de puntjes in en dun uit waar dat nodig is.</p></div><div class="py-6 border-t border-[#3B2016]/20"><h3 class="text-[1.9rem]">Ontwollen</h3><p class="mt-2">Helpt uw hond door de halfjaarlijkse rui en scheelt een hoop haren in huis. Denk aan een Newfoundlander of keeshond.</p></div><div class="py-6 border-t border-[#3B2016]/20"><h3 class="text-[1.9rem]">Alleen wassen</h3><p class="mt-2">Wassen, goed uitspoelen en drogen. Fris, zonder schaar.</p></div>
+    <div class="bg-[#EBDDD5] rounded-md p-6"><p class="font-medium">Heeft uw hond een plukvacht? Plukhonden neem ik helaas niet meer aan.</p></div>
+    <p class="mt-6">Vanaf januari 2027 gelden nieuwe prijzen. <a class="link font-semibold text-[#98583D]" href="https://wa.me/31631309130">App ras en gewenste behandeling</a>, dan hoort u wat het kost.</p>
+   </div>
+   <div class="lg:col-span-5">
+    <img class="foto lg:sticky lg:top-8 aspect-[4/5] object-[45%_50%]" src="assets/stock-02.jpg" alt="Kleine hond met een pas geknipte vacht op een trimtafel">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="puppys">
+ <svg class="golf" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C240-6 480 6 720 40S1200 82 1440 18V81H0Z" fill="#98583D"/></svg>
+ <div class="bruin pb-16 lg:pb-24">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+   <div class="lg:col-span-6 relative pupfoto"><img class="foto aspect-[4/3] object-[60%_40%]" src="assets/stock-01.jpg" alt="Jonge hond met natte vacht in bad"></div>
+   <div class="lg:col-span-6 lg:pt-6">
+    <h2>De eerste keer is vooral een feestje</h2>
+    <p class="mt-6">Uw pup went rustig aan de geluiden en ontdekt dat de trimtafel niet eng is. Ik knip de nagels, maak de voetjes netjes en kijk de oren na. Wilt u dat, dan knip ik ook de haartjes bij de ogen. En natuurlijk spelen we even.</p>
+    <p class="mt-4 font-semibold text-[#F4DDA8]">Voor pups tot en met 15 weken. Kom liefst vanaf 14 weken voor het eerst.</p>
+    <a class="btn btn-zand mt-8 w-full sm:w-auto" href="https://wa.me/31631309130">App over een puppybeurt</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="py-16 lg:py-28">
+ <div class="wrap grid lg:grid-cols-12 gap-7 lg:gap-16">
+  <h2 class="lg:col-span-5">Geduld is mijn vak</h2>
+  <div class="lg:col-span-7 space-y-5 text-[1.1rem] lg:text-[1.25rem]">
+   <p>Als kind was ik al gek op honden. Later twijfelde ik tussen kapster en dierenartsassistente. Het werd eerst iets anders: zeven jaar werkte ik met plezier in de zorg. Toch bleef het kriebelen, en als trimmer heb ik nu allebei: dieren én knippen.</p>
+   <p>Thuis loopt onze Schotse collie Koda rond. In de salon neem ik de tijd, want ik wil elke hond ontspannen op tafel hebben staan. Vaak is die klik er snel.</p>
+  </div>
+ </div>
+</section>
+
+<section id="weten" class="bg-[#EBDDD5] py-16 lg:py-24">
+ <div class="wrap">
+  <h2>Goed om te weten</h2>
+  <div class="mt-10 grid md:grid-cols-12 gap-10 lg:gap-14">
+   <div class="md:col-span-5"><h3 class="text-[1.65rem] pb-4 border-b border-[#3B2016]/25">Voor u komt</h3>
+    <ul class="mt-4 space-y-3"><li>Laat uw hond goed uit, de behandeling duurt een paar uur.</li><li>Kom niet met een volle maag.</li><li>Was uw hond niet zelf, dat doe ik in de salon.</li><li>Breng uw hond altijd aan de lijn.</li></ul></div>
+   <div class="md:col-span-4"><h3 class="text-[1.65rem] pb-4 border-b border-[#3B2016]/25">Thuis</h3>
+    <p class="mt-4">Borstel niet alleen de bovenkant, maar echt in laagjes. Begin daar jong mee, dan vindt uw hond het gewoon.</p>
+    <p class="mt-3">Zelf gewassen? Föhn hem droog en wrijf niet met een handdoek, daar gaat de vacht van klitten.</p></div>
+   <div class="md:col-span-3"><h3 class="text-[1.65rem] pb-4 border-b border-[#3B2016]/25">Meld vooraf</h3>
+    <ul class="mt-4 space-y-3"><li>Medische klachten</li><li>Een besmettelijke aandoening, zoals kennelhoest of ringworm</li><li>Loopsheid</li></ul></div>
+  </div>
+  <div class="mt-12 bg-[#F6F4F2] rounded-md border-l-[6px] border-[#98583D] px-6 py-5">
+   <p class="font-[Overlock] font-bold text-[1.4rem] lg:text-[1.65rem] leading-snug max-w-none">Vlooienpipet? Niet vlak voor de trimbeurt. Wacht er na afloop minstens twee dagen mee.</p>
+  </div>
+ </div>
+</section>
+
+<section class="py-14 lg:py-20" aria-label="Voorbeeldfoto's">
+ <div class="wrap">
+  <div class="grid grid-cols-3 md:grid-cols-[5fr_4fr_3fr] gap-3 md:gap-5">
+   <div class="eigen"><img src="assets/stock-06.jpg" alt=""></div>
+   <div class="eigen"><img src="assets/stock-08.jpg" alt=""></div>
+   <div class="eigen"><img class="object-[35%_50%]" src="assets/stock-05.jpg" alt=""></div>
+  </div>
+  <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+ </div>
+</section>
+
+<section id="contact">
+ <svg class="golf" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C240-6 480 6 720 40S1200 82 1440 18V81H0Z" fill="#98583D"/></svg>
+ <div class="bruin pt-6 pb-16 lg:pt-10 lg:pb-24">
+  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16">
+   <div><h2>Stuur Liza een appje</h2>
+    <p class="mt-6 max-w-[40ch] text-[1.15rem]">Vertel kort welk ras uw hond is, hoe oud hij is en wat er moet gebeuren.</p>
+    <a class="btn btn-zand mt-8 w-full sm:w-auto" href="https://wa.me/31631309130">App voor een afspraak</a></div>
+   <address class="not-italic font-[Overlock] font-bold flex flex-col items-start gap-5 lg:pt-2">
+    <a class="text-[2.6rem] lg:text-[3.5rem] leading-none hover:underline" href="tel:+31631309130">06&nbsp;31309130</a>
+    <a class="text-[1.7rem] lg:text-[2.1rem] link break-all" href="mailto:info@trim4dogs.nl">info@trim4dogs.nl</a>
+    <a class="text-[1.5rem] lg:text-[1.75rem] leading-snug link" href="https://www.google.com/maps/search/?api=1&amp;query=Krommesteeg+5B+6718+TV+Ede">Krommesteeg 5B<br>6718 TV Ede</a>
+   </address>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="bg-[#3B2016] text-[#F6F4F2] py-12 text-base">
+ <div class="wrap flex flex-col md:flex-row md:items-center md:justify-between gap-7">
+  <div class="flex flex-col items-start gap-3"><a href="#top" class="wm " aria-label="Trim4Dogs, naar boven"><svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 10C28-2 50 2 64 7s34 8 54-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>TRIM<b>4</b>DOGS</span></a><p>Krommesteeg 5B, 6718 TV Ede</p></div>
+  <nav class="kopnav flex flex-wrap gap-x-7 gap-y-3" aria-label="Onderaan"><a href="#behandelingen">Behandelingen</a><a href="#puppys">Puppy's</a><a href="#weten">Goed om te weten</a><a href="#contact">Contact</a></nav>
+ </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 flex gap-3 bg-[#3B2016] px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+ <a class="btn btn-zand flex-1" href="https://wa.me/31631309130">App Liza</a>
+ <a class="btn border border-[#F6F4F2]/70 text-[#F6F4F2]" href="tel:+31631309130">Bel</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+var m=document.getElementById('menu');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});
+var t=document.querySelector('[data-teken]');
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){t.classList.add('gezien');o.disconnect()}},{threshold:.3});o.observe(t)}
+</script>
+</body>
+</html>
