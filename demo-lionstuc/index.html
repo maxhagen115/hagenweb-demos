@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LionStuc | Stukadoor en latexspuiter in Nijmegen</title>
+<meta name="description" content="LionStuc stuct en spuit wanden en plafonds in Nijmegen. Vaste all-in prijs vooraf en één aanspreekpunt. Bel 06 20701368.">
+<link rel="icon" href="assets/logo-oud.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+ colors:{pleister:'#F2F3F5',schaduw:'#DDE0E6',aubergine:'#2B2838',zacht:'#5C586B',leeuw:'#FF7A33'},
+ fontFamily:{kop:['"Darker Grotesque"','sans-serif'],sans:['"Instrument Sans"','sans-serif']}
+}}}
+</script>
+<style type="text/tailwindcss">
+@layer base{
+ html{scroll-behavior:smooth}
+ body{@apply bg-pleister text-aubergine font-sans text-[17px] leading-[1.6] md:text-lg md:leading-[1.6];}
+ h1,h2,h3{@apply font-kop font-extrabold;letter-spacing:-.02em;line-height:.85;text-wrap:balance}
+ h1{font-size:clamp(4rem,8vw,7.25rem)}
+ h2{font-size:clamp(2.75rem,5vw,4.5rem)}
+ h3{font-size:2rem;line-height:.95}
+ p{max-width:62ch;text-wrap:pretty}
+ :focus-visible{outline:3px solid #2B2838;outline-offset:3px}
+ footer :focus-visible,.donker :focus-visible{outline-color:#FF7A33}
+ section[id]{scroll-margin-top:16px}
+}
+@layer components{
+ .wrap{@apply mx-auto max-w-[1280px] px-5 md:px-10;}
+ .lucht{@apply py-16 lg:py-[120px];}
+ .knop{@apply inline-flex min-h-[56px] items-center justify-center gap-3 rounded-[4px] bg-leeuw px-7 font-semibold text-aubergine transition-colors hover:bg-[#FF9147];}
+ .link{@apply font-semibold underline decoration-2 underline-offset-[6px] decoration-leeuw hover:decoration-aubergine;}
+ .veld{@apply mt-1 block w-full rounded-none border border-[#9C9FAB] bg-white px-3 py-3 text-aubergine;}
+}
+.facet{clip-path:polygon(14% 0,100% 0,100% 82%,86% 100%,0 100%,0 22%)}
+.js .schuif{transform:translate(-64px,64px)}
+.schuif{transform:translate(-40px,40px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .klaar .schuif,.js .schuif.klaar{transform:translate(-40px,40px)}
+.js .schuif:not(.klaar){transform:translate(-64px,64px)}
+@media (max-width:1023px){
+ .schuif,.js .schuif.klaar{transform:translate(-12px,12px)}
+ .js .schuif:not(.klaar){transform:translate(-20px,20px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.schuif,.js .schuif:not(.klaar){transition:none;transform:translate(-12px,12px)}}
+.schuin{clip-path:polygon(0 5vw,100% 0,100% 100%,0 100%);margin-top:-1px}
+.wand{display:block;width:100%;height:100%}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] lg:pb-0">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+ <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.5 9.9 3l1.3 4.8-2.3 1.8c1.2 2.5 3 4.4 5.5 5.6l1.8-2.3 4.8 1.3.5 3.4c-.2 2-1.7 3.4-3.7 3.4C9.9 21 3 14.1 3 6.2c0-2 1.6-3.5 3.6-3.7Z"/></symbol>
+</svg>
+
+<div class="bg-aubergine text-pleister text-sm">
+ <p class="wrap !max-w-[1280px] py-2">Demo voor LionStuc, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="wrap flex items-center justify-between gap-4 py-4 lg:py-5">
+ <a href="#top" class="flex items-center gap-2" aria-label="LionStuc, naar boven">
+  <img src="assets/logo-oud.svg" alt="" width="48" height="46" class="h-12 w-auto">
+  <span class="font-kop text-[2rem] leading-none tracking-tight"><span class="font-extrabold">LION</span><span class="font-medium">STUC</span></span>
+ </a>
+ <nav class="hidden lg:flex gap-9 text-base font-medium" aria-label="Hoofdmenu">
+  <a class="hover:underline underline-offset-4" href="#afwerkingen">Afwerkingen</a>
+  <a class="hover:underline underline-offset-4" href="#nieuwbouw">Nieuwbouw</a>
+  <a class="hover:underline underline-offset-4" href="#werkwijze">Werkwijze</a>
+  <a class="hover:underline underline-offset-4" href="#offerte">Offerte</a>
+ </nav>
+ <a href="tel:0620701368" class="link whitespace-nowrap text-base">06 20701368</a>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="overflow-x-clip">
+ <div class="lg:grid lg:grid-cols-[45fr_55fr] lg:items-center">
+  <div class="px-5 pt-4 pb-10 md:px-10 lg:py-6 lg:pr-6 lg:pl-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
+   <p class="font-medium text-zacht">Stukadoor en latexspuiter in Nijmegen</p>
+   <h1 class="mt-3">Glad tot in de&nbsp;hoeken.</h1>
+   <p class="mt-5 !max-w-[30rem]">Wij stucen en spuiten uw wanden en plafonds strak. U weet vooraf precies wat het kost en houdt één vast aanspreekpunt, van de eerste afspraak tot de oplevering.</p>
+   <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <a href="tel:0620701368" class="knop w-full text-xl sm:w-auto sm:min-h-[64px] sm:px-9"><svg class="h-5 w-5" aria-hidden="true"><use href="#tel"/></svg>Bel 06 20701368</a>
+    <a href="#offerte" class="link">Offerte aanvragen</a>
+   </div>
+   <p class="mt-6 text-base text-zacht"><strong class="font-semibold text-aubergine">4,9</strong> op Google uit 114 reviews</p>
+  </div>
+  <div class="relative ml-8 mr-0 mb-10 aspect-[4/5] max-h-[640px] lg:m-0 lg:mb-12 lg:aspect-auto lg:h-[700px] lg:max-h-none">
+   <div class="schuif facet absolute inset-0 bg-gradient-to-br from-[#FDA946] to-[#F15E27]" aria-hidden="true"></div>
+   <img src="assets/stock-11.jpg" alt="Vakman op een trap plakt een wand af met folie en tape" class="facet relative h-full w-full object-cover" style="object-position:55% 0">
+  </div>
+ </div>
+</section>
+
+<!-- All-in prijs -->
+<section class="schuin bg-leeuw">
+ <div class="wrap grid gap-10 pt-[calc(5vw+56px)] pb-16 lg:grid-cols-12 lg:pb-[112px]">
+  <div class="lg:col-span-6">
+   <h2>Eén prijs.<br>Alles zit erin.</h2>
+   <p class="mt-6 !max-w-[28rem] text-xl leading-normal">Voordat we beginnen krijgt u een vaste prijs. Wat daarvoor nodig is, hebben we al meegerekend, dus achteraf komen er geen extra kosten bij.</p>
+  </div>
+  <ul class="font-kop text-4xl font-extrabold leading-none md:text-5xl lg:col-span-5 lg:col-start-8 divide-y-2 divide-aubergine border-y-2 border-aubergine">
+   <li class="py-3">Arbeid</li><li class="py-3">Materiaal</li><li class="py-3">Afplakken</li><li class="py-3">Hoekprofielen</li><li class="py-3">Voorstrijk</li><li class="py-3">Reiskosten</li>
+  </ul>
+ </div>
+</section>
+
+<!-- Afwerkingen -->
+<section id="afwerkingen" class="wrap lucht">
+ <h2>Welke wand wilt u?</h2>
+ <div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-12">
+  <figure class="col-span-2 lg:col-span-8">
+   <div class="h-64 md:h-[460px]">
+    <svg class="wand" aria-hidden="true">
+     <defs><linearGradient id="licht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F8F8F8"/><stop offset="1" stop-color="#D5D8DF"/></linearGradient>
+     <filter id="f0" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .55  .12 0 0 0 0"/></filter></defs>
+     <rect width="100%" height="100%" fill="url(#licht)"/><rect width="100%" height="100%" filter="url(#f0)"/>
+    </svg>
+   </div>
+   <figcaption class="mt-4"><h3>Sausklaar</h3><p class="mt-1 text-zacht">Vlak en wit, klaar voor de verf. Traditioneel stucwerk is gemiddeld 5 tot 8 mm dik.</p></figcaption>
+  </figure>
+  <figure class="lg:col-span-4">
+   <div class="h-40 md:h-[460px]">
+    <svg class="wand" aria-hidden="true">
+     <filter id="f1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7"/><feDiffuseLighting lighting-color="#F1F0EF" surfaceScale="1.6" diffuseConstant="1.22"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting></filter>
+     <rect width="100%" height="100%" filter="url(#f1)"/>
+    </svg>
+   </div>
+   <figcaption class="mt-4"><h3>Behangklaar</h3><p class="mt-1 text-zacht">Fijne korrel, strak genoeg voor behang.</p></figcaption>
+  </figure>
+  <figure class="lg:col-span-4">
+   <div class="h-40 md:h-72">
+    <svg class="wand" aria-hidden="true">
+     <filter id="f2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" seed="4"/><feDiffuseLighting lighting-color="#ECEBEA" surfaceScale="4" diffuseConstant="1.22"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting></filter>
+     <rect width="100%" height="100%" filter="url(#f2)"/>
+    </svg>
+   </div>
+   <figcaption class="mt-4"><h3>Sierpleister</h3><p class="mt-1 text-zacht">Grove korrel met een reliëf dat u ziet en voelt.</p></figcaption>
+  </figure>
+  <figure class="lg:col-span-4">
+   <div class="h-40 md:h-72">
+    <svg class="wand" aria-hidden="true">
+     <filter id="f3" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .012" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .37  0 0 0 0 .41  2.2 0 0 0 -.85"/></filter>
+     <rect width="100%" height="100%" fill="#A9ABB0"/><rect width="100%" height="100%" filter="url(#f3)"/>
+    </svg>
+   </div>
+   <figcaption class="mt-4"><h3>Beton ciré</h3><p class="mt-1 text-zacht">Wolkig grijs, bijvoorbeeld voor de badkamer.</p></figcaption>
+  </figure>
+  <figure class="lg:col-span-4">
+   <div class="h-40 md:h-72">
+    <svg class="wand" aria-hidden="true">
+     <filter id="f4" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .03" numOctaves="3" seed="5"/><feDiffuseLighting lighting-color="#CFCBC6" surfaceScale="5" diffuseConstant="1.24"><feDistantLight azimuth="225" elevation="54"/></feDiffuseLighting></filter>
+     <g transform="rotate(-28)"><rect x="-100%" y="-20%" width="250%" height="250%" filter="url(#f4)"/></g>
+    </svg>
+   </div>
+   <figcaption class="mt-4"><h3>Stucco mat</h3><p class="mt-1 text-zacht">Warm grijs met zachte vegen, bijvoorbeeld voor de schouw.</p></figcaption>
+  </figure>
+ </div>
+ <p class="mt-12 text-xl leading-normal">U kunt per ruimte iets anders kiezen. Twijfelt u? Wij adviseren u graag.</p>
+ <p class="mt-2 text-base text-zacht">De vlakken zijn getekende impressies.</p>
+</section>
+
+<!-- Latex spuiten -->
+<section class="bg-white">
+ <div class="wrap lucht grid gap-10 lg:grid-cols-12">
+  <div class="lg:col-span-7">
+   <h2>Spuiten in plaats van rollen.</h2>
+   <p class="mt-6 text-xl leading-normal">Wij brengen de latex machinaal op uw wanden en plafonds aan. Er blijft geen rolstructuur achter, zodat het resultaat strakker en gladder is.</p>
+   <p class="mt-5">Laat u ons zowel stucen als spuiten? Dan krijgt u <strong class="font-semibold">combinatiekorting</strong>.</p>
+  </div>
+  <dl class="self-end border-t-2 border-aubergine lg:col-span-4 lg:col-start-9">
+   <div class="border-b border-schaduw py-4"><dt class="text-base text-zacht">Verf</dt><dd class="font-kop text-3xl font-extrabold leading-none">Sikkens en/of Veveo</dd></div>
+   <div class="border-b border-schaduw py-4"><dt class="text-base text-zacht">Kwaliteit</dt><dd class="font-kop text-3xl font-extrabold leading-none">Schrobvast, klasse 1</dd></div>
+   <div class="border-b border-schaduw py-4"><dt class="text-base text-zacht">Geschikt voor</dt><dd class="font-kop text-3xl font-extrabold leading-none">Wanden en plafonds</dd></div>
+  </dl>
+ </div>
+</section>
+
+<!-- Nieuwbouw -->
+<section id="nieuwbouw" class="wrap lucht grid gap-10 lg:grid-cols-12 lg:gap-x-0">
+ <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+  <img src="assets/stock-03.jpg" alt="Hand met een brede blokkwast naast een aluminium trap" class="facet aspect-[4/5] w-full object-cover" style="object-position:45% 50%">
+ </div>
+ <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1">
+  <h2>Nieuwe woning? Dun stucen is genoeg.</h2>
+  <p class="mt-6">Nieuwbouwwanden worden vaak behangklaar opgeleverd: glad genoeg voor behang, nog niet voor verf. Met een dunne laag pleister maken wij ze sausklaar.</p>
+  <ul class="mt-6 border-t border-[#9C9FAB] font-medium">
+   <li class="border-b border-[#9C9FAB] py-3">Voordeliger dan traditioneel stucwerk</li>
+   <li class="border-b border-[#9C9FAB] py-3">Droogt sneller</li>
+   <li class="border-b border-[#9C9FAB] py-3">Geen stucprofielen nodig</li>
+  </ul>
+ </div>
+ <div class="donker relative bg-aubergine p-7 text-pleister md:p-10 lg:col-start-5 lg:col-end-13 lg:row-start-2 lg:mt-12 lg:self-end lg:-ml-[11px]">
+  <h3 class="!text-4xl md:!text-5xl">Samen met de buren tot €&nbsp;500 korting</h3>
+  <p class="mt-4">Wordt uw hele straat tegelijk opgeleverd? Met een team van ruim 20 vakmensen kunnen we meerdere woningen tegelijk aanpakken.</p>
+  <a href="#offerte" class="link mt-5 inline-block">Vraag naar de burenkorting</a>
+ </div>
+</section>
+
+<!-- Werkwijze -->
+<section id="werkwijze" class="bg-white">
+ <div class="wrap lucht">
+  <h2 class="max-w-[14ch]">Van eerste belletje tot gladde wand</h2>
+  <ol class="mt-12 grid gap-6 md:grid-cols-3 md:items-start">
+   <li class="border-t-4 border-leeuw bg-pleister p-7"><span class="font-kop text-8xl font-extrabold leading-[.8]">1</span><h3 class="mt-5">U belt of mailt</h3><p class="mt-2">We bespreken wat u wilt. Dat is vrijblijvend.</p></li>
+   <li class="border-t-4 border-leeuw bg-pleister p-7 md:mt-12"><span class="font-kop text-8xl font-extrabold leading-[.8]">2</span><h3 class="mt-5">U krijgt een voorstel</h3><p class="mt-2">Gaat u akkoord, dan plannen we samen de datum.</p></li>
+   <li class="border-t-4 border-leeuw bg-pleister p-7 md:mt-24"><span class="font-kop text-8xl font-extrabold leading-[.8]">3</span><h3 class="mt-5">Wij gaan aan de slag</h3><p class="mt-2">We leveren op zoals we met u hebben afgesproken.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="wrap py-16 lg:py-24">
+ <div class="max-w-[880px]">
+  <h2 class="!text-4xl md:!text-5xl">Hier komen jullie eigen foto's</h2>
+  <p class="mt-3 text-base text-zacht">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="mt-8 grid grid-cols-3 items-start gap-3 md:gap-5">
+   <div class="facet relative h-36 md:h-64"><img src="assets/stock-09.jpg" alt="Voorbeeldfoto: verfroller op een witte wand" class="h-full w-full object-cover grayscale" style="object-position:85% 50%"><span class="absolute inset-0 bg-leeuw opacity-70 mix-blend-multiply"></span></div>
+   <div class="facet relative mt-6 h-44 md:mt-10 md:h-72"><img src="assets/stock-12.jpg" alt="Voorbeeldfoto: verfbak, kwast en emmer op een afdekkleed" class="h-full w-full object-cover grayscale"><span class="absolute inset-0 bg-leeuw opacity-70 mix-blend-multiply"></span></div>
+   <div class="facet relative mt-3 h-32 md:mt-4 md:h-56"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto: kwasten en verfblikken in schuin licht" class="h-full w-full object-cover grayscale" style="object-position:80% 50%"><span class="absolute inset-0 bg-leeuw opacity-70 mix-blend-multiply"></span></div>
+  </div>
+ </div>
+</section>
+
+<!-- Offerte -->
+<section id="offerte" class="bg-schaduw">
+ <div class="wrap lucht grid gap-12 lg:grid-cols-12">
+  <div class="lg:col-span-5">
+   <h2>Vertel ons over uw muren.</h2>
+   <p class="mt-6">Vul het formulier in of bel ons. Na uw aanvraag streven we ernaar binnen 24 uur contact met u op te nemen.</p>
+   <a href="tel:0620701368" class="mt-8 flex items-center gap-3 font-kop text-5xl font-extrabold leading-none md:text-6xl"><svg class="h-8 w-8" aria-hidden="true"><use href="#tel"/></svg>06 20701368</a>
+   <p class="mt-2 font-medium">Spoedklus? Bel ons even.</p>
+   <dl class="mt-8 space-y-4">
+    <div><dt class="text-base text-zacht">E-mail</dt><dd><a class="link" href="mailto:info@lionstuc.nl">info@lionstuc.nl</a></dd></div>
+    <div><dt class="text-base text-zacht">Adres</dt><dd>Groenestraat, 6531 JC Nijmegen</dd></div>
+    <div><dt class="text-base text-zacht">Openingstijden</dt><dd>Maandag tot en met zondag, 07:00 tot 20:00</dd></div>
+   </dl>
+  </div>
+  <form id="formulier" action="mailto:info@lionstuc.nl?subject=Offerteaanvraag" method="post" enctype="text/plain" class="grid gap-5 bg-white p-6 md:grid-cols-2 md:p-10 lg:col-span-7 text-base">
+   <label class="font-medium">Naam<input class="veld" name="Naam" autocomplete="name" required></label>
+   <label class="font-medium">Telefoon<input class="veld" name="Telefoon" type="tel" autocomplete="tel" required></label>
+   <label class="font-medium">E-mail<input class="veld" name="E-mail" type="email" autocomplete="email" required></label>
+   <label class="font-medium">Woonplaats<input class="veld" name="Woonplaats" autocomplete="address-level2"></label>
+   <label class="font-medium md:col-span-2">Dienst<select class="veld" name="Dienst"><option>Stucwerk</option><option>Nieuwbouw stucen</option><option>Latex spuiten</option><option>Maatwerk</option><option>Anders</option></select></label>
+   <label class="font-medium md:col-span-2">Opmerkingen<textarea class="veld" name="Opmerkingen" rows="4"></textarea></label>
+   <div class="md:col-span-2"><button type="submit" class="knop w-full text-lg sm:w-auto">Offerte aanvragen</button><p class="mt-3 text-zacht">Uw e-mailprogramma opent met de aanvraag al ingevuld.</p></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="bg-aubergine text-pleister">
+ <div class="wrap flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between">
+  <div class="flex items-center gap-3">
+   <img src="assets/logo-oud.svg" alt="" class="h-16 w-auto">
+   <span class="font-kop text-5xl leading-none tracking-tight"><span class="font-extrabold">LION</span><span class="font-medium">STUC</span></span>
+  </div>
+  <address class="not-italic text-base leading-loose md:text-right">
+   <a class="underline underline-offset-4" href="tel:0620701368">06 20701368</a><br>
+   <a class="underline underline-offset-4" href="mailto:info@lionstuc.nl">info@lionstuc.nl</a><br>
+   Groenestraat, 6531 JC Nijmegen
+  </address>
+ </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 bg-leeuw lg:hidden">
+ <a href="tel:0620701368" class="flex min-h-[64px] items-center justify-center gap-3 text-lg font-semibold"><svg class="h-5 w-5" aria-hidden="true"><use href="#tel"/></svg>Bel 06 20701368</a>
+</div>
+
+<script>
+requestAnimationFrame(()=>setTimeout(()=>document.querySelector('.schuif').classList.add('klaar'),60));
+document.getElementById('formulier').addEventListener('submit',e=>{
+ e.preventDefault();
+ const t=[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');
+ location.href='mailto:info@lionstuc.nl?subject=Offerteaanvraag&body='+encodeURIComponent(t);
+});
+</script>
+</body>
+</html>
