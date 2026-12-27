@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viswinkel Jan van de Krent | Vis en traiteur in Zutphen</title>
+<meta name="description" content="Viswinkel en traiteur aan de Zweedsestraat in Zutphen. Verse vis, soepen, salades en zelfgemaakte maaltijden. Bel 0575 513 874.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { rood: '#D9140E', marine: '#14264B', ijs: '#DCEAEE', grijs: '#4A5A73' },
+  fontFamily: { kop: ['Caprasimo', 'Georgia', 'serif'], sans: ['Figtree', 'system-ui', 'sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style type="text/tailwindcss">
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-marine bg-white text-[18px] leading-[1.6] antialiased; }
+  h1, h2, h3 { @apply font-kop font-normal leading-none; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  p { max-width: 60ch; text-wrap: pretty; }
+  section[id], #tijden { scroll-margin-top: 1rem; }
+  :focus-visible { outline: 3px solid #14264B; outline-offset: 3px; }
+  .op-donker :focus-visible, .op-donker:focus-visible { outline-color: #fff; }
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10; }
+  .knop { @apply inline-flex items-center justify-center rounded-full px-7 py-4 font-bold leading-tight text-center transition-colors; }
+  .knop-rood { @apply knop bg-rood text-white hover:bg-marine; }
+  .link { @apply underline decoration-2 underline-offset-4 decoration-rood/50 hover:decoration-rood; }
+  .duo { @apply relative isolate overflow-hidden rounded-full aspect-square; }
+  .duo img { @apply h-full w-full object-cover; filter: grayscale(1) contrast(1.05) brightness(1.02); }
+  .duo::before, .duo::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .duo::before { background: #14264B; mix-blend-mode: screen; z-index: 1; }
+  .duo::after { background: #DCEAEE; mix-blend-mode: multiply; z-index: 2; }
+</style>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .js .kruip { animation: kruip 900ms cubic-bezier(.2,.7,.2,1) 250ms backwards; }
+    @keyframes kruip { from { transform: translate(-17px, 17px); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+  <symbol id="kreeft" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 6 L11 13 L8 5.8 A8 8 0 1 0 14.5 6 Z"/>
+      <path d="M49.5 6 L53 13 L56 5.8 A8 8 0 1 1 49.5 6 Z"/>
+      <path d="M11 21 C11 28 17 30 25.5 28"/>
+      <path d="M53 21 C53 28 47 30 38.5 28"/>
+      <path d="M29 19 C28 12 26 7 22 2.5"/>
+      <path d="M35 19 C36 12 38 7 42 2.5"/>
+      <ellipse cx="32" cy="27.5" rx="7" ry="9"/>
+      <path d="M25.5 39 Q32 42 38.5 39 M26.5 44 Q32 47 37.5 44 M27.5 49 Q32 51.5 36.5 49 M28.5 54 Q32 56 35.5 54"/>
+      <path d="M26 33 L25.5 39 L28.5 54 M38 33 L38.5 39 L35.5 54"/>
+      <path d="M28.5 54 L22 60 Q32 65 42 60 L35.5 54"/>
+    </g>
+  </symbol>
+</svg>
+
+<p class="bg-marine !max-w-none px-5 py-2 text-center text-[13px] leading-snug text-white op-donker">Demo voor Viswinkel Jan van de Krent, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+
+<header class="bg-ijs">
+  <div class="wrap !max-w-[1440px] flex items-center justify-between gap-4 py-4">
+    <a href="#top" class="flex items-center gap-3">
+      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-rood text-white"><svg class="h-8 w-8" aria-hidden="true"><use href="#kreeft"/></svg></span>
+      <span class="font-kop text-[1.35rem] leading-none">Jan van de Krent</span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden lg:flex items-center gap-7 text-[16px] font-medium">
+      <a class="hover:text-rood" href="#vitrine">In de vitrine</a>
+      <a class="hover:text-rood" href="#kibbeling">Kibbeling</a>
+      <a class="hover:text-rood" href="#openingstijden">Bestellen</a>
+      <a class="hover:text-rood" href="#groothandel">Groothandel</a>
+      <a class="hover:text-rood" href="#tijden">Openingstijden</a>
+    </nav>
+    <a href="tel:+31575513874" class="hidden lg:block link font-bold tabular-nums">0575 513 874</a>
+    <details class="relative lg:hidden">
+      <summary class="cursor-pointer list-none rounded-full bg-white px-5 py-2.5 font-bold [&::-webkit-details-marker]:hidden">Menu</summary>
+      <nav aria-label="Mobiel menu" class="absolute right-0 z-30 mt-2 flex w-60 flex-col rounded-3xl bg-marine p-5 text-white op-donker">
+        <a class="py-2" href="#vitrine">In de vitrine</a>
+        <a class="py-2" href="#kibbeling">Kibbeling</a>
+        <a class="py-2" href="#openingstijden">Bestellen</a>
+        <a class="py-2" href="#groothandel">Groothandel</a>
+        <a class="py-2" href="#tijden">Openingstijden</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="relative overflow-hidden bg-ijs lg:h-[calc(100dvh-116px)] lg:min-h-[600px] lg:max-h-[860px]">
+  <div class="wrap !max-w-[1440px] relative z-10 flex h-full items-center">
+    <div class="pt-6 pb-10 lg:w-1/2 lg:pt-0 lg:pb-6">
+      <p class="font-bold text-marine">Viswinkel en traiteur in Zutphen</p>
+      <h1 class="mt-3 text-[clamp(2.75rem,6.5vw,6rem)]">Zo uit de vitrine, zo&nbsp;op&nbsp;tafel.</h1>
+      <p class="mt-5 !max-w-[44ch]">Verse vis, soepen, salades en maaltijden die we zelf maken. Kom kijken wat er vandaag ligt, of bel even en vraag ernaar.</p>
+      <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+        <a href="tel:+31575513874" class="knop-rood tabular-nums">Bel de winkel: 0575 513 874</a>
+        <a href="#tijden" class="link font-medium">Bekijk de openingstijden</a>
+      </div>
+      <p class="mt-6 text-[16px] font-medium tabular-nums">4,8 op Google, 139 reviews</p>
+    </div>
+  </div>
+
+  <div class="relative ml-[4vw] w-[110vw] max-w-[760px] pb-8 lg:absolute lg:ml-0 lg:pb-0 lg:top-[5%] lg:-right-[7vw] lg:w-[min(58vw,108vh,940px)] lg:max-w-none">
+    <div class="aspect-square rounded-full border-[14px] border-rood p-[10px]">
+      <div class="h-full w-full overflow-hidden rounded-full">
+        <img src="assets/stock-11.jpg" alt="Gedekte tafel met een plank belegd brood, vijgen, druiven en een karaf" class="h-full w-full object-cover" style="object-position:50% 45%" fetchpriority="high">
+      </div>
+    </div>
+    <div class="kruip absolute left-0 top-[64%] grid h-[120px] w-[120px] place-items-center rounded-full bg-white text-rood lg:-left-[40px] lg:top-[60%] lg:h-[180px] lg:w-[180px]">
+      <svg class="h-[76%] w-[76%] rotate-45" aria-hidden="true"><use href="#kreeft"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="vitrine" class="py-20 lg:py-32">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2>Wat ligt er in de vitrine?</h2>
+      <ul class="mt-10 divide-y-2 divide-ijs">
+        <li class="py-7"><h3 class="text-[clamp(2rem,3.6vw,3.25rem)] text-rood">Verse vis</h3><p class="mt-3">We zitten pal naast de visgroothandel, die dagelijks bij de afslag in IJmuiden inkoopt.</p></li>
+        <li class="py-7"><h3 class="text-[clamp(2rem,3.6vw,3.25rem)]">Maaltijden, soepen en salades</h3><p class="mt-3">Allemaal zelf gemaakt. Handig als u goed wilt eten zonder lang in de keuken te staan.</p></li>
+        <li class="py-7"><h3 class="text-[clamp(2rem,3.6vw,3.25rem)]">Vlees en wild</h3><p class="mt-3">Ons wild komt uit de Achterhoek en het Sauerland, deels van eigen jacht. Wild is er zolang de voorraad strekt.</p></li>
+        <li class="py-7"><h3 class="text-[clamp(2rem,3.6vw,3.25rem)]">Franse wijn en Griekse olijfolie</h3><p class="mt-3">Voor in het glas en over de salade. De olijfolie importeert onze groothandel zelf.</p></li>
+        <li class="py-7"><h3 class="text-[clamp(2rem,3.6vw,3.25rem)]">Servies</h3><p class="mt-3">Leuke stukken voor een gezellig gedekte tafel.</p></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-16">
+        <div class="mx-auto h-[220px] w-[220px] overflow-hidden rounded-full lg:h-[380px] lg:w-[380px]">
+          <img src="assets/stock-07.jpg" alt="Kom met sla, tomaat en dille" class="h-full w-full object-cover" style="object-position:45% 50%" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kibbeling" class="relative overflow-hidden bg-rood text-white">
+  <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-10 aspect-square w-[180vw] -translate-x-1/2 rounded-full border-2 border-white/30"></div>
+  <div class="wrap relative pt-28 pb-20 lg:pt-44 lg:pb-32">
+    <h2 class="!text-[clamp(3rem,9vw,8rem)] max-w-[11ch]">Vrijdag en zaterdag bakken we.</h2>
+    <p class="mt-8 text-[clamp(1.125rem,1.8vw,1.5rem)] !max-w-[44ch]">Kibbeling van echte kabeljauw, in de pan gebakken, met onze huisgemaakte ravigottesaus. Liever gamba's? Die bakken we ook.</p>
+  </div>
+</section>
+
+<section class="overflow-hidden py-20 lg:py-28">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2 class="lg:!text-[clamp(2rem,3.5vw,3.25rem)]">Hier komen jullie <span class="whitespace-nowrap">eigen foto's</span></h2>
+      <p class="mt-5 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="flex items-center justify-center lg:col-span-7">
+      <div class="duo w-[50%] shrink-0"><img src="assets/stock-05.jpg" alt="Kaasplank met noten, druiven en honing" loading="lazy"></div>
+      <div class="duo z-10 -ml-[7%] w-[30%] shrink-0 self-end border-4 border-white"><img src="assets/stock-04.jpg" alt="Kom met salade en garnalen" loading="lazy"></div>
+      <div class="duo -ml-[9%] w-[36%] shrink-0 self-start border-4 border-white"><img src="assets/stock-10.jpg" alt="Opgemaakte borden in een keuken" class="origin-bottom-left scale-[1.5]" style="object-position:0% 100%" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="openingstijden" class="bg-ijs py-20 lg:py-28">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2>Bestellen of langskomen</h2>
+      <p class="mt-6">Saskia en Janneke helpen u graag in de winkel. Wilt u iets bestellen? Bel of mail ons.</p>
+      <a href="tel:+31575513874" class="knop-rood mt-8 tabular-nums">Bel 0575 513 874</a>
+      <p class="mt-6"><a class="link font-medium break-all" href="mailto:bestelling@janvandekrent.nl">bestelling@janvandekrent.nl</a></p>
+      <address class="mt-6 not-italic">Zweedsestraat 3a<br>7202 CK Zutphen</address>
+      <p class="mt-2"><a class="link font-medium" href="https://www.google.com/maps/dir/?api=1&destination=Zweedsestraat+3a%2C+7202+CK+Zutphen">Route via Google Maps</a></p>
+    </div>
+    <div id="tijden" class="lg:col-span-7">
+      <table class="block sm:table w-full border-collapse text-left tabular-nums">
+        <caption class="sr-only">Openingstijden van de winkel</caption>
+        <tbody class="block sm:table-row-group divide-y-2 divide-white">
+          <tr class="block py-5 sm:table-row sm:py-0"><th scope="row" class="block sm:table-cell sm:py-6 sm:pr-4 align-top font-kop font-normal text-[clamp(1.4rem,2.6vw,2.25rem)] leading-tight text-grijs">Maandag en dinsdag</th><td class="block pt-1 sm:table-cell sm:py-6 sm:text-right align-top text-[clamp(1.05rem,1.7vw,1.4rem)]">gesloten</td></tr>
+          <tr class="block py-5 sm:table-row sm:py-0"><th scope="row" class="block sm:table-cell sm:py-6 sm:pr-4 align-top font-kop font-normal text-[clamp(1.4rem,2.6vw,2.25rem)] leading-tight">Woensdag en donderdag</th><td class="block pt-1 sm:table-cell sm:py-6 sm:text-right align-top text-[clamp(1.05rem,1.7vw,1.4rem)] font-bold">9.00 tot 14.00 uur</td></tr>
+          <tr class="block py-5 sm:table-row sm:py-0"><th scope="row" class="block sm:table-cell sm:py-6 sm:pr-4 align-top font-kop font-normal text-[clamp(1.4rem,2.6vw,2.25rem)] leading-tight">Vrijdag en zaterdag</th><td class="block pt-1 sm:table-cell sm:py-6 sm:text-right align-top text-[clamp(1.05rem,1.7vw,1.4rem)] font-bold">9.00 tot 14.00 uur<span class="block text-[16px] font-medium">met kibbeling en gamba's</span></td></tr>
+          <tr class="block py-5 sm:table-row sm:py-0"><th scope="row" class="block sm:table-cell sm:py-6 sm:pr-4 align-top font-kop font-normal text-[clamp(1.4rem,2.6vw,2.25rem)] leading-tight text-grijs">Zondag</th><td class="block pt-1 sm:table-cell sm:py-6 sm:text-right align-top text-[clamp(1.05rem,1.7vw,1.4rem)]">gesloten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="groothandel" class="py-16 lg:py-24">
+  <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2>Kookt u voor een zaak?</h2>
+      <p class="mt-6">Dan bent u bij de buren aan het goede adres: Dutch Canadian Food Line, ons familiebedrijf. Jan Remmelink begon in 1988 met kreeft uit Nova Scotia. Zijn zoon Teun werkt sinds 2018 mee.</p>
+    </div>
+    <div class="lg:pt-2">
+      <p>Vijf koelwagens leveren 6 dagen per week aan de horeca. Voor 15.30 uur besteld is morgen geleverd.</p>
+      <address class="mt-5 not-italic tabular-nums">Zweedsestraat 3b, Zutphen<br>
+        <a class="link" href="tel:+31575512854">0575 512 854</a><br>
+        <a class="link" href="mailto:bestelling@dcfl.nl">bestelling@dcfl.nl</a></address>
+      <a href="tel:+31575512854" class="knop mt-7 border-2 border-marine hover:bg-marine hover:text-white">Bel de groothandel</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="op-donker bg-marine pt-16 pb-[140px] text-white lg:pb-16">
+  <div class="wrap">
+    <div class="flex items-center gap-4">
+      <svg class="h-14 w-14 shrink-0" aria-hidden="true"><use href="#kreeft"/></svg>
+      <div><p class="font-kop text-[1.75rem] leading-none">Jan van de Krent</p><p class="mt-1">Visspecialiteiten &amp; meer</p></div>
+    </div>
+    <p class="mt-8 !max-w-none">Zweedsestraat 3a, 7202 CK Zutphen</p>
+    <p class="mt-1 !max-w-none"><a class="underline underline-offset-4" href="tel:+31575513874">0575 513 874</a></p>
+    <p class="mt-1 !max-w-none"><a class="underline underline-offset-4 break-all" href="mailto:bestelling@janvandekrent.nl">bestelling@janvandekrent.nl</a></p>
+    <p class="mt-1 !max-w-none tabular-nums">Open woensdag tot en met zaterdag van 9.00 tot 14.00 uur</p>
+  </div>
+</footer>
+
+<div class="op-donker fixed inset-x-0 bottom-0 z-40 bg-rood p-3 lg:hidden">
+  <a href="tel:+31575513874" class="block py-2 text-center text-[1.125rem] font-bold text-white tabular-nums">Bel 0575 513 874</a>
+</div>
+</body>
+</html>

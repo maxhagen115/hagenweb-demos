@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simsek Rijschool Ede | Rijles in schakel en automaat</title>
+<meta name="description" content="Rijles in Ede, Bennekom en Veenendaal met altijd dezelfde instructeur. Schakel of automaat. Bel 06 46989234 voor een proefles.">
+<link rel="icon" href="assets/logo-oud.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,900;1,900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { rood: '#C4161C', donkerrood: '#970F14', inkt: '#1C2230', wegdek: '#E6E9ED', grijs: '#505968' },
+  fontFamily: { kop: ['Overpass', 'sans-serif'], sans: ['"Source Sans 3"', 'sans-serif'] }
+} } };
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply font-sans text-inkt bg-white text-[18px] leading-[1.6]; }
+    h1, h2, h3 { @apply font-kop font-black; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+    p { max-width: 62ch; }
+    a:focus-visible { outline: 3px solid #1C2230; outline-offset: 3px; }
+    .donker a:focus-visible, a.donker:focus-visible { outline-color: #fff; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1240px] px-5 md:px-8; }
+    .knop { @apply inline-flex items-center justify-center rounded-[6px] bg-rood px-8 py-4 text-xl font-semibold text-white transition-colors hover:bg-donkerrood active:translate-y-px; }
+    .link { @apply font-semibold underline decoration-rood decoration-2 underline-offset-[6px] hover:text-rood; }
+    .sectie { @apply py-16 md:py-28; }
+  }
+</style>
+<style>
+  :root { --schuin: 145px; }
+  .hero-foto { position: relative; overflow: hidden; aspect-ratio: 4 / 3; clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); }
+  .hero-foto img { position: absolute; right: 0; bottom: 0; height: 122%; width: auto; max-width: none; }
+  @media (min-width: 1024px) {
+    .hero-foto { position: absolute; top: 0; right: 0; bottom: 0; width: min(55%, 880px); aspect-ratio: auto; clip-path: polygon(var(--schuin) 0, 100% 0, 100% 100%, 0 100%); }
+    .hero-foto img { height: 118%; }
+    .automaat { clip-path: polygon(96px 0, 100% 0, 100% 100%, 0 100%); margin-left: -96px; }
+    .serkan-foto { clip-path: polygon(0 0, 100% 0, calc(100% - 80px) 100%, 0 100%); }
+  }
+  .kader { position: relative; overflow: hidden; background: #C4161C; clip-path: polygon(40px 0, 100% 0, calc(100% - 40px) 100%, 0 100%); }
+  .kader img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(1.15); }
+  .kader img.donkere-foto { filter: grayscale(1) contrast(1.05) brightness(2.1); }
+  .kader::after { content: ""; position: absolute; inset: 0; background: #C4161C; mix-blend-mode: multiply; opacity: .65; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-foto img { animation: in .9s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes in { from { transform: translateX(24px); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .streep-h { background: repeating-linear-gradient(90deg, #fff 0 44px, transparent 44px 72px); }
+  .streep-v { background: repeating-linear-gradient(180deg, #fff 0 28px, transparent 28px 46px); }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-24 md:pb-0">
+
+<div class="donker bg-inkt text-white text-sm">
+  <div class="wrap py-2">Demo voor Simsek Rijschool Ede, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></div>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between gap-6 py-5">
+    <a href="#top" class="block leading-none" aria-label="Simsek Rijschool Ede">
+      <span class="block font-kop text-[2rem] font-black italic leading-none tracking-[-0.03em]">SIMSEK</span>
+      <span class="block text-[0.8rem] font-semibold tracking-[0.06em] text-rood">RIJSCHOOL EDE</span>
+    </a>
+    <nav class="hidden gap-8 lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:text-rood" href="#tarieven">Schakel of automaat</a>
+      <a class="hover:text-rood" href="#serkan">Serkan</a>
+      <a class="hover:text-rood" href="#proefles">Proefles</a>
+      <a class="hover:text-rood" href="#vragen">Vragen</a>
+    </nav>
+    <a href="tel:+31646989234" class="whitespace-nowrap font-kop text-lg font-black hover:text-rood md:text-2xl">06 46989234</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="relative lg:h-[680px]">
+  <div class="wrap lg:flex lg:h-full lg:items-center">
+    <div class="pb-8 pt-4 lg:w-[47%] lg:pb-10 lg:pt-0">
+      <p class="mb-4 font-semibold text-grijs">Rijschool in Ede, Bennekom en Veenendaal</p>
+      <h1 class="text-[clamp(2.75rem,5.6vw,5.25rem)]">Op je gemak achter het stuur.</h1>
+      <p class="mt-6 max-w-[46ch] text-grijs">Bij Serkan Simsek leer je rijden in je eigen tempo, in een schakelauto of automaat. Altijd dezelfde instructeur naast je, van de eerste les tot je examen.</p>
+      <div class="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a href="tel:+31646989234" class="knop w-full sm:w-auto">Bel voor een proefles</a>
+        <a href="#tarieven" class="link">Bekijk de lesprijzen</a>
+      </div>
+      <p class="mt-6 text-base text-grijs">5 sterren op Google, uit 19 reviews</p>
+    </div>
+  </div>
+  <div class="hero-foto">
+    <img src="assets/stock-04.jpg" alt="Blauw L-bord op het dak van een rode lesauto" width="1733" height="1300">
+  </div>
+</section>
+
+<section id="tarieven" class="pt-16 md:pt-28">
+  <div class="wrap">
+    <h2>Schakel of automaat? Jij kiest.</h2>
+  </div>
+  <div class="mt-10 grid md:mt-14 lg:grid-cols-2">
+    <div class="bg-wegdek">
+      <div class="ml-auto flex max-w-[620px] items-center justify-between gap-4 px-5 py-14 md:px-8 lg:py-20 lg:pr-32">
+        <div>
+          <h3 class="text-4xl">Schakel</h3>
+          <p class="mt-2 text-grijs">Volvo V40</p>
+          <p class="mt-8 font-kop text-7xl font-black leading-none tracking-[-0.03em]">€ 60</p>
+          <p class="font-semibold">per losse les</p>
+          <p class="mt-6 max-w-[22ch]">Met dit rijbewijs mag je allebei rijden.</p>
+        </div>
+        <svg viewBox="0 0 180 220" class="w-32 shrink-0 sm:w-44" role="img" aria-label="Schakelpatroon met vijf versnellingen en achteruit">
+          <path d="M30 50V170M90 50V170M150 50V170M30 110H150" fill="none" stroke="#1C2230" stroke-width="7" stroke-linecap="round"/>
+          <g font-family="Overpass, sans-serif" font-weight="900" font-size="30" text-anchor="middle" fill="#1C2230">
+            <text x="30" y="32">1</text><text x="90" y="32">3</text><text x="150" y="32">5</text>
+            <text x="30" y="208">2</text><text x="90" y="208">4</text><text x="150" y="208">R</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="automaat relative bg-rood text-white">
+      <div class="flex max-w-[620px] items-center justify-between gap-4 px-5 py-14 md:px-8 lg:py-20 lg:pl-32">
+        <div>
+          <h3 class="text-4xl">Automaat</h3>
+          <p class="mt-2">Volvo XC60</p>
+          <p class="mt-8 font-kop text-7xl font-black leading-none tracking-[-0.03em]">€ 65</p>
+          <p class="font-semibold">per losse les</p>
+          <p class="mt-6 max-w-[24ch]">Meer rust en overzicht, ook fijn als je gespannen bent.</p>
+        </div>
+        <div class="w-20 shrink-0 text-center font-kop text-6xl font-black leading-[1.15] sm:w-28 sm:text-7xl" role="img" aria-label="Automaat in stand D">
+          <div class="text-white/50">P</div><div class="text-white/50">R</div><div class="text-white/50">N</div><div>D</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap py-14 md:py-20">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <h3 class="text-3xl lg:col-span-5">Liever een pakket?</h3>
+      <div class="lg:col-span-7">
+        <p>Dan weet je de totaalprijs vooraf en zit het praktijkexamen erbij in. Heb je minder lessen nodig, dan krijg je het verschil terug. Heb je er meer nodig, dan boek je ze bij.</p>
+        <p class="mt-5"><a href="tel:+31646989234" class="link">Bel voor de pakketprijzen</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="serkan" class="border-t border-wegdek py-16 lg:py-0 lg:pb-28">
+  <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16 lg:pt-12">
+    <div class="serkan-foto relative aspect-video lg:col-span-7">
+      <img src="assets/stock-09.jpg" alt="Bestuurder en bijrijder in een auto op een landweg" class="h-full w-full object-cover" style="object-position: center 45%">
+      <div class="absolute inset-0 bg-inkt/10"></div>
+    </div>
+    <div class="px-5 md:px-8 lg:col-span-5 lg:pl-0 lg:pr-[max(2rem,calc((100vw-1240px)/2+2rem))]">
+      <h2 class="lg:!text-[2.75rem]">Eén instructeur, van begin tot eind.</h2>
+      <p class="mt-6">Serkan Simsek begon in 2003 aan de opleiding tot rij-instructeur en startte in 2004 een eigen rijschool in Ede. Verwacht rustige uitleg en geen haast. Een fout maken mag, daar leer je van.</p>
+      <h3 class="mt-8 text-2xl">Zenuwachtig? Zeg het gerust.</h3>
+      <p class="mt-3">Ook met faalangst ben je welkom. Het tempo van de lessen wordt op jou aangepast.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proefles" class="sectie bg-wegdek">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <h2 class="max-w-[13ch]">Eerst een proefles, dan beslissen.</h2>
+      <a href="tel:+31646989234" class="knop mt-8">Bel voor een proefles</a>
+    </div>
+    <ul class="divide-y divide-inkt/20 border-y border-inkt/20 text-xl lg:col-span-6">
+      <li class="py-5">Je maakt kennis met Serkan.</li>
+      <li class="py-5">Je kunt de schakelauto en de automaat bekijken.</li>
+      <li class="py-5">Samen kijken jullie wat je al kunt.</li>
+      <li class="py-5">Je krijgt uitleg over de lesauto.</li>
+      <li class="py-5">Je hoort eerlijk hoeveel lessen je ongeveer nodig hebt.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap">
+    <h2>Hier komen jullie eigen foto's</h2>
+    <p class="mt-4 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-10 grid grid-cols-2 gap-2 md:grid-cols-[1fr_1.5fr_1fr] md:gap-0">
+      <div class="kader col-span-2 h-[200px] md:col-span-1 md:h-[260px]"><img class="donkere-foto" src="assets/stock-01.jpg" alt="Voorbeeldfoto: hand aan het stuur"></div>
+      <div class="kader h-[160px] md:-ml-6 md:h-[260px]"><img class="donkere-foto" src="assets/stock-12.jpg" alt="Voorbeeldfoto: weg door het bos"></div>
+      <div class="kader h-[160px] md:-ml-6 md:h-[260px]"><img src="assets/stock-05.jpg" alt="Voorbeeldfoto: snelweg met viaduct"></div>
+    </div>
+  </div>
+</section>
+
+<section class="donker bg-inkt py-16 text-white md:py-24">
+  <div class="wrap">
+    <h2>Op je 16,5e al beginnen.</h2>
+    <div class="relative mt-12">
+      <div class="streep-h absolute inset-x-0 top-[9px] hidden h-1.5 md:block" aria-hidden="true"></div>
+      <div class="streep-v absolute bottom-0 left-[9px] top-2 w-1.5 md:hidden" aria-hidden="true"></div>
+      <ol class="relative grid gap-10 md:grid-cols-3 md:gap-8">
+        <li class="relative pl-12 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-4 border-white bg-rood" aria-hidden="true"></span>
+          <p class="font-kop text-4xl font-black leading-none">16,5</p><p class="mt-2 text-xl">Je eerste rijles</p>
+        </li>
+        <li class="relative pl-12 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-4 border-white bg-rood" aria-hidden="true"></span>
+          <p class="font-kop text-4xl font-black leading-none">17</p><p class="mt-2 text-xl">Praktijkexamen doen</p>
+        </li>
+        <li class="relative pl-12 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-4 border-white bg-rood" aria-hidden="true"></span>
+          <p class="font-kop text-4xl font-black leading-none">Tot 18</p><p class="mt-2 text-xl">Rijden met een coach die je zelf kiest</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="vragen" class="sectie">
+  <div class="wrap">
+    <h2>Goed om te weten</h2>
+    <div class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+      <div><h3 class="text-2xl">Krijg ik theorieles?</h3><p class="mt-3 text-grijs">Nee, de theorie leer je online. Heb je er vragen over, dan beantwoordt Serkan die tijdens de les.</p></div>
+      <div><h3 class="text-2xl">Waar rijd ik?</h3><p class="mt-3 text-grijs">In Ede, Bennekom, Veenendaal en omgeving, waar je ook examen doet.</p></div>
+      <div><h3 class="text-2xl">Heb ik een pakket nodig?</h3><p class="mt-3 text-grijs">Nee, je kunt ook losse lessen nemen.</p></div>
+      <div><h3 class="text-2xl">Hoeveel lessen heb ik nodig?</h3><p class="mt-3 text-grijs">Dat verschilt per leerling. Bij de proefles krijg je daar advies over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="border-t border-wegdek py-16 md:py-28">
+  <div class="wrap grid items-end gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <h2>Bel Serkan voor je proefles.</h2>
+      <a href="tel:+31646989234" class="mt-6 inline-block whitespace-nowrap font-kop text-[clamp(2.6rem,8.4vw,6.75rem)] font-black leading-none tracking-[-0.03em] text-rood hover:text-donkerrood">06 46989234</a>
+    </div>
+    <div class="space-y-4 lg:col-span-4">
+      <p><a class="link" href="mailto:info@rijschoolsimsek.nl">info@rijschoolsimsek.nl</a></p>
+      <p>Nieuwe Maanderbuurtweg 12<br>6717 AS Ede<br><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Nieuwe+Maanderbuurtweg+12,+6717+AS+Ede" target="_blank" rel="noopener">Plan je route</a></p>
+      <p>Maandag t/m zaterdag 08:00-20:00<br>Zondag gesloten</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="donker bg-inkt py-12 text-white">
+  <div class="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div class="leading-none">
+      <span class="block font-kop text-[2rem] font-black italic leading-none tracking-[-0.03em]">SIMSEK</span>
+      <span class="block text-[0.8rem] font-semibold tracking-[0.06em]">RIJSCHOOL EDE</span>
+    </div>
+    <div class="flex flex-col gap-2 md:flex-row md:gap-8">
+      <a href="tel:+31646989234" class="hover:underline">06 46989234</a>
+      <a href="mailto:info@rijschoolsimsek.nl" class="hover:underline">info@rijschoolsimsek.nl</a>
+      <span>Nieuwe Maanderbuurtweg 12, 6717 AS Ede</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-wegdek bg-white p-3 md:hidden">
+  <a href="tel:+31646989234" class="knop w-full !py-3">Bel voor een proefles</a>
+</div>
+</body>
+</html>
