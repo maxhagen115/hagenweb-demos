@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijn Rijschool Utrecht | Autorijles met gratis proefles</title>
+<meta name="description" content="Autorijschool in Utrecht en omgeving. Rijles op jouw tempo, heldere tarieven en een gratis proefles. Bel 030 227 0959.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+colors:{magenta:'#E6007E',diep:'#B80064',waas:'#FCE4F0',nacht:'#2B1022',grijs:'#6A5262'},
+fontFamily:{kop:['"Familjen Grotesk"','sans-serif'],tekst:['Figtree','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+@layer base{
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{@apply font-tekst text-nacht bg-white text-[17px] leading-[1.6] md:text-[18px];}
+  h1,h2,h3{@apply font-kop font-bold;letter-spacing:-.03em;line-height:1}
+  h1{font-size:clamp(2.5rem,5vw,4.25rem)}
+  h2{font-size:clamp(2rem,4vw,3.25rem)}
+  p{max-width:62ch}
+  :focus-visible{outline:3px solid #2B1022;outline-offset:3px}
+  .donker :focus-visible{outline-color:#fff}
+}
+@layer components{
+  .wrap{@apply mx-auto w-full max-w-[1240px] px-5 md:px-8;}
+  .knop{@apply inline-flex min-h-[56px] items-center justify-center rounded-[10px] px-7 text-center text-[19px] font-bold leading-tight transition-colors;}
+  .knop-m{@apply knop bg-magenta text-white hover:bg-diep;}
+  .link{@apply font-semibold text-diep underline decoration-2 underline-offset-4 hover:text-nacht;}
+  .u{border-radius:0 0 999px 999px;overflow:hidden}
+  .veld{@apply mt-1 block min-h-[52px] w-full rounded-[10px] border-2 border-[#cbbcc6] bg-white px-4 py-2 text-[17px] font-normal text-nacht focus:border-nacht;}
+}
+</style>
+<style>
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+.js .route{clip-path:inset(0 -10px 100% -10px);transition:clip-path 1.2s ease-in-out}
+.js .route.getekend{clip-path:inset(0 -10px 0 -10px)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.vraag summary::after{content:"+";font:700 30px/1 "Familjen Grotesk",sans-serif;color:#B80064}
+.vraag[open] summary::after{content:"\2212"}
+.eigen{position:relative;isolation:isolate}
+.eigen img{filter:grayscale(1) contrast(1.05)}
+.eigen::after{content:"";position:absolute;inset:0;background:#E6007E;mix-blend-mode:multiply;opacity:.7}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
+
+<div class="donker bg-nacht px-4 py-1.5 text-center text-[13px] leading-snug text-white">
+  Demo voor Mijn Rijschool Utrecht, gemaakt door <a class="font-semibold underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="relative z-20 bg-white">
+  <div class="wrap flex h-[72px] items-center justify-between gap-4 md:h-[84px]">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" class="h-11 w-auto">
+      <span class="font-kop text-[19px] font-bold leading-[1.05] tracking-tight">Mijn Rijschool<br>Utrecht</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[17px] font-medium lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:text-diep" href="#tarieven">Tarieven</a>
+      <a class="hover:text-diep" href="#spoed">Snel je rijbewijs</a>
+      <a class="hover:text-diep" href="#theorie">Theorie</a>
+      <a class="hover:text-diep" href="#proefles">Contact</a>
+    </nav>
+    <a href="tel:+31302270959" class="hidden whitespace-nowrap font-kop text-[24px] font-bold text-diep hover:text-nacht md:block">030 227 0959</a>
+    <details id="menu" class="lg:hidden">
+      <summary class="flex min-h-[48px] items-center rounded-[10px] border-2 border-nacht px-4 text-[16px] font-semibold">Menu</summary>
+      <nav class="absolute inset-x-0 top-full border-b-4 border-magenta bg-white px-5 pb-4" aria-label="Mobiel menu">
+        <a class="block border-t border-waas py-3 font-semibold" href="#tarieven">Tarieven</a>
+        <a class="block border-t border-waas py-3 font-semibold" href="#spoed">Snel je rijbewijs</a>
+        <a class="block border-t border-waas py-3 font-semibold" href="#theorie">Theorie</a>
+        <a class="block border-t border-waas py-3 font-semibold" href="#proefles">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="overflow-hidden">
+  <div class="wrap grid items-start gap-x-10 lg:grid-cols-12">
+    <div class="pt-6 md:pt-14 lg:col-span-7 lg:pt-24">
+      <p class="font-semibold text-diep">Autorijschool in Utrecht</p>
+      <h1 class="mt-3 lg:!text-[4.5rem]"><span class="block">Jij stuurt.</span><span class="block">Wij blijven rustig.</span></h1>
+      <p class="mt-5 max-w-[46ch] text-grijs md:mt-7 md:text-[20px]">Rijles op jouw tempo, met een instructeur die helder uitlegt. Begin met een gratis proefles, dan weet je meteen waar je staat en wat je nog nodig hebt.</p>
+      <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+        <a href="tel:+31302270959" class="knop-m w-full sm:w-auto">Bel voor een gratis proefles</a>
+        <a href="#proefles" class="link">Of vraag hem online aan</a>
+      </div>
+      <p class="mt-6 text-[16px] text-grijs"><strong class="text-nacht">4,9 op Google</strong> uit 499 reviews</p>
+    </div>
+    <div class="mt-8 flex justify-end lg:col-span-5 lg:mt-0">
+      <div class="relative -mr-5 mb-12 w-[78vw] max-w-[480px] md:-mr-8 lg:mr-0 lg:w-full">
+        <div class="u absolute inset-0 -translate-x-6 translate-y-6 bg-magenta lg:-translate-x-10 lg:translate-y-10" aria-hidden="true"></div>
+        <div class="u relative aspect-[4/5] lg:aspect-auto lg:h-[clamp(520px,calc(100vh-180px),600px)]">
+          <img src="assets/stock-07.jpg" alt="Hand aan het stuur van een auto" class="h-full w-full object-cover" style="object-position:70% 50%">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Waar sta jij -->
+<section class="bg-waas py-16 md:py-24">
+  <div class="wrap">
+    <h2>Waar sta jij nu?</h2>
+    <dl class="mt-9 border-t-2 border-nacht">
+      <div class="grid gap-2 border-b-2 border-nacht py-6 md:grid-cols-2 md:items-center md:gap-10 md:py-8">
+        <dt class="font-kop text-[26px] font-bold leading-tight tracking-tight md:text-[34px]">Ik heb nog nooit gereden</dt>
+        <dd>We beginnen bij de basis en wennen rustig aan de auto en aan het verkeer.</dd>
+      </div>
+      <div class="grid gap-2 border-b-2 border-nacht py-6 md:grid-cols-2 md:items-center md:gap-10 md:py-8">
+        <dt class="font-kop text-[26px] font-bold leading-tight tracking-tight md:text-[34px]">Ik vind het spannend</dt>
+        <dd>Heel normaal. Je krijgt geduldige uitleg en we bouwen de lessen stap voor stap op.</dd>
+      </div>
+      <div class="grid gap-2 border-b-2 border-nacht py-6 md:grid-cols-2 md:items-center md:gap-10 md:py-8">
+        <dt class="font-kop text-[26px] font-bold leading-tight tracking-tight md:text-[34px]">Ik wil snel beginnen</dt>
+        <dd>Plan je proefles. Daarna ligt er een duidelijk lesplan, zodat je weet wat eraan komt.</dd>
+      </div>
+      <div class="grid gap-2 border-b-2 border-nacht py-6 md:grid-cols-2 md:items-center md:gap-10 md:py-8">
+        <dt class="font-kop text-[26px] font-bold leading-tight tracking-tight md:text-[34px]">Ik heb al gelest</dt>
+        <dd>We kijken wat je al kunt en wat er nog ontbreekt tot het examen.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Route -->
+<section class="py-16 md:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2>Van proefles naar examen</h2>
+      <div class="relative mt-10">
+        <div id="route" class="route pointer-events-none absolute inset-0" aria-hidden="true">
+          <div class="absolute bottom-[60px] left-0 top-2 w-[14px] bg-magenta"></div>
+          <div class="absolute bottom-0 left-0 h-[60px] w-[104px] rounded-b-[999px] border-[14px] border-t-0 border-magenta"></div>
+        </div>
+        <ol class="space-y-9 pl-10 md:pl-14">
+          <li><h3 class="text-[26px]">1. Gratis proefles</h3><p class="mt-2 text-grijs">Je maakt kennis met je instructeur en laat zien hoe je nu rijdt. Zo weten we allebei waar je staat.</p></li>
+          <li><h3 class="text-[26px]">2. Persoonlijk lesadvies</h3><p class="mt-2 text-grijs">Na de proefles hoor je hoe wij je niveau inschatten en welke aanpak bij je past.</p></li>
+          <li><h3 class="text-[26px]">3. Pakket of losse lessen</h3><p class="mt-2 text-grijs">Liever vrij blijven of liever vooruit plannen? Jij kiest. Lestijden stemmen we af op school, studie en werk.</p></li>
+          <li><h3 class="text-[26px]">4. Theorie naast praktijk</h3><p class="mt-2 text-grijs">Terwijl je leert rijden, werk je aan je theorie. Daarvoor kun je ook bij ons terecht.</p></li>
+          <li><h3 class="text-[26px]">5. Tussentijdse toets en praktijkexamen</h3><p class="mt-2 text-grijs">Met een tussentijdse toets oefen je alvast voor het echte werk. Daarna volgt je examen bij het CBR.</p></li>
+        </ol>
+        <div class="flex min-h-[60px] items-end pl-[124px] pt-12"><a href="#proefles" class="link relative top-1">Plan je proefles</a></div>
+      </div>
+    </div>
+    <div class="hidden lg:col-span-5 lg:block">
+      <div class="u sticky top-0 ml-auto aspect-[4/5] w-full max-w-[440px]">
+        <img src="assets/stock-01.jpg" alt="L-bord op het dak van een lesauto" class="h-full w-full object-cover" style="object-position:72% 60%;transform:scale(1.22);transform-origin:66% 100%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tarieven -->
+<section id="tarieven" class="pb-20 md:pb-28">
+  <div class="wrap">
+    <h2>Dit kost je rijbewijs</h2>
+
+    <div class="donker mt-9 rounded-b-[28px] bg-magenta p-6 text-white md:p-10">
+      <div class="grid gap-8 lg:grid-cols-[5fr_7fr] lg:items-end">
+        <div>
+          <h3 class="text-[32px] md:text-[42px]">3 Dwaze Drive Deals</h3>
+          <p class="mt-3 text-[19px] font-bold">27 lessen van 60 minuten, CBR-examen en examengarantie. Elke maand 9 plekken: wie eerder aanmeldt, betaalt minder.</p>
+        </div>
+        <dl class="grid gap-x-6 sm:grid-cols-3">
+          <div class="flex flex-row-reverse items-baseline justify-between border-t-2 border-white py-3 sm:flex-col-reverse sm:items-start sm:justify-end"><dt class="text-[18px] font-bold">Aanmelding 1</dt><dd class="font-kop text-[44px] font-bold leading-none tracking-tight tabular-nums">€1599</dd></div>
+          <div class="flex flex-row-reverse items-baseline justify-between border-t-2 border-white py-3 sm:flex-col-reverse sm:items-start sm:justify-end"><dt class="text-[18px] font-bold whitespace-nowrap">Aanmelding 2 t/m 5</dt><dd class="font-kop text-[44px] font-bold leading-none tracking-tight tabular-nums">€1699</dd></div>
+          <div class="flex flex-row-reverse items-baseline justify-between border-t-2 border-white py-3 sm:flex-col-reverse sm:items-start sm:justify-end"><dt class="text-[18px] font-bold">Aanmelding 6 t/m 9</dt><dd class="font-kop text-[44px] font-bold leading-none tracking-tight tabular-nums">€1799</dd></div>
+        </dl>
+      </div>
+      <a href="tel:+31302270959" class="knop mt-7 w-full bg-white text-diep hover:bg-waas sm:w-auto">Vraag naar een plek</a>
+    </div>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <h3 class="text-[28px]">Lespakketten</h3>
+        <table class="mt-5 w-full border-collapse text-left tabular-nums">
+          <thead>
+            <tr class="border-b-2 border-nacht align-bottom text-[14px] leading-tight md:text-[16px]">
+              <th scope="col" class="py-3 pr-2 font-semibold">Lesuren</th>
+              <th scope="col" class="py-3 pr-2 font-semibold">Student</th>
+              <th scope="col" class="py-3 pr-2 font-semibold">Regulier</th>
+              <th scope="col" class="py-3 text-right font-semibold">Gratis herexamen</th>
+            </tr>
+          </thead>
+          <tbody class="[&_tr]:border-b [&_tr]:border-[#d9cbd4] [&_td]:py-4 [&_td]:pr-2 [&_th]:py-4">
+            <tr><th scope="row" class="font-kop text-[24px]">9</th><td class="font-bold">€898</td><td>€978</td><td class="!pr-0 text-right">nee</td></tr>
+            <tr><th scope="row" class="font-kop text-[24px]">18</th><td class="font-bold">€1358</td><td>€1483</td><td class="!pr-0 text-right">ja</td></tr>
+            <tr><th scope="row" class="font-kop text-[24px]">27</th><td class="font-bold">€1825</td><td>€1997</td><td class="!pr-0 text-right">ja</td></tr>
+            <tr><th scope="row" class="font-kop text-[24px]">36</th><td class="font-bold">€2300</td><td>€2520</td><td class="!pr-0 text-right">ja</td></tr>
+          </tbody>
+        </table>
+        <p class="mt-4 text-[16px] text-grijs">Alle pakketten zijn inclusief praktijkexamen. Studentenkorting geldt bij je eerste pakket. Bij een gratis herexamen betaal je wel €180 autohuur.</p>
+      </div>
+      <div class="lg:col-span-4">
+        <h3 class="text-[28px]">Los te boeken</h3>
+        <dl class="mt-5 border-t-2 border-nacht tabular-nums [&>div]:flex [&>div]:justify-between [&>div]:gap-4 [&>div]:border-b [&>div]:border-[#d9cbd4] [&>div]:py-3 [&_dd]:whitespace-nowrap [&_dd]:font-bold">
+          <div><dt>Losse les</dt><dd>€75</dd></div>
+          <div><dt>Tussentijdse toets<span class="block text-[15px] text-grijs">incl. autohuur</span></dt><dd>€350</dd></div>
+          <div><dt>Los praktijkexamen<span class="block text-[15px] text-grijs">incl. autohuur</span></dt><dd>€350</dd></div>
+          <div><dt>10 lessen</dt><dd>€750</dd></div>
+          <div><dt>20 lessen</dt><dd>€1500</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="mt-10 font-kop text-[22px] font-bold leading-snug tracking-tight md:text-[26px]">Geen inschrijfkosten, betalen in termijnen zonder extra kosten en afzeggen kan tot 48 uur van tevoren.</p>
+  </div>
+</section>
+
+<!-- Spoed + theorie -->
+<section class="bg-waas py-16 md:py-24">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
+    <div id="spoed" class="lg:col-span-7">
+      <h2>Haast? Het kan in 2, 4, 6 of 8 weken.</h2>
+      <p class="mt-5">Haal eerst je theorie. In de proefles bepalen we daarna welk tempo haalbaar is. Je betaalt dezelfde lesprijs als anders.</p>
+      <div class="mt-8 aspect-[4/3] overflow-hidden rounded-b-[120px] sm:aspect-[16/9] md:rounded-b-[200px]">
+        <img src="assets/stock-06.jpg" alt="Snelweg met viaduct" class="h-full w-full object-cover" style="object-position:50% 70%">
+      </div>
+    </div>
+    <div id="theorie" class="rounded-b-[28px] bg-white p-6 md:p-10 lg:col-span-5">
+      <h2>Theorie in één dag.</h2>
+      <p class="mt-5">In het weekend, van 9:00 tot 16:30, in een kleine groep en met lunch erbij. Liever verdeeld over twee dagen? Dat kan op aanvraag.</p>
+      <dl class="mt-7 border-t-2 border-nacht tabular-nums">
+        <div class="flex items-baseline justify-between border-b border-[#d9cbd4] py-4"><dt>Cursus zonder examen</dt><dd class="font-kop text-[36px] font-bold leading-none">€49</dd></div>
+        <div class="flex items-baseline justify-between border-b border-[#d9cbd4] py-4"><dt>Cursus met examen</dt><dd class="font-kop text-[36px] font-bold leading-none">€99</dd></div>
+      </dl>
+      <a href="#proefles" data-keuze="Theorie" class="link mt-6 inline-block">Meld je aan voor de theorie</a>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="py-16 md:py-24">
+  <div class="mx-auto max-w-[760px] px-5">
+    <h2 class="!text-[28px] md:!text-[34px]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-3 items-start gap-3 pb-8 md:gap-6">
+      <div class="eigen u aspect-[3/4]"><img src="assets/stock-08.jpg" alt="" class="h-full w-full object-cover"></div>
+      <div class="eigen u mt-8 aspect-[3/4]"><img src="assets/stock-12.jpg" alt="" class="h-full w-full object-cover" style="object-position:45% 50%"></div>
+      <div class="eigen u aspect-[3/4]"><img src="assets/stock-02.jpg" alt="" class="h-full w-full object-cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Vragen -->
+<section class="pb-20 md:pb-28">
+  <div class="wrap grid gap-8 lg:grid-cols-12">
+    <h2 class="lg:col-span-4">Goed om te weten</h2>
+    <div class="border-t-2 border-nacht lg:col-span-8 [&_details]:border-b [&_details]:border-[#d9cbd4] [&_summary]:flex [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-4 [&_summary]:py-5 [&_summary]:text-[19px] [&_summary]:font-semibold [&_p]:pb-5 [&_p]:text-grijs">
+      <details class="vraag" open><summary>Hoe lang duurt een les?</summary><p>Een les duurt 60 minuten. In overleg kan het ook 90 of 120 minuten zijn.</p></details>
+      <details class="vraag"><summary>Hoe lang wacht ik op een examen?</summary><p>Voor het praktijkexamen personenauto is de wachttijd ongeveer 2 tot 4 weken.</p></details>
+      <details class="vraag"><summary>Kan ik al lessen zonder theorie?</summary><p>Ja. Je theorie heb je pas nodig voordat je praktijkexamen kunt doen.</p></details>
+      <details class="vraag"><summary>Waar geven jullie les?</summary><p>In Utrecht, Leidsche Rijn, Zuilen, Overvecht, Vleuten, De Meern, Maarssen, Nieuwegein, IJsselstein, Zeist, Woerden en omgeving.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Proefles en contact -->
+<section id="proefles" class="donker rounded-b-[60px] bg-magenta py-16 text-white md:rounded-b-[140px] md:py-24">
+  <div class="wrap grid gap-12 lg:grid-cols-2">
+    <div>
+      <h2 class="lg:!text-[4rem]">Stap in voor een gratis proefles</h2>
+      <a href="tel:+31302270959" class="mt-9 inline-block whitespace-nowrap font-kop text-[clamp(2.6rem,6.5vw,5rem)] font-bold leading-none tracking-tight hover:underline">030 227 0959</a>
+      <div class="mt-8 space-y-5 text-[18px] font-bold">
+        <p><a class="underline underline-offset-4 [overflow-wrap:anywhere]" href="mailto:info@mijnrijschoolutrecht.nl">info@mijnrijschoolutrecht.nl</a></p>
+        <p>Europalaan 20<br>3526 KS Utrecht</p>
+        <dl class="max-w-[340px] tabular-nums [&>div]:flex [&>div]:justify-between [&>div]:border-t-2 [&>div]:border-white/50 [&>div]:py-2">
+          <div><dt>Maandag t/m vrijdag</dt><dd>08:00-20:00</dd></div>
+          <div><dt>Zaterdag</dt><dd>08:00-17:00</dd></div>
+          <div><dt>Zondag</dt><dd>Gesloten</dd></div>
+        </dl>
+      </div>
+    </div>
+    <form id="formulier" class="self-start rounded-b-[28px] bg-white p-6 text-[16px] font-semibold text-nacht md:p-9 [&_:focus-visible]:!outline-nacht" action="mailto:info@mijnrijschoolutrecht.nl" method="post" enctype="text/plain">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="sm:col-span-2">Naam<input class="veld" name="naam" autocomplete="name" required></label>
+        <label>Telefoon<input class="veld" type="tel" name="telefoon" autocomplete="tel" required></label>
+        <label>E-mail<input class="veld" type="email" name="email" autocomplete="email" required></label>
+        <label class="sm:col-span-2">Waar gaat het om?<select class="veld" name="keuze" id="keuze"><option>Proefles</option><option>Pakket</option><option>Spoed</option><option>Theorie</option></select></label>
+        <label class="sm:col-span-2">Bericht<textarea class="veld" name="bericht" rows="3"></textarea></label>
+      </div>
+      <button class="knop-m mt-5 w-full" type="submit">Vraag proefles aan</button>
+      <p id="melding" class="mt-4 hidden rounded-[10px] bg-waas p-4" role="status">Dit is een demo, je aanvraag is niet verstuurd. Bel <a class="link" href="tel:+31302270959">030 227 0959</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker mt-10 bg-nacht py-12 text-[16px] text-white">
+  <div class="wrap flex flex-col gap-8 md:flex-row md:justify-between">
+    <div>
+      <p class="font-kop text-[24px] font-bold">Mijn Rijschool Utrecht</p>
+      <p class="mt-2">Europalaan 20, 3526 KS Utrecht<br><a class="underline underline-offset-4" href="tel:+31302270959">030 227 0959</a></p>
+    </div>
+    <nav class="flex flex-wrap gap-x-7 gap-y-2 self-start" aria-label="Footer">
+      <a class="hover:underline" href="#tarieven">Tarieven</a>
+      <a class="hover:underline" href="#spoed">Snel je rijbewijs</a>
+      <a class="hover:underline" href="#theorie">Theorie</a>
+      <a class="hover:underline" href="#proefles">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<a href="tel:+31302270959" class="donker fixed inset-x-0 bottom-0 z-30 box-content flex h-14 items-center justify-center bg-magenta pb-[env(safe-area-inset-bottom)] text-[19px] font-bold text-white shadow-none ring-1 ring-white md:hidden">Bel 030 227 0959</a>
+
+<script>
+(function(){
+  var r=document.getElementById('route');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js');
+    new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){r.classList.add('getekend');o.disconnect();} },{rootMargin:'0px 0px -15% 0px'}).observe(r.parentNode);
+  }
+  document.getElementById('formulier').addEventListener('submit',function(e){e.preventDefault();document.getElementById('melding').classList.remove('hidden');});
+  document.querySelectorAll('[data-keuze]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('keuze').value=a.dataset.keuze;});});
+  var m=document.getElementById('menu');
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.open=false;});});
+})();
+</script>
+</body>
+</html>

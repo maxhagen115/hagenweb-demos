@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Dam Ede | Rijles in Ede en Arnhem</title>
+<meta name="description" content="Familierijschool in Ede en Arnhem voor alle rijbewijzen, beroepsopleidingen en Code 95. Bel 0318 618 027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23CE0A1E'/%3E%3Ctext x='32' y='47' font-family='Arial,sans-serif' font-size='46' font-weight='900' text-anchor='middle' fill='%23fff'%3Ed%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { rood:'#CE0A1E', rooddonker:'#A80717', blauw:'#004F9F', inkt:'#0B2A3C', mist:'#E6EEF5' },
+  fontFamily: { kop:['Overpass','Arial','sans-serif'], sans:['"Source Sans 3"','Arial','sans-serif'] }
+}}};
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family:'Source Sans 3',Arial,sans-serif; font-size:18px; line-height:1.6; color:#0B2A3C; background:#fff; }
+  h1,h2,h3,.kop { font-family:Overpass,Arial,sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:1; }
+  html h1 { font-size:clamp(3rem,7vw,6.5rem); }
+  html h2 { font-size:clamp(2rem,4vw,3.5rem); text-wrap:balance; }
+  .wrap { max-width:1240px; margin-inline:auto; padding-inline:20px; }
+  @media (min-width:768px){ .wrap { padding-inline:32px; } }
+
+  .knop { display:inline-flex; align-items:center; justify-content:center; min-height:56px; border-radius:6px; padding:4px 28px 0; font-family:Overpass,Arial,sans-serif; font-weight:900; font-size:1.15rem; letter-spacing:-0.01em; transition:background-color .15s,color .15s; }
+  .link { font-weight:600; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; }
+  .link:hover { text-decoration-thickness:4px; }
+  a:focus-visible { outline:3px solid #004F9F; outline-offset:3px; }
+  .donker a:focus-visible { outline-color:#fff; }
+
+  .trapezium { clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+  /* letterbord: blauw dakbord met dunne witte binnenlijn */
+  .bord { position:relative; isolation:isolate; flex:none; display:flex; align-items:center; justify-content:center; background:#004F9F; color:#fff; font-family:Overpass,Arial,sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:1; padding-top:.1em; clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+  .bord::before, .bord::after { content:""; position:absolute; z-index:-1; clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+  .bord::before { inset:var(--rand,5px); background:#fff; }
+  .bord::after { inset:calc(var(--rand,5px) + 2px); background:#004F9F; }
+
+  .herofoto { position:relative; overflow:hidden; height:300px; clip-path:polygon(0 11%,100% 0,100% 100%,0 100%); }
+  .herofoto img { position:absolute; bottom:0; left:0; width:100%; height:120%; max-width:none; object-fit:cover; object-position:78% 100%; }
+  @media (min-width:1024px){
+    .herofoto { position:absolute; top:0; bottom:0; right:0; width:55%; height:auto; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); }
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .js .herofoto img { animation:schuif .7s cubic-bezier(.2,.7,.2,1) both; }
+  }
+  @keyframes schuif { from { transform:translateX(24px); } to { transform:none; } }
+
+  /* weg met witte strepen */
+  .weg { position:relative; }
+  .weg li { position:relative; padding-left:72px; }
+  .weg li::before { content:""; position:absolute; left:15px; top:0; bottom:0; width:14px; background:#0B2A3C linear-gradient(#fff 55%,transparent 0) center top/2px 18px repeat-y; background-color:transparent; }
+  .weg li::after { content:""; position:absolute; z-index:-1; left:15px; top:0; bottom:0; width:14px; background:#0B2A3C; }
+  .weg { isolation:isolate; }
+  .cijfer { position:absolute; z-index:1; left:0; top:0; width:44px; height:44px; display:flex; align-items:center; justify-content:center; padding-top:4px; border-radius:6px; background:#004F9F; color:#fff; border:3px solid #fff; font-family:Overpass,Arial,sans-serif; font-weight:900; font-size:1.25rem; line-height:1; }
+
+  .tint { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:4/3; }
+  .tint img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(1.5); }
+  .tint::after { content:""; position:absolute; inset:0; mix-blend-mode:multiply; opacity:.75; background:var(--laag); }
+
+  .schuinlinks { height:320px; }
+  @media (min-width:1024px){ .schuinlinks { position:absolute; top:0; bottom:0; right:0; width:46%; height:auto; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); } }
+  section[id] { scroll-margin-top:8px; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] md:pb-0">
+
+<div class="donker bg-inkt text-white text-center text-[14px] leading-snug px-4 py-2">
+  Demo voor Rijschool Dam Ede, gemaakt door <a class="link" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="wrap flex items-center justify-between gap-6 h-[76px] md:h-[88px]">
+  <a href="#top" class="flex items-end gap-3" aria-label="Rijschool Dam Ede">
+    <span class="flex items-end gap-1">
+      <span class="kop text-rood text-[46px] md:text-[54px] leading-[.8]">dam</span>
+      <span class="bord w-[22px] h-[22px] text-[13px]" style="--rand:2px;margin-bottom:-4px">L</span>
+    </span>
+    <span class="hidden sm:block font-semibold text-[15px] leading-tight pl-2">Rijschool<br>Dam Ede</span>
+  </a>
+  <nav class="hidden md:flex gap-8 font-semibold" aria-label="Hoofdmenu">
+    <a class="hover:text-blauw" href="#rijbewijzen">Rijbewijzen</a>
+    <a class="hover:text-blauw" href="#autorijles">Autorijles</a>
+    <a class="hover:text-blauw" href="#zakelijk">Zakelijk</a>
+    <a class="hover:text-blauw" href="#contact">Contact</a>
+  </nav>
+  <a class="hidden md:block kop text-xl pt-1 hover:text-rood" href="tel:0318618027">0318 618 027</a>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="relative lg:h-[min(680px,calc(100vh-124px))] lg:min-h-[580px]">
+  <div class="wrap lg:h-full lg:flex lg:items-center">
+    <div class="pt-4 pb-6 lg:py-10 lg:w-[45%]">
+      <p class="font-semibold text-blauw mb-3">Rijschool in Ede en Arnhem</p>
+      <h1>Straks mag die L eraf.</h1>
+      <p class="mt-5 max-w-[34rem] lg:text-xl">Leer autorijden met een vaste instructeur, op tijden die jou passen. We halen je op in bijna heel Gelderland. Begin met een proefles en beslis daarna pas of je verdergaat.</p>
+      <div class="mt-6 lg:mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a class="knop bg-rood text-white hover:bg-rooddonker sm:text-xl" href="tel:0318618027">Bel 0318 618 027</a>
+        <a class="link text-blauw self-start sm:self-auto" href="#rijbewijzen">Bekijk alle rijbewijzen</a>
+      </div>
+      <p class="mt-5 text-base">4,4 op Google, uit 210 reviews</p>
+    </div>
+  </div>
+  <div class="herofoto">
+    <img src="assets/stock-08.jpg" alt="Blauw L-bord op het dak van een rode lesauto">
+  </div>
+</section>
+
+<!-- Rijbewijzen -->
+<section id="rijbewijzen" class="bg-mist py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Welke letter wordt het?</h2>
+    <div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <div class="bord w-[220px] h-[190px] lg:w-[300px] lg:h-[250px] text-[120px] lg:text-[170px]" style="--rand:9px" aria-hidden="true">B</div>
+        <h3 class="text-4xl mt-6">Auto</h3>
+        <p class="mt-3 max-w-[28rem]">Je lest vanaf 16 jaar in een Opel Corsa met schakelbak. Kies losse lessen, een pakket of een spoedopleiding. Hoe ver je bent, zie je zelf in de app.</p>
+        <p class="mt-4"><a class="link text-blauw" href="#autorijles">Zo werkt autorijles</a></p>
+      </div>
+      <div class="lg:col-span-7 divide-y-2 divide-inkt/15 border-y-2 border-inkt/15 self-start">
+        <div class="flex gap-5 sm:gap-8 py-8">
+          <div class="bord w-[96px] h-[80px] sm:w-[132px] sm:h-[108px] text-[40px] sm:text-[56px]" aria-hidden="true">BE</div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl">Aanhanger</h3>
+            <p class="mt-2 max-w-[30rem]">Voor de caravan of de paardentrailer. We geven al sinds 1984 aanhangerles. Je begint met een intest, en je rijbewijs halen kan in één dag.</p>
+          </div>
+        </div>
+        <div class="flex gap-5 sm:gap-8 py-8">
+          <div class="bord w-[96px] h-[80px] sm:w-[132px] sm:h-[108px] text-[36px] sm:text-[52px]" aria-hidden="true">AM</div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl">Bromfiets en scooter</h3>
+            <p class="mt-2 max-w-[30rem]">De theorie doe je in 3 avonden. De praktijk kan in één dag, in Ede of in Arnhem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="mt-14 grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-6">
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">A</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Motor</span></li>
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">T</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Tractor</span></li>
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">C1</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Camper</span></li>
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">C</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Vrachtwagen</span></li>
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">CE</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Vrachtwagen met aanhanger</span></li>
+      <li class="flex items-center gap-2.5 sm:gap-4 min-w-0"><span class="bord w-[56px] h-[48px] text-[22px] sm:w-[68px] sm:h-[56px] sm:text-[26px]">D</span><span class="font-semibold leading-tight text-base sm:text-lg min-w-0">Touringcar</span></li>
+    </ul>
+    <p class="mt-10">Liever het water op? Je kunt hier ook terecht voor Vaarbewijs 1 en 2.</p>
+  </div>
+</section>
+
+<!-- Autorijles -->
+<section id="autorijles" class="py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Van proefles naar roze pasje</h2>
+    <div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-5">
+        <img class="trapezium w-full aspect-[4/3] lg:aspect-[4/5] object-cover" style="object-position:70% 50%" src="assets/stock-12.jpg" alt="Hand aan het stuur tijdens het autorijden">
+      </div>
+      <div class="lg:col-span-7">
+        <ol class="weg">
+          <li class="pb-8"><span class="cijfer">1</span><h3 class="text-2xl pt-2">Proefles</h3><p class="mt-2">Je maakt kennis met de instructeur en merkt of het klikt.</p></li>
+          <li class="pb-8"><span class="cijfer">2</span><h3 class="text-2xl pt-2">Praktijklessen</h3><p class="mt-2">Met een pakket of met losse lessen. Jij bepaalt hoe vaak en hoe lang.</p></li>
+          <li class="pb-8"><span class="cijfer">3</span><h3 class="text-2xl pt-2">Theorie</h3><p class="mt-2">Haal je autotheorie vóór de tussentijdse toets of het praktijkexamen.</p></li>
+          <li class="pb-8"><span class="cijfer">4</span><h3 class="text-2xl pt-2">Tussentijdse toets</h3><p class="mt-2">Niet verplicht, wel nuttig. Je oefent alvast hoe een examen voelt.</p></li>
+          <li><span class="cijfer">5</span><h3 class="text-2xl pt-2">Examen</h3><p class="mt-2">Je kunt afrijden in Arnhem, Tiel, Leusden of Apeldoorn.</p></li>
+        </ol>
+        <div class="mt-10 lg:pl-[72px]">
+          <p class="max-w-[34rem] font-semibold">Een proefles kost € 71. Ga je bij ons verder, dan verrekenen we dat bedrag met je pakket.</p>
+          <p class="mt-3"><a class="link text-blauw" href="tel:0318618027">Bel om een proefles te plannen</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Voorbeeldfoto's -->
+<section class="pb-16 lg:pb-24">
+  <div class="wrap">
+    <div class="border-t-2 border-mist pt-10">
+      <h3 class="text-2xl">Hier komen jullie eigen foto's</h3>
+      <p class="mt-2 text-base">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      <div class="mt-6 grid grid-cols-[1fr_1.25fr_1fr] gap-1 sm:gap-3 items-end max-w-[860px]">
+        <div class="tint trapezium" style="--laag:#1466B8"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto" style="filter:grayscale(1) brightness(4.5) contrast(.8)"></div>
+        <div class="tint trapezium" style="--laag:#CE0A1E"><img src="assets/stock-11.jpg" alt="Voorbeeldfoto"></div>
+        <div class="tint trapezium" style="--laag:#1466B8"><img src="assets/stock-04.jpg" alt="Voorbeeldfoto" style="filter:grayscale(1) brightness(2.8) contrast(.9)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Zakelijk -->
+<section id="zakelijk" class="donker relative bg-blauw text-white">
+  <div class="wrap py-16 lg:py-24">
+    <div class="lg:w-[48%]">
+      <h2>Voor wie van rijden zijn werk maakt</h2>
+      <div class="mt-10">
+        <h3 class="text-2xl">Beroepsopleidingen</h3>
+        <p class="mt-3">Voor bedrijven en chauffeurs: vrachtwagen, vrachtwagen met aanhanger, tractor en touringcar.</p>
+      </div>
+      <div class="mt-8 pt-8 border-t border-white/40">
+        <h3 class="text-2xl">Nascholing Code 95</h3>
+        <p class="mt-3">Bij ons rond je die af in 3,5 dag in plaats van 5. Onderwerpen zijn onder meer lading zekeren, Het Nieuwe Rijden, klantgericht communiceren en permanente verkeerseducatie.</p>
+      </div>
+      <a class="knop mt-10 border-2 border-white hover:bg-white hover:text-blauw" href="mailto:info@dam.nl">Mail over een opleiding</a>
+    </div>
+  </div>
+  <div class="schuinlinks">
+    <img class="w-full h-full object-cover" style="object-position:40% 70%" src="assets/stock-03.jpg" alt="Snelweg met viaduct en verkeer">
+  </div>
+</section>
+
+<!-- Over Dam -->
+<section class="py-20 lg:py-28">
+  <div class="wrap">
+    <h2>Al 50 jaar een familiebedrijf</h2>
+    <p class="mt-8 max-w-[52rem] text-[22px] lg:text-[28px] leading-[1.5]">Ruim 100.000 cursisten gingen je voor. Onze instructeurs worden elk jaar bijgeschoold, en je houdt dezelfde instructeur van je eerste les tot en met je examen. Theorie en praktijk regel je bij ons onder één dak.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="donker bg-rood text-white py-16 lg:py-24">
+  <div class="wrap">
+    <h2 class="max-w-[18ch]">Bel even, dan plannen we je eerste les.</h2>
+    <div class="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-8">
+        <h3 class="text-3xl">Ede</h3>
+        <a class="kop block mt-4 text-[clamp(2.6rem,8vw,6rem)] whitespace-nowrap" href="tel:0318618027">0318 618 027</a>
+        <address class="not-italic mt-4">Kerkhoflaan 1, 6718 ZH Ede<br><a class="link" href="mailto:info@dam.nl">info@dam.nl</a></address>
+        <dl class="mt-6 max-w-[24rem] grid grid-cols-[auto_1fr] gap-x-8 gap-y-1 border-t border-white/50 pt-5">
+          <dt class="font-semibold">Ma t/m do</dt><dd>09:00–18:30</dd>
+          <dt class="font-semibold">Vrijdag</dt><dd>09:00–17:00</dd>
+          <dt class="font-semibold">Zaterdag</dt><dd>09:00–12:30</dd>
+          <dt class="font-semibold">Zondag</dt><dd>Gesloten</dd>
+        </dl>
+        <a class="knop mt-8 bg-white text-rood hover:bg-mist w-full sm:w-auto" href="tel:0318618027">Bel 0318 618 027</a>
+      </div>
+      <div class="lg:col-span-4">
+        <h3 class="text-2xl">Arnhem</h3>
+        <address class="not-italic mt-4">Gelredome<br>Batavierenweg 25D<br>6841 HN Arnhem</address>
+        <p class="mt-3"><a class="kop text-3xl" href="tel:0264461540">026 446 15 40</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="donker bg-inkt text-white text-base">
+  <div class="wrap py-7 flex flex-wrap gap-x-8 gap-y-1">
+    <span class="font-semibold">Rijschool Dam Ede</span>
+    <span>Kerkhoflaan 1, 6718 ZH Ede</span>
+    <a href="tel:0318618027">0318 618 027</a>
+    <a href="mailto:info@dam.nl">info@dam.nl</a>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-20 bg-white border-t border-mist p-3">
+  <a class="knop w-full bg-rood text-white" href="tel:0318618027">Bel 0318 618 027</a>
+</div>
+</body>
+</html>
