@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eigenhuis Keukens Amersfoort | Keukenshowroom aan de Amsterdamseweg</title>
+<meta name="description" content="Keukenshowroom in Amersfoort. Voel fronten en werkbladen en ontwerp je keuken samen met een adviseur. Bel 033 456 0555.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235E7D5E'/%3E%3Cpath d='M10 7h13v4h-8v3h7v4h-7v3h8v4H10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{mist:'#EDF0EB',salie:'#5E7D5E',diep:'#2F4531',zand:'#BEB6A4',inkt:'#1F2A20',zacht:'#566257'}}}}</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:#1F2A20;font-size:17px;line-height:1.6}
+.kop{font-family:'Familjen Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:.98}
+.h2{font-size:clamp(2rem,3.6vw,3.25rem)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:20px;padding-right:20px}
+@media(min-width:768px){.wrap{padding-left:40px;padding-right:40px}}
+.sectie{padding-top:72px;padding-bottom:72px}
+@media(min-width:1024px){.sectie{padding-top:112px;padding-bottom:128px}}
+.knop{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .25s}
+a:focus-visible{outline:3px solid #5E7D5E;outline-offset:3px}
+#langskomen a:focus-visible{outline-color:#fff}
+.tekstlink{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#BEB6A4}
+.tekstlink:hover{text-decoration-color:currentColor}
+
+/* hero */
+.hero-foto{position:relative;margin-top:32px}
+.hero-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:74% 55%;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%,0 14%,34% 14%)}
+@media(min-width:1024px){
+ .hero{position:relative;height:calc(100vh - 124px);min-height:680px}
+ .hero-foto{position:absolute;inset:0;margin:0}
+ .hero-foto img{height:100%;aspect-ratio:auto;object-position:60% 92%;clip-path:polygon(52% 0,100% 0,100% 100%,0 100%,0 68%,52% 68%)}
+ .hero-tekst{position:relative;z-index:1;height:68%;display:flex;align-items:center}
+}
+
+/* stalenwand */
+#samenstellen{--front:#6F7556;--blad:#A8743F}
+.front{fill:var(--front);stroke:#1F2A20;stroke-opacity:.35;stroke-width:1.5;transition:fill .25s}
+.bladvlak{fill:var(--blad);transition:fill .25s}
+.greep{stroke:#1F2A20;stroke-width:4;stroke-opacity:.65;fill:none}
+#samenstellen:has(#front-antraciet:checked) .greep{stroke:#D9D8D3}
+.t{display:none}
+#samenstellen:has(#front-olijf:checked){--front:#6F7556}
+#samenstellen:has(#front-wit:checked){--front:#F4F4F0}
+#samenstellen:has(#front-antraciet:checked){--front:#3B3F42}
+#samenstellen:has(#front-eiken:checked){--front:#C29A66}
+#samenstellen:has(#front-blauw:checked){--front:#4A6C98}
+#samenstellen:has(#blad-hout:checked){--blad:#A8743F}
+#samenstellen:has(#blad-hout:checked) .t-hout{display:inline}
+#samenstellen:has(#blad-keramiek:checked){--blad:#D9D8D3}
+#samenstellen:has(#blad-keramiek:checked) .t-keramiek{display:inline}
+#samenstellen:has(#blad-graniet:checked){--blad:#33363A}
+#samenstellen:has(#blad-graniet:checked) .t-graniet{display:inline}
+#samenstellen:has(#blad-rvs:checked){--blad:#AEB4B6}
+#samenstellen:has(#blad-rvs:checked) .t-rvs{display:inline}
+
+.staal{display:block;cursor:pointer}
+.staal .vlak{display:block;height:64px;border-radius:3px;box-shadow:none;border:1px solid rgba(31,42,32,.2);transition:border-color .25s}
+.staal input:checked+.vlak{border:4px solid #1F2A20;outline:2px solid #fff;outline-offset:-6px}
+.staal input:focus-visible+.vlak{outline:3px solid #5E7D5E;outline-offset:3px}
+.staal .naam{display:block;font-size:.85rem;margin-top:4px;color:#566257}
+@media(max-width:1023px){.staal .naam{font-size:.72rem;overflow-wrap:anywhere}}
+.staal input:checked~.naam{color:#1F2A20;font-weight:600}
+
+.eigen{position:relative;background:#5E7D5E;border-radius:3px;overflow:hidden}
+.eigen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.35)}
+.eigen::after{content:"";position:absolute;inset:0;background:#5E7D5E;mix-blend-mode:multiply;opacity:.65}
+td,th{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white" id="top">
+<div class="bg-diep text-white text-[13px] min-h-[36px] flex items-center justify-center text-center px-3 py-1">
+<p>Demo voor Eigenhuis Keukens Amersfoort, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></p></div>
+
+<header class="wrap flex items-center justify-between h-[88px]">
+<a href="#top" class="inline-block leading-none text-diep"><span class="kop block text-[1.9rem]">Eigenhuis</span><span class="block text-[.82rem] font-medium mt-1 text-inkt">Keukens Amersfoort</span></a>
+<nav class="hidden lg:flex items-center gap-10 font-medium" aria-label="Hoofdmenu">
+<a href="#samenstellen" class="hover:text-salie">Samenstellen</a><a href="#opstellingen" class="hover:text-salie">Opstellingen</a><a href="#langskomen" class="hover:text-salie">Langskomen</a>
+<a href="tel:0334560555" class="font-semibold text-diep tabular-nums">033 456 0555</a></nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-tekst wrap w-full">
+<div class="pt-4 lg:pt-0 lg:max-w-[600px] lg:w-[47%]">
+<p class="font-semibold text-salie mb-3">Keukenshowroom in Amersfoort</p>
+<h1 class="kop text-diep" style="font-size:clamp(2.9rem,6vw,5.5rem)">Eerst voelen, dan kiezen.</h1>
+<p class="mt-5 text-zacht text-[17px] lg:text-[18px] max-w-[52ch]">Een keuken koop je niet van een plaatje. Leg fronten en werkbladen naast elkaar in onze showroom aan de Amsterdamseweg, en ontwerp je keuken samen met een adviseur.</p>
+<div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+<a href="tel:0334560555" class="knop bg-diep hover:bg-[#243626] text-white text-xl px-9 h-16">Bel 033 456 0555</a>
+<a href="#langskomen" class="tekstlink font-semibold text-diep self-start sm:self-auto">Bekijk openingstijden</a></div>
+<p class="mt-4 text-[15px] text-zacht">4,6 op Google, uit 527 reviews</p>
+</div></div>
+<div class="hero-foto"><img src="assets/stock-12.jpg" alt="Keuken met grijsblauwe fronten, houten werkblad en een hoge kast met oven" fetchpriority="high"></div>
+</section>
+
+<section id="samenstellen" class="bg-mist sectie mt-[6px]">
+<div class="wrap">
+<div class="max-w-[720px]"><h2 class="kop h2 text-diep">Welk front past bij welk blad?</h2>
+<p class="mt-5 text-zacht max-w-[58ch]">Probeer hier vast een combinatie. In de showroom ligt een ruime keuze aan echte fronten en bladen, om vast te houden en naast elkaar te leggen.</p></div>
+<div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-[6px]">
+<div class="lg:col-span-8 bg-white p-3 sm:p-8 flex items-center"><svg viewBox="0 0 800 560" role="img" aria-label="Tekening van een keuken met de gekozen fronten en het gekozen werkblad" class="w-full h-auto"><defs>
+<pattern id="p-hout" width="160" height="22" patternUnits="userSpaceOnUse"><path d="M0 6q40-4 80 0t80 0M0 15q50 4 90 0t70 1" fill="none" stroke="#4a2a0c" stroke-opacity=".45" stroke-width="1.2"/></pattern>
+<pattern id="p-keramiek" width="190" height="22" patternUnits="userSpaceOnUse"><path d="M10 0l30 12 22 3 18 7M110 22l26-13 40-9" fill="none" stroke="#6d6d66" stroke-opacity=".5"/></pattern>
+<pattern id="p-graniet" width="17" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#fff" fill-opacity=".4"/><circle cx="11" cy="8" r="1" fill="#fff" fill-opacity=".25"/><circle cx="14" cy="2" r="1.4" fill="#000" fill-opacity=".5"/></pattern>
+<pattern id="p-rvs" width="10" height="4" patternUnits="userSpaceOnUse"><rect width="10" height="1.4" fill="#fff" fill-opacity=".45"/></pattern></defs><rect class="front" x="20" y="20" width="170" height="120"/><path class="greep" d="M75 126L135 126"/><rect class="front" x="20" y="146" width="170" height="84"/><rect x="30" y="236" width="150" height="128" fill="#17191A"/><path d="M42 262H168" stroke="#C9CDCF" stroke-width="4"/><rect x="46" y="278" width="118" height="70" fill="#2C3133"/><circle cx="62" cy="248" r="5" fill="#C9CDCF"/><circle cx="148" cy="248" r="5" fill="#C9CDCF"/><rect class="front" x="20" y="230" width="10" height="140"/><rect class="front" x="180" y="230" width="10" height="140"/><rect class="front" x="20" y="370" width="170" height="164"/><path class="greep" d="M75 386L135 386"/><rect class="front" x="196" y="20" width="142" height="160"/><path class="greep" d="M242 166L292 166"/><rect class="front" x="344" y="20" width="142" height="160"/><path class="greep" d="M390 166L440 166"/><rect class="front" x="640" y="20" width="142" height="160"/><path class="greep" d="M686 166L736 166"/><path d="M530 20h66v126h34v24H496v-24h34z" fill="#AEB4B6"/><path d="M496 170h134" stroke="#565d60" stroke-width="3"/><rect class="bladvlak" x="196" y="360" width="586" height="22"/><rect class="t t-hout" x="196" y="360" width="586" height="22" fill="url(#p-hout)"/><rect class="t t-keramiek" x="196" y="360" width="586" height="22" fill="url(#p-keramiek)"/><rect class="t t-graniet" x="196" y="360" width="586" height="22" fill="url(#p-graniet)"/><rect class="t t-rvs" x="196" y="360" width="586" height="22" fill="url(#p-rvs)"/><path d="M300 360V298q0-22 24-22t24 22v12" fill="none" stroke="#565d60" stroke-width="7"/><path d="M300 336h22" stroke="#565d60" stroke-width="5"/><rect x="500" y="354" width="126" height="6" fill="#17191A"/><path d="M528 354v-30h70v30M520 324h86" fill="none" stroke="#1F2A20" stroke-width="2"/><path d="M694 360l-6-34h40l-6 34z" fill="#1F2A20"/><path d="M708 326q-26-18-20-40q20 8 20 40q0-44 14-56q14 26-14 56q6-24 30-30q0 24-30 30" fill="#5E7D5E"/><rect class="front" x="196" y="388" width="142" height="146"/><rect class="front" x="344" y="388" width="142" height="146"/><path class="greep" d="M312 404L312 450"/><path class="greep" d="M370 404L370 450"/><rect class="front" x="492" y="388" width="142" height="44"/><path class="greep" d="M538 400L588 400"/><rect class="front" x="492" y="438" width="142" height="44"/><path class="greep" d="M538 450L588 450"/><rect class="front" x="492" y="488" width="142" height="46"/><path class="greep" d="M538 500L588 500"/><rect class="front" x="640" y="388" width="142" height="146"/><path class="greep" d="M666 404L666 450"/><rect x="28" y="534" width="746" height="16" fill="#1F2A20"/><path d="M0 551H800" stroke="#BEB6A4" stroke-width="2"/></svg></div>
+<div class="lg:col-span-4 bg-white p-5 sm:p-8">
+<fieldset><legend class="kop text-2xl mb-4">Front</legend><div class="grid grid-cols-5 lg:grid-cols-2 gap-[6px] lg:gap-x-3 lg:gap-y-2"><label class="staal"><input type="radio" name="front" id="front-olijf" checked class="sr-only"><span class="vlak" style="background-color:#6F7556;"></span><span class="naam">Olijfgroen</span></label><label class="staal"><input type="radio" name="front" id="front-wit"  class="sr-only"><span class="vlak" style="background-color:#F4F4F0;"></span><span class="naam">Wit</span></label><label class="staal"><input type="radio" name="front" id="front-antraciet"  class="sr-only"><span class="vlak" style="background-color:#3B3F42;"></span><span class="naam">Antraciet</span></label><label class="staal"><input type="radio" name="front" id="front-eiken"  class="sr-only"><span class="vlak" style="background-color:#C29A66;"></span><span class="naam">Eiken</span></label><label class="staal"><input type="radio" name="front" id="front-blauw"  class="sr-only"><span class="vlak" style="background-color:#4A6C98;"></span><span class="naam">Blauw</span></label></div></fieldset>
+<fieldset class="mt-7"><legend class="kop text-2xl mb-4">Werkblad</legend><div class="grid grid-cols-4 lg:grid-cols-2 gap-[6px] lg:gap-x-3 lg:gap-y-2"><label class="staal"><input type="radio" name="blad" id="blad-hout" checked class="sr-only"><span class="vlak" style="background-color:#A8743F;background-image:repeating-linear-gradient(178deg,transparent 0 6px,rgba(60,30,5,.22) 6px 7px,transparent 7px 11px)"></span><span class="naam">Hout</span></label><label class="staal"><input type="radio" name="blad" id="blad-keramiek"  class="sr-only"><span class="vlak" style="background-color:#D9D8D3;background-image:linear-gradient(118deg,transparent 46%,rgba(90,90,85,.3) 47%,transparent 49%),linear-gradient(60deg,transparent 70%,rgba(90,90,85,.22) 71%,transparent 72%)"></span><span class="naam">Keramiek</span></label><label class="staal"><input type="radio" name="blad" id="blad-graniet"  class="sr-only"><span class="vlak" style="background-color:#33363A;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.5px),radial-gradient(rgba(0,0,0,.5) 1px,transparent 1.6px);background-size:9px 9px,13px 13px"></span><span class="naam">Graniet</span></label><label class="staal"><input type="radio" name="blad" id="blad-rvs"  class="sr-only"><span class="vlak" style="background-color:#AEB4B6;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px)"></span><span class="naam">RVS</span></label></div></fieldset>
+</div></div></div>
+</section>
+
+<section class="sectie">
+<div class="wrap">
+<h2 class="kop h2 text-diep max-w-[18ch]">Van eerste idee naar een ontwerp in 3D</h2>
+<div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+<img src="assets/stock-08.jpg" alt="Houten keukenwand met hoge kasten en een inbouwoven" loading="lazy" class="lg:col-span-5 w-full aspect-[4/5] object-cover" style="object-position:35% 60%">
+<ol class="lg:col-span-7">
+<li class="grid grid-cols-[3rem_1fr] gap-4 py-7 border-t border-zand"><span class="kop text-4xl text-salie">1</span><div><h3 class="kop text-2xl mb-2">Bel voor een afspraak</h3><p class="text-zacht max-w-[48ch]">Dan heeft een adviseur echt tijd voor je. 's Avonds kan ook, op afspraak.</p></div></li>
+<li class="grid grid-cols-[3rem_1fr] gap-4 py-7 border-t border-zand"><span class="kop text-4xl text-salie">2</span><div><h3 class="kop text-2xl mb-2">Kijk en voel in de showroom</h3><p class="text-zacht max-w-[48ch]">Loop langs de opstellingen en de apparatuur. Pak de fronten en bladen erbij en leg ze naast elkaar.</p></div></li>
+<li class="grid grid-cols-[3rem_1fr] gap-4 py-7 border-t border-zand"><span class="kop text-4xl text-salie">3</span><div><h3 class="kop text-2xl mb-2">Ontwerp samen in 3D</h3><p class="text-zacht max-w-[48ch]">Met een adviseur naast je zie je de keuken vorm krijgen. Dat is vrijblijvend.</p></div></li>
+</ol></div></div>
+</section>
+
+<section id="opstellingen" class="pb-[72px] lg:pb-[128px]">
+<div class="wrap">
+<h2 class="kop h2 text-diep">Welke vorm past in jouw ruimte?</h2>
+<div class="mt-10 lg:mt-14 grid lg:grid-cols-12 lg:grid-rows-[380px_380px] gap-[6px]">
+<figure class="lg:col-span-7 lg:row-span-2 min-h-[360px] flex flex-col bg-white">
+<div class="foto relative flex-1 min-h-[220px]"><img src="assets/stock-05.jpg" alt="Keuken met een eiland en houten blad met krukken" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:55% 50%"></div>
+<figcaption class="flex items-center justify-between gap-4 pt-4 pb-5"><div><h3 class="kop text-2xl">Eiland</h3><p class="text-zacht">Rondom werken en aanschuiven.</p></div><svg viewBox="0 0 64 52" width="64" height="52" class="shrink-0" aria-label="Plattegrond Eiland" role="img" fill="none" stroke="#2F4531" stroke-width="2"><path stroke="#BEB6A4" d="M1 51V1h62v50"/><rect x="8" y="7" width="48" height="10"/><rect x="18" y="29" width="28" height="12"/></svg></figcaption></figure>
+<figure class="lg:col-span-5 min-h-[320px] flex flex-col bg-white">
+<div class="foto relative flex-1 min-h-[220px]"><img src="assets/stock-03.jpg" alt="Rechte keukenwand met houten kasten en wit blad" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 60%"></div>
+<figcaption class="flex items-center justify-between gap-4 pt-4 pb-5"><div><h3 class="kop text-2xl">Recht</h3><p class="text-zacht">Alles op één wand.</p></div><svg viewBox="0 0 64 52" width="64" height="52" class="shrink-0" aria-label="Plattegrond Recht" role="img" fill="none" stroke="#2F4531" stroke-width="2"><path stroke="#BEB6A4" d="M1 51V1h62v50"/><rect x="8" y="7" width="48" height="12"/></svg></figcaption></figure>
+<figure class="lg:col-span-5 min-h-[320px] flex flex-col bg-white">
+<div class="foto relative flex-1 min-h-[220px]"><img src="assets/stock-01.jpg" alt="Witte hoekkeuken met marmeren achterwand" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:70% 50%"></div>
+<figcaption class="flex items-center justify-between gap-4 pt-4 pb-5"><div><h3 class="kop text-2xl">Hoek</h3><p class="text-zacht">Meer blad, korte looplijnen.</p></div><svg viewBox="0 0 64 52" width="64" height="52" class="shrink-0" aria-label="Plattegrond Hoek" role="img" fill="none" stroke="#2F4531" stroke-width="2"><path stroke="#BEB6A4" d="M1 51V1h62v50"/><path d="M8 7h48v12H20v26H8z"/></svg></figcaption></figure>
+</div>
+<p class="mt-6 text-zacht">Ook met schiereiland, parallel of in U-vorm.</p>
+</div>
+</section>
+
+<section class="bg-mist py-[72px]">
+<div class="wrap">
+<h2 class="kop text-diep text-[1.9rem]">Hier komen jullie eigen foto's</h2>
+<p class="mt-3 text-zacht">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+<div class="mt-8 grid grid-cols-2 lg:grid-cols-[1fr_2.2fr_1fr] gap-[6px]">
+<div class="eigen h-[180px] lg:h-[320px] order-2 lg:order-1"><img src="assets/stock-11.jpg" alt=""></div>
+<div class="eigen h-[220px] lg:h-[320px] col-span-2 lg:col-span-1 order-1 lg:order-2"><img src="assets/stock-06.jpg" alt=""></div>
+<div class="eigen h-[180px] lg:h-[320px] order-3"><img src="assets/stock-10.jpg" alt=""></div>
+</div></div>
+</section>
+</main>
+
+<footer id="langskomen" class="bg-diep text-white mt-[6px]">
+<div class="wrap sectie">
+<h2 class="kop h2 max-w-[18ch]">Kom langs aan de Amsterdamseweg</h2>
+<div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-12">
+<div class="lg:col-span-5">
+<address class="not-italic text-xl leading-relaxed">Amsterdamseweg 29<br>3812 RN Amersfoort</address>
+<a href="tel:0334560555" class="knop mt-8 w-full sm:w-auto bg-white text-diep hover:bg-mist text-xl px-9 h-16">Bel 033 456 0555</a>
+<p class="mt-7"><a class="tekstlink break-all" href="mailto:service@eigenhuiskeukens.nl">service@eigenhuiskeukens.nl</a></p>
+<p class="mt-3"><a class="tekstlink font-semibold" href="https://www.google.com/maps/dir/?api=1&destination=Amsterdamseweg+29%2C+3812+RN+Amersfoort">Plan je route</a></p>
+</div>
+<div class="lg:col-span-6 lg:col-start-7">
+<table class="w-full text-lg"><caption class="text-left kop text-2xl pb-3">Openingstijden</caption><tbody><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Maandag</th><td class="text-right py-3">09:30 tot 17:30</td></tr><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Dinsdag</th><td class="text-right py-3">09:30 tot 17:30</td></tr><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Woensdag</th><td class="text-right py-3">09:30 tot 17:30</td></tr><tr class="border-b border-zand/40 font-semibold text-white"><th scope="row" class="text-left font-[inherit] py-3">Donderdag</th><td class="text-right py-3">09:30 tot 21:00</td></tr><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Vrijdag</th><td class="text-right py-3">09:30 tot 17:30</td></tr><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Zaterdag</th><td class="text-right py-3">09:30 tot 17:00</td></tr><tr class="border-b border-zand/40 text-white/85"><th scope="row" class="text-left font-[inherit] py-3">Zondag</th><td class="text-right py-3">Gesloten</td></tr></tbody></table>
+</div></div>
+<p class="mt-14 text-white/85">Al een keuken van ons en iets aan de hand? Mail <a class="tekstlink text-white" href="mailto:service@eigenhuiskeukens.nl">service@eigenhuiskeukens.nl</a>.</p>
+<div class="mt-12 pt-8 border-t border-zand/40"><a href="#top" class="inline-block leading-none text-white"><span class="kop block text-[1.9rem]">Eigenhuis</span><span class="block text-[.82rem] font-medium mt-1 text-white">Keukens Amersfoort</span></a></div>
+</div>
+</footer>
+
+<div class="h-[76px] bg-diep lg:hidden" style="margin-bottom:env(safe-area-inset-bottom)"></div>
+<div class="lg:hidden fixed inset-x-0 bottom-0 z-20 bg-white border-t border-zand px-3 pt-2" style="padding-bottom:calc(8px + env(safe-area-inset-bottom))">
+<a href="tel:0334560555" class="knop w-full h-14 bg-diep text-white text-lg">Bel 033 456 0555</a></div>
+</body>
+</html>
