@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levant Rijschool | Rijles in Zwolle, automaat en schakel</title>
+<meta name="description" content="Rustige rijlessen in Zwolle met een vaste instructeur. We halen je op en zetten je weer af. Bel 06 87331813.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Overpass:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{lucht:'#EAF2FC',nacht:'#0E2350',weg:'#1A56C4',zon:'#FFAE2B',grijs:'#4A5A7D'},fontFamily:{kop:['Overpass','sans-serif'],sans:['Figtree','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+  html{scroll-behavior:smooth}
+  body{@apply font-sans text-nacht bg-white text-[17px] leading-[1.6] md:text-[18px]}
+  h1,h2,h3,.kop{font-family:Overpass,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95}
+  h1{font-weight:900;font-size:clamp(3.25rem,7vw,7rem)}
+  h2{font-size:clamp(2rem,4vw,3.5rem);text-wrap:balance}
+  h3{font-size:1.5rem;line-height:1.1}
+  .wrap{@apply mx-auto w-full max-w-[1280px] px-5}
+  .sec{@apply py-[72px] lg:py-32}
+  @layer components{
+  .knop{@apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-[10px] bg-zon text-nacht font-semibold text-lg transition-colors hover:bg-[#F29A0C]}
+  .link{@apply inline-flex items-center min-h-[44px] font-semibold underline underline-offset-4 decoration-2 hover:text-weg}
+  }
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1A56C4;outline-offset:3px}
+  .donker a:focus-visible{outline-color:#FFAE2B}
+  .prijs{font-family:Overpass,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+</style>
+<style>
+  .foto-hero{width:100%;aspect-ratio:2/1;border-radius:50% 50% 0 0/100% 100% 0 0;overflow:hidden}
+  .foto-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 75%}
+  @media(min-width:1024px){
+    .hero{min-height:min(calc(100vh - 36px),860px);min-height:min(calc(100dvh - 36px),860px)}
+    .foto-hero{position:absolute;right:0;bottom:0;width:60vw;height:calc(100% - 96px);aspect-ratio:auto;border-radius:100% 0 0 0}
+    .foto-hero img{object-position:62% 60%}
+  }
+  @media(prefers-reduced-motion:no-preference){.foto-hero{animation:op .9s cubic-bezier(.2,.7,.2,1)}}
+  @keyframes op{from{transform:translateY(40px)}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .baan{position:relative;height:14px;margin-right:14px}
+  .rit{position:absolute;inset:0 auto 0 0;background:#1A56C4}
+  .rit::before{content:"";position:absolute;left:8px;right:20px;top:6px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 22px)}
+  .rit::after{content:"";position:absolute;right:-14px;bottom:0;width:28px;height:14px;border-radius:28px 28px 0 0;background:#FFAE2B}
+  .halve{position:relative;overflow:hidden;aspect-ratio:1/1;border-radius:999px 999px 0 0;background:#1A56C4;isolation:isolate}
+  .halve{aspect-ratio:4/3;border-radius:50% 50% 0 0/66.7% 66.7% 0 0}
+  .halve img{width:100%;height:100%;object-fit:cover;filter:brightness(1.35) saturate(.8)}
+  .halve::after{content:"";position:absolute;inset:0;background:#1A56C4;opacity:.55;mix-blend-mode:multiply}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker bg-nacht text-white text-[13px] leading-tight min-h-[36px] flex items-center justify-center px-3 text-center">
+  <p>Demo voor Levant Rijschool, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<div class="hero relative overflow-hidden bg-lucht flex flex-col">
+  <header class="wrap relative z-10 flex items-center justify-between gap-4 h-24">
+    <a href="#" class="flex items-center gap-3" aria-label="Levant Rijschool, naar boven">
+      <svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true"><path d="M7 24a16 16 0 0 1 32 0z" fill="#FFAE2B"/><rect y="24" width="46" height="4" fill="#1A56C4"/></svg>
+      <span class="leading-none"><span class="block font-kop font-black text-2xl tracking-[.08em]">LEVANT</span><span class="block text-sm font-medium mt-0.5">Rijschool</span></span>
+    </a>
+    <nav class="flex items-center gap-8 text-base font-medium" aria-label="Hoofdmenu">
+      <a class="link !no-underline !font-medium" href="#pakketten">Pakketten</a>
+      <a class="link !no-underline !font-medium hidden md:inline-flex" href="#aanpak">Zo rijden we</a>
+      <a class="link !no-underline !font-medium hidden md:inline-flex" href="#contact">Contact</a>
+      <a class="hidden lg:inline-flex items-center min-h-[44px] font-semibold tabular-nums ml-4 hover:text-weg" href="tel:+31687331813">06 87331813</a>
+    </nav>
+  </header>
+
+  <main class="wrap relative z-10 flex-1 flex flex-col justify-center pt-6 pb-10 lg:pt-0 lg:pb-16">
+    <p class="font-semibold text-weg mb-4">Rijschool in Zwolle, automaat en schakel</p>
+    <h1>Straks<br>rijd je zelf.</h1>
+    <p class="mt-6 max-w-[27rem] text-grijs">Leren rijden in je eigen tempo, met een vaste instructeur die rustig uitlegt. We halen je op van huis, school of werk en zetten je na de les weer af.</p>
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+      <a class="knop" href="tel:+31687331813">Bel 06 87331813</a>
+      <a class="link self-start sm:self-auto" href="#pakketten">Bekijk de pakketten</a>
+    </div>
+    <p class="mt-6 text-[15px] font-medium"><span class="text-zon text-lg tracking-widest mr-2" aria-hidden="true">★★★★★</span>5 sterren op Google, 12 reviews</p>
+  </main>
+
+  <div class="foto-hero"><img src="assets/stock-12-web.jpg" width="1600" height="1200" alt="Auto langs een landweg bij een lage zon"></div>
+</div>
+
+<section id="pakketten" class="sec">
+  <div class="wrap">
+    <h2>Hoeveel lessen heb je nodig?</h2>
+    <p class="mt-5 max-w-[62ch] text-grijs">Elk pakket heeft dezelfde basis, jij kiest het aantal lesuren. Twijfel je? Bel ons, dan kijken we samen wat bij je past.</p>
+    <div class="mt-12 lg:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-10 bg-lucht rounded-[10px] p-7">
+          <h3>Zit er altijd bij</h3>
+          <ul class="mt-4 divide-y divide-nacht/15">
+            <li class="py-2.5">Gratis adviesles</li>
+            <li class="py-2.5">Vaste instructeur</li>
+            <li class="py-2.5">CBR-praktijkexamen</li>
+            <li class="py-2.5">Geen inschrijfkosten</li>
+            <li class="py-2.5">Betalen in termijnen</li>
+            <li class="py-2.5">Lesuur van 60 minuten</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lg:col-span-8">
+        <ul class="border-t-2 border-nacht">
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[10rem_1fr_9rem] items-center gap-x-6 gap-y-3 py-7 border-b border-nacht/15">
+            <h3 class="md:row-start-1">Starter</h3>
+            <p class="prijs text-[2rem] lg:text-[2.5rem] leading-none text-right md:col-start-3 md:row-start-1">€ 1.220</p>
+            <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"><div class="baan" aria-hidden="true"><div class="rit" style="width:30%"></div></div><p class="mt-2 text-[15px] text-grijs">15 lesuren</p></div>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[10rem_1fr_9rem] items-center gap-x-6 gap-y-3 py-7 border-b border-nacht/15">
+            <h3 class="md:row-start-1">Comfort</h3>
+            <p class="prijs text-[2rem] lg:text-[2.5rem] leading-none text-right md:col-start-3 md:row-start-1">€ 1.490</p>
+            <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"><div class="baan" aria-hidden="true"><div class="rit" style="width:40%"></div></div><p class="mt-2 text-[15px] text-grijs">20 lesuren</p></div>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[10rem_1fr_9rem] items-center gap-x-6 gap-y-3 py-7 border-b border-nacht/15">
+            <h3 class="md:row-start-1">Compleet</h3>
+            <p class="prijs text-[2rem] lg:text-[2.5rem] leading-none text-right md:col-start-3 md:row-start-1">€ 1.990</p>
+            <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"><div class="baan" aria-hidden="true"><div class="rit" style="width:60%"></div></div><p class="mt-2 text-[15px] text-grijs">30 lesuren</p></div>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[10rem_1fr_9rem] items-center gap-x-6 gap-y-3 py-7 border-b border-nacht/15">
+            <h3 class="md:row-start-1">Premium</h3>
+            <p class="prijs text-[2rem] lg:text-[2.5rem] leading-none text-right md:col-start-3 md:row-start-1">€ 2.510</p>
+            <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"><div class="baan" aria-hidden="true"><div class="rit" style="width:80%"></div></div><p class="mt-2 text-[15px] text-grijs">40 lesuren</p></div>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[10rem_1fr_9rem] items-center gap-x-6 gap-y-3 py-7 border-b border-nacht/15">
+            <h3 class="md:row-start-1">Exclusive</h3>
+            <p class="prijs text-[2rem] lg:text-[2.5rem] leading-none text-right md:col-start-3 md:row-start-1">€ 2.850</p>
+            <div class="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1"><div class="baan" aria-hidden="true"><div class="rit" style="width:100%"></div></div><p class="mt-2 text-[15px] text-grijs">50 lesuren</p></div>
+          </li>
+        </ul>
+        <a class="knop mt-10 w-full sm:w-auto" href="tel:+31687331813">Bel over een pakket</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative bg-lucht overflow-hidden">
+  <div class="wrap grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6 pt-[72px] lg:py-32">
+      <h2>Liever los?</h2>
+      <dl class="mt-10 border-t-2 border-nacht">
+        <div class="flex justify-between items-baseline gap-4 py-5 border-b border-nacht/15"><dt class="font-medium">Losse rijles, 60 minuten</dt><dd class="prijs text-2xl">€ 60</dd></div>
+        <div class="flex justify-between items-baseline gap-4 py-5 border-b border-nacht/15"><dt class="font-medium">CBR-praktijkexamen</dt><dd class="prijs text-2xl">€ 350</dd></div>
+        <div class="flex justify-between items-baseline gap-4 py-5 border-b border-nacht/15"><dt class="font-medium">Tussentijdse toets</dt><dd class="prijs text-2xl">€ 320</dd></div>
+        <div class="flex justify-between items-baseline gap-4 py-5 border-b border-nacht/15"><dt class="font-medium">Faalangstexamen</dt><dd class="prijs text-2xl">€ 375</dd></div>
+      </dl>
+      <p class="mt-7 max-w-[52ch] text-grijs">Er zijn ook bundels van 5, 10 of 15 lesuren zonder examen, in een automaat of schakelauto. De prijs hoor je op aanvraag.</p>
+    </div>
+    <div class="lg:col-span-6 self-end">
+      <div class="aspect-[4/3] overflow-hidden" style="border-radius:50% 50% 0 0/66.7% 66.7% 0 0">
+        <img class="w-full h-full object-cover" style="object-position:72% 60%" src="assets/stock-08.jpg" width="1733" height="1300" loading="lazy" alt="Blauw L-bord op het dak van een lesauto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aanpak" class="sec">
+  <div class="mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <div class="lg:col-span-7 order-2 lg:order-1 aspect-[4/3] lg:aspect-[6/5] overflow-hidden" style="border-radius:0 100% 0 0">
+      <img class="w-full h-full object-cover" style="object-position:55% 40%" src="assets/stock-10-web.jpg" width="1500" height="1000" loading="lazy" alt="Twee handen aan het stuur van een auto">
+    </div>
+    <div class="lg:col-span-5 order-1 lg:order-2 px-5 lg:pl-0 lg:pr-[max(1.25rem,calc((100vw-1240px)/2))]">
+      <h2>Rust in de auto, vertrouwen op de weg.</h2>
+      <div class="mt-10 space-y-8 max-w-[46ch]">
+        <div><h3>Je eigen tempo</h3><p class="mt-2 text-grijs">Je krijgt heldere uitleg en alle geduld. We bouwen het stap voor stap op, of je nu begint of al eerder hebt gereden.</p></div>
+        <div><h3>Altijd dezelfde instructeur</h3><p class="mt-2 text-grijs">Die weet waar je de vorige keer bleef en pakt daar de draad weer op.</p></div>
+        <div><h3>Opgehaald en teruggebracht</h3><p class="mt-2 text-grijs">Van huis, school of werk, in Zwolle en omgeving. Zo past de les gewoon in je dag.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-lucht pt-16 lg:pt-20">
+  <div class="wrap max-w-[940px]">
+    <p class="kop text-2xl lg:text-3xl !leading-tight text-center mx-auto max-w-[30ch]">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-10 grid grid-cols-[1fr_1.4fr_1fr] items-end gap-3 md:gap-6 border-b-4 border-weg">
+      <div class="halve"><img src="assets/stock-07.jpg" loading="lazy" alt=""></div>
+      <div class="halve"><img src="assets/stock-05.jpg" loading="lazy" alt=""></div>
+      <div class="halve"><img src="assets/stock-11.jpg" loading="lazy" alt=""></div>
+    </div>
+  </div>
+  <div class="h-16 lg:h-20"></div>
+</section>
+
+<div class="donker bg-nacht text-white pb-[76px] md:pb-0">
+<section id="contact" class="relative overflow-hidden pt-[72px] lg:pt-32 pb-44 lg:pb-60">
+  <div class="absolute -bottom-32 lg:-bottom-48 left-1/2 lg:left-[30%] -translate-x-1/2 w-64 h-64 lg:w-96 lg:h-96 rounded-full bg-zon" aria-hidden="true"></div>
+  <div class="wrap relative grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6">
+      <h2>Plan je eerste les.</h2>
+      <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+        <a class="knop" href="tel:+31687331813">Bel 06 87331813</a>
+        <a class="link self-start sm:self-auto hover:!text-zon" href="https://wa.me/31687331813">Stuur een WhatsApp</a>
+      </div>
+      <address class="not-italic mt-10 space-y-4">
+        <p><a class="underline underline-offset-4 break-all" href="mailto:info@levantrijschool.nl">info@levantrijschool.nl</a></p>
+        <p>Palestrinalaan 591<br>8031 TB Zwolle</p>
+        <p>Elke dag van 08:00 tot 20:00</p>
+      </address>
+    </div>
+    <form id="formulier" action="#contact" class="lg:col-span-6 bg-white text-nacht rounded-[10px] p-6 md:p-9 space-y-5">
+      <label class="block font-semibold">Naam<input required autocomplete="name" class="mt-1.5 w-full min-h-[50px] rounded-lg border border-grijs/60 px-3 font-normal"></label>
+      <label class="block font-semibold">E-mail<input required type="email" autocomplete="email" class="mt-1.5 w-full min-h-[50px] rounded-lg border border-grijs/60 px-3 font-normal"></label>
+      <label class="block font-semibold">Bericht<textarea required rows="4" class="mt-1.5 w-full rounded-lg border border-grijs/60 p-3 font-normal"></textarea></label>
+      <button class="knop w-full">Verstuur bericht</button>
+      <p id="melding" role="status" class="font-medium text-weg empty:hidden"></p>
+    </form>
+  </div>
+</section>
+<footer class="border-t border-white/20">
+  <div class="wrap py-9 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[15px]">
+    <p class="leading-none"><span class="block font-kop font-black text-2xl tracking-[.08em]">LEVANT</span><span class="block mt-0.5">Rijschool</span></p>
+    <p class="tabular-nums">KVK 42035749 · Opleidernummer 1223Z9</p>
+  </div>
+</footer>
+</div>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 flex gap-3 bg-white border-t border-nacht/15 p-3">
+  <a class="knop flex-[2]" href="tel:+31687331813">Bel</a>
+  <a class="knop flex-1 !bg-white border-2 border-weg !px-3" href="https://wa.me/31687331813">WhatsApp</a>
+</div>
+
+<script>
+document.getElementById('formulier').addEventListener('submit',function(e){e.preventDefault();document.getElementById('melding').textContent='Dit is een demo, je bericht is niet verstuurd. Bel ons gerust.';});
+</script>
+</body>
+</html>
