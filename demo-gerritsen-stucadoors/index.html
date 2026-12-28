@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerritsen Stucadoors | Stukadoor in Dieren</title>
+<meta name="description" content="Stukadoor in Dieren voor oudere woningen: natuurlijk stucwerk in leem en kalk, traditioneel stucwerk en lijsten. Bel 06 83604720.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C4261D'/%3E%3Ctext x='31' y='47' font-family='Georgia,serif' font-style='italic' font-size='46' fill='%23fff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { kalk:'#F5F7F5', veeglicht:'#E2E8E3', veeg:'#C5CDC7', diep:'#2C3833', inkt:'#1E2522', zacht:'#4F5B55', rood:'#C4261D', rooddonker:'#A01D16' },
+  fontFamily: { kop:['Alegreya','Georgia','serif'], tekst:['"Hanken Grotesk"','system-ui','sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  @media (min-width: 1024px) { body { font-size: 18px; } }
+  body h1, body h2, body h3 { font-family: Alegreya, Georgia, serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.02; text-wrap: balance; }
+  body h1 { font-size: clamp(2.9rem, 6vw, 5.75rem); }
+  body h3.text-2xl { font-size: 1.5rem; }
+  body h3[class~="text-[1.6rem]"] { font-size: 1.6rem; }
+  body h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  a:focus-visible, input:focus-visible + span { outline: 3px solid #C4261D; outline-offset: 3px; }
+  #contact a:focus-visible { outline-color: #fff; }
+  .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .wrap { padding-inline: 32px; } }
+  .sectie { padding-block: 72px; }
+  @media (min-width: 1024px) { .sectie { padding-block: 112px; } }
+  .link { color: #C4261D; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+  .link:hover { color: #A01D16; }
+  .knop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 6px; background: #C4261D; color: #fff; font-weight: 600; font-size: 1.1rem; }
+  .knop:hover { background: #A01D16; }
+
+  .streek-onder { clip-path: url(#streek-onder); }
+  .hero-foto { clip-path: url(#streek-onder); height: 220px; }
+  .trad-foto { clip-path: url(#streek-onder); }
+  @media (min-width: 1024px) {
+    .hero { height: min(680px, calc(100svh - 120px)); min-height: 540px; }
+    .hero-foto { clip-path: url(#streek-links); height: 100%; }
+    .trad-foto { clip-path: url(#streek-links); }
+    /* tekstkolom lijnt uit met de container */
+    body .hero-tekst { padding-left: max(32px, calc((100vw - 1240px) / 2 + 32px)); }
+    body .trad-tekst { padding-left: max(32px, calc((100vw - 1240px) / 2 + 32px)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .hero-foto { animation: open .9s cubic-bezier(.22,.8,.28,1) both; }
+  }
+  @keyframes open { from { translate: 48px 0; opacity: .4; } to { translate: 0 0; opacity: 1; } }
+
+  /* kleurenmuur */
+  .muur { --kleur: #D3A45C; }
+  .muur-foto { filter: grayscale(1) brightness(1.5); }
+  .muur-kleur { background: var(--kleur); mix-blend-mode: multiply; transition: background-color .5s; }
+  .muur:has(#k1:checked) { --kleur:#EEEAE0; }
+  .muur:has(#k2:checked) { --kleur:#E3DCCB; }
+  .muur:has(#k3:checked) { --kleur:#D3A45C; }
+  .muur:has(#k4:checked) { --kleur:#CC8450; }
+  .muur:has(#k5:checked) { --kleur:#A9604A; }
+  .muur:has(#k6:checked) { --kleur:#B8735A; }
+  .muur:has(#k7:checked) { --kleur:#97A184; }
+  .muur:has(#k8:checked) { --kleur:#A3A29C; }
+  .staal span { height: 100%; display: flex; flex-direction: column; background: #F5F7F5; padding: 5px; border-radius: 40% 45% 6px 6px / 14px 18px 6px 6px; cursor: pointer; transition: translate .2s; }
+  .staal i { display: block; height: 46px; border-radius: 40% 45% 3px 3px / 10px 14px 3px 3px; }
+  .staal b { font-weight: 500; font-size: 13px; line-height: 1.2; padding: 7px 0 3px; min-height: 40px; }
+  .staal input:checked + span { translate: 0 -10px; background: #1E2522; color: #fff; }
+  .staal:hover input:not(:checked) + span { translate: 0 -5px; }
+  @media (min-width: 1024px) { .staal i { height: 112px; } .staal b { font-size: 14px; } }
+
+  .kader { position: relative; overflow: hidden; clip-path: url(#streek-onder); height: 170px; isolation: isolate; }
+  @media (min-width: 768px) { .kader { height: 300px; } }
+  .kader img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .kader::after { content: ""; position: absolute; inset: 0; background: #C5CDC7; mix-blend-mode: multiply; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-kalk text-inkt pb-[76px] md:pb-0">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="streek-links" clipPathUnits="objectBoundingBox"><path d="M.22,0 C.05,.3 .02,.65 .16,1 L1,1 L1,0 Z"/></clipPath>
+    <clipPath id="streek-onder" clipPathUnits="objectBoundingBox"><path d="M0,0 L1,0 L1,.82 C.7,1 .35,1 0,.88 Z"/></clipPath>
+  </defs>
+</svg>
+
+<div class="bg-diep text-white text-[13px] sm:text-sm flex items-center justify-center min-h-[36px] px-3 text-center leading-tight">
+  <p>Demo voor Gerritsen Stucadoors, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a></p>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between gap-6 py-3 lg:py-4">
+    <a href="#top" class="shrink-0"><img src="assets/logo-oud.jpg" alt="Gerritsen Stucadoors" width="150" height="72" class="w-[128px] md:w-[150px] h-auto"></a>
+    <nav class="hidden md:flex items-center gap-5 lg:gap-9 font-medium text-base">
+      <a href="#natuurlijk" class="hover:text-rood">Natuurlijk stucwerk</a>
+      <a href="#traditioneel" class="hover:text-rood">Traditioneel</a>
+      <a href="#contact" class="hover:text-rood">Contact</a>
+    </nav>
+    <a href="tel:+31683604720" class="link hidden md:inline-block text-base whitespace-nowrap">06 83604720</a>
+    <a href="#contact" class="link md:hidden py-3">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero bg-veeglicht lg:grid lg:grid-cols-[42%_58%] overflow-hidden">
+  <div class="lg:order-2 min-w-0 lg:h-full lg:min-h-0">
+    <div class="hero-foto overflow-hidden">
+      <img src="assets/stock-02.jpg" alt="Hand met een troffel vol stucmortel voor een gladde wand" class="w-full h-full object-cover object-left -scale-x-100">
+    </div>
+  </div>
+  <div class="hero-tekst lg:order-1 flex flex-col justify-center px-5 md:px-8 pt-4 pb-12 lg:py-8 lg:pr-4">
+    <p class="font-semibold text-zacht">Stukadoor in Dieren</p>
+    <h1 class="mt-2 lg:mt-3 max-w-[9.5em]">Muren om aan te raken.</h1>
+    <p class="mt-4 lg:mt-6 max-w-[27rem] text-zacht">Gerritsen Stucadoors geeft oudere woningen weer mooie muren en plafonds. Strak en sausklaar, of met karakter in leem en kalk. Vanuit Dieren werken we in heel Nederland.</p>
+    <div class="mt-6 lg:mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+      <a href="tel:+31683604720" class="knop whitespace-nowrap">Bel 06 83604720</a>
+      <a href="#natuurlijk" class="link text-center">Bekijk natuurlijk stucwerk</a>
+    </div>
+    <p class="mt-5 lg:mt-6 text-[15px] text-zacht text-center sm:text-left"><strong class="text-inkt font-semibold">4,9 op Google</strong>, uit 13 reviews</p>
+  </div>
+</section>
+
+<section id="natuurlijk" class="sectie">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-5 lg:gap-8 items-end">
+      <h2 class="lg:col-span-6">Onze specialiteit komt uit de natuur</h2>
+      <p class="lg:col-span-5 lg:col-start-8 text-zacht max-w-[62ch]">Het liefst werken we met leem en kalk. Materialen uit de natuur, met een levendig oppervlak dat u met verf alleen niet krijgt. Waar het kan, kiezen we voor milieuvriendelijke producten.</p>
+    </div>
+  </div>
+
+  <fieldset class="muur mt-10 lg:mt-14">
+    <legend class="sr-only">Kies een kleur glansleem</legend>
+    <div class="relative isolate h-[340px] lg:h-[460px] overflow-hidden">
+      <img src="assets/stock-08.jpg" alt="Wand met zichtbare spaanslagen, gekleurd in de gekozen tint" class="muur-foto absolute inset-0 w-full h-full object-cover">
+      <div class="muur-kleur absolute inset-0"></div>
+    </div>
+    <div class="wrap relative">
+      <div class="grid grid-cols-4 lg:grid-cols-8 gap-x-2 gap-y-3 lg:gap-3 -mt-[244px] lg:-mt-24">
+        <label class="staal"><input type="radio" name="kleur" id="k1" class="sr-only"><span><i style="background:#EEEAE0"></i><b>Dover Wit</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k2" class="sr-only"><span><i style="background:#E3DCCB"></i><b>Delphi Wit</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k3" class="sr-only" checked><span><i style="background:#D3A45C"></i><b>Romeins Oker</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k4" class="sr-only"><span><i style="background:#CC8450"></i><b>Nassau Oranje</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k5" class="sr-only"><span><i style="background:#A9604A"></i><b>Djenne Rood</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k6" class="sr-only"><span><i style="background:#B8735A"></i><b>Ayers Rock</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k7" class="sr-only"><span><i style="background:#97A184"></i><b>Iquitos Groen</b></span></label>
+        <label class="staal"><input type="radio" name="kleur" id="k8" class="sr-only"><span><i style="background:#A3A29C"></i><b>Gomera Grijs</b></span></label>
+      </div>
+      <div class="mt-5 flex flex-col md:flex-row md:items-baseline md:justify-between gap-1">
+        <p class="font-kop font-bold text-2xl lg:text-3xl leading-tight">Listro glansleem, in acht kleuren</p>
+        <p class="text-sm text-zacht">Kleuren op het scherm zijn een benadering.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="wrap mt-16 lg:mt-28 grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-8">
+      <img src="assets/stock-05.jpg" alt="Wand met zachte, aardse stuclaag" loading="lazy" class="streek-onder w-full aspect-[4/5] object-cover">
+    </div>
+    <dl class="lg:col-span-6 lg:col-start-7 border-t border-veeg">
+      <div class="border-b border-veeg py-6">
+        <dt><h3 class="text-[1.6rem]">Basisleem</h3></dt>
+        <dd class="mt-2 text-zacht max-w-[62ch]">Leem, zand en vaak stro. Het neemt vocht op, geeft het weer af en houdt warmte vast. Ook geschikt als raaplaag of bij wandverwarming, en opnieuw te gebruiken.</dd>
+      </div>
+      <div class="border-b border-veeg py-6">
+        <dt><h3 class="text-[1.6rem]">Leemfinish</h3></dt>
+        <dd class="mt-2 text-zacht max-w-[62ch]">Stuc en kleur ineen, in een laag van 2 à 3 mm. Glad of geschuurd, eventueel met een vleug parelmoer of stro erin.</dd>
+      </div>
+      <div class="border-b border-veeg py-6">
+        <dt><h3 class="text-[1.6rem]">Listro</h3></dt>
+        <dd class="mt-2 text-zacht max-w-[62ch]">Flinterdunne lagen met een zachte glans, waarin u de hand van de vakman terugziet. Mooi voor een entree of schouw.</dd>
+      </div>
+      <div class="border-b border-veeg py-6">
+        <dt><h3 class="text-[1.6rem]">Marokkaans tadelakt</h3></dt>
+        <dd class="mt-2 text-zacht max-w-[62ch]">Kalk en marmerpoeder, met een steen gepolijst en met olijfzeep afgewerkt. Waterdicht, dus geschikt voor badkamer, toilet en keuken. Het vraagt wel zorgvuldig onderhoud.</dd>
+      </div>
+      <div class="border-b border-veeg py-6">
+        <dt><h3 class="text-[1.6rem]">Artisan Stucco</h3></dt>
+        <dd class="mt-2 text-zacht max-w-[62ch]">Een natuurproduct voor restauratie, interieur en ecologisch bouwen.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="traditioneel" class="sectie bg-white overflow-hidden">
+  <div class="grid lg:grid-cols-12 gap-x-8 gap-y-8 items-center">
+    <h2 class="trad-tekst px-5 md:px-8 lg:pr-0 lg:col-span-5 lg:row-start-1 lg:self-end">Het vertrouwde vak, van plint tot plafond</h2>
+    <div class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 min-w-0">
+      <div class="trad-foto overflow-hidden aspect-[3/2]">
+        <img src="assets/stock-07.jpg" alt="Plafond met gestucte lijsten en een rozet" loading="lazy" class="w-full h-full object-cover object-center">
+      </div>
+    </div>
+    <ul class="trad-tekst px-5 md:px-8 lg:pr-0 lg:col-span-5 lg:row-start-2 lg:self-start">
+      <li class="border-t border-veeg py-5"><h3 class="text-2xl">Wanden en plafonds</h3><p class="mt-1 text-zacht">Schuurwerk, pleisterwerk en sausklaar opgeleverd.</p></li>
+      <li class="border-t border-veeg py-5"><h3 class="text-2xl">Sierpleister</h3><p class="mt-1 text-zacht">Voor wie meer structuur wil, ook in kleur.</p></li>
+      <li class="border-t border-b border-veeg py-5"><h3 class="text-2xl">Lijsten, ornamenten en plinten</h3><p class="mt-1 text-zacht">De afwerking die een oudere kamer compleet maakt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sectie bg-veeglicht">
+  <div class="wrap">
+    <h2>Hier komen jullie eigen foto's</h2>
+    <p class="mt-4 text-zacht">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-[5fr_4fr_3fr] gap-3 md:gap-5">
+      <div class="kader col-span-2 md:col-span-1"><img src="assets/stock-12.jpg" alt="" loading="lazy" class="object-center"></div>
+      <div class="kader"><img src="assets/stock-01.jpg" alt="" loading="lazy" style="object-position:right center"></div>
+      <div class="kader"><img src="assets/stock-04.jpg" alt="" loading="lazy" class="object-center"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap grid lg:grid-cols-12 gap-6 lg:gap-8">
+    <h2 class="lg:col-span-5">Thuis in oudere woningen</h2>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="text-xl lg:text-2xl leading-normal max-w-[40ch]">We werken voor particulieren, vooral in oudere huizen. Nieuwbouw doen we niet. U kunt rekenen op vakkundig, netjes en professioneel werk.</p>
+      <div class="mt-10 border-t border-veeg pt-5 text-[15px] text-zacht">
+        <p>Stukadoor en op zoek naar werk? We zoeken een collega.</p>
+        <p class="mt-1 flex flex-wrap gap-x-6"><a class="link py-2" href="tel:+31683604720">Bel ons</a><a class="link py-2" href="mailto:info@gerritsenstucadoors.nl?subject=Vacature%20stukadoor">Stuur een mail</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="text-white">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="block w-full h-8 lg:h-20 -mb-px" aria-hidden="true"><path d="M0,80 L0,56 C360,-6 900,-14 1440,48 L1440,80 Z" fill="#2C3833"/></svg>
+  <div class="bg-diep pt-12 pb-16 lg:pt-16 lg:pb-24">
+    <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <h2>Vertel ons over uw muren</h2>
+        <p class="mt-5 max-w-[48ch] text-veeg">Wilt u een vrijblijvende offerte, of hebt u een vraag over wat er bij u kan? Bel of mail gerust.</p>
+        <p class="mt-8"><a href="tel:+31683604720" class="font-kop font-bold text-[clamp(2.6rem,6vw,4.5rem)] leading-none whitespace-nowrap">06 83604720</a></p>
+        <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+          <a href="tel:+31683604720" class="knop">Bel 06 83604720</a>
+          <a href="mailto:info@gerritsenstucadoors.nl" class="underline underline-offset-4 py-2 break-all text-center">info@gerritsenstucadoors.nl</a>
+        </div>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9 lg:pt-3">
+        <h3 class="text-2xl">Gerritsen Stucadoors</h3>
+        <address class="mt-3 not-italic text-veeg">De Marke 3<br>6951 KM Dieren</address>
+        <dl class="mt-7 border-t border-white/20 text-veeg">
+          <div class="flex justify-between gap-4 py-3 border-b border-white/20"><dt>Maandag t/m vrijdag</dt><dd class="text-white whitespace-nowrap">08:00 tot 20:00</dd></div>
+          <div class="flex justify-between gap-4 py-3 border-b border-white/20"><dt>Zaterdag en zondag</dt><dd class="text-white">gesloten</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-20 bg-white border-t border-veeg p-3 flex gap-3">
+  <a href="tel:+31683604720" class="knop flex-1 !min-h-[52px] !px-3">Bel 06 83604720</a>
+  <a href="mailto:info@gerritsenstucadoors.nl" class="min-h-[52px] px-6 rounded-md border-2 border-inkt font-semibold flex items-center">Mail</a>
+</div>
+
+</body>
+</html>
