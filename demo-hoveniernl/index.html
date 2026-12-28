@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hovenier.nl | Vind een goede hovenier uit de buurt</title>
+<meta name="description" content="Plaats uw tuinklus, ontvang offertes van hoveniers uit uw regio en kies zelf. Gratis en zonder verplichtingen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23FF8200'/%3E%3Cpath fill='%23fff' d='M20 6l7 9h-14zM20 11l9 11H11zM20 17l11 13H9zM18 30h4v5h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{oranje:'#FF8200',bos:'#1F4A2C',antraciet:'#3D3D3D',inkt:'#1F2B20',licht:'#E9F1E1'},
+  fontFamily:{kop:['Gabarito','system-ui','sans-serif'],tekst:['"Source Sans 3"','system-ui','sans-serif']}
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:18px;line-height:1.6;color:#1F2B20;background:#fff}
+  body h1,body h2,body h3,.kop{font-family:Gabarito,system-ui,sans-serif;letter-spacing:-.02em;line-height:1}
+  body h1{text-wrap:balance;font-size:clamp(2.75rem,6vw,5.5rem);font-weight:800}
+  body h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;text-wrap:balance}
+  p{max-width:62ch}
+  section[id]{scroll-margin-top:1rem}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.75rem;border-radius:999px;background:#FF8200;color:#1F2B20;font-weight:600;transition:background-color .2s}
+  .knop:hover{background:#ff9a33}
+  .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#FF8200;font-weight:600}
+  .rond{border-radius:50%;aspect-ratio:1;object-fit:cover;display:block}
+  :focus-visible{outline:3px solid #1F4A2C;outline-offset:3px}
+  #hoveniers :focus-visible{outline-color:#fff}
+  .veld{display:block;width:100%;margin-top:.25rem;min-height:52px;border-radius:14px;border:1.5px solid #9BB08F;background:#fff;padding:.65rem 1rem;color:#1F2B20}
+  .veld[aria-invalid="true"]{border-color:#A32A12;border-width:2px}
+  .fout{color:#A32A12;font-weight:600;font-size:16px}
+  summary{list-style:none}summary::-webkit-details-marker{display:none}
+  .js .hero-cirkel{animation:groei .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes groei{from{transform:scale(.94)}to{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .hero-cirkel{animation:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="overflow-x-clip pb-20 md:pb-0">
+
+<!-- Woordmerk-embleem -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="den" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="20" fill="#FF8200"/>
+    <path fill="#fff" d="M20 6l7 9H13zM20 11l9 11H11zM20 17l11 13H9zM18 30h4v5h-4z"/>
+  </symbol>
+</svg>
+
+<div class="bg-inkt text-white text-center text-[15px] leading-snug py-2 px-4">
+  Demo voor Hovenier.nl, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="relative z-30">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 h-20 flex items-center justify-between gap-6">
+    <a href="#" aria-label="Hovenier.nl, naar boven" class="kop font-bold text-[1.65rem] text-antraciet flex items-center gap-[3px]">HOVENIER<svg class="w-7 h-7" aria-hidden="true"><use href="#den"/></svg>NL</a>
+    <nav class="hidden lg:flex items-center gap-8 font-semibold ml-auto" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#klussen">Klussen</a>
+      <a class="hover:underline underline-offset-4" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-4" href="#tuinkalender">Tuinkalender</a>
+      <a class="hover:underline underline-offset-4" href="#hoveniers">Voor hoveniers</a>
+    </nav>
+    <a href="#klus" class="knop hidden lg:inline-flex">Plaats uw klus</a>
+    <details class="lg:hidden" id="menu">
+      <summary class="cursor-pointer rounded-full border-2 border-inkt px-5 min-h-[44px] flex items-center font-semibold">Menu</summary>
+      <nav class="absolute left-0 right-0 top-20 bg-licht px-5 py-3 flex flex-col text-xl font-semibold" aria-label="Mobiel menu">
+        <a class="py-3" href="#klussen">Klussen</a>
+        <a class="py-3" href="#prijzen">Prijzen</a>
+        <a class="py-3" href="#tuinkalender">Tuinkalender</a>
+        <a class="py-3" href="#hoveniers">Voor hoveniers</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section class="relative z-10 overflow-x-clip">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 lg:grid lg:grid-cols-12 lg:items-center lg:min-h-[min(calc(100svh-7.25rem),760px)]">
+    <div class="lg:col-span-6 pt-5 lg:pt-0 lg:pb-10 relative z-10">
+      <p class="font-semibold text-bos mb-3">Hoveniers in heel Nederland</p>
+      <h1>Een goede hovenier, gewoon uit de buurt.</h1>
+      <p class="mt-5 md:mt-7 text-lg md:text-xl max-w-[34rem]">Vertel wat er in uw tuin moet gebeuren. Hoveniers uit uw regio sturen u een offerte en u kiest wie er aan de slag mag. Gratis en zonder verplichtingen.</p>
+      <div class="mt-6 md:mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a id="heroknop" href="#klus" class="knop text-xl !min-h-[60px] !px-10">Plaats uw klus</a>
+        <a href="#prijzen" class="link">Bekijk eerst de prijzen</a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-9 ml-[5vw] w-[115vw] max-w-[760px] md:ml-auto md:-mr-[10vw] lg:mt-0 lg:mr-0 lg:max-w-[860px] lg:w-[52vw] lg:absolute lg:-right-[5vw] lg:top-1/2 lg:-translate-y-[47%]">
+    <img src="assets/stock-11.jpg" alt="Graspad tussen bloeiende borders in een grote tuin" class="hero-cirkel rond w-full" style="object-position:45% 50%" fetchpriority="high">
+  </div>
+</section>
+
+<!-- Klussen -->
+<section id="klussen" class="pt-20 lg:pt-36 pb-20 lg:pb-28">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+    <h2 class="max-w-[22ch]">Waar kunnen we een hovenier voor zoeken?</h2>
+    <div class="mt-10 lg:mt-14 grid lg:grid-cols-12 gap-14 items-center">
+      <ul class="lg:col-span-6 border-t border-inkt/15">
+        <li class="border-b border-inkt/15"><a data-klus="Tuinonderhoud" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Tuinonderhoud</span><span class="block">Snoeien, maaien en wieden, eenmalig of het hele jaar door.</span></a></li>
+        <li class="border-b border-inkt/15"><a data-klus="Tuinontwerp" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Tuinontwerp</span><span class="block">Een plan met indeling, materialen en planten.</span></a></li>
+        <li class="border-b border-inkt/15"><a data-klus="Tuinaanleg en renovatie" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Tuinaanleg en renovatie</span><span class="block">Een nieuwe tuin, of de oude grondig opgeknapt.</span></a></li>
+        <li class="border-b border-inkt/15"><a data-klus="Bestrating" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Bestrating</span><span class="block">Uw terras, tuinpad of oprit netjes in de tegels of stenen.</span></a></li>
+        <li class="border-b border-inkt/15"><a data-klus="Beplanting" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Beplanting</span><span class="block">Borders, struiken, bomen of een moestuin.</span></a></li>
+        <li class="border-b border-inkt/15"><a data-klus="Boomverzorging" href="#klus" class="group block py-4"><span class="kop font-bold text-[1.75rem] md:text-4xl group-hover:underline decoration-oranje decoration-4 underline-offset-8">Boomverzorging</span><span class="block">Een boom laten snoeien of kappen.</span></a></li>
+      </ul>
+      <div class="lg:col-span-6 relative aspect-[1/1.08] w-full max-w-[620px] mx-auto">
+        <img src="assets/stock-07.jpg" alt="Handen met handschoenen snoeien een struik met een snoeischaar" class="rond absolute top-0 right-0 w-[86%]" style="object-position:35% 40%">
+        <img src="assets/stock-02.jpg" alt="Ronde bestrating met trap en muurtje in een tuin" class="rond absolute bottom-0 left-0 w-[48%] border-8 border-white" style="object-position:65% 60%">
+      </div>
+    </div>
+    <p class="mt-12 text-xl">Iets anders nodig? U kunt ook terecht voor grondwerk, gazon, kunstgras, schutting, tuinhek, hekwerk, overkapping, pergola, vlonder, tuinhuis en schuur, vijver, beschoeiing en beregening.</p>
+  </div>
+</section>
+
+<!-- Prijzen -->
+<section id="prijzen" class="bg-licht py-20 lg:py-28">
+  <div class="mx-auto max-w-[1100px] px-5 md:px-10">
+    <h2>Wat kost een hovenier?</h2>
+    <p class="mt-5 text-xl">Gemiddeld rekent een hovenier €35 tot €75 per uur. De bedragen hieronder zijn gemiddelden: wat u betaalt hangt af van uw tuin en uw wensen.</p>
+    <!-- balk: left = laagste / 7500, width = (hoogste - laagste) / 7500 -->
+    <ul class="mt-12 tabular-nums">
+      <li class="rij"><span class="naam">Gazon aanleggen</span><span class="baan"><i style="left:4%;width:3.333%"></i></span><span class="bedrag">€300 - €550</span></li>
+      <li class="rij"><span class="naam">Tuinontwerp</span><span class="baan"><i style="left:5.333%;width:2.667%"></i></span><span class="bedrag">€400 - €600</span></li>
+      <li class="rij"><span class="naam">Schutting plaatsen</span><span class="baan"><i style="left:6.667%;width:6.667%"></i></span><span class="bedrag">€500 - €1.000</span></li>
+      <li class="rij"><span class="naam">Tuinonderhoud</span><span class="baan"><i style="left:10%;width:6.667%"></i></span><span class="bedrag">€750 - €1.250</span></li>
+      <li class="rij"><span class="naam">Tuinhuis plaatsen</span><span class="baan"><i style="left:10%;width:6%"></i></span><span class="bedrag">€750 - €1.200</span></li>
+      <li class="rij"><span class="naam">Pergola plaatsen</span><span class="baan"><i style="left:10.667%;width:8%"></i></span><span class="bedrag">€800 - €1.400</span></li>
+      <li class="rij"><span class="naam">Vijver aanleggen</span><span class="baan"><i style="left:30%;width:16.667%"></i></span><span class="bedrag">€2.250 - €3.500</span></li>
+      <li class="rij"><span class="naam">Tuinaanleg</span><span class="baan"><i style="left:53.333%;width:26.667%"></i></span><span class="bedrag">€4.000 - €6.000</span></li>
+      <li class="rij"><span class="naam">Tuinrenovatie</span><span class="baan"><i style="left:63.333%;width:33.333%"></i></span><span class="bedrag">€4.750 - €7.250</span></li>
+    </ul>
+    <div class="mt-3 md:grid md:grid-cols-[13rem_1fr_10rem] md:gap-6 text-[15px] tabular-nums" aria-hidden="true">
+      <span></span><span class="flex justify-between"><span>€0</span><span>€7.500</span></span>
+    </div>
+  </div>
+</section>
+<style>
+  .rij{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding:.7rem 0}
+  .naam{font-weight:600}.bedrag{text-align:right}
+  .baan{grid-column:1/-1;grid-row:2;position:relative;height:18px;border-radius:99px;background:#fff}
+  .baan i{position:absolute;top:0;bottom:0;border-radius:99px;background:#FF8200;min-width:18px}
+  @media(min-width:768px){.rij{grid-template-columns:13rem 1fr 10rem;gap:1.5rem;padding:.6rem 0}.baan{grid-column:2;grid-row:1}.bedrag{grid-column:3;grid-row:1}}
+</style>
+
+<!-- Klus plaatsen -->
+<section id="klus" class="py-20 lg:py-28">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="lg:col-span-5">
+      <h2>Plaats uw klus</h2>
+      <ol class="mt-10 space-y-8">
+        <li class="flex gap-5"><span class="kop font-extrabold text-2xl shrink-0 w-12 h-12 rounded-full bg-oranje grid place-items-center">1</span><div><h3 class="text-2xl font-bold">Omschrijf uw klus</h3><p class="mt-2">Wat moet er gebeuren en waar? Een paar zinnen is genoeg om te beginnen.</p></div></li>
+        <li class="flex gap-5"><span class="kop font-extrabold text-2xl shrink-0 w-12 h-12 rounded-full bg-oranje grid place-items-center">2</span><div><h3 class="text-2xl font-bold">Ontvang offertes</h3><p class="mt-2">Hoveniers uit uw regio reageren met hun voorstel.</p></div></li>
+        <li class="flex gap-5"><span class="kop font-extrabold text-2xl shrink-0 w-12 h-12 rounded-full bg-oranje grid place-items-center">3</span><div><h3 class="text-2xl font-bold">Vergelijk en kies zelf</h3><p class="mt-2">U bepaalt wie het werk mag doen. U zit nergens aan vast.</p></div></li>
+      </ol>
+      <p class="mt-10 pt-6 border-t border-inkt/15 text-xl">Er zijn al <strong>16.196</strong> klussen geplaatst en <strong>4.725</strong> hoveniers aangesloten.</p>
+    </div>
+
+    <form id="formulier" class="lg:col-span-7 bg-licht rounded-[14px] p-5 md:p-10 grid sm:grid-cols-2 gap-5" action="mailto:mail@hovenier.nl" method="post" enctype="text/plain">
+      <label class="block font-semibold">Soort klus
+        <select class="veld" name="klus" id="f-klus" required>
+          <option value="">Kies een klus</option>
+          <option>Tuinonderhoud</option><option>Tuinontwerp</option><option>Tuinaanleg en renovatie</option><option>Bestrating</option><option>Beplanting</option><option>Boomverzorging</option><option>Grondwerk</option><option>Gazon</option><option>Kunstgras</option><option>Schutting</option><option>Tuinhek of hekwerk</option><option>Overkapping of pergola</option><option>Vlonder</option><option>Tuinhuis of schuur</option><option>Vijver</option><option>Beschoeiing</option><option>Beregening</option><option>Iets anders</option>
+        </select>
+        <span class="fout" id="e-klus"></span>
+      </label>
+      <label class="block font-semibold">Postcode
+        <input class="veld" name="postcode" autocomplete="postal-code" required pattern="\s*[1-9][0-9]{3}\s?[A-Za-z]{2}\s*">
+        <span class="fout" id="e-postcode"></span>
+      </label>
+      <label class="block font-semibold sm:col-span-2">Omschrijving
+        <textarea class="veld" name="omschrijving" rows="4" required></textarea>
+        <span class="fout" id="e-omschrijving"></span>
+      </label>
+      <label class="block font-semibold">Naam
+        <input class="veld" name="naam" autocomplete="name" required>
+        <span class="fout" id="e-naam"></span>
+      </label>
+      <label class="block font-semibold">E-mail
+        <input class="veld" type="email" name="email" autocomplete="email" required>
+        <span class="fout" id="e-email"></span>
+      </label>
+      <div class="sm:col-span-2">
+        <button type="submit" class="knop w-full sm:w-auto text-xl !min-h-[60px] !px-10">Plaats uw klus</button>
+        <p class="mt-3 text-base">De knop opent uw e-mailprogramma met deze gegevens, gericht aan mail@hovenier.nl. Verstuur de mail om uw klus door te geven.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="pb-20 lg:pb-24">
+  <div class="mx-auto max-w-[900px] px-5 md:px-10 grid md:grid-cols-2 gap-8 items-end">
+    <div>
+      <h2 class="!text-3xl">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="flex items-end gap-3" aria-hidden="true">
+      <div class="relative w-[42%]"><img src="assets/stock-03.jpg" alt="" class="rond w-full" style="object-position:55% 50%;filter:brightness(1.7)"><span class="absolute inset-0 rounded-full bg-bos opacity-45 mix-blend-multiply"></span></div>
+      <div class="relative w-[33%]"><img src="assets/stock-05.jpg" alt="" class="rond w-full"><span class="absolute inset-0 rounded-full bg-bos opacity-45 mix-blend-multiply"></span></div>
+      <div class="relative w-[25%]"><img src="assets/stock-08.jpg" alt="" class="rond w-full"><span class="absolute inset-0 rounded-full bg-bos opacity-45 mix-blend-multiply"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tuinkalender -->
+<section id="tuinkalender" class="bg-licht py-20 lg:py-28 overflow-hidden">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-6 order-2 lg:order-1">
+      <img src="assets/stock-10.jpg" alt="Handen knippen een haag bij met een oranje heggenschaar" class="rond w-[105%] max-w-[700px] -ml-[20%] lg:w-[46vw] lg:max-w-[720px] lg:ml-[calc(100%-46vw)]" style="object-position:55% 45%">
+    </div>
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <h2>Wat doet u wanneer in de tuin?</h2>
+      <dl class="mt-10 border-t border-inkt/20">
+        <div class="py-4 border-b border-inkt/20 sm:grid sm:grid-cols-[9rem_1fr] sm:items-baseline"><dt class="kop font-bold text-3xl">Winter</dt><dd>De tuin rust. Bescherm kwetsbare planten tegen de vorst.</dd></div>
+        <div class="py-4 border-b border-inkt/20 sm:grid sm:grid-cols-[9rem_1fr] sm:items-baseline"><dt class="kop font-bold text-3xl">Lente</dt><dd>Planten en bomen worden wakker. Een mooie tijd om te planten.</dd></div>
+        <div class="py-4 border-b border-inkt/20 sm:grid sm:grid-cols-[9rem_1fr] sm:items-baseline"><dt class="kop font-bold text-3xl">Zomer</dt><dd>Alles groeit volop. Houd de tuin gezond als het heet wordt.</dd></div>
+        <div class="py-4 border-b border-inkt/20 sm:grid sm:grid-cols-[9rem_1fr] sm:items-baseline"><dt class="kop font-bold text-3xl">Herfst</dt><dd>Blad valt en het koelt af. Maak de tuin klaar voor de kou.</dd></div>
+      </dl>
+      <p class="mt-7"><a class="link" href="https://www.hovenier.nl/tuinkalender">Bekijk de tuinkalender per maand</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Voor hoveniers -->
+<section id="hoveniers" class="bg-bos text-white overflow-hidden">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-12 gap-12 items-end">
+    <div class="lg:col-span-6 pt-20 lg:py-28 self-center">
+      <h2>Bent u hovenier? Kies zelf uw klussen.</h2>
+      <p class="mt-6 text-xl">Reageer op opdrachten in uw eigen regio, alleen op het werk dat bij u past. U zit nergens aan vast en u start met een gratis tegoed van €50.</p>
+      <a class="knop mt-9 text-xl !min-h-[60px] !px-10" href="mailto:mail@hovenier.nl?subject=Aanmelden%20als%20hovenier">Meld uw bedrijf aan</a>
+    </div>
+    <div class="lg:col-span-6">
+      <img src="assets/stock-12.jpg" alt="Oranje grasmaaier op een gazon" class="rond w-[115%] max-w-[640px] mx-auto -mb-[18%] lg:w-full lg:mt-16 lg:-mb-32" style="object-position:42% 60%">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="py-16">
+  <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid md:grid-cols-3 gap-10">
+    <div>
+      <p class="kop font-bold text-[1.65rem] text-antraciet flex items-center gap-[3px]">HOVENIER<svg class="w-7 h-7" aria-hidden="true"><use href="#den"/></svg>NL</p>
+      <p class="mt-4">5 sterren op Google, uit 2 reviews</p>
+    </div>
+    <address class="not-italic">
+      <a class="link" href="mailto:mail@hovenier.nl">mail@hovenier.nl</a><br>
+      Movage<br>Jan Joostenstraat 6<br>6687 AC Angeren
+    </address>
+    <ul class="font-semibold space-y-2 md:justify-self-end">
+      <li><a class="hover:underline" href="https://www.hovenier.nl/offerte">Offerte</a></li>
+      <li><a class="hover:underline" href="https://www.hovenier.nl/kosten">Kosten</a></li>
+      <li><a class="hover:underline" href="https://www.hovenier.nl/inspiratie">Inspiratie</a></li>
+      <li><a class="hover:underline" href="https://www.hovenier.nl/planten">Plantengids</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div id="onderbalk" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-inkt/15 px-4 py-3">
+  <a href="#klus" class="knop w-full">Plaats uw klus</a>
+</div>
+
+<script>
+document.querySelectorAll('[data-klus]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-klus').value=a.dataset.klus}));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu').open=false}));
+
+// Onderbalk weg zolang het formulier in beeld is
+if('IntersectionObserver' in window){
+  const zichtbaar=new Set();
+  const kijker=new IntersectionObserver(es=>{es.forEach(e=>zichtbaar[e.isIntersecting?'add':'delete'](e.target));document.getElementById('onderbalk').hidden=zichtbaar.size>0});
+  ['formulier','heroknop'].forEach(id=>kijker.observe(document.getElementById(id)));
+}
+
+const form=document.getElementById('formulier');
+const meldingen={klus:'Kies een soort klus.',postcode:'Vul een postcode in, bijvoorbeeld 1234 AB.',omschrijving:'Omschrijf kort wat er moet gebeuren.',naam:'Vul uw naam in.',email:'Vul een geldig e-mailadres in.'};
+form.noValidate=true;
+function controleer(veld){
+  const ok=veld.checkValidity() && veld.value.trim()!=='';
+  veld.setAttribute('aria-invalid',!ok);
+  veld.setAttribute('aria-describedby','e-'+veld.name);
+  document.getElementById('e-'+veld.name).textContent=ok?'':meldingen[veld.name];
+  return ok;
+}
+form.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')controleer(e.target)});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const fout=Object.keys(meldingen).map(n=>form.elements[n]).filter(v=>!controleer(v));
+  if(fout.length){fout[0].focus();return}
+  const d=new FormData(form);
+  const tekst=`Klus: ${d.get('klus')}\nPostcode: ${d.get('postcode')}\nNaam: ${d.get('naam')}\nE-mail: ${d.get('email')}\n\n${d.get('omschrijving')}`;
+  location.href=`mailto:mail@hovenier.nl?subject=${encodeURIComponent('Klus: '+d.get('klus'))}&body=${encodeURIComponent(tekst)}`;
+});
+</script>
+</body>
+</html>
