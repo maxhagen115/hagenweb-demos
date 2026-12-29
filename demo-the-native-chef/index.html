@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Native Chef | Chef aan huis en catering vanuit Deventer</title>
+<meta name="description" content="Kok Dennis kookt met seizoen en streek: chef aan huis, catering, live cooking en kookworkshops. Bel 06 34934316.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--olijf:#535C2B;--bos:#23290F;--mos:#EDF1E1;--wit:#fff;--salie:#B9C39A;--geel:#F2B33D;--geel2:#FFC75A}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--mos);color:var(--bos);font-family:'Albert Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{overflow-x:clip}
+@media(min-width:900px){body{font-size:18px}}
+.kop{font-family:'Londrina Solid',system-ui,sans-serif;line-height:.95;font-weight:900;text-wrap:balance}
+.h1{font-size:clamp(3.5rem,9vw,8.5rem)}
+.h2{font-size:clamp(2.5rem,5vw,4.5rem)}
+.h3{font-weight:400;font-size:clamp(2rem,3vw,2.75rem)}
+.wrap{width:100%;max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+.meet{max-width:60ch}
+.olijf{background:var(--olijf);color:var(--wit)}
+.bos{background:var(--bos);color:var(--wit)}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;text-align:center}
+.knop-geel{background:var(--geel);color:var(--bos)}
+.knop-geel:hover{background:var(--geel2)}
+.knop-lijn{border-color:currentColor}
+.knop-lijn:hover{background:var(--wit);border-color:var(--wit);color:var(--bos)}
+.link{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;display:inline-block;padding:8px 0}
+.link:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--bos);outline-offset:3px}
+.olijf :focus-visible,.bos :focus-visible,.demo :focus-visible{outline-color:var(--geel)}
+.rond{border-radius:50%;aspect-ratio:1;object-fit:cover;display:block;flex:none}
+
+.merk{font-family:'Londrina Solid',sans-serif;font-weight:400;font-size:1.6rem;line-height:1;white-space:nowrap}
+.merk b{font-weight:900;font-size:1.4em}
+
+/* hero */
+.hero{position:relative;z-index:2}
+.bord{width:105vw;max-width:640px;margin:40px 0 -64px 8vw;position:relative}
+.bord img{width:100%;object-position:44% 50%}
+@media(min-width:1024px){
+  .hero-tekst{padding-top:clamp(24px,6vh,80px);padding-bottom:96px;min-height:min(620px,calc(100vh - 130px))}
+  .bord{position:absolute;margin:0;width:min(48vw,760px);max-width:none;right:-8vw;bottom:-80px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bord img{animation:draai 1.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes draai{from{transform:rotate(-8deg)}to{transform:rotate(0)}}
+}
+
+/* diensten */
+.dienst{display:flex;flex-direction:column;gap:28px}
+.d1 img{width:min(100%,460px)}
+.d2 img,.d3 img{width:min(78%,340px)}
+.d2 img{align-self:flex-end}
+@media(min-width:900px){
+  .dienst{flex-direction:row;align-items:center;gap:64px}
+  .d1 img{width:460px}
+  .d2{flex-direction:row-reverse;margin-left:auto;width:min(100%,900px);margin-top:48px}
+  .d2 img{width:340px;align-self:center}
+  .d3{margin-left:150px;margin-top:24px}
+  .d3 img{width:340px}
+}
+
+/* menu */
+.gang{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:28px 0;border-top:1px solid rgba(185,195,154,.45);cursor:pointer;position:relative}
+.gang:last-of-type{border-bottom:1px solid rgba(185,195,154,.45)}
+.gang input{position:absolute;opacity:0;width:1px;height:1px}
+.borden{display:flex;gap:6px}
+.borden i{width:36px;height:36px;border-radius:50%;border:2px solid var(--salie);box-shadow:inset 0 0 0 5px var(--bos),inset 0 0 0 6.5px var(--salie)}
+.gang:has(input:checked) .borden i{background:var(--geel);border-color:var(--geel);box-shadow:inset 0 0 0 5px var(--geel),inset 0 0 0 6.5px var(--bos)}
+.gang:has(input:focus-visible){outline:3px solid var(--geel);outline-offset:4px}
+.gang:hover .naam{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.naam{display:block}
+.inhoud{display:block;color:var(--salie)}
+.prijs{white-space:nowrap}
+.prijs small{display:inline;margin-right:8px;font-family:'Albert Sans',sans-serif;font-size:.9rem;color:var(--salie);line-height:1.4}
+@media(min-width:900px){
+  .gang{grid-template-columns:330px 1fr auto;gap:32px;padding:34px 0}
+  .borden{gap:8px}
+  .prijs{text-align:right}
+  .prijs small{display:block;margin:0}
+  .borden i{width:40px;height:40px}
+}
+
+/* workshops */
+.les{border-top:1px solid var(--salie);padding:22px 0}
+.les:last-child{border-bottom:1px solid var(--salie)}
+
+/* voorbeeldfoto's */
+.trio{display:flex;justify-content:flex-start}
+.trio div{width:36%;max-width:260px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--olijf);isolation:isolate;position:relative;border:4px solid var(--mos)}
+.trio div+div{margin-left:-5%}
+.trio img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.7) contrast(.95)}
+.trio div::after{content:"";position:absolute;inset:0;background:var(--olijf);mix-blend-mode:multiply;opacity:.75}
+
+/* formulier */
+.veld{display:block;font-weight:700;font-size:.95rem}
+.veld input,.veld select,.veld textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:12px 16px;background:var(--wit);border:1.5px solid #7d8654;border-radius:6px;font:400 1rem 'Albert Sans',sans-serif;color:var(--bos)}
+
+.vast{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:20px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--geel);color:var(--bos);font-weight:700}
+.vast a{min-height:48px;display:flex;align-items:center;justify-content:center}
+@media(max-width:1023px){body{padding-bottom:68px}}
+@media(min-width:1024px){.vast{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="demo bos text-center px-4 py-2" style="font-size:14px">Demo voor The Native Chef, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-4 font-bold">Hagenweb</a></div>
+
+<header class="olijf relative z-10">
+  <div class="wrap flex items-center justify-between gap-4 py-5">
+    <a href="#top" class="merk">The <b>Native</b> Chef</a>
+    <nav class="hidden lg:flex gap-7 font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-8" href="#chef-aan-huis">Chef aan huis</a>
+      <a class="hover:underline underline-offset-8" href="#catering">Catering</a>
+      <a class="hover:underline underline-offset-8" href="#workshops">Workshops</a>
+      <a class="hover:underline underline-offset-8" href="#over">Over Dennis</a>
+      <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31634934316" class="hidden lg:block font-bold whitespace-nowrap">06 34934316</a>
+    <details class="lg:hidden" id="menu-mob">
+      <summary class="cursor-pointer font-bold list-none border-2 border-white rounded-full px-5 py-2">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bos px-6 py-3 flex flex-col z-20" aria-label="Mobiel menu">
+        <a class="py-3" href="#chef-aan-huis">Chef aan huis</a>
+        <a class="py-3" href="#catering">Catering</a>
+        <a class="py-3" href="#workshops">Workshops</a>
+        <a class="py-3" href="#over">Over Dennis</a>
+        <a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero olijf">
+  <div class="wrap hero-tekst pt-4">
+    <div class="lg:max-w-[640px] xl:max-w-[700px]">
+      <p class="font-medium mb-4" style="color:#E3E8D0">Chef aan huis en catering vanuit Deventer</p>
+      <h1 class="kop h1">Wild van<br>eerlijk eten.</h1>
+      <p class="mt-6" style="max-width:46ch">Dennis kookt met wat het seizoen en de streek te bieden hebben. Bij u thuis, op de zaak of in de open lucht. U schuift aan, hij doet de rest.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a href="tel:+31634934316" class="knop knop-geel text-lg">Bel Dennis: 06 34934316</a>
+        <a href="#menus" class="link">Bekijk de menu's</a>
+      </div>
+      <p class="mt-6 text-base" style="color:#E3E8D0">4,7 op Google, uit 9 reviews</p>
+    </div>
+  </div>
+  <div class="bord"><img class="rond" src="assets/stock-05.jpg" alt="Kok werkt een bord met appelchips en mousse af" width="1880" height="1253"></div>
+</section>
+
+<section class="pt-32 lg:pt-40 pb-24">
+  <div class="wrap">
+    <h2 class="kop h2 mb-14" style="max-width:11em">Waar zet u de tafel neer?</h2>
+
+    <article id="chef-aan-huis" class="dienst d1">
+      <img class="rond" src="assets/stock-04.jpg" alt="Hand legt de laatste kruiden op een bord risotto">
+      <div>
+        <h3 class="kop h3" style="font-size:clamp(2.5rem,4vw,3.75rem)">Chef aan huis</h3>
+        <p class="mt-4" style="max-width:40ch">U kiest het menu en dekt de tafel, Dennis kookt in uw keuken. Boodschappen doen hoeft u niet. U zit gewoon bij uw eigen gasten.</p>
+        <a href="#menus" class="link mt-3">Stel uw menu samen</a>
+      </div>
+    </article>
+
+    <article id="catering" class="dienst d2 mt-16">
+      <img class="rond" src="assets/stock-03.jpg" style="object-position:85% 50%" alt="Plank met hapjes op stokbrood">
+      <div class="flex-1">
+        <h3 class="kop h3">Catering</h3>
+        <p class="mt-4" style="max-width:40ch">Voor thuis, op kantoor of op een andere plek, door heel Nederland. Van een personeelsborrel tot een jubileum, afgestemd op wat u zoekt.</p>
+        <p class="kop mt-4" style="font-weight:400;font-size:2rem">Vanaf € 5,95 p.p.</p>
+        <a href="#contact" class="link mt-2" data-soort="Catering">Vraag naar catering</a>
+      </div>
+    </article>
+
+    <article class="dienst d3 mt-16">
+      <img class="rond" src="assets/stock-06.jpg" style="object-position:75% 50%" alt="Kok bakt in een dampende pan">
+      <div>
+        <h3 class="kop h3">Live cooking</h3>
+        <p class="mt-4" style="max-width:40ch">Dennis kookt waar uw gasten bij staan, ook buiten. U ruikt en ziet alles, en hoort erbij waar het product vandaan komt.</p>
+        <a href="#contact" class="link mt-3" data-soort="Live cooking">Vraag naar live cooking</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="menus" class="bos py-24">
+  <div class="wrap">
+    <h2 class="kop h2">Hoeveel borden mogen het zijn?</h2>
+    <p class="meet mt-5 mb-10">Kies uw aantal gangen. De gerechten kiest u daarna in overleg met Dennis.</p>
+    <fieldset>
+      <legend class="sr-only">Kies een menu</legend>
+      <label class="gang">
+        <input type="radio" name="menu" value="Chef aan huis, 3 gangen">
+        <span class="borden" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><span class="naam kop h3">3 gangen</span><span class="inhoud">Voorgerecht, hoofdgerecht en nagerecht</span></span>
+        <span class="prijs kop h3"><small>vanaf</small>€ 85 p.p.</span>
+      </label>
+      <label class="gang">
+        <input type="radio" name="menu" value="Chef aan huis, 5 gangen" checked>
+        <span class="borden" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span><span class="naam kop h3">5 gangen</span><span class="inhoud">Voorgerecht, amuse, tussengerecht, hoofdgerecht en nagerecht</span></span>
+        <span class="prijs kop h3"><small>vanaf</small>€ 99 p.p.</span>
+      </label>
+      <label class="gang">
+        <input type="radio" name="menu" value="Chef aan huis, 7 gangen">
+        <span class="borden" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span><span class="naam kop h3">7 gangen</span><span class="inhoud">Voorgerecht, meerdere amuses, hoofdgerecht en nagerecht</span></span>
+        <span class="prijs kop h3"><small>vanaf</small>€ 120 p.p.</span>
+      </label>
+    </fieldset>
+    <div class="mt-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-12">
+      <a href="#contact" class="knop knop-geel self-start lg:self-auto flex-none">Vraag dit menu aan</a>
+      <p class="meet">Een wijnarrangement erbij kan, en voor de kinderen zijn er alcoholvrije bubbels. Heeft iemand een allergie of dieetwens? Geef het vooraf door.</p>
+    </div>
+
+    <h3 class="kop h3 mt-24 mb-8">Een greep uit de kaart</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div><h4 class="kop text-2xl mb-3" style="font-weight:400;color:var(--salie)">Amuses</h4><ul class="space-y-3"><li>Steak tartaar met kwartelei</li><li>Gefrituurde spruitjes met spek en rozemarijn</li></ul></div>
+      <div><h4 class="kop text-2xl mb-3" style="font-weight:400;color:var(--salie)">Voor</h4><ul class="space-y-3"><li>Tonijntartaar</li><li>Gebakken geitenkaas met mangosaus (vega)</li><li>Pompoensoep (vegan)</li></ul></div>
+      <div><h4 class="kop text-2xl mb-3" style="font-weight:400;color:var(--salie)">Hoofd</h4><ul class="space-y-3"><li>Wildtrio van hert, haas en zwijn</li><li>Langzaam gegaarde zalm met pestorisotto</li><li>Gegrilde courgette (vega)</li></ul></div>
+      <div><h4 class="kop text-2xl mb-3" style="font-weight:400;color:var(--salie)">Na</h4><ul class="space-y-3"><li>Tiramisu met kersen en kaneel</li><li>Sorbet (vegan)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="workshops" class="olijf py-24">
+  <div class="wrap grid lg:grid-cols-2 gap-14 lg:gap-24">
+    <div>
+      <h2 class="kop h2">Zelf de handen uit de mouwen</h2>
+      <p class="mt-6" style="max-width:42ch">Samen koken, goed praten en daarna eten wat u zelf gemaakt heeft. Dennis legt het uit en kijkt mee, en thuis kunt u het zo nog eens doen.</p>
+      <img class="rond mt-10" style="width:min(100%,380px);object-position:60% 50%" src="assets/stock-08.jpg" alt="Kaasplank met soepstengels op een houten tafel buiten">
+    </div>
+    <div class="lg:pt-4">
+      <ul>
+        <li class="les"><h3 class="kop h3">Wild</h3><p>Van seizoen tot bereiding, het hele jaar door</p></li>
+        <li class="les"><h3 class="kop h3">Cowboy cooking</h3><p>Stevig en voedzaam koken met de Dutch oven</p></li>
+        <li class="les"><h3 class="kop h3">Grillen</h3><p>Een hele maaltijd van de grill</p></li>
+        <li class="les"><h3 class="kop h3">Healthy cooking</h3><p>Gezond en gevarieerd met seizoens- en streekproducten</p></li>
+      </ul>
+      <p class="meet mt-8">U kookt in de boshut aan de bosrand, met gratis parkeren, sanitair en plek voor een kampvuur. Liever in uw eigen achtertuin? Dat kan ook. Kinderen kunnen meedoen, en de workshop wild is te combineren met een wijn- en bierproeverij.</p>
+      <a href="mailto:info@thenativechef.nl?subject=Vraag%20over%20een%20kookworkshop" class="knop knop-lijn mt-8">Vraag naar een workshop</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-20" aria-labelledby="fotos">
+  <div class="wrap grid lg:grid-cols-[1fr_1.6fr] gap-10 items-center">
+    <div>
+      <h2 id="fotos" class="kop h3">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3" style="max-width:34ch">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="trio">
+      <div><img src="assets/stock-09.jpg" alt="Voorbeeldfoto: koks maken borden op"></div>
+      <div><img src="assets/stock-12.jpg" alt="Voorbeeldfoto: saus wordt op borden geschept"></div>
+      <div><img src="assets/stock-11.jpg" alt="Voorbeeldfoto: buffet met kaas en brood"></div>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="py-24" style="background:var(--wit)">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-24">
+    <h2 class="kop h2" style="max-width:9em">Dennis weet waar het vandaan komt</h2>
+    <div class="meet space-y-5 lg:pt-2">
+      <p>Voor zijn ingrediënten gaat Dennis zelf op pad. Hij loopt langs bij bijzondere moestuinen, staat bij de boer op het erf en gaat mee met een jager. Zo weet hij wat er op uw bord ligt.</p>
+      <p>Hij houdt het zo lokaal mogelijk en gooit zo min mogelijk weg. En het mooiste vindt hij het moment daarna: samen aan tafel, want dat verbindt mensen. Lege borden en een tevreden lach, daar doet hij het voor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-24">
+  <div class="wrap grid lg:grid-cols-2 gap-14 lg:gap-24">
+    <div>
+      <h2 class="kop h2">Vertel wat u te vieren heeft</h2>
+      <p class="mt-6" style="max-width:38ch">Bel gerust, dan hoort u meteen wat er kan. Mailen mag natuurlijk ook.</p>
+      <a href="tel:+31634934316" class="knop knop-geel mt-8 text-lg">Bel Dennis: 06 34934316</a>
+      <address class="not-italic mt-8 space-y-4">
+        <p><a class="link" href="mailto:info@thenativechef.nl">info@thenativechef.nl</a></p>
+        <p>Kranenburg 10<br>7423 BJ Deventer</p>
+        <p>Elke dag bereikbaar van 06:00 tot 00:00</p>
+      </address>
+    </div>
+    <form id="aanvraag" class="grid sm:grid-cols-2 gap-5 content-start" action="mailto:info@thenativechef.nl" method="post" enctype="text/plain">
+      <label class="veld">Naam<input name="Naam" autocomplete="name" required></label>
+      <label class="veld">E-mail<input type="email" name="E-mail" autocomplete="email" required></label>
+      <label class="veld">Datum<input type="date" name="Datum"></label>
+      <label class="veld">Aantal personen<input type="number" min="1" name="Aantal personen" inputmode="numeric"></label>
+      <label class="veld sm:col-span-2">Waar gaat het om?
+        <select name="Soort" id="soort">
+          <option>Chef aan huis, 3 gangen</option>
+          <option selected>Chef aan huis, 5 gangen</option>
+          <option>Chef aan huis, 7 gangen</option>
+          <option>Catering</option>
+          <option>Live cooking</option>
+          <option>Kookworkshop</option>
+        </select>
+      </label>
+      <label class="veld sm:col-span-2">Wensen en allergieën<textarea name="Wensen" rows="4"></textarea></label>
+      <div class="sm:col-span-2">
+        <button class="knop knop-lijn" style="background:var(--bos);color:#fff;border-color:var(--bos)">Mail mijn aanvraag</button>
+        <p class="mt-3 text-base">Uw mailprogramma opent met de aanvraag al ingevuld.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="olijf py-14">
+  <div class="wrap flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+    <p class="merk" style="font-size:2.2rem">The <b>Native</b> Chef</p>
+    <div class="flex flex-col lg:flex-row gap-2 lg:gap-10">
+      <a href="tel:+31634934316" class="py-1 font-bold">06 34934316</a>
+      <a href="mailto:info@thenativechef.nl" class="py-1 underline underline-offset-4">info@thenativechef.nl</a>
+      <span class="py-1">Kranenburg 10, 7423 BJ Deventer</span>
+    </div>
+  </div>
+</footer>
+
+<div class="vast">
+  <a href="tel:+31634934316" class="flex-1">Bel Dennis</a>
+  <a href="mailto:info@thenativechef.nl" class="px-4 underline underline-offset-4">Mail</a>
+</div>
+
+<script>
+const soort = document.getElementById('soort');
+document.querySelectorAll('input[name="menu"]').forEach(r => r.addEventListener('change', () => soort.value = r.value));
+document.querySelector('a.knop[href="#contact"]').addEventListener('click', () => soort.value = document.querySelector('input[name="menu"]:checked').value);
+document.querySelectorAll('[data-soort]').forEach(a => a.addEventListener('click', () => soort.value = a.dataset.soort));
+document.getElementById('aanvraag').addEventListener('submit', e => {
+  e.preventDefault();
+  const body = [...new FormData(e.target)].map(([k, v]) => k + ': ' + v).join('\n');
+  location.href = 'mailto:info@thenativechef.nl?subject=' + encodeURIComponent('Aanvraag: ' + soort.value) + '&body=' + encodeURIComponent(body);
+});
+document.querySelectorAll('#menu-mob a').forEach(a => a.addEventListener('click', () => document.getElementById('menu-mob').open = false));
+</script>
+</body>
+</html>
