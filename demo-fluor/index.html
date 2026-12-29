@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluor | Concerten, dance en comedy in Amersfoort</title>
+<meta name="description" content="Fluor in Amersfoort: concerten, dance, comedy en quiz. Bekijk het programma of huur een zaal.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Familjen Grotesk',sans-serif;font-size:18px;line-height:1.5;color:#000;background:#fff;overflow-x:clip}
+@media(min-width:900px){body{font-size:19px}}
+.kop{font-family:'Dela Gothic One',sans-serif;font-weight:400;line-height:1}
+h2.kop{font-size:clamp(2rem,4.5vw,4rem);text-wrap:balance}
+p{max-width:60ch}
+.wrap{padding-inline:clamp(20px,4vw,64px)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:3px}
+.donker a:focus-visible,.donker button:focus-visible{outline-color:#fff}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;background:#000;color:#fff;font-weight:600;font-size:20px;border:0;cursor:pointer}
+.knop:hover{background:#fff;color:#000}
+.op-wit:hover{box-shadow:inset 0 0 0 3px #000}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{text-decoration-thickness:4px}
+
+.demo{background:#000;color:#fff;font-size:14px;text-align:center;padding:6px 12px;height:33px}
+.demo a{text-decoration:underline}
+.scherm{overflow:hidden;background:#FF00FF;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;height:76px;position:relative;z-index:2}
+.merk{display:flex;align-items:center;gap:10px;font-size:28px}
+.merk svg{width:54px}
+nav{display:flex;gap:32px;font-weight:600}
+nav a{min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:899px){nav a:not(:first-child){display:none}}
+.hero{position:relative;padding-top:20px;padding-bottom:40px}
+.hero h1{font-size:clamp(2.9rem,6.6vw,6rem);margin:12px 0 20px}
+.hero h1 span{display:block}
+.hero .intro{max-width:33ch;font-size:19px}
+.acties{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.score{margin-top:20px;font-size:16px}
+.grijns{display:block;width:112vw;max-width:760px;margin:32px auto 0;position:relative;left:50%;transform:translateX(-50%)}
+.grijns svg{display:block;width:100%;height:auto;overflow:visible}
+@media(min-width:900px){
+ .scherm{min-height:min(calc(100vh - 33px),900px);min-height:min(calc(100svh - 33px),900px)}
+ .hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:56px}
+ .tekst{position:relative;z-index:1;max-width:44%}
+ .grijns{position:absolute;margin:0;left:44vw;width:60vw;max-width:none;top:50%;transform:translateY(-48%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .grijns svg{animation:grijns 1s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes grijns{from{transform:translateY(28px) rotate(-4deg)}to{transform:none}}
+}
+
+.vlakken{display:grid;grid-template-columns:1fr}
+.vlak{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,3vw,44px);min-height:280px}
+.vlak .datum{font-size:clamp(2.2rem,4vw,3.6rem)}
+.vlak h3{font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:10px;overflow-wrap:break-word}
+@media(min-width:900px){.vlakken{grid-template-columns:repeat(12,1fr)}.g7{grid-column:span 7}.g5{grid-column:span 5}.vlak{min-height:360px}}
+
+details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--m);padding:18px clamp(20px,4vw,64px);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .kop{font-size:clamp(1.7rem,3.5vw,3rem)}
+summary span:last-child::after{content:"+";display:inline-block;width:1.2em;text-align:right;font-size:28px;vertical-align:-2px}
+details[open] summary span:last-child::after{content:"\2212"}
+.rij{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:14px clamp(20px,4vw,64px);border-bottom:1px solid #000}
+.rij:hover{background:var(--m)}
+.dag{grid-column:1/-1;font-weight:600}
+.act{font-family:'Dela Gothic One',sans-serif;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.wat{grid-column:1;grid-row:3;font-size:17px}
+.kaartje{grid-column:2;grid-row:2/span 2;justify-self:end;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+a.kaartje{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.weg .act{text-decoration:line-through;text-decoration-thickness:3px}
+@media(min-width:900px){
+ .rij{grid-template-columns:110px minmax(0,5fr) minmax(0,4fr) 120px;column-gap:28px}
+ .dag,.act,.wat,.kaartje{grid-column:auto;grid-row:auto}
+ .act{font-size:22px}
+}
+
+.zalen{display:flex;flex-direction:column;gap:8px;margin-top:40px;color:#000}
+.zaal{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,40px)}
+.zaal .cijfer{font-size:clamp(5rem,17vw,16rem)}
+.zaal.klein .cijfer{font-size:clamp(3.5rem,8vw,8rem)}
+.zaal h3{font-size:clamp(1.3rem,2.2vw,2rem)}
+.groot{background:#FFFF00;height:390px}.klein{background:#00FFFF;height:150px}
+.klein .cijfer{line-height:.8}
+@media(min-width:900px){.zalen{flex-direction:row;height:420px}.groot{flex:3;height:auto}.klein{flex:1;height:auto}}
+
+.huren{display:grid;grid-template-columns:1fr}
+.huren img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:32% 60%}
+@media(min-width:900px){.huren{grid-template-columns:1fr 1fr;align-items:center}.huren .t{padding-block:80px}}
+
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:32px}
+.kader{position:relative;height:200px;overflow:hidden;isolation:isolate}
+.kader:first-child{grid-column:1/-1}
+.kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.35)}
+.kader::after{content:"";position:absolute;inset:0;background:var(--k);mix-blend-mode:multiply}
+@media(min-width:900px){.fotos{grid-template-columns:5fr 4fr 3fr}.kader{height:280px}.kader:first-child{grid-column:auto}}
+
+.slot{background:#FF00FF;overflow:hidden}
+.slotraster{display:grid;gap:48px;margin-top:40px}
+@media(min-width:900px){.slotraster{grid-template-columns:1fr 1fr}}
+.slot input{min-height:60px;width:100%;background:#fff;border:3px solid #000;border-radius:0;padding:0 16px;font:inherit}
+.reus{display:block;width:104%;max-width:none;margin:48px 0 0 -2%;margin-bottom:-28%}
+.balk{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:3fr 1fr;background:#000;color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+.balk a{min-height:60px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:19px}
+.balk a+a{border-left:2px solid #fff}
+@media(max-width:899px){body{padding-bottom:60px}}
+@media(min-width:900px){.balk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div class="demo donker">Demo voor Fluor, gemaakt door <a href="https://hagenweb.nl">Hagenweb</a></div>
+<div class="scherm">
+<header class="wrap">
+ <a class="merk kop" href="#"><svg class="" viewBox="-12 -6 344 204" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round" aria-hidden="true"><path d="M3 0C52 39 104 58 160 58S268 39 317 0C330 112 262 192 160 192S-10 112 3 0Z"/><path d="M3 0C30 85 90 122 160 122S290 85 317 0M80 40L58 172M134 54L126 194M186 54L194 194M240 40L262 172"/></svg>Fluor</a>
+ <nav aria-label="Hoofdmenu"><a href="#programma">Programma</a><a href="#zalen">Zalen</a><a href="#huren">Huren</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="hero wrap">
+ <div class="tekst">
+  <p class="font-semibold">Concerten, dance en comedy in Amersfoort</p>
+  <h1 class="kop"><span>Met een </span><span>grijns </span><span>naar huis.</span></h1>
+  <p class="intro">Een avond bij Fluor kan alle kanten op: van metal tot disco, van popquiz tot blues. Kies je avond, neem je vrienden mee en ga los.</p>
+  <div class="acties"><a class="knop" href="#programma">Bekijk het programma</a><a class="link" href="#huren">Zelf een zaal huren</a></div>
+  <p class="score">4,4 op Google, 74 reviews</p>
+ </div>
+ <div class="grijns">
+  <svg viewBox="0 0 320 192" role="img" aria-label="Publiek voor een podium, gezien door de grijns van Fluor">
+   <defs><clipPath id="g"><path d="M3 0C52 39 104 58 160 58S268 39 317 0C330 112 262 192 160 192S-10 112 3 0Z"/></clipPath></defs>
+   <g clip-path="url(#g)"><image href="assets/stock-02.jpg" x="0" y="-22" width="320" height="214" preserveAspectRatio="xMidYMid slice"/>
+   <path d="M3 0C30 85 90 122 160 122S290 85 317 0M80 40L58 172M134 54L126 194M186 54L194 194M240 40L262 172" fill="none" stroke="#FF00FF" stroke-width="5"/></g>
+  </svg>
+ </div>
+</main>
+</div>
+
+<section id="programma" aria-labelledby="h-nu">
+ <h2 id="h-nu" class="kop wrap pt-20 pb-10">Wat ga je doen?</h2>
+ <div class="vlakken">
+<article class="vlak g7" style="background:#00FF00"><p class="datum kop">vr 15 jan</p><div><h3 class="kop">Hell's Basement</h3><p>Met Neophyte</p><a class="link" href="https://fluor033.nl/programma/" aria-label="Tickets voor Hell's Basement">Tickets</a></div></article>
+<article class="vlak g5" style="background:#FF00FF"><p class="datum kop">za 16 jan</p><div><h3 class="kop">Physical Graffiti</h3><p>De muziek van Led Zeppelin</p><a class="link" href="https://fluor033.nl/programma/" aria-label="Tickets voor Physical Graffiti">Tickets</a></div></article>
+<article class="vlak g5" style="background:#00FFFF"><p class="datum kop">vr 22 jan</p><div><h3 class="kop">90's Now</h3><p>Een avond terug naar de jaren 90</p><a class="link" href="https://fluor033.nl/programma/" aria-label="Tickets voor 90's Now">Tickets</a></div></article>
+<article class="vlak g7" style="background:#FFFF00"><p class="datum kop">za 23 jan</p><div><h3 class="kop">Time Bandits + Rob Bolland + Leon Goewie</h3><p>Hits, disco, funk en rock-'n-roll</p><a class="link" href="https://fluor033.nl/programma/" aria-label="Tickets voor Time Bandits + Rob Bolland + Leon Goewie">Tickets</a></div></article>
+ </div>
+</section>
+<section aria-labelledby="h-agenda" class="pb-20">
+ <h2 id="h-agenda" class="kop wrap pt-24 pb-10">De hele agenda</h2>
+<details open style="--m:#00FFFF"><summary><span class="kop">Januari</span><span>9 avonden</span></summary><ul>
+<li class="rij"><span class="dag">vr 15 jan</span><span class="act">Hell's Basement</span><span class="wat">Met Neophyte</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Hell's Basement, vr 15 januari">Tickets</a></li>
+<li class="rij"><span class="dag">za 16 jan</span><span class="act">Physical Graffiti</span><span class="wat">De muziek van Led Zeppelin</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Physical Graffiti, za 16 januari">Tickets</a></li>
+<li class="rij"><span class="dag">vr 22 jan</span><span class="act">90's Now</span><span class="wat">Terug naar de jaren 90</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor 90's Now, vr 22 januari">Tickets</a></li>
+<li class="rij"><span class="dag">za 23 jan</span><span class="act">Time Bandits + Rob Bolland + Leon Goewie</span><span class="wat">Hits, disco, funk en rock-'n-roll</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Time Bandits + Rob Bolland + Leon Goewie, za 23 januari">Tickets</a></li>
+<li class="rij"><span class="dag">ma 25 jan</span><span class="act">Alleen met jenever</span><span class="wat">Documentaire over verslaving, met nagesprek</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Alleen met jenever, ma 25 januari">Tickets</a></li>
+<li class="rij"><span class="dag">wo 27 jan</span><span class="act">Science Café Amersfoort</span><span class="wat">Over het leven na een Nobelprijs</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Science Café Amersfoort, wo 27 januari">Tickets</a></li>
+<li class="rij"><span class="dag">do 28 jan</span><span class="act">The Apologist</span><span class="wat">Heavy rock, met een nieuwe EP</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor The Apologist, do 28 januari">Tickets</a></li>
+<li class="rij"><span class="dag">vr 29 jan</span><span class="act">The Fortunate Sons</span><span class="wat">Tribute aan CCR</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor The Fortunate Sons, vr 29 januari">Tickets</a></li>
+<li class="rij"><span class="dag">za 30 jan</span><span class="act">Mooi Wark</span><span class="wat">35 jaar onderweg</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Mooi Wark, za 30 januari">Tickets</a></li>
+<li class="rij"><span class="dag">za 30 jan</span><span class="act">No Barrier: Pop Goes Punk!</span><span class="wat">Pophits in een punkjasje</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor No Barrier: Pop Goes Punk!, za 30 januari">Tickets</a></li>
+</ul></details>
+<details open style="--m:#FFFF00"><summary><span class="kop">Februari</span><span>12 avonden</span></summary><ul>
+<li class="rij"><span class="dag">wo 3 feb</span><span class="act">Fluor Popquiz</span><span class="wat">Wie weet het meest?</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Fluor Popquiz, wo 3 februari">Tickets</a></li>
+<li class="rij weg"><span class="dag">do 4 feb</span><span class="act">Fluor Popquiz</span><span class="wat">Wie weet het meest?</span><span class="kaartje uit">Uitverkocht</span></li>
+<li class="rij"><span class="dag">vr 5 feb</span><span class="act">Treasure</span><span class="wat">Tribute aan Bruno Mars</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Treasure, vr 5 februari">Tickets</a></li>
+<li class="rij weg"><span class="dag">vr 12 feb</span><span class="act">Daredevils</span><span class="wat">Nederlandstalig meezingen</span><span class="kaartje uit">Uitverkocht</span></li>
+<li class="rij"><span class="dag">za 13 feb</span><span class="act">AMO.</span><span class="wat">De indooreditie keert terug</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor AMO., za 13 februari">Tickets</a></li>
+<li class="rij"><span class="dag">do 18 feb</span><span class="act">Erwin Nyhoff &amp; The Prodigal Sons</span><span class="wat">Rock, blues en americana</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Erwin Nyhoff &amp; The Prodigal Sons, do 18 februari">Tickets</a></li>
+<li class="rij"><span class="dag">vr 19 feb</span><span class="act">40UP</span><span class="wat">Dansavond voor 40-plussers</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor 40UP, vr 19 februari">Tickets</a></li>
+<li class="rij"><span class="dag">za 20 feb</span><span class="act">Sam Bettens (BE)</span><span class="wat">De stem van K's Choice, van dichtbij</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Sam Bettens (BE), za 20 februari">Tickets</a></li>
+<li class="rij"><span class="dag">za 20 feb</span><span class="act">Van Dik Hout</span><span class="wat">Nederlandstalige rock</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Van Dik Hout, za 20 februari">Tickets</a></li>
+<li class="rij"><span class="dag">zo 21 feb</span><span class="act">Roosbeef</span><span class="wat">Speels en ontroerend</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Roosbeef, zo 21 februari">Tickets</a></li>
+<li class="rij"><span class="dag">wo 24 feb</span><span class="act">Comedytunes Comedynight</span><span class="wat">Een avond lachen</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Comedytunes Comedynight, wo 24 februari">Tickets</a></li>
+<li class="rij"><span class="dag">vr 26 feb</span><span class="act">Zer00's Heroes</span><span class="wat">De hits van de jaren nul</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Zer00's Heroes, vr 26 februari">Tickets</a></li>
+<li class="rij"><span class="dag">za 27 feb</span><span class="act">YĪN YĪN</span><span class="wat">Disco, funk en psychedelica</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor YĪN YĪN, za 27 februari">Tickets</a></li>
+</ul></details>
+<details style="--m:#00FF00"><summary><span class="kop">Maart</span><span>5 avonden</span></summary><ul>
+<li class="rij"><span class="dag">do 4 mrt</span><span class="act">The Velcro + Medgar</span><span class="wat">Grunge, surf en punk</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor The Velcro + Medgar, do 4 maart">Tickets</a></li>
+<li class="rij"><span class="dag">wo 10 mrt</span><span class="act">Doodseskader (BE)</span><span class="wat">Hiphop, industrial en stadionrock door elkaar</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Doodseskader (BE), wo 10 maart">Tickets</a></li>
+<li class="rij"><span class="dag">za 13 mrt</span><span class="act">Vroegzat</span><span class="wat">Uitgaan, maar dan vroeg op de avond</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Vroegzat, za 13 maart">Tickets</a></li>
+<li class="rij"><span class="dag">vr 19 mrt</span><span class="act">Hallo Venray</span><span class="wat">35 jaar The More I Laugh The Hornier Due Gets</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Hallo Venray, vr 19 maart">Tickets</a></li>
+<li class="rij"><span class="dag">vr 26 mrt</span><span class="act">80's Verantwoord</span><span class="wat">Hits uit de jaren 80</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor 80's Verantwoord, vr 26 maart">Tickets</a></li>
+</ul></details>
+<details style="--m:#FF00FF"><summary><span class="kop">April</span><span>10 avonden</span></summary><ul>
+<li class="rij"><span class="dag">do 1 apr</span><span class="act">Ian Siegal (UK)</span><span class="wat">Blues met slidegitaar</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Ian Siegal (UK), do 1 april">Tickets</a></li>
+<li class="rij"><span class="dag">vr 2 apr</span><span class="act">Extince</span><span class="wat">30 jaar Spraakwater</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Extince, vr 2 april">Tickets</a></li>
+<li class="rij"><span class="dag">za 3 apr</span><span class="act">Forever Nu! Tour</span><span class="wat">Feesten alsof het 1999 is</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Forever Nu! Tour, za 3 april">Tickets</a></li>
+<li class="rij"><span class="dag">za 10 apr</span><span class="act">Kennen jullie deze nog?</span><span class="wat">Een avond vol nostalgie</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Kennen jullie deze nog?, za 10 april">Tickets</a></li>
+<li class="rij"><span class="dag">zo 11 apr</span><span class="act">Ben Caplan (CAN)</span><span class="wat">Folk uit Canada</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Ben Caplan (CAN), zo 11 april">Tickets</a></li>
+<li class="rij"><span class="dag">wo 14 apr</span><span class="act">Comedytunes Comedynight</span><span class="wat">Een avond lachen</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Comedytunes Comedynight, wo 14 april">Tickets</a></li>
+<li class="rij"><span class="dag">do 15 apr</span><span class="act">Dom Martin (IE)</span><span class="wat">Zanger en gitarist uit Belfast</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Dom Martin (IE), do 15 april">Tickets</a></li>
+<li class="rij"><span class="dag">vr 16 apr</span><span class="act">Rootsriders</span><span class="wat">Exodus 50 tour</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Rootsriders, vr 16 april">Tickets</a></li>
+<li class="rij"><span class="dag">vr 23 apr</span><span class="act">Moss</span><span class="wat">Indie van eigen bodem</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Moss, vr 23 april">Tickets</a></li>
+<li class="rij"><span class="dag">zo 25 apr</span><span class="act">Georgios Lazakis</span><span class="wat">Muziekvoorstelling No Story, Just Life</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Georgios Lazakis, zo 25 april">Tickets</a></li>
+</ul></details>
+<details style="--m:#00FFFF"><summary><span class="kop">Mei</span><span>8 avonden</span></summary><ul>
+<li class="rij"><span class="dag">za 1 mei</span><span class="act">No Barrier</span><span class="wat">Punk, emo, rock en metalcore</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor No Barrier, za 1 mei">Tickets</a></li>
+<li class="rij"><span class="dag">do 6 mei</span><span class="act">Revester</span><span class="wat">Luide gitaren en orgel</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Revester, do 6 mei">Tickets</a></li>
+<li class="rij"><span class="dag">za 8 mei</span><span class="act">Boogie Beasts</span><span class="wat">Rauwe blues</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Boogie Beasts, za 8 mei">Tickets</a></li>
+<li class="rij"><span class="dag">do 13 mei</span><span class="act">Michael Prins</span><span class="wat">Singer-songwriter</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Michael Prins, do 13 mei">Tickets</a></li>
+<li class="rij"><span class="dag">za 15 mei</span><span class="act">Dopethrone + Year of the Cobra</span><span class="wat">Sludge metal</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Dopethrone + Year of the Cobra, za 15 mei">Tickets</a></li>
+<li class="rij"><span class="dag">vr 21 mei</span><span class="act">Lois Lane</span><span class="wat">40 jaar Lois Lane</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Lois Lane, vr 21 mei">Tickets</a></li>
+<li class="rij"><span class="dag">vr 28 mei</span><span class="act">The Bruceband</span><span class="wat">Springsteen, de setlist van de tour uit 1999</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor The Bruceband, vr 28 mei">Tickets</a></li>
+<li class="rij"><span class="dag">zo 30 mei</span><span class="act">Carach Angren + Ex Deo + Ignea + Suld</span><span class="wat">Vier metalbands op een avond</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Carach Angren + Ex Deo + Ignea + Suld, zo 30 mei">Tickets</a></li>
+</ul></details>
+<details style="--m:#FFFF00"><summary><span class="kop">September</span><span>2 avonden</span></summary><ul>
+<li class="rij"><span class="dag">za 11 sep</span><span class="act">Gimme! Gimme! Gimme!</span><span class="wat">ABBA tribute</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor Gimme! Gimme! Gimme!, za 11 september">Tickets</a></li>
+<li class="rij"><span class="dag">vr 24 sep</span><span class="act">New Purple Celebration (UK)</span><span class="wat">De muziek van Prince</span><a class="kaartje" href="https://fluor033.nl/programma/" aria-label="Tickets voor New Purple Celebration (UK), vr 24 september">Tickets</a></li>
+</ul></details>
+<details style="--m:#00FF00"><summary><span class="kop">Oktober</span><span>1 avond</span></summary><ul>
+<li class="rij weg"><span class="dag">vr 8 okt</span><span class="act">Tröckener Kecks</span><span class="wat">Na 25 jaar terug</span><span class="kaartje uit">Uitverkocht</span></li>
+</ul></details>
+</section>
+
+<section id="zalen" class="donker bg-black text-white wrap sec">
+ <h2 class="kop">Twee zalen, 800 man</h2>
+ <div class="zalen">
+  <div class="zaal groot"><h3 class="kop">Grote Zaal</h3><p class="cijfer kop">600</p></div>
+  <div class="zaal klein"><h3 class="kop">Kleine Zaal</h3><p class="cijfer kop">200</p></div>
+ </div>
+ <p class="mt-8 text-2xl">Licht en geluid zijn er al. Jij brengt het publiek mee.</p>
+</section>
+
+<section id="huren" class="huren">
+ <div class="t wrap py-16">
+  <h2 class="kop">Jouw feest, onze zaal</h2>
+  <p class="mt-6 mb-8" style="max-width:46ch">Een borrel, presentatie, cursus of netwerkavond? Vertel wat je van plan bent, dan kijken we samen wat je nodig hebt: een zaal, de bar, personeel of alles bij elkaar. Hulp bij programma en marketing kan ook.</p>
+  <a class="knop op-wit" href="mailto:verhuur@fluor033.nl">Mail over verhuur</a>
+ </div>
+ <img src="assets/stock-06.jpg" alt="Zaal met statafels, houten vloer en balkon">
+</section>
+
+<section class="wrap sec">
+ <h2 class="kop">Hier komen jullie eigen foto's</h2>
+ <p class="mt-4">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+ <div class="fotos">
+  <div class="kader" style="--k:#FF00FF"><img src="assets/stock-02.jpg" alt="" style="object-position:15% 85%;transform:scale(1.5);transform-origin:15% 80%"></div>
+  <div class="kader" style="--k:#FFFF00"><img src="assets/stock-09.jpg" alt="" style="object-position:30% 70%"></div>
+  <div class="kader" style="--k:#00FFFF"><img src="assets/stock-12.jpg" alt=""></div>
+ </div>
+</section>
+
+<section id="contact" class="slot">
+ <div class="wrap pt-20">
+  <h2 class="kop">Tot in de zaal</h2>
+  <div class="slotraster">
+   <address class="not-italic text-2xl">
+    Oude Fabriekstraat 20<br>3812 NR Amersfoort<br>
+    <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oude+Fabriekstraat+20,+3812+NR+Amersfoort">Plan je route</a><br>
+    <a class="link mt-4" href="mailto:info@fluor033.nl">info@fluor033.nl</a><br>
+    <a class="link" href="tel:+31629746154">06-29746154</a>
+   </address>
+   <div>
+    <form onsubmit="event.preventDefault();document.getElementById('melding').textContent='Dit is een demo, je adres is niet verstuurd.'">
+     <label for="mail" class="block font-semibold mb-2">E-mailadres</label>
+     <div class="flex flex-col sm:flex-row gap-2"><input id="mail" type="email" required autocomplete="email"><button class="knop whitespace-nowrap shrink-0">Houd me op de hoogte</button></div>
+     <p id="melding" role="status" class="mt-2 font-semibold min-h-[28px]"></p>
+    </form>
+    <a class="link mt-6" href="https://fluor033.nl/informatie/">Huisregels, vacatures en vrijwilligers</a>
+   </div>
+  </div>
+ </div>
+ <svg class="reus" viewBox="-12 -6 344 204" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round" aria-hidden="true"><path d="M3 0C52 39 104 58 160 58S268 39 317 0C330 112 262 192 160 192S-10 112 3 0Z"/><path d="M3 0C30 85 90 122 160 122S290 85 317 0M80 40L58 172M134 54L126 194M186 54L194 194M240 40L262 172"/></svg>
+</section>
+<div class="balk donker"><a href="#programma">Programma</a><a href="tel:+31629746154">Bel</a></div>
+</body>
+</html>

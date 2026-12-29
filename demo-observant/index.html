@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observant | Stadsklooster in Amersfoort voor vergaderen, vieren en trouwen</title>
+<meta name="description" content="Stadsklooster in hartje Amersfoort: vergaderen, feesten en trouwen, plus een grand café op werkdagen. Bel 033 445 1654.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600&family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--inkt:#14272B;--petrol:#106B77;--rood:#D42A1A;--roze:#DD6BA6;--licht:#F9D4E6;--paars:#514E93;--blauw:#B0DFF9;--lijn:2px solid var(--inkt)}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;font:400 18px/1.6 'Hanken Grotesk',system-ui,sans-serif;color:var(--inkt);background:#fff}
+body h1,body h2{font-family:'Grenze',Georgia,serif;font-weight:600;line-height:.95;margin:0;text-wrap:balance}
+body h1{font-size:clamp(3.25rem,6.6vw,7rem)}
+body h2{font-size:clamp(2.5rem,5vw,4.25rem)}
+p{margin:0;max-width:60ch}
+body img{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1288px;margin:0 auto;padding:0 24px}
+.petrol{--k:var(--petrol);--t:#fff} .roze{--k:var(--roze);--t:var(--inkt)} .blauw{--k:var(--blauw);--t:var(--inkt)}
+.paars{--k:var(--paars);--t:#fff} .licht{--k:var(--licht);--t:var(--inkt)}
+.bg{background:var(--k);color:var(--t)}
+.lijnonder{border-bottom:var(--lijn)}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--rood);color:#fff;font-weight:700;border:0;cursor:pointer;text-decoration:none;font-size:1.05rem}
+.knop:hover{background:#b42214}
+.knop.groot{min-height:64px;padding:0 38px;font-size:1.3rem}
+.tekstlink{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;display:inline-block;padding:8px 0}
+.tekstlink:hover{text-decoration-thickness:4px}
+.woordmerk{font-weight:800;letter-spacing:.22em;color:var(--rood);text-decoration:none;font-size:1.35rem}
+.boog{position:relative}
+.boog>.vlak{position:absolute;inset:0;clip-path:url(#boog);background:var(--k);color:var(--t);overflow:hidden}
+.omlijn{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.omlijn path{fill:none;stroke:var(--inkt);stroke-width:2px;vector-effect:non-scaling-stroke}
+.vlak>img{width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero .wrap{display:flex;flex-direction:column}
+.herotekst{padding:40px 0 36px}
+.kunst{position:relative;height:400px}
+.kunst .foto{position:absolute;left:0;bottom:0;width:78%;height:100%;z-index:2}
+.kunst .achter1{position:absolute;right:0;bottom:0;width:44%;height:68%}
+.kunst .achter2{display:none}
+@media(min-width:1024px){
+ .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;min-height:max(600px,calc(100svh - 120px))}
+ .herotekst{align-self:center;padding:48px 24px 48px 0}
+ .kunst{height:auto;margin-top:36px}
+ .kunst .foto{left:64px;width:min(480px,calc(100% - 64px))}
+ .kunst .achter1{left:0;right:auto;width:240px;height:60%}
+ .kunst .achter2{display:block;position:absolute;bottom:0;left:min(470px,calc(100% - 60px));width:360px;height:76%}
+}
+
+/* zalen */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filter button{min-height:44px;padding:0 18px;border:var(--lijn);border-radius:999px;background:#fff;font:700 1rem 'Hanken Grotesk',sans-serif;color:var(--inkt);cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--inkt);color:#fff}
+.zalen{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 10px;list-style:none;margin:28px 0 0;padding:0}
+.zaal{height:170px}
+.zaal .vlak{display:flex;align-items:flex-end;justify-content:center;transition:background-color .2s,color .2s}
+.zaal.uit .vlak{background:#fff;color:var(--inkt)}
+.zaaltekst{text-align:center;padding:0 6px 14px;line-height:1.25}
+.zaaltekst strong{display:block;font:600 1.55rem/1 'Grenze',serif}
+.zaaltekst span{font-size:.84rem;font-weight:500}
+@media(min-width:900px){.zalen{grid-template-columns:repeat(6,1fr);align-items:end;row-gap:28px} .zaal{height:var(--h)}}
+
+/* vergaderen */
+.verg{display:grid;overflow:hidden}
+.verg .tekst{padding:64px 24px}
+.verg img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 100%;border-radius:999px 0 0 999px;border:var(--lijn);border-right:0;margin:0 0 48px 24px}
+@media(min-width:1024px){.verg{grid-template-columns:1fr 1fr;align-items:center} .verg .tekst{padding:96px 48px 96px max(24px,calc((100vw - 1240px)/2))} .verg img{margin:64px 0;width:100%}}
+
+/* vieren en trouwen */
+.duo{display:grid}
+.duo>div{display:flex;flex-direction:column;align-items:flex-start;padding:64px 24px 0}
+.duo p{margin-top:20px}
+.vierfoto{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:60% 40%;border:var(--lijn);border-bottom:0;margin-top:auto}
+.vieren .tekstlink{margin-bottom:32px}
+.trouw{border-top:var(--lijn)}
+.trouwboog{width:min(100%,360px);aspect-ratio:4/5;align-self:center;margin:32px 0 56px}
+.trouwboog .vlak>img{position:absolute;width:324.14%;height:172.83%;max-width:none;left:-108.62%;top:-60.69%}
+@media(min-width:1024px){.duo{grid-template-columns:7fr 5fr} .duo>div{padding:88px 48px 0} .duo>.vieren{padding-left:max(24px,calc((100vw - 1240px)/2))} .trouw{border-top:0;border-left:var(--lijn)} .trouwboog{margin-top:auto;padding:0} .trouw .tekstlink{margin-bottom:32px}}
+
+/* eigen fotos */
+.eigen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:620px;margin-top:28px}
+.eigen .boog{aspect-ratio:3/4}
+.eigen .vlak{isolation:isolate}
+.eigen .vlak>img{filter:grayscale(1) brightness(1.7) contrast(.9);mix-blend-mode:multiply}
+
+label{display:block;font-weight:700;font-size:.95rem}
+input,select,textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border:var(--lijn);border-radius:0;background:#fff;font:400 1rem 'Hanken Grotesk',sans-serif;color:var(--inkt)}
+.mobielbalk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:var(--lijn)}
+.mob summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 18px;border:var(--lijn);border-radius:999px;font-weight:700}
+.mob summary::-webkit-details-marker{display:none}
+@media(max-width:1023px){body{padding-bottom:76px}}
+@media(min-width:1024px){.mobielbalk{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="boog" clipPathUnits="objectBoundingBox"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></clipPath></svg>
+
+<div style="background:var(--inkt);color:#fff;font-size:14px;text-align:center;padding:6px 16px">Demo voor Observant, gemaakt door <a href="https://hagenweb.nl" class="underline">Hagenweb</a></div>
+
+<header class="lijnonder relative z-20 bg-white">
+  <div class="wrap flex items-center justify-between gap-4" style="min-height:76px">
+    <a href="#top" class="woordmerk">OBSERVANT</a>
+    <nav aria-label="Hoofdmenu" class="hidden lg:flex items-center gap-7 text-base font-medium">
+      <a class="hover:underline" href="#zalen">Zalen</a><a class="hover:underline" href="#vergaderen">Vergaderen</a><a class="hover:underline" href="#vieren">Vieren</a><a class="hover:underline" href="#trouwen">Trouwen</a><a class="hover:underline" href="#cafe">Grand café</a><a class="hover:underline" href="#contact">Contact</a>
+      <a class="font-bold underline underline-offset-4 whitespace-nowrap" href="tel:0334451654">033 445 1654</a>
+    </nav>
+    <details class="mob lg:hidden">
+      <summary>Menu</summary>
+      <nav aria-label="Mobiel menu" class="absolute left-0 right-0 top-full bg-white px-6 py-3 flex flex-col font-bold" style="border-block:var(--lijn)">
+        <a class="py-2" href="#zalen">Zalen</a><a class="py-2" href="#vergaderen">Vergaderen</a><a class="py-2" href="#vieren">Vieren</a><a class="py-2" href="#trouwen">Trouwen</a><a class="py-2" href="#cafe">Grand café</a><a class="py-2" href="#contact">Contact</a><a class="py-2 underline" href="tel:0334451654">033 445 1654</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero lijnonder overflow-hidden" style="background:var(--blauw)">
+  <div class="wrap">
+    <div class="herotekst">
+      <p class="font-bold">Stadsklooster in hartje Amersfoort</p>
+      <h1 class="mt-3">De kloosterpoort staat open.</h1>
+      <p class="mt-6" style="max-width:33rem">Vergaderen, trouwen of een feest tot 300 gasten: in ons monumentale klooster vind je een ruimte die past. En doordeweeks schuif je gewoon aan voor koffie of lunch.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a class="knop groot" href="tel:0334451654">Bel 033 445 1654</a>
+        <a class="tekstlink" href="#zalen">Bekijk de zalen</a>
+      </div>
+      <p class="mt-5 text-base">4,2 op Google, uit 650 reviews</p>
+    </div>
+    <div class="kunst">
+      <div class="boog achter1 roze" ><div class="vlak"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+      <div class="boog achter2 paars" ><div class="vlak"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+      <div class="boog foto petrol" ><div class="vlak"><img src="assets/stock-12.jpg" alt="Gedekte tafels met zilveren kandelaars bij hoge ramen" style="object-position:50% 40%"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="zalen" class="lijnonder py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Met hoeveel kom je?</h2>
+    <p class="mt-4">14 ruimtes, 2 tot 250 personen. Hier staan er twaalf; <a class="underline font-bold" href="tel:0334451654">bel voor het hele aanbod</a>.</p>
+    <div id="filterblok" hidden>
+      <div class="filter" role="group" aria-label="Aantal personen"><button type="button" data-f="" aria-pressed="true">Alles</button><button type="button" data-f="10" aria-pressed="false">tot 10</button><button type="button" data-f="30" aria-pressed="false">tot 30</button><button type="button" data-f="40" aria-pressed="false">tot 40</button><button type="button" data-f="50" aria-pressed="false">tot 50</button><button type="button" data-f="60" aria-pressed="false">tot 60</button><button type="button" data-f="80" aria-pressed="false">tot 80</button><button type="button" data-f="250" aria-pressed="false">80 tot 250</button></div>
+      <p class="mt-3 text-base" id="treffers" aria-live="polite">12 ruimtes</p>
+    </div>
+    <ul class="zalen">
+<li class="boog zaal petrol" data-cats="10" style="--h:150px"><div class="vlak"><div class="zaaltekst"><strong>Theodoruszaal</strong><span>tot 10 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal roze" data-cats="10" style="--h:150px"><div class="vlak"><div class="zaaltekst"><strong>Torenkamer</strong><span>tot 10 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal blauw" data-cats="10" style="--h:150px"><div class="vlak"><div class="zaaltekst"><strong>Beatrijszaal</strong><span>tot 10 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal paars" data-cats="10 30" style="--h:170px"><div class="vlak"><div class="zaaltekst"><strong>Franciscuszaal</strong><span>tot 30 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal licht" data-cats="10 30 40" style="--h:190px"><div class="vlak"><div class="zaaltekst"><strong>Geniezaal</strong><span>tot 40 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal petrol" data-cats="30 50" style="--h:210px"><div class="vlak"><div class="zaaltekst"><strong>Kapelzaal</strong><span>tot 50 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal roze" data-cats="30 50 60" style="--h:230px"><div class="vlak"><div class="zaaltekst"><strong>Henrickzaal</strong><span>tot 60 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal blauw" data-cats="30 40 50 60 80" style="--h:260px"><div class="vlak"><div class="zaaltekst"><strong>Galerij</strong><span>tot 80 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal paars" data-cats="30 40 50 60 80" style="--h:260px"><div class="vlak"><div class="zaaltekst"><strong>Doelen</strong><span>tot 80 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal licht" data-cats="30 40 50 60 80" style="--h:260px"><div class="vlak"><div class="zaaltekst"><strong>Mathildezaal</strong><span>tot 80 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal petrol" data-cats="30 40 50 60 80 250" style="--h:300px"><div class="vlak"><div class="zaaltekst"><strong>Schutterzaal</strong><span>80 tot 250 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+<li class="boog zaal roze" data-cats="30 50 60 80 250" style="--h:300px"><div class="vlak"><div class="zaaltekst"><strong>Leicesterzaal</strong><span>80 tot 250 personen</span></div></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></li>
+    </ul>
+  </div>
+</section>
+
+<section id="vergaderen" class="verg petrol bg lijnonder">
+  <div class="tekst">
+    <h2>Vergaderen met 500 jaar om je heen.</h2>
+    <p class="mt-6">Voor je training, presentatie of workshop regelen we de beamer, wifi en catering. Tussen de middag lunch je in ons restaurant, en wie even frisse lucht wil, loopt de Binnenplaats op.</p>
+    <a class="tekstlink mt-6" href="#contact">Vraag een offerte aan</a>
+  </div>
+  <img src="assets/stock-05.jpg" alt="Vergaderopstelling met zwarte stoelen, waterflesjes en een lange rij ramen">
+</section>
+
+<section class="duo lijnonder">
+  <div id="vieren" class="vieren licht bg">
+    <h2>Proosten in het klooster.</h2>
+    <p>Borrel, bedrijfsfeest, jubileum of receptie: hier vier je het met 30 tot 300 gasten, in het Grand Café, de Galerij of op de Binnenplaats.</p>
+    <p>Eerst samen aan tafel? Dat kan met een driegangendiner of een barbecue. Vega en vegan is ook mogelijk.</p>
+    <a class="tekstlink mt-4" href="#contact" data-keuze="Feest of borrel">Plan je feest</a>
+    <img class="vierfoto" src="assets/stock-11.jpg" alt="Feestende mensen onder lampionnen bij een dj">
+  </div>
+  <div id="trouwen" class="trouw paars bg">
+    <h2>Jullie ja-woord, naast het stadhuis.</h2>
+    <p>Observant is een officiële trouwlocatie. Vier hier de hele dag of een deel ervan, met tot 300 gasten.</p>
+    <p>We beginnen met een rondleiding en een kennismaking, zodat we horen wat jullie voor ogen hebben.</p>
+    <a class="tekstlink mt-4" href="#contact" data-keuze="Bruiloft">Plan een rondleiding</a>
+    <div class="boog trouwboog petrol" ><div class="vlak"><img src="assets/stock-03.jpg" alt="Bruidspaar voor een ronde bloemenboog bij zonsondergang"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+  </div>
+</section>
+
+<section class="lijnonder py-14">
+  <div class="wrap">
+    <h2 style="font-size:clamp(2rem,3vw,2.5rem)">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="eigen">
+      <div class="boog petrol" ><div class="vlak"><img src="assets/stock-07.jpg" alt="Voorbeeldfoto: gedekte ronde tafels in een hoge ruimte"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+      <div class="boog roze" ><div class="vlak"><img src="assets/stock-02.jpg" alt="Voorbeeldfoto: feesttafels onder houten balken"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+      <div class="boog paars" ><div class="vlak"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto: statafels in een zaal met hoge ramen"></div><svg class="omlijn" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 V.42 C0,.2 .3,.06 .5,0 C.7,.06 1,.2 1,.42 V1 Z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="cafe" class="roze bg lijnonder py-14 lg:py-16">
+  <div class="wrap grid gap-8 lg:grid-cols-2 lg:items-center">
+    <div>
+      <h2>Gewoon voor de koffie kan ook.</h2>
+      <p class="mt-5">In het grand café zit je doordeweeks goed voor koffie of lunch. Laptop mee en aan het werk mag natuurlijk ook.</p>
+    </div>
+    <div class="lg:pl-12">
+      <p style="font:600 clamp(2.25rem,4vw,3.5rem)/1 'Grenze',serif">Maandag t/m vrijdag<br><span class="whitespace-nowrap">08:00 tot 19:00</span></p>
+      <p class="mt-3 text-base">Zaterdag en zondag gesloten</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="blauw bg lijnonder py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Vertel wat je van plan bent.</h2>
+    <div class="mt-10 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+      <form id="aanvraag" action="mailto:info@observant.nl" method="post" enctype="text/plain" class="bg-white p-6 sm:p-8 grid gap-4 sm:grid-cols-2 content-start" style="border:var(--lijn)">
+        <label class="sm:col-span-2">Gelegenheid<select name="Gelegenheid"><option>Vergadering of training</option><option>Feest of borrel</option><option>Bruiloft</option><option>Iets anders</option></select></label>
+        <label>Aantal personen<input type="number" min="1" name="Aantal personen"></label>
+        <label>Datum<input type="date" name="Datum"></label>
+        <label>Naam<input name="Naam" autocomplete="name" required></label>
+        <label>E-mail<input type="email" name="E-mail" autocomplete="email" required></label>
+        <label class="sm:col-span-2">Bericht<textarea name="Bericht" rows="4"></textarea></label>
+        <div class="sm:col-span-2"><button class="knop" type="submit">Zet in je mail</button><p class="mt-2 text-sm">Je mailprogramma opent met je aanvraag, klaar om te versturen.</p></div>
+      </form>
+      <div>
+        <a href="tel:0334451654" class="block whitespace-nowrap no-underline hover:underline" style="font:600 clamp(3rem,5vw,4.5rem)/1 'Grenze',serif">033 445 1654</a>
+        <a class="tekstlink mt-2" href="mailto:info@observant.nl">info@observant.nl</a>
+        <p class="mt-6"><a class="underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=Observant+Stadhuisplein+7+Amersfoort">Stadhuisplein 7<br>3811 LM Amersfoort</a></p>
+        <ul class="mt-8 list-none p-0" style="border-top:var(--lijn)">
+          <li class="py-3 lijnonder">Vanaf station Amersfoort 10 minuten lopen</li>
+          <li class="py-3 lijnonder">Bushalte om de hoek</li>
+          <li class="py-3 lijnonder">Parkeergarage onder het pand</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--inkt);color:#fff" class="py-12 text-base">
+  <div class="wrap flex flex-col gap-6 lg:flex-row lg:justify-between lg:items-end">
+    <div>
+      <a href="#top" class="woordmerk" style="color:#fff">OBSERVANT</a>
+      <p class="mt-3">Stadhuisplein 7, 3811 LM Amersfoort<br><a href="tel:0334451654" class="underline">033 445 1654</a><br><a href="mailto:info@observant.nl" class="underline">info@observant.nl</a></p>
+    </div>
+    <p><a class="underline" href="https://observant.nl/privacybeleid/">Privacybeleid</a> en <a class="underline" href="https://observant.nl/cookiebeleid-eu/">cookiebeleid</a> op observant.nl</p>
+  </div>
+</footer>
+
+<div class="mobielbalk">
+  <a class="knop flex-1" href="tel:0334451654">Bel 033 445 1654</a>
+  <a class="knop" style="background:#fff;color:var(--inkt);border:var(--lijn)" href="mailto:info@observant.nl">Mail</a>
+</div>
+
+<script>
+(function(){
+  var blok=document.getElementById('filterblok'), knoppen=blok.querySelectorAll('button'), zalen=document.querySelectorAll('.zaal');
+  blok.hidden=false;
+  knoppen.forEach(function(k){k.addEventListener('click',function(){
+    var f=k.dataset.f, n=0;
+    knoppen.forEach(function(x){x.setAttribute('aria-pressed',x===k)});
+    zalen.forEach(function(z){var past=!f||z.dataset.cats.split(' ').indexOf(f)>-1; z.classList.toggle('uit',!past); if(past)n++;});
+    document.getElementById('treffers').textContent=n+(n===1?' ruimte':' ruimtes')+(f?' in kleur':'');
+  })});
+  var form=document.getElementById('aanvraag');
+  document.querySelectorAll('[data-keuze]').forEach(function(a){a.addEventListener('click',function(){form.elements['Gelegenheid'].value=a.dataset.keuze})});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var regels=[]; new FormData(form).forEach(function(v,k){regels.push(k+': '+v)});
+    location.href='mailto:info@observant.nl?subject='+encodeURIComponent('Aanvraag: '+form.elements['Gelegenheid'].value)+'&body='+encodeURIComponent(regels.join('\n'));
+  });
+  document.querySelectorAll('.mob a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+})();
+</script>
+</body>
+</html>
