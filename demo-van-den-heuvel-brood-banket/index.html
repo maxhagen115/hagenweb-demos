@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van den Heuvel brood & banket | Warme bakker in Geldermalsen</title>
+<meta name="description" content="Warme bakker in Geldermalsen sinds 1993. Bolletjes, krakelingen, ontbijtkoek en oliebollen. Bel 0345 573 782.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+document.documentElement.classList.add('js');
+tailwind.config = { theme: { extend: {
+  colors: { goud:'#DFA32B', donkergoud:'#7A5610', meel:'#EEEEEC', inkt:'#262320', nevel:'#D6D3CD' },
+  fontFamily: { kop:['Grenze','Georgia','serif'], tekst:['"Hanken Grotesk"','system-ui','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply font-tekst text-inkt bg-white text-[17px] md:text-[18px] leading-[1.6]; }
+    h1,h2,h3 { @apply font-kop font-bold; line-height:1; letter-spacing:-.01em; text-wrap:balance; }
+    h2 { font-size:clamp(2.25rem,4.5vw,4rem); }
+    h3 { @apply text-[2.25rem] md:text-[2.75rem]; }
+    p { max-width:60ch; text-wrap:pretty; }
+    :focus-visible { outline:3px solid #DFA32B; outline-offset:3px; }
+    .op-wit :focus-visible, .op-goud :focus-visible { outline-color:#000; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1240px] px-5 md:px-8; }
+    .sectie { @apply py-[72px] md:py-[112px]; }
+    .knop { @apply inline-flex min-h-[56px] items-center justify-center rounded-[4px] bg-goud px-8 text-[18px] font-semibold text-black hover:bg-[#EDB544]; }
+    .link { @apply inline-flex min-h-[44px] items-center font-semibold underline decoration-2 underline-offset-[6px]; }
+  }
+</style>
+<style>
+  .schild { clip-path: url(#schild); aspect-ratio: 4/5; overflow: hidden; }
+  .schild img { width:100%; height:100%; object-fit:cover; }
+  .goudlaag { position:relative; isolation:isolate; }
+  .goudlaag img { filter: grayscale(1) contrast(1.1) brightness(1.45); }
+  .goudlaag::after { content:""; position:absolute; inset:0; background:#DFA32B; mix-blend-mode:multiply; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .laad img { animation: laad .7s ease-out both; }
+  }
+  @keyframes laad { from { transform:scale(1.04) } to { transform:scale(1) } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto !important; } }
+  /* Oliebollenkalender: mobiel maanden als rijen, desktop maanden als kolommen */
+  .kalender { display:grid; grid-template-columns: 1.2fr 1fr 1fr; }
+  .kalender > div { display:flex; align-items:center; justify-content:center; min-height:56px; border-bottom:1px solid rgba(0,0,0,.3); }
+  .kalender > .naam { justify-content:flex-start; }
+  @media (min-width:768px) {
+    .kalender { grid-auto-flow:column; grid-template-columns: 9rem repeat(10,1fr); grid-template-rows: auto 96px 96px; }
+  }
+  .vol, .open { display:block; width:36px; height:36px; border-radius:50%; }
+  .vol { background:#000; }
+  .open { border:1.5px solid rgba(0,0,0,.55); }
+  @media (min-width:768px) { .vol, .open { width:52px; height:52px; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[68px] md:pb-0">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs><clipPath id="schild" clipPathUnits="objectBoundingBox">
+    <path d="M.04,.07 C.3,-.01 .7,-.01 .96,.07 C.92,.2 .93,.3 .97,.42 C1.03,.7 .8,.86 .5,1 C.2,.86 -.03,.7 .03,.42 C.07,.3 .08,.2 .04,.07 Z"/>
+  </clipPath></defs>
+</svg>
+
+<div class="op-wit bg-meel px-4 py-1.5 text-center text-[13px] leading-snug text-black">
+  Demo voor Van den Heuvel brood &amp; banket, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="bg-black text-white">
+  <div class="wrap flex items-center justify-between py-3 md:py-4">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" width="48" height="48" class="h-12 w-12 mix-blend-screen">
+      <span class="font-kop leading-none">
+        <span class="block text-[1.5rem] font-bold">Van den Heuvel</span>
+        <span class="block text-[1.05rem] font-semibold text-nevel">brood &amp; banket</span>
+      </span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden gap-9 text-[16px] font-medium md:flex">
+      <a class="py-2 hover:text-goud" href="#specialiteiten">Specialiteiten</a>
+      <a class="py-2 hover:text-goud" href="#oliebollen">Oliebollen</a>
+      <a class="py-2 hover:text-goud" href="#bakkerij">De bakkerij</a>
+      <a class="py-2 hover:text-goud" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="relative z-10 bg-black text-white">
+  <div class="wrap grid items-start gap-7 md:min-h-[min(78svh,720px)] md:grid-cols-12 md:gap-8">
+    <div class="pt-5 md:col-span-7 md:self-center md:pb-10 md:pt-6">
+      <p class="font-medium text-goud md:text-[20px]">Warme bakker in Geldermalsen</p>
+      <h1 class="mt-3 max-w-[11ch] text-[clamp(3.25rem,7.5vw,7rem)] !leading-[.95]">De zak is leeg voor u thuis bent.</h1>
+      <p class="mt-5 max-w-[46ch] text-nevel md:mt-7 md:text-[20px]">Zachte witte bollen, krentenbollen met roomboter, krakelingen naar oud-Buurmalsens recept. Met de hand gemaakt, in de bakkerij naast de winkel.</p>
+      <div class="mt-6 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-8 md:mt-9">
+        <a class="knop w-full sm:w-auto" href="tel:0345573782">Bel 0345 573 782</a>
+        <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Willem+de+Zwijgerweg+22%2C+4191+WE+Geldermalsen">Plan uw route</a>
+      </div>
+      <p class="mt-3 text-[15px] text-nevel md:mt-6">4,6 op Google, uit 154 reviews</p>
+    </div>
+    <div class="-mb-12 flex justify-end md:col-span-5 md:-mb-16 md:self-end md:pt-4">
+      <div class="relative w-4/5 md:w-full md:max-w-[min(100%,calc(78svh*.8))]">
+        <div class="schild laad">
+          <img src="assets/stock-07.jpg" alt="Versgebakken broden op een rooster" style="object-position:54% 60%" fetchpriority="high">
+        </div>
+        <svg class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1 1" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path vector-effect="non-scaling-stroke" stroke="#DFA32B" stroke-width="4" d="M.04,.07 C.3,-.01 .7,-.01 .96,.07 C.92,.2 .93,.3 .97,.42 C1.03,.7 .8,.86 .5,1 C.2,.86 -.03,.7 .03,.42 C.07,.3 .08,.2 .04,.07 Z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specialiteiten" class="op-wit sectie !pt-[120px] md:!pt-[176px]">
+  <div class="wrap">
+    <h2>Hier komt men voor terug</h2>
+
+    <div class="mt-10 grid items-center gap-8 md:mt-14 md:grid-cols-12 md:gap-12">
+      <img class="aspect-[3/2] w-full object-cover md:col-span-7" style="object-position:center 60%" src="assets/stock-08.jpg" alt="Handen verdelen een bol deeg op een werkbank met bloem">
+      <div class="md:col-span-5">
+        <h3>Bolletjes</h3>
+        <p class="mt-4">Wit, bruin of met krenten. Elke bol gaat met de hand van de bloem tot op de bakplaat, en we bakken ze elke dag vers.</p>
+        <p class="mt-4">De krentenbollen krijgen warm uit de oven nog een laagje echte roomboter. Daar staan onze zachte bolletjes om bekend.</p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-12">
+      <div class="-mx-5 bg-meel px-5 py-12 md:col-span-5 md:mx-0 md:px-10">
+        <svg viewBox="0 0 200 156" class="w-full max-w-[340px] text-donkergoud" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M50 136 C70 110 90 92 108 68 C126 42 150 18 170 34 C194 54 186 96 160 120 C128 148 72 148 40 120 C14 96 6 54 30 34 C50 18 74 42 92 68 C110 92 130 110 150 136"/>
+        </svg>
+        <h3 class="mt-8">Krakelingen</h3>
+        <p class="mt-4">Een streekgebak naar oud-Buurmalsens recept, met een jas van donkere basterdsuiker. We rollen en vormen ze met de hand, klein en groot.</p>
+        <p class="mt-4">U vindt ze het hele jaar bij ons. Rond oudjaar weet heel Geldermalsen ze te vinden.</p>
+      </div>
+      <div class="md:col-span-7 md:pt-12">
+        <h3>Ontbijtkoek</h3>
+        <p class="mt-4">Onze koek is meermaals bekroond met bakkersprijzen. We maken hem nog zoals vroeger, en dat kost een paar dagen.</p>
+        <ol class="mt-8 border-t border-black/20">
+          <li class="flex items-baseline gap-6 border-b border-black/20 py-4"><span class="w-6 font-kop text-[2rem] font-bold leading-none text-donkergoud" aria-hidden="true">1</span>Deeg koken</li>
+          <li class="flex items-baseline gap-6 border-b border-black/20 py-4"><span class="w-6 font-kop text-[2rem] font-bold leading-none text-donkergoud" aria-hidden="true">2</span>Een paar dagen laten rusten</li>
+          <li class="flex items-baseline gap-6 border-b border-black/20 py-4"><span class="w-6 font-kop text-[2rem] font-bold leading-none text-donkergoud" aria-hidden="true">3</span>Bestrijken met romige melk</li>
+          <li class="flex items-baseline gap-6 border-b border-black/20 py-4"><span class="w-6 font-kop text-[2rem] font-bold leading-none text-donkergoud" aria-hidden="true">4</span>De oven in</li>
+        </ol>
+        <p class="mt-6 font-medium">Er is ook kandijkoek en rozijnenkoek.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oliebollen" class="op-goud sectie bg-goud text-black">
+  <div class="wrap">
+    <h2>Donderdag is oliebollendag</h2>
+    <p class="mt-5 md:text-[20px]">We bakken ze vers op vaste dagen. Rond oud en nieuw maken we er extra veel.</p>
+
+    <div class="kalender mt-10 md:mt-14">
+      <div></div><div class="naam font-kop text-[1.35rem] font-bold md:text-[1.6rem]">Donderdag</div><div class="naam !justify-center font-kop text-[1.35rem] font-bold md:!justify-start md:text-[1.6rem]">Zaterdag</div>
+      <div class="naam font-semibold md:!justify-center">september</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">oktober</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="vol"></span><span class="sr-only">zaterdag: wel</span></div>
+      <div class="naam font-semibold md:!justify-center">november</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="vol"></span><span class="sr-only">zaterdag: wel</span></div>
+      <div class="naam font-semibold md:!justify-center">december</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="vol"></span><span class="sr-only">zaterdag: wel</span></div>
+      <div class="naam font-semibold md:!justify-center">januari</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">februari</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">maart</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">april</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">mei</div><div><span class="vol"></span><span class="sr-only">donderdag: wel</span></div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+      <div class="naam font-semibold md:!justify-center">juni</div><div class="text-center text-[14px] font-semibold leading-tight">t/m 1 juni</div><div><span class="open"></span><span class="sr-only">zaterdag: niet</span></div>
+    </div>
+
+    <p class="mt-8 font-medium">Wordt het warmer dan 20 graden? Dan bakken we geen oliebollen.</p>
+  </div>
+</section>
+
+<section id="bakkerij" class="op-wit sectie">
+  <div class="wrap">
+    <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12">
+      <div class="schild mx-auto w-full max-w-[420px] md:col-span-5 md:max-w-none">
+        <img src="assets/stock-03.jpg" alt="Handen drukken deeg uit op een bebloemde werkbank" style="object-position:58% 50%">
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <h2>De winkel zit naast de oven</h2>
+        <p class="mt-6">Sinds 1993 zijn we de warme bakker van Geldermalsen en omgeving. Onze bakkerij ligt direct naast de winkel, dus wat u koopt, komt van vlakbij.</p>
+        <p class="mt-4">We werken met vakmensen en willen u goede kwaliteit geven voor een eerlijke prijs.</p>
+      </div>
+    </div>
+    <div class="mt-16 grid items-center gap-6 md:mt-24 md:grid-cols-2 md:gap-12">
+      <img class="aspect-video w-full object-cover" style="object-position:60% 65%" src="assets/stock-11.jpg" alt="Mand met croissants">
+      <p class="font-kop text-[1.9rem] font-semibold leading-[1.1] md:max-w-[18ch] md:text-[2.5rem]">Loop ook binnen voor een knapperige croissant of een warm saucijzenbroodje.</p>
+    </div>
+  </div>
+</section>
+
+<section class="op-wit bg-meel py-16 md:py-20">
+  <div class="wrap">
+    <h2 class="!text-[2rem] md:!text-[2.5rem]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid max-w-[708px] grid-cols-3 items-start gap-3 pb-8 md:gap-6">
+      <div class="schild goudlaag"><img src="assets/stock-02.jpg" alt="" style="object-position:50% 75%"></div>
+      <div class="translate-y-8"><div class="schild goudlaag"><img src="assets/stock-06.jpg" alt="" style="object-position:50% 50%"></div></div>
+      <div class="schild goudlaag"><img src="assets/stock-10.jpg" alt="" style="object-position:85% 40%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie bg-black text-white">
+  <div class="wrap">
+    <h2>Tot zo in de winkel</h2>
+    <div class="mt-10 grid gap-14 md:mt-14 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-5">
+        <address class="not-italic text-nevel">Willem de Zwijgerweg 22<br>4191 WE Geldermalsen</address>
+        <a class="mt-5 block font-kop text-[3rem] font-bold leading-none tabular-nums hover:text-goud md:text-[4rem]" href="tel:0345573782">0345 573 782</a>
+        <a class="link mt-3 break-all font-medium text-nevel" href="mailto:info@bakkerijvandenheuvel.nl">info@bakkerijvandenheuvel.nl</a>
+        <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-2">
+          <a class="knop" href="tel:0345573782">Bel de bakkerij</a>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Willem+de+Zwijgerweg+22%2C+4191+WE+Geldermalsen">Plan uw route</a>
+        </div>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <h3 class="!text-[2rem]">Openingstijden</h3>
+        <dl class="mt-5 border-t border-white/25 tabular-nums">
+          <div class="flex justify-between gap-4 border-b border-white/25 py-4"><dt>Maandag t/m vrijdag</dt><dd class="whitespace-nowrap font-semibold">07:00 tot 17:30</dd></div>
+          <div class="flex justify-between gap-4 border-b border-white/25 py-4"><dt>Zaterdag</dt><dd class="whitespace-nowrap font-semibold">07:00 tot 16:00</dd></div>
+          <div class="flex justify-between gap-4 border-b border-white/25 py-4"><dt>Zondag</dt><dd class="font-semibold">Gesloten</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-white/20 bg-black text-[15px] text-nevel">
+  <div class="wrap flex flex-col gap-2 py-6 md:flex-row md:items-center md:justify-between">
+    <span class="font-semibold text-white">Van den Heuvel brood &amp; banket</span>
+    <span>Op dit moment geen vacatures</span>
+    <span class="flex gap-6"><a class="underline underline-offset-4" href="https://bakkerijvandenheuvel.nl/">Webwinkel</a><a class="underline underline-offset-4" href="https://bakkerijvandenheuvel.nl/">Algemene voorwaarden</a></span>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-[1fr_auto] md:hidden">
+  <a class="flex min-h-[60px] items-center justify-center bg-goud font-semibold text-black" href="tel:0345573782">Bel de bakkerij</a>
+  <a class="flex min-h-[60px] items-center justify-center border-t border-white/25 bg-black px-8 font-semibold text-white" href="https://www.google.com/maps/dir/?api=1&amp;destination=Willem+de+Zwijgerweg+22%2C+4191+WE+Geldermalsen">Route</a>
+</div>
+</body>
+</html>
