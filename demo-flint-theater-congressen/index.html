@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flint Theater & Congressen, Amersfoort</title>
+<meta name="description" content="Theater en congressen in Amersfoort. Bekijk wat er speelt, eet vooraf bij TREK of organiseer je eigen evenement.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--rood:#DA001B;--donker:#A30014;--inkt:#24090D;--roze:#F6ECED}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--inkt);background:#fff;-webkit-font-smoothing:antialiased}
+@media(min-width:900px){body{font-size:18px}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+body h1,body h2,body h3,.kop{font-family:'Blinker',system-ui,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+body h2{font-size:clamp(2.25rem,4.5vw,4rem)}
+body h3{font-size:1.65rem;line-height:1.1}
+p{max-width:62ch;text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:20px}
+@media(min-width:900px){.wrap{padding-inline:40px}}
+.sectie{padding-block:72px}
+@media(min-width:900px){.sectie{padding-block:120px}}
+section[id]{scroll-margin-top:16px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:16px 4px 4px 4px;font-weight:600;text-decoration:none;background:var(--rood);color:#fff;transition:background-color .2s,color .2s}
+.knop:hover{background:var(--donker)}
+.knop-wit{background:#fff;color:var(--rood)}
+.knop-wit:hover{background:var(--roze);color:var(--donker)}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding-block:8px}
+.link:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+.op-donker :focus-visible,.op-donker:focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:50;background:#fff;color:var(--inkt);padding:10px 16px}
+.hoek{border-radius:56px 0 0 0;overflow:hidden}
+@media(min-width:900px){.hoek{border-radius:96px 0 0 0}}
+
+.demo{background:var(--inkt);color:#fff;font-size:13px;text-align:center;padding:7px 16px;line-height:1.4}
+
+/* hero */
+.hero{background:var(--rood);color:#fff;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:12px;position:relative;z-index:5}
+header img{width:64px;height:64px}
+header nav{display:none;gap:30px;margin-left:auto;font-weight:600;font-size:16px}
+header nav a,.tel{text-decoration:none;padding:10px 0}
+header nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:6px}
+.tel{display:none;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;border-left:1px solid rgba(255,255,255,.45);padding-left:30px}
+details summary{list-style:none;cursor:pointer;font-weight:600;padding:12px 4px;min-height:48px}
+details summary::-webkit-details-marker{display:none}
+details nav.menu{position:absolute;left:20px;right:20px;top:84px;background:#fff;color:var(--inkt);border-radius:32px 0 0 0;padding:20px 28px;display:flex;flex-direction:column}
+details nav.menu a{padding:11px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--roze)}
+details nav.menu a:last-child{border:0}
+details nav.menu a:focus-visible{outline-color:var(--inkt)}
+@media(min-width:1000px){header nav{display:flex}.tel{display:block}header details{display:none}}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+.hero-tekst{padding-top:28px;padding-bottom:28px}
+.hero .hero-tekst h1{font-size:clamp(3.25rem,8vw,7.5rem);margin:10px 0 18px}
+.boven{font-weight:600;font-size:16px}
+.intro{max-width:44ch}
+.acties{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:26px}
+.score{margin-top:18px;font-size:15px}
+.vonk{width:88%;margin-left:auto;align-self:end}
+.vonk svg{width:100%;height:auto}
+@media(min-width:900px){
+ .hero{min-height:min(100svh,820px)}
+ .hero-in{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+ .hero-tekst{grid-column:1/7;align-self:center;padding-block:40px 64px}
+ .vonk{grid-column:7/13;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;min-height:0}
+ .vonk svg{width:auto;height:min(697px,calc(min(100svh,820px) * .85));max-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js .vonk svg{animation:schuif .8s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes schuif{from{transform:translateY(24px)}to{transform:none}}
+}
+
+/* agenda */
+.jaar{max-width:none;font-family:'Blinker';font-weight:700;font-size:1.25rem;color:var(--rood);margin-top:40px;padding-bottom:8px;border-bottom:3px solid var(--inkt)}
+.agenda{list-style:none}
+.rij{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:24px 0;border-bottom:1px solid #e4d3d5;transition:background-color .15s}
+.rij:hover{background:var(--roze)}
+.datum{font-family:'Blinker';font-weight:800;font-size:2.25rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tijd{color:var(--rood);font-weight:600;font-variant-numeric:tabular-nums;align-self:end}
+.wat,.actie{grid-column:1/-1}
+.wat h3{margin:8px 0 4px}
+.wat p{font-size:16px;color:#5d4145}
+.actie a{color:var(--rood)}
+@media(min-width:900px){
+ .rij{grid-template-columns:200px 1fr 90px 170px;align-items:center;column-gap:24px;padding:26px 16px}
+ .datum{font-size:3.25rem}
+ .wat,.actie{grid-column:auto}
+ .wat h3{margin-top:0}
+ .tijd{align-self:center;font-size:20px}
+ .actie{text-align:right}
+}
+
+/* eten */
+.eten{display:grid;gap:40px}
+.eten img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% 80%}
+.tijdlijn{list-style:none;margin:32px 0;max-width:30rem}
+.tijdlijn li{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #dcc5c8}
+.tijdlijn li:last-child{border-bottom:1px solid #dcc5c8}
+.tijdlijn b{font-family:'Blinker';font-weight:800;font-size:1.75rem;line-height:1;color:var(--rood);font-variant-numeric:tabular-nums}
+@media(min-width:900px){.eten{grid-template-columns:5fr 6fr;gap:96px;align-items:center}}
+
+/* zakelijk */
+.zakelijk{background:var(--inkt);color:#fff}
+.zgrid{display:grid;gap:40px;padding-bottom:72px}
+.zfoto{aspect-ratio:16/9;position:relative;margin-top:-40px}
+.zfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%;transform:scale(1.5);transform-origin:55% 100%}
+.zfoto::after{content:"";position:absolute;inset:0;background:var(--donker);mix-blend-mode:multiply;opacity:.3}
+.punten{list-style:none;margin-top:28px}
+.punten li{padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}
+.groot{font-family:'Blinker';font-weight:700;font-size:clamp(1.75rem,3.2vw,2.75rem);line-height:1.15;letter-spacing:-.01em;max-width:38ch}
+.zonder{border-top:1px solid rgba(255,255,255,.2)}
+@media(min-width:900px){
+ .zgrid{grid-template-columns:5fr 7fr;gap:72px;padding-bottom:96px;align-items:start}
+ .ztekst{padding-top:96px}
+ .ztekst h2{font-size:clamp(2.25rem,3.9vw,3.5rem)}
+ .zfoto{order:2;margin-top:-80px;margin-right:calc(min(0px, (1280px - 100vw) / 2) - 40px)}
+}
+
+/* eigen foto's */
+.kaders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.kader{height:180px;position:relative;background:var(--rood);isolation:isolate}
+.kader:first-child{grid-column:1/-1}
+.kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.kader::after{content:"";position:absolute;inset:0;background:var(--rood);mix-blend-mode:multiply;opacity:.7}
+@media(min-width:900px){.kaders{grid-template-columns:2fr 1fr 1fr;gap:16px}.kader{height:260px}.kader:first-child{grid-column:auto}}
+
+/* bezoek */
+.twee{display:grid;gap:48px;margin-top:40px}
+.blok+.blok{margin-top:32px;padding-top:32px;border-top:1px solid #dcc5c8}
+.blok h3{margin-bottom:10px}
+address{font-style:normal}
+@media(min-width:900px){.twee{grid-template-columns:1fr 1fr;gap:96px}}
+
+/* contact */
+.contact{background:var(--rood);color:#fff}
+.lijn{display:grid;gap:4px;padding:28px 0;border-top:2px solid rgba(255,255,255,.5);align-items:baseline}
+.lijn .naam{font-weight:600}
+.nummer{font-family:'Blinker';font-weight:800;font-size:clamp(2.75rem,7vw,6rem);line-height:1;letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nummer:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.lijn .link{justify-self:start}
+@media(min-width:900px){.lijn{grid-template-columns:200px 1fr auto;gap:24px}}
+footer{background:var(--inkt);color:#fff;padding:28px 0;font-size:15px}
+.voet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+
+.vast{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--inkt)}
+.vast .knop{min-height:52px;padding:0 12px}
+@media(max-width:899px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){.vast{display:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="demo op-donker">Demo voor Flint Theater &amp; Congressen, gemaakt door <a href="https://hagenweb.nl" class="underline font-semibold">Hagenweb</a></div>
+
+<div class="hero op-donker">
+  <header class="wrap w-full">
+    <a href="#inhoud"><img src="assets/logo-oud.png" alt="Flint, naar boven"></a>
+    <nav aria-label="Hoofdmenu"><a href="#agenda">Agenda</a><a href="#eten">Eten</a><a href="#zakelijk">Zakelijk</a><a href="#bezoek">Je bezoek</a><a href="#contact">Contact</a></nav>
+    <a class="tel" href="tel:+31334229229">033 422 9229</a>
+    <details>
+      <summary>Menu</summary>
+      <nav class="menu" aria-label="Mobiel menu"><a href="#agenda">Agenda</a><a href="#eten">Eten</a><a href="#zakelijk">Zakelijk</a><a href="#bezoek">Je bezoek</a><a href="#contact">Contact</a></nav>
+    </details>
+  </header>
+  <main id="inhoud" class="hero-in wrap">
+    <div class="hero-tekst">
+      <p class="boven">Theater en congressen in Amersfoort</p>
+      <h1>Hier slaat de vonk over.</h1>
+      <p class="intro">Van cabaret en musical tot een congres met je hele organisatie. Kom kijken, schuif vooraf aan bij TREK of zet je eigen evenement op het podium.</p>
+      <div class="acties">
+        <a class="knop knop-wit" href="#agenda">Kies je voorstelling</a>
+        <a class="link" href="#zakelijk">Zelf iets organiseren</a>
+      </div>
+      <p class="score">4,4 op Google, uit 2509 reviews</p>
+    </div>
+    <div class="vonk">
+      <svg viewBox="0 0 640 720" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Gedekte tafels op een binnenplaats onder slingers met lampjes">
+        <defs><clipPath id="f"><path d="M130 0H640V210H270V310H570V500H270V720H0V130A130 130 0 0 1 130 0Z"/></clipPath></defs>
+        <image href="assets/stock-03.jpg" width="640" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#f)"/>
+      </svg>
+    </div>
+  </main>
+</div>
+
+<section id="agenda" class="sectie">
+  <div class="wrap">
+    <h2>Binnenkort te zien</h2>
+    <p class="jaar">2027</p>
+    <ul class="agenda">
+      <li class="rij"><span class="datum">3 jan</span><div class="wat"><h3>Aires Tropicales Quintet</h3><p>Jong &amp; Bevlogen, klassiek, Sint Aegtenkapel</p></div><span class="tijd">11:00</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Bestel kaarten</a></span></li>
+      <li class="rij"><span class="datum">3 jan</span><div class="wat"><h3>De Kersthaas</h3><p>De Grote Haay, 4-11 jaar, Flint</p></div><span class="tijd">15:30</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Bestel kaarten</a></span></li>
+      <li class="rij"><span class="datum">8 jan</span><div class="wat"><h3>Titanique</h3><p>Musical, Flint</p></div><span class="tijd">20:15</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Bestel kaarten</a></span></li>
+      <li class="rij"><span class="datum">13 jan</span><div class="wat"><h3>Dekpunt</h3><p>Jan Beuving &amp; Hans Vroomans, cabaret, Flint</p></div><span class="tijd">20:15</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Wachtlijst</a></span></li>
+      <li class="rij"><span class="datum">16 jan</span><div class="wat"><h3>Banger dan ik</h3><p>HNTjong, vanaf 7 jaar, ICOONtheater</p></div><span class="tijd">15:00</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Bestel kaarten</a></span></li>
+      <li class="rij"><span class="datum">21 jan</span><div class="wat"><h3>Bernd speelt Freddie Mercury</h3><p>Muziek, Sint Aegtenkapel</p></div><span class="tijd">20:15</span><span class="actie"><a class="link" href="https://flint.nl/agenda/">Bestel kaarten</a></span></li>
+    </ul>
+    <a class="knop mt-10" href="https://flint.nl/agenda/">Bekijk de volledige agenda</a>
+  </div>
+</section>
+
+<section id="eten" class="sectie" style="background:var(--roze)">
+  <div class="wrap eten">
+    <div class="hoek"><img src="assets/stock-11.jpg" alt="Ronde tafel gedekt met borden, glazen en witte bloemen"></div>
+    <div>
+      <h2>Eerst eten, dan het doek op</h2>
+      <p class="mt-6">Bij TREK theaterkeuken &amp; café zet je kleinere gerechten op tafel en deel je ze samen. De seizoenskaart wisselt elke twee maanden. Heb je een allergie of dieetwens, geef die dan vooraf door.</p>
+      <ul class="tijdlijn">
+        <li><b>17.00</b><span>TREK gaat open, elke voorstellingsavond</span></li>
+        <li><b>17.15</b><span>Aan tafel als je naar een inleiding gaat</span></li>
+        <li><b>Daarna</b><span>Rustig naar de zaal</span></li>
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-2">
+        <a class="knop" href="tel:+31334229229">Bel voor een tafel</a>
+        <a class="link" href="https://flint.nl/restaurant/">Bekijk de menukaart</a>
+      </div>
+      <p class="mt-4" style="font-size:15px">Wil je na 15.00 uur nog voor dezelfde avond reserveren? Dat kan alleen telefonisch.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zakelijk" class="zakelijk op-donker">
+  <div class="wrap zgrid">
+    <div class="zfoto hoek"><img src="assets/stock-10.jpg" alt="Rijen stoelen klaar voor een presentatie"></div>
+    <div class="ztekst">
+      <h2>Jouw congres verdient een podium</h2>
+      <ul class="punten">
+        <li>Eén vast contactpersoon voor je hele dag</li>
+        <li>Eigen technici die erbij zijn tijdens je bijeenkomst</li>
+        <li>Een eigen horecateam dat op maat kookt</li>
+        <li>Centraal in het land, in Amersfoort</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pb-[72px] md:pb-[120px]">
+    <p class="groot zonder pt-12">Meer dan 40 jaar ervaring. Ruim 3.500 organisaties gingen je voor. Een 9+ op MeetingReview, en daar uitgeroepen tot beste XXL-locatie van de provincie Utrecht.</p>
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-10">
+      <a class="knop" href="tel:+31334229230">Bel over je evenement</a>
+      <a class="link" href="mailto:evenementen@flint.nl">Mail evenementen@flint.nl</a>
+      <a class="link" href="https://flint.nl/zakelijk/">Zalen en tarieven</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 md:py-20" aria-label="Voorbeeldfoto's">
+  <div class="wrap">
+    <p class="kop" style="font-size:1.6rem;line-height:1.15;max-width:none">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="kaders">
+      <div class="kader hoek"><img src="assets/stock-09.jpg" alt="" style="object-position:center"></div>
+      <div class="kader hoek"><img src="assets/stock-02.jpg" alt="" style="object-position:60% 50%"></div>
+      <div class="kader hoek"><img src="assets/stock-07.jpg" alt="" style="object-position:70% 50%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bezoek" class="sectie" style="background:var(--roze)">
+  <div class="wrap">
+    <h2>Goed om te weten</h2>
+    <div class="twee">
+      <div>
+        <div class="blok">
+          <h3>Zo kom je er</h3>
+          <address>Flint, Coninckstraat 60<br>3811 WK Amersfoort</address>
+          <p class="mt-3">Je komt met de fiets, het openbaar vervoer of de auto.</p>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Flint+Coninckstraat+60+Amersfoort">Plan je route in Google Maps</a>
+        </div>
+        <div class="blok">
+          <h3>Sint Aegtenkapel</h3>
+          <p>Onze tweede locatie, voor onder meer klassieke concerten. Kijk bij je kaartje waar je moet zijn.</p>
+        </div>
+      </div>
+      <div>
+        <div class="blok">
+          <h3>Toegankelijkheid</h3>
+          <p>Flint en de Sint Aegtenkapel willen er voor iedereen zijn. Heb je iets nodig bij je bezoek, bel dan even met de kassa.</p>
+        </div>
+        <div class="blok">
+          <h3>Uitverkocht?</h3>
+          <p>Voor veel voorstellingen is er een wachtlijst. De kassa helpt je verder op <a class="link !py-0" href="tel:+31334229229">033 422 9229</a>.</p>
+        </div>
+        <div class="blok">
+          <h3>Vriend van Flint</h3>
+          <p>Als Vriend help je om theater bereikbaar te maken voor iedereen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact op-donker sectie">
+  <div class="wrap">
+    <h2 class="mb-10">Bel gerust even</h2>
+    <div class="lijn"><span class="naam">Kassa</span><a class="nummer" href="tel:+31334229229">033 422 9229</a><a class="link" href="mailto:kassa@flint.nl">kassa@flint.nl</a></div>
+    <div class="lijn"><span class="naam">Evenementen</span><a class="nummer" href="tel:+31334229230">033 422 9230</a><a class="link" href="mailto:evenementen@flint.nl">evenementen@flint.nl</a></div>
+    <div class="lijn"><span class="naam">Openingstijden</span><p>Maandag t/m vrijdag van 10:00 tot 16:00, in het weekend gesloten.<br>Tot en met 3 januari gelden aangepaste tijden.</p></div>
+  </div>
+</section>
+
+<footer class="op-donker">
+  <div class="wrap voet">
+    <span class="kop" style="font-size:2rem">Flint</span>
+    <span>Flint Theater &amp; Congressen, Coninckstraat 60, 3811 WK Amersfoort</span>
+    <a class="link" href="https://flint.nl/privacy">Privacy</a>
+  </div>
+</footer>
+
+<div class="vast op-donker">
+  <a class="knop" href="tel:+31334229229">Bel de kassa</a>
+  <a class="knop knop-wit" href="#agenda">Agenda</a>
+</div>
+<script>
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+</script>
+</body>
+</html>
