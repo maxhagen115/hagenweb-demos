@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapsalon Zwolle | Kapper voor dames, heren en kinderen</title>
+<meta name="description" content="Kapper aan de Thomas a Kempisstraat 35 in Zwolle. Knippen voor dames en heren € 20. Bel 06 28523130.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F1F21'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23D1AA55'%3EK%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--ant:#1F1F21;--ant2:#323235;--wit:#F4F5F5;--zil:#C9CCD0;--goud:#D1AA55;--dgoud:#765C20}
+html{scroll-behavior:smooth}
+body{background:var(--wit);color:var(--ant);font-family:'Instrument Sans',sans-serif;font-size:17px;line-height:1.6}
+body h1,body h2,.merk span{font-family:'Marcellus',serif;font-weight:400}
+body h1{font-size:clamp(3.25rem,8vw,7rem);line-height:.98;letter-spacing:-.02em}
+body h2{font-size:clamp(2.25rem,4.5vw,3.75rem);line-height:1.08}
+body h3{font-family:'Marcellus',serif;font-size:2rem}
+a:focus-visible{outline:3px solid var(--goud);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sectie{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--goud);color:var(--ant);font-weight:600;font-size:1.2rem;padding:18px 30px;border-radius:2px;white-space:nowrap}
+.knop:hover{background:#dfbc6c}
+.merk{display:inline-block;color:var(--goud);line-height:1.2}
+.merk span{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:1.35rem}
+.merk small{display:block;color:var(--zil);font-size:.85rem}
+.donkervlak{background:var(--ant);color:var(--wit)}
+
+.hero{position:relative;display:flex;flex-direction:column}
+.hero-tekst{padding:36px 24px 40px}
+.foto{position:relative;--t:12.5vw}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:20% center;
+ clip-path:polygon(0 0,25% 0,25% calc(var(--t)*.5),50% calc(var(--t)*.5),50% var(--t),75% var(--t),75% calc(var(--t)*1.5),100% calc(var(--t)*1.5),100% 100%,0 100%)}
+.tegel{position:absolute;width:var(--t);height:calc(var(--t)*.5)}
+.t1{left:25%;top:0;background:var(--wit)} .t2{left:50%;top:calc(var(--t)*.5);background:var(--ant2)} .t3{left:75%;top:var(--t);background:var(--goud)}
+.foto .tegel{width:25%}
+@media(min-width:900px){
+ .hero{display:block;height:86dvh;max-height:820px;min-height:600px;--h:clamp(600px,86dvh,820px)}
+ .hero-tekst{height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 8px 0 max(32px,calc((100vw - 1200px)/2 + 24px));width:42%;position:relative;z-index:2}
+ .foto{position:absolute;top:0;right:0;bottom:0;width:58%;--t:calc(var(--h)/10)}
+ .foto img{height:100%;aspect-ratio:auto;clip-path:polygon(calc(var(--t)*4) 0,100% 0,100% 100%,0 100%,0 80%,var(--t) 80%,var(--t) 60%,calc(var(--t)*2) 60%,calc(var(--t)*2) 40%,calc(var(--t)*3) 40%,calc(var(--t)*3) 20%,calc(var(--t)*4) 20%)}
+ .foto .tegel{width:var(--t);height:var(--t)}
+ .t1{left:calc(var(--t)*3);top:10%} .t2{left:var(--t);top:50%} .t3{left:0;top:70%}
+}
+
+.prijs li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--zil)}
+.p{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500} .p small{font-weight:400;color:#55565a}
+.trap-ro{clip-path:polygon(0 0,100% 0,100% 55%,90% 55%,90% 70%,80% 70%,80% 85%,70% 85%,70% 100%,0 100%)}
+.trap-rb{clip-path:polygon(0 0,61% 0,61% 8%,74% 8%,74% 16%,87% 16%,87% 24%,100% 24%,100% 100%,0 100%)}
+
+.kaart{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--zil);background:#fff}
+.vak{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.vak svg{width:46%;height:46%}
+.donker{background:var(--ant);color:var(--zil)} .licht{background:#fff;color:var(--ant);box-shadow:none;border:1px solid var(--zil)}
+.gratis{grid-column:1/-1;background:var(--goud);display:flex;align-items:center;justify-content:center;font-family:'Marcellus',serif;font-size:clamp(2.25rem,4vw,3.5rem);padding:28px}
+@media(min-width:768px){.kaart{grid-template-columns:repeat(5,1fr) 2fr} .gratis{grid-column:6;grid-row:1/3}}
+.js .vak svg{opacity:0;transform:scale(1.5)}
+.js .vol .vak svg{opacity:1;transform:none;transition:opacity .2s,transform .25s;transition-delay:calc(var(--i)*80ms)}
+
+.kader{position:relative;aspect-ratio:1;background:var(--ant)}
+.kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.kader::after{content:"";position:absolute;inset:0;background:rgba(31,31,33,.35)}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:13px 0;border-bottom:1px solid var(--ant2);text-align:left;font-weight:400} td{text-align:right}
+tr.goud{color:var(--goud)}
+.onderbalk{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:2fr 1fr;background:var(--ant);border-top:1px solid var(--ant2);padding:8px;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.onderbalk a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;font-weight:600;border-radius:2px}
+@media(max-width:899px){footer{padding-bottom:76px}}
+@media(min-width:900px){.onderbalk{display:none}}
+@media(max-width:899px) and (max-height:700px){.hero-tekst{padding-top:16px}.hero-tekst .mt-8{margin-top:16px}.hero-tekst .mt-6{margin-top:16px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body id="top">
+<div class="text-center text-sm py-2 px-4" style="background:var(--ant2);color:var(--wit)">Demo voor Kapsalon Zwolle, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="donkervlak">
+ <div class="wrap flex items-center justify-between gap-6 py-4">
+  <a href="#top" class="merk"><span>Kapsalon Zwolle</span><small>Dames &amp; heren</small></a>
+  <nav class="hidden min-[900px]:flex gap-8" aria-label="Hoofdmenu"><a href="#prijzen">Prijzen</a><a href="#kapper">Over de kapper</a><a href="#tijden">Openingstijden</a><a href="#contact">Contact</a></nav>
+  <a href="tel:+31628523130" class="hidden min-[1100px]:inline-flex link no-underline" style="color:var(--goud)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg> 06 28523130</a>
+ </div>
+</header>
+
+<main>
+<section class="hero donkervlak">
+ <div class="hero-tekst">
+  <p style="color:var(--zil)" class="mb-4 font-medium">Kapper voor dames, heren en kinderen in Zwolle</p>
+  <h1>U zit hier goed.</h1>
+  <p class="mt-6 max-w-md" style="color:var(--zil)">Een ervaren kapper die met veel soorten haar heeft gewerkt, van strak kort tot lang en krullend. Knippen kost € 20 voor dames en heren. Bel even en we prikken een moment.</p>
+  <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
+   <a href="tel:+31628523130" class="knop"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg> Bel 06 28523130</a>
+   <a href="https://wa.me/31628523130" class="link">Of stuur een WhatsApp</a>
+  </div>
+  <p class="mt-7 text-sm" style="color:var(--zil)">4,5 op Google, 134 reviews</p>
+ </div>
+ <div class="foto">
+  <img src="assets/stock-12.jpg" alt="Lang koperrood haar wordt met kam en schaar geknipt">
+  <i class="tegel t1"></i><i class="tegel t2"></i><i class="tegel t3"></i>
+ </div>
+</section>
+
+<section id="prijzen" class="wrap sectie">
+ <h2>Wat het kost</h2>
+ <p class="mt-3">Staat uw wens er niet bij? <a class="link" style="color:var(--dgoud)" href="https://wa.me/31628523130">Vraag het gerust.</a></p>
+ <p class="mt-12 flex justify-between gap-4 items-baseline py-6 border-y-2" style="border-color:var(--ant);font-family:Marcellus,serif;font-size:clamp(1.3rem,3vw,2rem);line-height:1.3"><span>Kinderen tot 10 jaar, knippen</span><span class="whitespace-nowrap">€ 17,50</span></p>
+ <div class="grid md:grid-cols-2 gap-x-20 gap-y-14 mt-14">
+  <div><h3 class="mb-3">Dames</h3><ul class="prijs"><li><span>Knippen</span><span class="p">€ 20</span></li><li><span>Föhnen incl. wassen</span><span class="p">€ 25</span></li><li><span>Haargroei verven</span><span class="p"><small>v.a.</small> € 35</span></li><li><span>Highlights</span><span class="p">€ 35</span></li><li><span>Permanent</span><span class="p"><small>v.a.</small> € 35</span></li><li><span>Keratinebehandeling</span><span class="p">€ 100</span></li><li><span>Extensions</span><span class="p"><small>v.a.</small> € 150</span></li><li><span>Wenkbrauwen epileren</span><span class="p">€ 10</span></li><li><span>Wenkbrauwen verven</span><span class="p">€ 10</span></li><li><span>Wimpers verven</span><span class="p">€ 10</span></li><li><span>Gezicht met wenkbrauwen epileren met touw</span><span class="p">€ 20</span></li><li><span>Gezichtsbehandeling / Vapazone</span><span class="p"><small>v.a.</small> € 15</span></li></ul></div>
+  <div class="flex flex-col"><h3 class="mb-3">Heren</h3><ul class="prijs"><li><span>Knippen</span><span class="p">€ 20</span></li><li><span>Wassen en in model föhnen</span><span class="p">€ 10</span></li><li><span>Contouren</span><span class="p">€ 5</span></li><li><span>Baard in model</span><span class="p">€ 10</span></li><li><span>Baard verven</span><span class="p">€ 15</span></li><li><span>Haar verven</span><span class="p">€ 20</span></li><li><span>Blonderen</span><span class="p"><small>v.a.</small> € 25</span></li><li><span>Permanent</span><span class="p"><small>v.a.</small> € 35</span></li><li><span>Keratinebehandeling</span><span class="p">€ 75</span></li><li><span>Gezicht epileren met touw</span><span class="p">€ 10</span></li><li><span>Gezichtsbehandeling / Vapazone</span><span class="p"><small>v.a.</small> € 15</span></li></ul>
+   <img src="assets/stock-04.jpg" alt="Knipschaar en uitdunschaar op een werkmat" loading="lazy" class="trap-ro w-full object-cover mt-10" style="aspect-ratio:3/2"></div>
+ </div>
+</section>
+
+<section class="wrap pb-[clamp(72px,9vw,128px)]">
+ <h2>Tien keer knippen, één keer gratis.</h2>
+ <p class="mt-3 mb-10">Vraag in de zaak naar de stempelkaart.</p>
+ <div class="kaart" id="kaart" role="img" aria-label="Stempelkaart met tien stempels en de elfde knipbeurt gratis"><div class="vak donker" style="--i:0"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak licht" style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak donker" style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak licht" style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak donker" style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak licht" style="--i:5"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak donker" style="--i:6"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak licht" style="--i:7"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak donker" style="--i:8"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="vak licht" style="--i:9"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M16.5 31 34 6M31.500 31 14 6"/></svg></div><div class="gratis">Gratis</div></div>
+</section>
+
+<section style="background:#E6E8EA">
+ <div class="wrap py-16 md:py-24 grid md:grid-cols-2 gap-6 md:gap-20 items-center">
+  <h2>Draagt u een hoofddoek?</h2>
+  <p class="text-xl max-w-md">Er is een aparte ruimte voor vrouwen met een hoofddoek. Zeg het even als u een afspraak maakt.</p>
+ </div>
+</section>
+
+<section id="kapper" class="wrap sectie grid md:grid-cols-12 gap-10 md:gap-16 items-end">
+ <div class="md:col-span-5"><img src="assets/stock-08.jpg" alt="Nat, donker haar wordt geknipt" loading="lazy" class="trap-rb w-full object-cover" style="aspect-ratio:4/5;object-position:45% center"></div>
+ <div class="md:col-span-7 md:pb-4">
+  <h2>Vijftien jaar ervaring, opgedaan in het buitenland.</h2>
+  <p class="mt-6 text-lg max-w-xl">Wie jarenlang in het buitenland knipt, krijgt alle soorten haar onder handen. Daar zaten ook artiesten en bekende Arabische namen in de stoel. Die ervaring vindt u nu aan de Thomas a Kempisstraat, voor een prijs die betaalbaar blijft.</p>
+ </div>
+</section>
+
+<section class="wrap pb-[clamp(88px,10vw,144px)]">
+ <div class="max-w-3xl">
+  <h2 style="font-size:clamp(1.75rem,3vw,2.25rem)">Hier komen jullie eigen foto's</h2>
+  <p class="mt-2 mb-8">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="grid grid-cols-3 gap-3 md:gap-5 pb-10">
+   <div class="kader"><img src="assets/stock-10.jpg" alt="" loading="lazy"></div>
+   <div class="kader translate-y-1/2"><img src="assets/stock-05.jpg" alt="" loading="lazy"></div>
+   <div class="kader"><img src="assets/stock-07.jpg" alt="" loading="lazy" style="object-position:30% center"></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="donkervlak">
+ <div class="wrap sectie">
+  <h2>Tot in de Thomas&nbsp;a Kempisstraat.</h2>
+  <div class="grid md:grid-cols-2 gap-14 md:gap-24 mt-14">
+   <div id="tijden"><h3 class="mb-3">Openingstijden</h3><table><tr class=""><th scope="row">Maandag</th><td>10:00-19:00</td></tr><tr class=""><th scope="row">Dinsdag</th><td>10:00-19:00</td></tr><tr class=""><th scope="row">Woensdag</th><td>10:00-19:00</td></tr><tr class="goud"><th scope="row">Donderdag</th><td>10:00-21:00</td></tr><tr class=""><th scope="row">Vrijdag</th><td>10:00-19:00</td></tr><tr class="goud"><th scope="row">Zaterdag</th><td>10:00-20:00</td></tr><tr class=""><th scope="row">Zondag</th><td>Gesloten</td></tr></table></div>
+   <div>
+    <a href="tel:+31628523130" class="knop w-full sm:w-auto"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg> Bel 06 28523130</a>
+    <p class="mt-6"><a href="https://wa.me/31628523130" class="link"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M3 21l1.600-4.600A8.800 8.800 0 1 1 8 19.600z"/><path fill="currentColor" stroke="none" d="M8.700 7.600c.3-.3.8-.3 1 0l1.100 2.300-.8 1c.8 1.600 1.900 2.600 3.500 3.400l.9-1 2.200 1.100c.2 1.300-1 2.300-2.300 2.200-3.300-.4-6.400-3.600-6.600-6.600 0-1 .4-1.900 1-2.400z"/></svg> Stuur een WhatsApp</a></p>
+    <p class="mt-4"><a href="mailto:kapsalonzwolle@hotmail.com" class="link break-all">kapsalonzwolle@hotmail.com</a></p>
+    <address class="not-italic mt-10" style="color:var(--zil)">Thomas a Kempisstraat 35<br>8021 BH Zwolle</address>
+    <p class="mt-3"><a class="link" style="color:var(--goud)" href="https://www.google.com/maps/dir/?api=1&destination=Thomas+a+Kempisstraat+35,+8021+BH+Zwolle">Route in Google Maps</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="donkervlak" style="border-top:1px solid var(--ant2)">
+ <div class="wrap py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+  <a href="#top" class="merk"><span>Kapsalon Zwolle</span><small>Dames &amp; heren</small></a>
+  <nav class="flex flex-wrap gap-x-7 gap-y-2" aria-label="Menu onderaan"><a href="#prijzen">Prijzen</a><a href="#kapper">Over de kapper</a><a href="#tijden">Openingstijden</a><a href="#contact">Contact</a></nav>
+ </div>
+</footer>
+
+<div class="onderbalk">
+ <a href="tel:+31628523130" style="background:var(--goud);color:var(--ant)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg> Bellen</a>
+ <a href="https://wa.me/31628523130" style="border:1px solid var(--zil);color:var(--wit)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M3 21l1.600-4.600A8.800 8.800 0 1 1 8 19.600z"/><path fill="currentColor" stroke="none" d="M8.700 7.600c.3-.3.8-.3 1 0l1.100 2.300-.8 1c.8 1.600 1.900 2.600 3.500 3.400l.9-1 2.200 1.100c.2 1.300-1 2.300-2.300 2.200-3.300-.4-6.400-3.600-6.600-6.600 0-1 .4-1.900 1-2.400z"/></svg> WhatsApp</a>
+</div>
+<script>
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var k=document.getElementById('kaart');document.documentElement.classList.add('js');
+ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){k.classList.add('vol');o.disconnect()}},{threshold:.2}).observe(k);
+}
+</script>
+</body>
+</html>
