@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubbeld Dakwerken | Dakdekker in Nijmegen</title>
+<meta name="description" content="Dakdekker in Nijmegen voor platte daken, bitumen en lekkages. Bel 06 50250241.">
+<link rel="icon" href="assets/logo-oud.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { nacht:'#0B1B2E', rood:'#B40A0A', roodd:'#920707', lucht:'#EEF1F4', lood:'#526173', zink:'#CBD4DD' },
+  fontFamily: { kop:['"Sofia Sans Condensed"','"Arial Narrow"','sans-serif'], tekst:['"Instrument Sans"','system-ui','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-lucht text-nacht font-tekst text-[17px] md:text-[18px]; line-height:1.6; }
+    h1,h2,h3 { @apply font-kop font-extrabold; line-height:.95; letter-spacing:-.015em; }
+    h2 { font-size:clamp(2.4rem,4.5vw,4rem); text-wrap:balance; }
+    h3 { font-size:1.75rem; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #B40A0A; outline-offset:3px; }
+    .donker a:focus-visible, .donker button:focus-visible { outline-color:#fff; }
+    form a:focus-visible, form input:focus-visible, form select:focus-visible, form textarea:focus-visible, form button:focus-visible { outline-color:#B40A0A !important; }
+    section[id] { scroll-margin-top:8px; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1280px] px-5; }
+    .sectie { @apply py-[72px] lg:py-[112px]; }
+    .knop { @apply inline-flex min-h-[56px] items-center justify-center rounded-[4px] bg-rood px-8 text-[18px] font-semibold text-white transition-colors hover:bg-roodd; }
+    .schuin { clip-path:polygon(0 0,100% 0,100% 94%,0 100%); }
+    .veld { @apply mt-1 block w-full rounded-[4px] border border-[#8794A3] bg-white px-3 min-h-[48px] text-[17px] text-nacht; }
+  }
+</style>
+<style>
+  .hero-foto { clip-path:polygon(0 6%,100% 0,100% 100%,0 100%); }
+  @media (min-width:1024px){ .hero-foto { clip-path:polygon(14% 0,100% 0,100% 94%,0 100%); } }
+
+  .laag { min-height:150px; width:var(--mob); }
+  @media (min-width:768px){ .laag { width:var(--breed); } }
+  .korrel { background-color:#0B1B2E;
+    background-image:radial-gradient(rgba(203,212,221,.17) 1px,transparent 1.4px),radial-gradient(rgba(203,212,221,.10) 1px,transparent 1.4px);
+    background-size:7px 7px,11px 11px; background-position:0 0,3px 5px; }
+  .naad { position:absolute; top:0; bottom:0; width:22px; background:rgba(255,255,255,.06); border-left:1px solid rgba(203,212,221,.45); }
+  .arcering { background-color:#CBD4DD; background-image:repeating-linear-gradient(135deg,transparent 0 11px,rgba(11,27,46,.09) 11px 13px); }
+
+  .kader { position:relative; overflow:hidden; }
+  .kader img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(1.7) contrast(.95); }
+  .kader::after { content:""; position:absolute; inset:0; background:#0B1B2E; opacity:.55; mix-blend-mode:multiply; }
+
+  @media (prefers-reduced-motion:no-preference){
+    .js .laag { transform:translateY(-20px); transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .dak.in .laag { transform:none; }
+    .js .dak .laag:nth-child(1){ transition-delay:.3s } .js .dak .laag:nth-child(2){ transition-delay:.2s } .js .dak .laag:nth-child(3){ transition-delay:.1s }
+  }
+  @media (prefers-reduced-motion:reduce){ html { scroll-behavior:auto !important; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker bg-nacht px-4 py-1.5 text-center text-[13px] text-white">
+  Demo voor Dubbeld dakwerken, gemaakt door <a href="https://hagenweb.nl" class="underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="relative z-20 bg-white">
+  <div class="wrap flex h-[84px] items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.webp" alt="Logo Dubbeld Dakwerken" class="h-[52px] w-[52px]">
+      <span class="font-kop text-[26px] font-extrabold leading-[.92]">Dubbeld<br>Dakwerken</span>
+    </a>
+    <nav class="hidden gap-8 text-[16px] font-medium lg:flex" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#lekkage">Lekkage</a>
+      <a class="hover:underline underline-offset-4" href="#diensten">Diensten</a>
+      <a class="hover:underline underline-offset-4" href="#werkwijze">Werkwijze</a>
+      <a class="hover:underline underline-offset-4" href="#werkgebied">Werkgebied</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31650250241" class="hidden font-kop text-[28px] font-extrabold lg:block">06 50250241</a>
+    <details id="menu" class="lg:hidden">
+      <summary class="flex min-h-[48px] cursor-pointer list-none items-center rounded-[4px] border border-zink px-4 font-semibold [&::-webkit-details-marker]:hidden">Menu</summary>
+      <nav class="absolute inset-x-0 top-full border-y border-zink bg-white px-5 py-2" aria-label="Mobiel menu">
+        <a class="block py-3" href="#lekkage">Lekkage</a>
+        <a class="block py-3" href="#diensten">Diensten</a>
+        <a class="block py-3" href="#werkwijze">Werkwijze</a>
+        <a class="block py-3" href="#werkgebied">Werkgebied</a>
+        <a class="block py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="relative bg-lucht lg:h-[700px]">
+  <div class="wrap relative z-10 flex flex-col justify-center pb-10 pt-10 lg:h-full lg:py-0">
+    <div class="lg:max-w-[min(440px,37vw)]">
+      <p class="font-medium text-lood">Dakdekker in Nijmegen</p>
+      <h1 class="mt-3 text-[72px] lg:text-[clamp(4.5rem,10vw,9rem)]" style="line-height:.9">Dubbeld<br>dicht.</h1>
+      <p class="mt-6 max-w-[44ch]">Lekt uw dak, of is het aan vernieuwing toe? U spreekt direct met de vakman die komt kijken. U hoort eerlijk wat nodig is, en wat niet.</p>
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <a href="tel:+31650250241" class="knop w-full !text-[20px] sm:w-auto sm:!px-10 lg:!min-h-[64px]">Bel 06 50250241</a>
+        <a href="#contact" class="font-semibold underline underline-offset-4">Of stel uw vraag</a>
+      </div>
+      <p class="mt-7 text-[15px] text-lood">5 sterren op Google, uit 82 reviews</p>
+    </div>
+  </div>
+  <img src="assets/stock-09.jpg" alt="Twee vakmensen met helm op een dak, met een lading latten aan een kraan" class="hero-foto aspect-[4/3] w-full object-cover lg:absolute lg:right-0 lg:top-0 lg:aspect-auto lg:h-[700px] lg:w-[62%]" style="object-position:45% 60%">
+</section>
+
+<section id="lekkage" class="donker sectie bg-nacht text-white">
+  <div class="wrap">
+    <h2 class="!text-[clamp(3rem,7vw,6rem)]">Water binnen? Bel meteen.</h2>
+    <div class="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="max-w-[46ch] text-zink">Vertel wat u ziet en waar het zit. We zeggen wat u zelf veilig kunt doen en hoe snel er iemand kan komen. Waar het kan, doen we direct een noodreparatie.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="tel:+31650250241" class="knop">Bel 06 50250241</a>
+          <span class="font-semibold">Dag en nacht geopend.</span>
+        </div>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <h3 class="pb-4 text-zink">Hier belt u voor</h3>
+        <ul class="font-kop text-[27px] font-extrabold leading-tight md:text-[34px]">
+          <li class="border-t border-zink/40 py-4">Water dat binnenloopt</li>
+          <li class="border-t border-zink/40 py-4">Nieuwe vochtplekken op plafond of muur</li>
+          <li class="border-t border-zink/40 py-4">Losse dakbedekking</li>
+          <li class="border-t border-zink/40 py-4">Schade na storm of zware regen</li>
+          <li class="border-y border-zink/40 py-4">Een verstopte afvoer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diensten" class="sectie overflow-hidden bg-white">
+  <div class="wrap">
+    <h2 class="!text-[clamp(3rem,6vw,5.25rem)]">Uw platte dak, laag voor laag.</h2>
+    <div class="relative mt-10 lg:mt-16">
+      <div class="dak">
+        <div class="laag relative flex flex-col justify-center gap-2 bg-lucht py-6 pl-6 pr-5 md:flex-row md:items-center md:justify-start md:gap-8 md:pl-[9%]" style="--breed:64%;--mob:85%">
+          <h3 class="md:w-[250px] md:shrink-0 md:!text-[2.1rem]">Dakonderhoud</h3>
+          <p class="max-w-[40ch]">Zwakke plekken op tijd gezien. Zo gaat uw dakbedekking langer mee.</p>
+        </div>
+        <div class="laag korrel relative flex flex-col justify-center gap-2 py-6 pl-6 pr-5 text-white md:flex-row md:items-center md:justify-start md:gap-8 md:pl-[9%]" style="--breed:76%;--mob:90%">
+          <span class="naad right-[7%]" aria-hidden="true"></span><span class="naad right-[38%] hidden xl:block" aria-hidden="true" style="z-index:0;opacity:.6"></span>
+          <h3 class="relative md:w-[250px] md:shrink-0 md:!text-[2.1rem]">Bitumen dakbedekking</h3>
+          <p class="relative max-w-[40ch] pr-6">Nieuw dakleer voor woning, aanbouw, garage, schuur of bedrijfspand. Waterdicht afgewerkt.</p>
+        </div>
+        <div class="laag arcering relative flex flex-col justify-center gap-2 py-6 pl-6 pr-5 md:flex-row md:items-center md:justify-start md:gap-8 md:pl-[9%]" style="--breed:88%;--mob:95%">
+          <h3 class="md:w-[250px] md:shrink-0 md:!text-[2.1rem]">Dakisolatie</h3>
+          <p class="max-w-[40ch]">Slim als het dak toch opengaat. U houdt meer warmte binnen.</p>
+        </div>
+        <div class="laag relative flex flex-col justify-center gap-2 bg-[#8794A3] py-6 pl-6 pr-5 md:flex-row md:items-center md:justify-start md:gap-8 md:pl-[9%]" style="--breed:100%;--mob:100%">
+          <h3 class="md:w-[250px] md:shrink-0 md:!text-[2.1rem]">Sloopwerk</h3>
+          <p class="max-w-[46ch]">Oude dakbedekking of een hele dakopbouw eraf. We voeren het materiaal verantwoord af.</p>
+        </div>
+      </div>
+      <div class="pointer-events-none absolute bottom-0 left-[8px] top-0 w-[3px] bg-rood md:left-[5%]" aria-hidden="true"></div>
+      <div class="relative h-16" aria-hidden="true">
+        <div class="absolute left-[8px] top-0 h-6 w-[3px] bg-rood md:left-[5%]"></div>
+        <svg class="absolute left-[8px] top-5 -ml-[8.5px] md:left-[5%]" width="20" height="28" viewBox="0 0 20 28"><path d="M10 0C10 7 20 12 20 18a10 10 0 0 1-20 0C0 12 10 7 10 0Z" fill="#B40A0A"/></svg>
+      </div>
+    </div>
+    <p class="max-w-[52ch] pl-6 md:-mt-8 md:pl-[9%]"><strong class="font-kop text-[1.75rem] font-extrabold">Lekkage opsporen.</strong> Water komt vaak ergens anders binnen dan u het ziet. We zoeken eerst de oorzaak.</p>
+  </div>
+</section>
+
+<section id="werkwijze" class="sectie bg-lucht">
+  <div class="wrap">
+    <h2 class="max-w-[18ch]">Eerst kijken, dan pas praten over kosten.</h2>
+    <div class="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <img src="assets/stock-05.jpg" alt="Daken van huizen, van bovenaf gezien" class="schuin aspect-[4/5] w-full object-cover" style="object-position:60% 60%">
+      </div>
+      <div class="lg:col-span-7">
+        <ol>
+          <li class="flex gap-6 border-t border-zink py-7 md:gap-10">
+            <span class="w-10 shrink-0 font-kop text-[72px] font-extrabold leading-[.85]" aria-hidden="true">1</span>
+            <div><h3>We inspecteren uw dak.</h3><p class="mt-2 text-lood">Ook naden, afvoeren, doorvoeren en dakranden.</p></div>
+          </li>
+          <li class="flex gap-6 border-t border-zink py-7 md:gap-10">
+            <span class="w-10 shrink-0 font-kop text-[72px] font-extrabold leading-[.85]" aria-hidden="true">2</span>
+            <div><h3>U krijgt uitleg.</h3><p class="mt-2 text-lood">Soms is een kleine reparatie genoeg.</p></div>
+          </li>
+          <li class="flex gap-6 border-t border-zink py-7 md:gap-10">
+            <span class="w-10 shrink-0 font-kop text-[72px] font-extrabold leading-[.85]" aria-hidden="true">3</span>
+            <div><h3>U ontvangt een duidelijke offerte.</h3><p class="mt-2 text-lood">Met het werk, de materialen en de kosten.</p></div>
+          </li>
+          <li class="flex gap-6 border-y border-zink py-7 md:gap-10">
+            <span class="w-10 shrink-0 font-kop text-[72px] font-extrabold leading-[.85]" aria-hidden="true">4</span>
+            <div><h3>We voeren het uit.</h3><p class="mt-2 text-lood">U houdt contact met de vakmensen op uw dak.</p></div>
+          </li>
+        </ol>
+        <p class="mt-8 font-semibold">Ruim 12 jaar ervaring in dakwerk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white py-[72px]" aria-labelledby="fotos">
+  <div class="wrap">
+    <h3 id="fotos" class="max-w-[34ch]" style="line-height:1.1">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</h3>
+    <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-5">
+      <div class="kader schuin col-span-2 h-[220px] md:col-span-5 md:h-[300px]"><img src="assets/stock-03.jpg" alt="Pannendaken met schoorstenen" style="object-position:50% 50%"></div>
+      <div class="kader schuin h-[170px] md:col-span-4 md:h-[300px]"><img src="assets/stock-12.jpg" alt="Leien dak met een dakkapel" style="object-position:88% 80%"></div>
+      <div class="kader schuin h-[170px] md:col-span-3 md:h-[300px]"><img src="assets/stock-10.jpg" alt="Leien dak met dakkapellen" style="object-position:88% 75%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="werkgebied" class="sectie bg-lucht">
+  <div class="wrap">
+    <h2>Vanuit Nijmegen de hele regio door.</h2>
+    <p class="mt-6 text-lood">Voor huiseigenaren, bedrijven, VvE's en vastgoedeigenaren.</p>
+    <p class="mt-8 max-w-[1040px] font-kop text-[28px] font-extrabold leading-[1.35] md:text-[36px]">Nijmegen, Beuningen, Ewijk, Wijchen, Malden, Groesbeek, Berg en Dal, Ooij, Bemmel, Elst, Huissen, Cuijk, Grave, Boxmeer, Gennep, Afferden, <span class="whitespace-nowrap">Nieuw-Bergen.</span></p>
+  </div>
+</section>
+
+<section id="contact" class="donker sectie bg-nacht text-white">
+  <div class="wrap">
+    <h2 class="!text-[clamp(3rem,6vw,5.25rem)]">Wat is er met uw dak?</h2>
+    <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <a href="tel:+31650250241" class="block whitespace-nowrap font-kop text-[clamp(3.5rem,8vw,7rem)] font-extrabold leading-none hover:underline">06 50250241</a>
+        <p class="mt-8"><a href="mailto:info@dubbelddakwerken.nl" class="break-all text-[20px] font-semibold underline underline-offset-4">info@dubbelddakwerken.nl</a></p>
+        <address class="mt-6 not-italic text-zink">Zwanenveld 2407<br>6538 PA Nijmegen</address>
+        <p class="mt-6 text-zink">Alle dagen 24 uur geopend</p>
+      </div>
+      <form id="formulier" action="mailto:info@dubbelddakwerken.nl" method="post" enctype="text/plain" class="bg-white p-6 text-nacht md:p-9 lg:col-span-6">
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block text-[15px] font-semibold">Naam<input class="veld" name="naam" autocomplete="name" required></label>
+          <label class="block text-[15px] font-semibold">Telefoon<input class="veld" type="tel" name="telefoon" autocomplete="tel" required></label>
+        </div>
+        <label class="mt-4 block text-[15px] font-semibold">Onderwerp
+          <select class="veld" name="onderwerp"><option>Lekkage</option><option>Onderhoud</option><option>Bitumen</option><option>Isolatie</option><option>Sloopwerk</option><option>Iets anders</option></select>
+        </label>
+        <label class="mt-4 block text-[15px] font-semibold">Bericht<textarea class="veld py-2" name="bericht" rows="4"></textarea></label>
+        <button type="submit" class="knop mt-6 w-full md:w-auto">Open als e-mail</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="donker border-t border-zink/40 bg-nacht pb-[116px] pt-10 text-white lg:pb-10">
+  <div class="wrap flex items-center gap-3">
+    <img src="assets/logo-oud.webp" alt="" class="h-[52px] w-[52px]" style="filter:brightness(0) invert(1)">
+    <span class="font-kop text-[26px] font-extrabold leading-[.92]">Dubbeld<br>Dakwerken</span>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-30 border-t border-white/30 bg-rood p-2 lg:hidden">
+  <a href="tel:+31650250241" class="donker knop w-full">Bel 06 50250241</a>
+</div>
+
+<script>
+(function(){
+  var dak = document.querySelector('.dak');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ dak.classList.add('in'); o.disconnect(); } },{threshold:.3}).observe(dak);
+  } else dak.classList.add('in');
+  var menu = document.getElementById('menu');
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) menu.open = false; });
+  document.getElementById('formulier').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target.elements;
+    location.href = 'mailto:info@dubbelddakwerken.nl?subject=' + encodeURIComponent(f.onderwerp.value) +
+      '&body=' + encodeURIComponent('Naam: ' + f.naam.value + '\nTelefoon: ' + f.telefoon.value + '\n\n' + f.bericht.value);
+  });
+})();
+</script>
+</body>
+</html>
