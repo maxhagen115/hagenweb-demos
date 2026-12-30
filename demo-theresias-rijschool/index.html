@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theresia's Rijschool | Rijles in Amersfoort, schakel en automaat</title>
+<meta name="description" content="Rijles in Amersfoort en omgeving, schakel en automaat, met een vaste instructrice. Bel voor een proefles: 06 38548090.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Overpass:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bord:'#0B4DA2', nacht:'#0A1F4D', rood:'#C8102E', roodh:'#A50D26', licht:'#E8F1FA', grijs:'#4A5A78' },
+  fontFamily: { kop:['Overpass','sans-serif'], sans:['Figtree','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply font-sans text-nacht bg-white text-[17px] lg:text-[18px] leading-[1.6]; }
+    h1,h2,h3 { @apply font-kop font-black; line-height:1; letter-spacing:-.02em; text-wrap:balance; }
+    h2 { font-size:clamp(2rem,3.5vw,3rem); }
+    :focus-visible { outline:3px solid #0B4DA2; outline-offset:2px; }
+    .op-blauw :focus-visible { outline-color:#fff; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6; }
+    .sectie { @apply py-[72px] lg:py-[120px]; }
+    .knop { @apply inline-flex items-center justify-center rounded-lg bg-rood px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-roodh; }
+    .link { @apply font-semibold text-bord underline underline-offset-4 decoration-2 hover:text-nacht; }
+    .veld { @apply mt-1 w-full rounded-[6px] border-2 border-[#B9C6DC] bg-white px-4 py-3 text-nacht focus:border-bord; }
+    .prijs { @apply font-kop font-black tabular-nums leading-none; letter-spacing:-.02em; }
+  }
+  .trap { clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+  .herofoto { clip-path:polygon(6% 0,94% 0,100% 100%,0 100%); }
+  @media (min-width:1024px){ .herofoto { clip-path:polygon(10% 0,100% 0,100% 100%,0 100%); } }
+  @media (prefers-reduced-motion:no-preference){
+    .herofoto img { animation:schuif .8s ease-out; }
+  }
+  @keyframes schuif { from { transform:translateX(24px); } to { transform:none; } }
+  @media (prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } }
+  .voorbeeld { position:relative; isolation:isolate; }
+  .voorbeeld img { filter:grayscale(1) brightness(1.9) contrast(.9); }
+  .voorbeeld::after { content:""; position:absolute; inset:0; background:#0B4DA2; opacity:.65; mix-blend-mode:multiply; }
+  .strook { clip-path:polygon(0 5vw,100% 0,100% 100%,0 100%); }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[76px] lg:pb-0">
+
+<div class="op-blauw bg-nacht px-4 py-2 text-center text-[13px] leading-snug text-white">
+  Demo voor Theresia's Rijschool, gemaakt door <a href="https://hagenweb.nl" class="font-semibold underline underline-offset-2">Hagenweb</a>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between py-3 lg:py-4">
+    <a href="#top" aria-label="Theresia's Rijschool, naar boven"><img src="assets/logo-oud.png" alt="Logo Theresia's Rijschool" class="h-11 w-auto lg:h-14"></a>
+    <nav aria-label="Hoofdmenu" class="flex items-center gap-8 font-semibold">
+      <a href="#aanpak" class="hidden hover:text-bord lg:inline">Zo leer je rijden</a>
+      <a href="#tarieven" class="py-2 hover:text-bord">Tarieven</a>
+      <a href="#contact" class="hidden hover:text-bord lg:inline">Contact</a>
+      <a href="tel:+31638548090" class="link hidden tabular-nums lg:inline">06 38548090</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="lg:grid lg:grid-cols-12 lg:items-stretch lg:h-[min(800px,calc(100svh-130px))] lg:min-h-[520px]">
+  <div class="px-5 pb-8 pt-4 sm:px-6 lg:col-span-5 lg:self-center lg:py-10 lg:pr-4 lg:pl-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))]">
+    <p class="font-semibold text-bord">Rijschool in Amersfoort en omgeving</p>
+    <h1 class="mt-3 text-[clamp(2.75rem,6vw,5.25rem)]">Straks kan die L eraf.</h1>
+    <p class="mt-5 max-w-[30rem] text-grijs">Rijles in je eigen tempo, bij een vaste instructrice die rustig uitlegt. In een schakelauto of automaat. Begin met een proefles en merk hoe het voelt.</p>
+    <div class="mt-7 flex flex-col items-start gap-4">
+      <a href="tel:+31638548090" class="knop w-full sm:w-auto">Bel voor een proefles</a>
+      <a href="https://wa.me/31638548090" class="link">Of stuur een WhatsApp</a>
+    </div>
+  </div>
+  <div class="herofoto relative overflow-hidden lg:col-span-7 lg:h-full">
+    <img src="assets/stock-02.jpg" alt="Blauw L-bord op het dak van een rode lesauto" class="aspect-[16/10] w-full object-cover object-bottom lg:absolute lg:bottom-0 lg:left-0 lg:aspect-auto lg:h-[118%]">
+  </div>
+</section>
+
+<section id="aanpak" class="sectie">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:items-center">
+    <div class="trap lg:col-span-5">
+      <img src="assets/stock-01.jpg" alt="Hand op het stuur van een auto" class="aspect-[4/5] w-full object-cover object-[72%_50%] brightness-125">
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <h2>Jouw tempo bepaalt de route.</h2>
+      <p class="mt-6 text-grijs">Wil je vlot je rijbewijs, of heb je liever wat extra begeleiding? Allebei prima. Je leert stap voor stap en je weet steeds waar je aan toe bent.</p>
+      <ul class="mt-8 divide-y divide-[#CBD7EA] border-y border-[#CBD7EA]">
+        <li class="py-5"><strong class="font-semibold">Vaste instructrice.</strong> <span class="text-grijs">Elke les zit hetzelfde gezicht naast je.</span></li>
+        <li class="py-5"><strong class="font-semibold">Flexibele lestijden.</strong> <span class="text-grijs">We plannen in overleg, van maandag tot en met vrijdag.</span></li>
+        <li class="py-5"><strong class="font-semibold">On My Way-app.</strong> <span class="text-grijs">Plan je lessen en examens, volg je voortgang en oefen je theorie.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tarieven" class="pb-[72px] lg:pb-[120px]">
+  <div class="wrap">
+    <h2>Dit kost je rijbewijs.</h2>
+
+    <div class="op-blauw mt-8 rounded-[20px] bg-bord p-[10px] text-white lg:mt-12">
+      <div class="rounded-[12px] border-[3px] border-white px-3 py-5 sm:px-6 lg:px-10 lg:py-9">
+        <table class="block w-full border-collapse text-left md:table">
+          <caption class="sr-only">Lespakketten, prijs voor schakel en automaat</caption>
+          <thead class="sr-only md:not-sr-only">
+            <tr class="text-[16px]">
+              <th scope="col" class="px-4 pb-4 font-semibold">Pakket</th>
+              <th scope="col" class="w-[24%] px-4 pb-4 text-right font-semibold">Schakel</th>
+              <th scope="col" class="w-[24%] px-4 pb-4 text-right font-semibold">Automaat</th>
+            </tr>
+          </thead>
+          <tbody class="block md:table-row-group">
+            <tr class="grid grid-cols-2 border-b border-white/40 px-2 py-5 md:table-row md:border-b-0 md:border-t md:p-0">
+              <th scope="row" class="col-span-2 font-normal md:px-4 md:py-7"><span class="block font-kop text-3xl font-black">Starter</span>20 rijlessen + praktijkexamen</th>
+              <td class="pt-3 md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Schakel</span><span class="prijs text-[2.25rem] lg:text-6xl">€1600</span></td>
+              <td class="pt-3 md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Automaat</span><span class="prijs text-[2.25rem] lg:text-6xl">€1700</span></td>
+            </tr>
+            <tr class="grid grid-cols-2 rounded-lg bg-white px-2 py-5 text-bord md:table-row md:p-0">
+              <th scope="row" class="col-span-2 font-normal md:rounded-l-lg md:px-4 md:py-7"><span class="block font-kop text-3xl font-black">Standaard <span class="ml-2 whitespace-nowrap font-sans text-[15px] font-semibold tracking-normal text-nacht">Meest gekozen</span></span>30 rijlessen + praktijkexamen</th>
+              <td class="pt-3 md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Schakel</span><span class="prijs text-[2.25rem] lg:text-6xl">€2100</span></td>
+              <td class="pt-3 md:rounded-r-lg md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Automaat</span><span class="prijs text-[2.25rem] lg:text-6xl">€2250</span></td>
+            </tr>
+            <tr class="grid grid-cols-2 px-2 pt-5 md:table-row md:p-0">
+              <th scope="row" class="col-span-2 font-normal md:px-4 md:py-7"><span class="block font-kop text-3xl font-black">Zekerheid</span>40 rijlessen + praktijkexamen</th>
+              <td class="pt-3 md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Schakel</span><span class="prijs text-[2.25rem] lg:text-6xl">€2600</span></td>
+              <td class="pt-3 md:px-4 md:text-right"><span class="block text-[15px] md:hidden">Automaat</span><span class="prijs text-[2.25rem] lg:text-6xl">€2700</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h3 class="text-2xl">Losse lessen (60 min)</h3>
+        <table class="mt-4 w-full tabular-nums">
+          <thead><tr class="border-b-2 border-nacht text-[15px]"><th scope="col" class="py-2 text-left"><span class="sr-only">Les</span></th><th scope="col" class="w-24 py-2 text-right font-semibold">Schakel</th><th scope="col" class="w-24 py-2 text-right font-semibold">Automaat</th></tr></thead>
+          <tbody class="divide-y divide-[#CBD7EA] border-b border-[#CBD7EA]">
+            <tr><th scope="row" class="py-3 text-left font-normal">Proefles</th><td class="text-right font-semibold">€50</td><td class="text-right font-semibold">€55</td></tr>
+            <tr><th scope="row" class="py-3 text-left font-normal">Losse les</th><td class="text-right font-semibold">€70</td><td class="text-right font-semibold">€75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="text-2xl">Examens en toetsen</h3>
+        <dl class="mt-4 divide-y divide-[#CBD7EA] border-y border-t-2 border-[#CBD7EA] border-t-nacht tabular-nums">
+          <div class="flex justify-between gap-4 py-3"><dt>Praktijkexamen</dt><dd class="font-semibold">€300</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Tussentijdse toets</dt><dd class="font-semibold">€200</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>BNOR-examen</dt><dd class="font-semibold">€360</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Faalangstexamen</dt><dd class="font-semibold">€335</dd></div>
+          <div class="flex justify-between gap-4 py-3"><dt>Theorie-examen</dt><dd class="font-semibold">€50,50</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="mt-8 max-w-2xl text-grijs">Betalen in termijnen kan in overleg. Ook een pakket met theorie en tussentijdse toets is mogelijk, vraag ernaar.</p>
+  </div>
+</section>
+
+<section class="bg-licht py-14 lg:py-20">
+  <div class="wrap">
+    <h2 class="!text-[1.75rem]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 md:pb-6">
+      <div class="voorbeeld trap col-span-2 md:col-span-1"><img src="assets/stock-11.jpg" alt="Buitenspiegel van een geparkeerde auto in een straat" loading="lazy" class="aspect-[4/3] w-full object-cover object-[35%_50%]"></div>
+      <div class="voorbeeld trap md:translate-y-6"><img src="assets/stock-10.jpg" alt="Zicht door de voorruit op de weg, met dashboard en spiegel" loading="lazy" class="aspect-[4/3] w-full object-cover object-[50%_60%]"></div>
+      <div class="voorbeeld trap"><img src="assets/stock-07.jpg" alt="Straat met fietspad, bomen en geparkeerde auto's" loading="lazy" class="aspect-[4/3] w-full object-cover"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <h2>Zin in een proefles?</h2>
+      <form id="proefles" class="mt-8" action="mailto:theresiasrijschool@gmail.com?subject=Proefles%20aanvragen" method="post" enctype="text/plain">
+        <fieldset>
+          <legend class="mb-2 font-semibold">Waarin wil je lessen?</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex cursor-pointer items-start gap-3 rounded-[6px] border-2 border-[#B9C6DC] p-4 has-[:checked]:border-bord has-[:checked]:bg-licht">
+              <input type="radio" name="Auto" value="Schakel" checked class="mt-1.5 accent-[#0B4DA2]">
+              <span><span class="block font-kop text-xl font-black">Schakel</span><span class="text-[15px] text-grijs">Proefles €50</span></span>
+            </label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-[6px] border-2 border-[#B9C6DC] p-4 has-[:checked]:border-bord has-[:checked]:bg-licht">
+              <input type="radio" name="Auto" value="Automaat" class="mt-1.5 accent-[#0B4DA2]">
+              <span><span class="block font-kop text-xl font-black">Automaat</span><span class="text-[15px] text-grijs">Proefles €55</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="mt-5 block font-semibold">Naam<input class="veld font-normal" type="text" name="Naam" autocomplete="name" required></label>
+        <label class="mt-4 block font-semibold">Telefoon<input class="veld font-normal" type="tel" name="Telefoon" autocomplete="tel" required></label>
+        <label class="mt-4 block font-semibold">Bericht <span class="font-normal text-grijs">(mag leeg)</span><textarea class="veld font-normal" name="Bericht" rows="3"></textarea></label>
+        <button type="submit" class="knop mt-6 w-full sm:w-auto">Vraag proefles aan</button>
+        <p class="mt-3 text-[15px] text-grijs">Je e-mailprogramma opent met je aanvraag al ingevuld.</p>
+      </form>
+    </div>
+
+    <div class="lg:col-span-5 lg:col-start-8">
+      <p class="font-semibold">Liever direct even bellen?</p>
+      <a href="tel:+31638548090" class="prijs mt-2 block text-[2.5rem] text-bord hover:text-nacht lg:text-5xl">06 38548090</a>
+      <p class="mt-4"><a class="link" href="https://wa.me/31638548090">Stuur een WhatsApp</a></p>
+      <p class="mt-2"><a class="link break-all" href="mailto:theresiasrijschool@gmail.com">theresiasrijschool@gmail.com</a></p>
+      <address class="mt-5 not-italic text-grijs">Wervershoofstraat 166<br>3826 EC Amersfoort</address>
+
+      <h3 class="mt-10 text-2xl">Lestijden</h3>
+      <dl class="mt-4 divide-y divide-[#CBD7EA] border-y border-[#CBD7EA] tabular-nums">
+        <div class="flex justify-between py-2.5"><dt>Maandag</dt><dd>12:00-17:00</dd></div>
+        <div class="flex justify-between py-2.5"><dt>Dinsdag t/m vrijdag</dt><dd>09:00-17:00</dd></div>
+        <div class="flex justify-between py-2.5 text-grijs"><dt>Zaterdag en zondag</dt><dd>Gesloten</dd></div>
+      </dl>
+      <p class="mt-4 text-[15px] text-grijs">4,3 op Google, uit 3 reviews</p>
+    </div>
+  </div>
+</section>
+
+<div class="strook">
+  <img src="assets/stock-09.jpg" alt="Snelweg met viaduct en bomen" loading="lazy" class="aspect-[4/3] w-full object-cover object-[50%_70%] md:aspect-[21/9]">
+</div>
+</main>
+
+<footer class="op-blauw bg-nacht py-12 text-[16px] text-white">
+  <div class="wrap grid gap-8 md:grid-cols-3">
+    <p class="font-kop text-3xl font-black leading-none">Theresia's<br>Rijschool</p>
+    <div>
+      <p><a href="tel:+31638548090" class="underline underline-offset-4">06 38548090</a></p>
+      <p class="mt-2"><a href="mailto:theresiasrijschool@gmail.com" class="break-all underline underline-offset-4">theresiasrijschool@gmail.com</a></p>
+      <address class="mt-2 not-italic">Wervershoofstraat 166<br>3826 EC Amersfoort</address>
+    </div>
+    <p class="md:text-right">KvK 93078080<br>Rijschoolnummer 2855R3</p>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 gap-2 border-t border-[#CBD7EA] bg-white p-3 lg:hidden">
+  <a href="tel:+31638548090" class="knop col-span-2 !px-2 !py-3 !text-[17px]">Bel 06 38548090</a>
+  <a href="https://wa.me/31638548090" class="inline-flex items-center justify-center rounded-lg border-2 border-nacht font-semibold">WhatsApp</a>
+</div>
+
+<script>
+document.getElementById('proefles').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = new FormData(this);
+  var tekst = 'Hallo,\n\nIk wil graag een proefles (' + d.get('Auto').toLowerCase() + ').\n\nNaam: ' + d.get('Naam') + '\nTelefoon: ' + d.get('Telefoon') + (d.get('Bericht') ? '\n\n' + d.get('Bericht') : '');
+  location.href = 'mailto:theresiasrijschool@gmail.com?subject=' + encodeURIComponent('Proefles aanvragen') + '&body=' + encodeURIComponent(tekst);
+});
+</script>
+</body>
+</html>

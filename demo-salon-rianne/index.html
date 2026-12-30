@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Rianne, schoonheidssalon in Winterswijk</title>
+<meta name="description" content="Gezichtsbehandelingen en pedicure in Winterswijk, voor dames en heren. Bel 06 55723100 voor een afspraak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%237E1518' d='M2 62V34C2 14 18 2 34 2H62V30C62 50 46 62 30 62Z'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Philosopher:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('beweeg')</script>
+<style>
+:root{--bordeaux:#7E1518;--perzik:#FBD0BE;--blush:#FDEEE8;--inkt:#3A2C2D;--tak:#6B5E5E}
+html{scroll-behavior:smooth}
+body{font-family:'Alegreya Sans',system-ui,sans-serif;font-size:19px;line-height:1.55;color:var(--inkt);background:#fff}
+p{max-width:60ch}
+a{text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.kop,.h2,.naam,.h3,.groot{font-family:Philosopher,Georgia,serif;font-weight:700;line-height:1.02;color:var(--bordeaux);text-wrap:balance}
+.kop{font-size:clamp(3rem,7vw,6.25rem)}
+.h2{font-size:clamp(2rem,4vw,3.25rem)}
+.h3{font-size:1.75rem;margin-bottom:.75rem}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sectie{padding-top:clamp(4rem,9vw,7.5rem);padding-bottom:clamp(4rem,9vw,7.5rem)}
+section[id]{scroll-margin-top:8px}
+.merk{width:170px;height:auto;display:block}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:var(--bordeaux);color:#fff;font-weight:700;font-size:1.1rem;border-radius:0 18px 0 18px}
+.knop:hover{background:#651013}
+.link{color:var(--bordeaux);font-weight:700;text-decoration:underline}
+.blad-foto{border-radius:0 55% 0 35%;overflow:hidden;background:var(--blush);isolation:isolate}
+.blad-foto img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;display:block}
+.spiegel{border-radius:55% 0 35% 0}
+.beweeg .open{animation:open .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes open{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.prijs,dd,.bedrag{font-variant-numeric:tabular-nums;font-weight:700;color:var(--bordeaux);text-align:right;white-space:nowrap}
+
+/* tijdtak: mobiel verticaal */
+.tak{position:relative;margin-top:3rem}
+.tak::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:1.5px solid var(--tak)}
+.tak li{position:relative;display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;min-height:128px}
+.tak .blad{display:flex;justify-content:center}
+.tak .blad svg{width:calc(var(--w)*.75);height:auto;position:relative}
+.tak .info{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px}
+.min{font-family:Philosopher,Georgia,serif;font-weight:700;font-size:1.6rem}
+.bedrag{font-size:1.75rem}
+.bij{grid-column:1/-1;color:var(--tak);line-height:1.35}
+@media(min-width:768px){
+ .tak{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:3.5rem}
+ .tak::before{left:0;right:0;top:234px;bottom:auto;border-left:0;border-top:1.5px solid var(--tak)}
+ .tak li{display:block}
+ .tak .blad{height:235px;align-items:flex-end;justify-content:flex-start}
+ .tak .blad svg{width:calc(var(--w)*1.35)}
+ .tak .info{display:block;padding-top:18px}
+ .min{font-size:2rem}
+ .bedrag{font-size:2.5rem;text-align:left}
+}
+
+.special{display:grid;grid-template-columns:1fr auto;column-gap:24px;row-gap:4px;padding:26px 0;border-top:1.5px solid #e6c3b6}
+.special:first-child{border-top:0;padding-top:0}
+.special>div{grid-column:1/-1}
+.naam{font-size:1.75rem;margin-bottom:4px}
+.duur{color:var(--tak)}
+.prijs{font-size:1.45rem}
+@media(min-width:768px){.special{grid-template-columns:1fr 80px 110px;align-items:baseline}.special>div{grid-column:auto}}
+
+.lijst>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid rgba(58,44,45,.2)}
+.lijst small{display:block;font-size:1rem;color:var(--inkt)}
+
+.eigen{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:end;max-width:720px}
+.eigen .blad-foto{aspect-ratio:4/5;position:relative;background:var(--bordeaux)}
+.eigen img{filter:grayscale(1);mix-blend-mode:normal}
+.eigen .blad-foto::after{content:"";position:absolute;inset:0;background:var(--bordeaux);opacity:.55}
+
+.contact{background:var(--bordeaux);color:#fff}
+.contact .h2,.contact .h3,.contact .groot{color:#fff}
+.contact a{text-decoration:underline}
+.groot{font-size:clamp(2.6rem,6.4vw,5.25rem);white-space:nowrap;display:inline-block;font-variant-numeric:lining-nums}
+.uren{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.uren th,.uren td{padding:11px 0;border-bottom:1px solid rgba(251,208,190,.35);vertical-align:top;text-align:left;font-weight:400}
+.uren td{text-align:right}
+.belbalk{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff}
+@media(max-width:767px){body{padding-bottom:76px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<div style="background:var(--bordeaux)" class="text-white text-center text-sm py-2 px-4">Demo voor Salon Rianne, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header style="background:var(--perzik)">
+ <div class="wrap flex items-center justify-between py-5">
+  <a href="#top" aria-label="Salon Rianne, naar boven"><svg class="merk" viewBox="0 0 190 70" role="img" aria-label="Salon Rianne">
+<text x="4" y="27" font-family="Philosopher, Georgia, serif" font-style="italic" font-weight="700" font-size="27" fill="#6B5E5E">salon</text>
+<path d="M4 36 H128 C142 36 152 31 166 20" fill="none" stroke="#6B5E5E" stroke-width="1.5"/>
+<g fill="#7E1518"><path d="M145 33C147 24 154 21 161 22C158 29 153 33 145 33Z"/><path d="M155 29C162 27 170 30 173 36C166 38 159 35 155 29Z"/><path d="M165 21C166 12 173 7 182 7C181 15 174 21 165 21Z"/></g>
+<text x="42" y="63" font-family="Philosopher, Georgia, serif" font-style="italic" font-weight="700" font-size="31" fill="#7E1518">Rianne</text></svg></a>
+  <div class="hidden md:flex items-center gap-8 font-medium">
+   <nav class="flex gap-7 [&>a:hover]:underline"><a href="#gezicht">Gezicht</a><a href="#pedicure">Pedicure</a><a href="#specials">Prijzen</a><a href="#contact">Contact</a></nav>
+   <a href="tel:+31655723100" class="font-bold" style="color:var(--bordeaux)">06 55723100</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section style="background:var(--perzik)" class="overflow-hidden">
+ <div class="md:grid md:grid-cols-[45%_55%] md:items-end">
+  <div class="px-6 pt-4 pb-10 md:self-center md:pb-20 md:pt-6 md:pr-8 md:pl-[max(24px,calc((100vw-1200px)/2+24px))]">
+   <p class="font-bold mb-3">Schoonheidssalon in Winterswijk</p>
+   <h1 class="kop">Ga maar lekker liggen.</h1>
+   <p class="mt-5 max-w-[30rem]">Een gezichtsbehandeling of pedicure, in alle rust en met aandacht voor jouw huid. Voor dames en heren, ook op <span class="whitespace-nowrap">dinsdag-</span> en donderdagavond.</p>
+   <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+    <a class="knop" href="tel:+31655723100">Bel voor een afspraak</a>
+    <a class="link" href="#gezicht">Bekijk de behandelingen</a>
+   </div>
+   <p class="mt-6 text-base">5 sterren op Google, uit 20 reviews</p>
+  </div>
+  <div class="open pl-6 md:pl-0">
+   <div class="blad-foto aspect-[5/4] w-full"><img src="assets/stock-03.jpg" alt="Tube, pot en pompflesje naast een takje met blaadjes" style="object-position:46% 50%"></div>
+  </div>
+ </div>
+</section>
+
+<section id="gezicht" class="sectie">
+ <div class="wrap">
+  <h2 class="h2">Hoeveel tijd heb je?</h2>
+  <p class="mt-4">Kies hoe lang je wilt blijven. Epileren zit bij elke behandeling in.</p>
+  <ul class="tak"><li style="--w:52px"><div class="blad"><svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V118" stroke="#6B5E5E" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path fill="#7E1518" d="M50 120C10 108 -6 66 12 38C24 18 52 14 84 0C90 30 104 62 90 88C80 108 66 114 50 120Z"/><path d="M50 119C48 82 58 44 76 14" stroke="#FBD0BE" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/></svg></div><div class="info"><p class="min">30 min</p><p class="bedrag">€ 39,00</p></div></li><li style="--w:70px"><div class="blad"><svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V118" stroke="#6B5E5E" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path fill="#7E1518" d="M50 120C10 108 -6 66 12 38C24 18 52 14 84 0C90 30 104 62 90 88C80 108 66 114 50 120Z"/><path d="M50 119C48 82 58 44 76 14" stroke="#FBD0BE" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/></svg></div><div class="info"><p class="min">45 min</p><p class="bedrag">€ 49,00</p></div></li><li style="--w:88px"><div class="blad"><svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V118" stroke="#6B5E5E" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path fill="#7E1518" d="M50 120C10 108 -6 66 12 38C24 18 52 14 84 0C90 30 104 62 90 88C80 108 66 114 50 120Z"/><path d="M50 119C48 82 58 44 76 14" stroke="#FBD0BE" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/></svg></div><div class="info"><p class="min">60 min</p><p class="bedrag">€ 61,50</p></div></li><li style="--w:124px"><div class="blad"><svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V118" stroke="#6B5E5E" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/><path fill="#7E1518" d="M50 120C10 108 -6 66 12 38C24 18 52 14 84 0C90 30 104 62 90 88C80 108 66 114 50 120Z"/><path d="M50 119C48 82 58 44 76 14" stroke="#FBD0BE" stroke-width="1.5" vector-effect="non-scaling-stroke" fill="none"/></svg></div><div class="info"><p class="min">90 min</p><p class="bedrag">€ 76,50</p><p class="bij">inclusief verven van wimpers of wenkbrauwen</p></div></li></ul>
+  <p class="mt-10">Oogmasker erbij: € 8,00. Harsen en verven reken ik apart, behalve het verven bij 90 minuten.</p>
+ </div>
+</section>
+
+<section id="specials" class="sectie" style="background:var(--blush)">
+ <div class="wrap grid gap-10 md:grid-cols-12">
+  <div class="md:col-span-4"><h2 class="h2 md:sticky md:top-10">Of kies wat je huid nodig heeft</h2></div>
+  <ul class="md:col-span-8"><li class="special"><div><h3 class="naam">Meet &amp; Treat</h3><p>Kennismaken met Extenso. Je krijgt een Meet Me-set mee naar huis.</p></div><p class="duur">45 min</p><p class="prijs">€ 64,00</p></li><li class="special"><div><h3 class="naam">Pure &amp; Clean</h3><p>Grondig reinigen, met alle aandacht voor je huid.</p></div><p class="duur">45 min</p><p class="prijs">€ 49,00</p></li><li class="special"><div><h3 class="naam">Total Repair</h3><p>Ruim de tijd om te ontspannen en je huid te verzorgen.</p></div><p class="duur">75 min</p><p class="prijs">€ 82,50</p></li><li class="special"><div><h3 class="naam">Intense Active</h3><p>Stimuleert de doorbloeding en activeert de huid.</p></div><p class="duur">105 min</p><p class="prijs">€ 136,00</p></li><li class="special"><div><h3 class="naam">Bye Bye Acne</h3><p>Intensieve aandacht voor de onzuivere huid.</p></div><p class="duur">90 min</p><p class="prijs">€ 117,00</p></li><li class="special"><div><h3 class="naam">Time Reverse</h3><p>Gericht op fijne lijntjes en rimpels.</p></div><p class="duur">105 min</p><p class="prijs">€ 168,00</p></li><li class="special"><div><h3 class="naam">Time Out For Men</h3><p>Een complete behandeling voor de mannenhuid.</p></div><p class="duur">105 min</p><p class="prijs">€ 94,50</p></li></ul>
+ </div>
+</section>
+
+<section id="pedicure" class="sectie" style="background:var(--perzik)">
+ <div class="wrap grid gap-10 md:grid-cols-2 md:gap-20 md:items-center">
+  <div class="order-2 md:order-1"><div class="blad-foto spiegel aspect-[4/5]"><img src="assets/stock-05.jpg" alt="Handdoek met potjes en flesjes verzorging" style="object-position:20% 50%"></div></div>
+  <div class="order-1 md:order-2"><h2 class="h2 mb-8">Je voeten doen al genoeg.</h2><dl class="lijst"><div><dt>Basis<small>na 60 minuten € 10,00 extra</small></dt><dd>€ 41,00</dd></div><div><dt>Pedicure met shellac</dt><dd>€ 65,00</dd></div><div><dt>Nagels knippen</dt><dd>€ 21,00</dd></div><div><dt>Likdoorn</dt><dd>€ 21,00</dd></div><div><dt>Shellac</dt><dd>€ 28,00</dd></div><div><dt>Nagellak</dt><dd>€ 12,00</dd></div></dl></div>
+ </div>
+</section>
+
+<section id="bijwerken" class="sectie">
+ <div class="wrap">
+  <h2 class="h2 mb-10">Even bijwerken</h2>
+  <div class="grid gap-12 md:grid-cols-[3fr_4.5fr_3.8fr] md:gap-14">
+   <div><h3 class="h3">Epileren</h3><dl class="lijst"><div><dt>Wenkbrauwen</dt><dd>€ 17,50</dd></div></dl></div>
+   <div><h3 class="h3">Harsen</h3><dl class="lijst"><div><dt>Wenkbrauwen</dt><dd>€ 18,00</dd></div><div><dt>Bovenlip</dt><dd>€ 18,00</dd></div><div><dt>Bovenlip en kin</dt><dd>€ 24,50</dd></div><div><dt>Onder- of bovenbenen</dt><dd>€ 29,00</dd></div><div><dt>Hele benen</dt><dd>€ 43,00</dd></div><div><dt>Oksels/bikinilijn</dt><dd>€ 25,50</dd></div></dl></div>
+   <div><h3 class="h3">Verven</h3><dl class="lijst"><div><dt>Wimpers of wenkbrauwen</dt><dd>€ 18,00</dd></div><div><dt>Wimpers en wenkbrauwen</dt><dd>€ 27,00</dd></div></dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="sectie" style="background:var(--blush)">
+ <div class="wrap grid gap-10 md:grid-cols-12">
+  <div class="md:col-span-5"><h2 class="h2">Thuis verder met Extenso</h2>
+  <p class="mt-5">In de salon werk ik met Extenso, een huidverzorgingsmerk voor elke leeftijd en elk huidtype. Welke lijn bij je past, bekijken we samen.</p></div>
+  <div class="md:col-span-6 md:col-start-7 space-y-4 text-[1.25rem] [&_strong]:text-[#7E1518]"><p><strong>Essentials</strong> voor de dagelijkse basis.</p><p><strong>Anti Aging</strong> hydrateert en voedt de rijpere huid.</p><p><strong>Clear Skin</strong> voor de onzuivere en vette huid.</p><p><strong>Sun Care</strong> verzorging voor in de zon.</p><p><strong>For Men</strong> afgestemd op de mannenhuid.</p></div>
+ </div>
+</section>
+
+<section class="py-16 md:py-24">
+ <div class="wrap grid gap-8 md:grid-cols-[1fr_1.6fr] md:items-end md:gap-16">
+  <div><h2 class="h3">Hier komen jullie eigen foto's</h2>
+  <p>Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p></div>
+  <div class="eigen">
+   <div class="blad-foto"><img src="assets/stock-06.jpg" alt="Voorbeeldfoto" style="object-position:100% 60%"></div>
+   <div class="blad-foto"><img src="assets/stock-11.jpg" alt="Voorbeeldfoto" style="object-position:55% 60%"></div>
+   <div class="blad-foto"><img src="assets/stock-08.jpg" alt="Voorbeeldfoto" style="object-position:35% 50%"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<section id="contact" class="contact sectie">
+ <div class="wrap grid gap-14 md:grid-cols-[1.25fr_1fr] md:gap-20">
+  <div>
+   <h2 class="h2">Bel me voor een afspraak</h2>
+   <p class="mt-6"><a class="groot" href="tel:+31655723100">06 55723100</a></p>
+   <p class="mt-6"><a href="mailto:info@salon-rianne.nl">info@salon-rianne.nl</a></p>
+   <address class="not-italic mt-6">Vredenseweg 79<br>7101 KS Winterswijk</address>
+   <p class="mt-3"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Vredenseweg+79%2C+7101+KS+Winterswijk" target="_blank" rel="noopener">Route via Google Maps</a></p>
+  </div>
+  <div><h3 class="h3">Openingstijden</h3><table class="uren"><tbody><tr><th scope="row">Maandag</th><td>09:00–16:00</td></tr><tr><th scope="row">Dinsdag</th><td>09:00–14:00<br>17:45–20:30</td></tr><tr><th scope="row">Woensdag</th><td>Gesloten</td></tr><tr><th scope="row">Donderdag</th><td>09:00–14:00<br>17:45–20:30</td></tr><tr><th scope="row">Vrijdag</th><td>09:00–14:00</td></tr><tr><th scope="row">Zaterdag</th><td>Gesloten</td></tr><tr><th scope="row">Zondag</th><td>Gesloten</td></tr></tbody></table></div>
+ </div>
+ <footer class="wrap mt-20 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+  <svg class="merk" viewBox="0 0 190 70" role="img" aria-label="Salon Rianne">
+<text x="4" y="27" font-family="Philosopher, Georgia, serif" font-style="italic" font-weight="700" font-size="27" fill="#FBD0BE">salon</text>
+<path d="M4 36 H128 C142 36 152 31 166 20" fill="none" stroke="#FBD0BE" stroke-width="1.5"/>
+<g fill="#FFFFFF"><path d="M145 33C147 24 154 21 161 22C158 29 153 33 145 33Z"/><path d="M155 29C162 27 170 30 173 36C166 38 159 35 155 29Z"/><path d="M165 21C166 12 173 7 182 7C181 15 174 21 165 21Z"/></g>
+<text x="42" y="63" font-family="Philosopher, Georgia, serif" font-style="italic" font-weight="700" font-size="31" fill="#FFFFFF">Rianne</text></svg>
+  <nav class="flex flex-wrap gap-7"><a href="#gezicht">Gezicht</a><a href="#pedicure">Pedicure</a><a href="#specials">Prijzen</a><a href="#contact">Contact</a></nav>
+ </footer>
+</section>
+
+<div class="belbalk md:hidden"><a class="knop w-full" href="tel:+31655723100">Bel 06 55723100</a></div>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Oranje wielen | Rijles in Amersfoort</title>
+<meta name="description" content="Rijles in Amersfoort en omgeving met een vaste instructeur. Begin met een gratis proefles. Bel 06 20798999.">
+<link rel="icon" type="image/png" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { oranje: '#F4784A', diep: '#B5401A', nacht: '#14204A', mist: '#EFF3FA', grijs: '#4A5474' },
+  fontFamily: { kop: ['Overpass', 'system-ui', 'sans-serif'], sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'] }
+} } };
+document.documentElement.classList.add('js');
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-white text-nacht font-sans text-[18px] leading-[1.6] antialiased; }
+    h1, h2, h3 { @apply font-kop font-extrabold; letter-spacing: -0.02em; line-height: 1; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); }
+    p { max-width: 62ch; text-wrap: pretty; }
+    section[id] { scroll-margin-top: 16px; }
+    :focus-visible { outline: 3px solid #14204A; outline-offset: 3px; }
+    footer :focus-visible, .op-nacht :focus-visible { outline-color: #F4784A; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1288px] px-5 sm:px-6; }
+    .knop { @apply inline-flex min-h-[56px] items-center justify-center rounded-full px-8 py-3 text-center font-bold leading-tight transition; }
+    .knop:active { transform: translateY(1px); }
+    .knop-oranje { @apply bg-oranje text-nacht hover:bg-[#ff8d63]; }
+    .knop-nacht { @apply bg-nacht text-white hover:bg-[#25356f]; }
+    .knop-lijn { @apply border-2 border-nacht text-nacht hover:bg-nacht hover:text-white; }
+    .link { @apply font-bold text-diep underline decoration-2 underline-offset-4 hover:text-nacht; }
+    .veld { @apply mt-1 block w-full rounded-[10px] border border-[#9aa3bd] bg-white px-4 py-3 text-nacht hover:border-nacht; }
+  }
+</style>
+<style>
+  /* Het wiel: ring om de ronding van de herofoto */
+  .wiel { --afstand: 14px; --dikte: 14px; position: relative; }
+  .wiel { --rx: 30%; --ry: 42%; }
+  .wiel img { border-top-left-radius: var(--rx) var(--ry); }
+  .wiel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .wiel ellipse { cx: var(--rx); cy: var(--ry); rx: calc(var(--rx) + var(--afstand)); ry: calc(var(--ry) + var(--afstand)); fill: none; stroke: #F4784A; stroke-width: var(--dikte); stroke-dasharray: 0 50.2 24.8 25; }
+  @media (min-width: 1024px) { .wiel { --afstand: 28px; --dikte: 28px; --rx: 45%; --ry: 60%; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .wiel ellipse { animation: teken 1.3s cubic-bezier(.6,0,.2,1) .2s backwards; }
+  }
+  @keyframes teken { from { stroke-dasharray: 0 50 0 100; } to { stroke-dasharray: 0 50.2 24.8 25; } }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .vraag summary::after { content: "+"; font: 800 30px/1 Overpass, sans-serif; color: #B5401A; }
+  .vraag[open] summary::after { content: "\2212"; }
+  .duo img { filter: grayscale(1) contrast(1.05); }
+  .duo::after { content: ""; position: absolute; inset: 0; background: #F4784A; mix-blend-mode: multiply; opacity: .65; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] lg:pb-0">
+
+<div class="bg-nacht px-4 py-2 text-center text-[14px] leading-snug text-white op-nacht">
+  Demo voor Oranje wielen, gemaakt door <a class="font-bold underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<header class="wrap flex items-center justify-between py-4">
+  <a href="#top" class="flex items-center gap-3">
+    <img src="assets/logo-oud.png" alt="" width="48" height="48" class="h-12 w-12">
+    <span class="font-kop text-[22px] font-extrabold tracking-tight">Oranje wielen</span>
+  </a>
+  <nav aria-label="Hoofdmenu" class="hidden items-center gap-7 text-[16px] lg:flex">
+    <a class="hover:text-diep hover:underline underline-offset-4" href="#proefles">Proefles</a>
+    <a class="hover:text-diep hover:underline underline-offset-4" href="#prijzen">Prijzen</a>
+    <a class="hover:text-diep hover:underline underline-offset-4" href="#regio">Regio</a>
+    <a class="hover:text-diep hover:underline underline-offset-4" href="#vragen">Vragen</a>
+    <a class="hover:text-diep hover:underline underline-offset-4" href="#contact">Contact</a>
+  </nav>
+  <a href="tel:+31620798999" class="hidden font-kop text-[22px] font-extrabold tabular-nums hover:text-diep lg:block">06 20798999</a>
+  <details id="menu" class="relative lg:hidden">
+    <summary class="flex min-h-[48px] items-center rounded-full border-2 border-nacht px-5 font-bold">Menu</summary>
+    <nav aria-label="Mobiel menu" class="absolute right-0 z-30 mt-2 flex w-56 flex-col rounded-[10px] border border-nacht bg-white py-2">
+      <a class="px-5 py-3" href="#proefles">Proefles</a>
+      <a class="px-5 py-3" href="#prijzen">Prijzen</a>
+      <a class="px-5 py-3" href="#regio">Regio</a>
+      <a class="px-5 py-3" href="#vragen">Vragen</a>
+      <a class="px-5 py-3" href="#contact">Contact</a>
+    </nav>
+  </details>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="overflow-hidden lg:grid lg:grid-cols-[42%_58%]">
+  <div class="self-center px-5 pb-6 pt-4 sm:px-6 lg:pb-12 lg:pl-[max(24px,calc((100vw-1240px)/2))] lg:pr-4 lg:pt-6">
+    <p class="font-bold text-diep">Rijschool in Amersfoort</p>
+    <h1 class="mt-3 font-black" style="font-size:clamp(2.9rem,6.5vw,6rem)">Straks rijd je zelf.</h1>
+    <p class="mt-5 max-w-[30rem] text-grijs lg:text-[20px]">Je leert rijden met één vaste instructeur, die rustig uitlegt en jouw tempo aanhoudt. Begin met een gratis proefles, dan weet je meteen waar je staat.</p>
+    <div class="mt-7 flex flex-col items-start gap-4">
+      <a class="knop knop-oranje w-full text-[19px] sm:w-auto" href="tel:+31620798999">Bel voor je gratis proefles</a>
+      <a class="link" href="https://wa.me/31620798999">Of stuur een appje</a>
+    </div>
+    <p class="mt-6 text-[16px] text-grijs"><strong class="text-nacht">4,8 op Google</strong>, uit 57 reviews</p>
+  </div>
+  <div class="pl-9 pt-6 lg:pl-12 lg:pt-12">
+    <div class="wiel h-[260px] sm:h-[420px] lg:h-[600px]">
+      <img src="assets/stock-05.jpg" alt="Twee mensen voor in een auto op een rustige weg, gezien vanaf de achterbank" class="h-full w-full object-cover" style="object-position:55% 50%" fetchpriority="high">
+      <svg aria-hidden="true"><ellipse pathLength="100"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Proefles -->
+<section id="proefles" class="bg-mist py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Eerst een keer meerijden</h2>
+    <ol class="mt-12 grid lg:grid-cols-[1.5fr_1fr_1fr]">
+      <li class="relative pb-10 pl-20 lg:pb-0 lg:pl-0 lg:pr-12 lg:pt-28">
+        <span aria-hidden="true" class="absolute bottom-0 left-[27px] top-0 w-1.5 bg-oranje lg:bottom-auto lg:left-0 lg:right-0 lg:top-[37px] lg:h-1.5 lg:w-auto"></span>
+        <span aria-hidden="true" class="absolute left-0 top-0 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-oranje font-kop text-[30px] font-black lg:h-20 lg:w-20 lg:text-[40px]">1</span>
+        <h3 class="text-[30px] lg:text-[40px]">Gratis proefles</h3>
+        <p class="mt-3 max-w-[28rem] lg:text-[20px]">Vrijblijvend, je zit nergens aan vast. We spreken een ophaalplek af die jou uitkomt en je instructeur schat eerlijk in wat je al kunt.</p>
+        <a class="link mt-4 inline-block" href="#contact">Plan je proefles</a>
+      </li>
+      <li class="relative pb-10 pl-20 lg:pb-0 lg:pl-0 lg:pr-10 lg:pt-28">
+        <span aria-hidden="true" class="absolute bottom-0 left-[27px] top-0 w-1.5 bg-oranje lg:bottom-auto lg:left-0 lg:right-0 lg:top-[37px] lg:h-1.5 lg:w-auto"></span>
+        <span aria-hidden="true" class="absolute left-1.5 top-0 flex h-12 w-12 items-center justify-center rounded-full border-[5px] border-oranje bg-white font-kop text-[22px] font-black lg:left-0 lg:top-4">2</span>
+        <h3 class="text-[28px]">Lesplan</h3>
+        <p class="mt-3">Na de proefles krijg je advies: 20, 30 of 40 lessen. Daarna lessen we op jouw tempo.</p>
+      </li>
+      <li class="relative pl-20 lg:pl-0 lg:pt-28">
+        <span aria-hidden="true" class="absolute left-[27px] top-0 h-6 w-1.5 bg-oranje lg:left-0 lg:top-[37px] lg:h-1.5 lg:w-6"></span>
+        <span aria-hidden="true" class="absolute left-1.5 top-0 flex h-12 w-12 items-center justify-center rounded-full border-[5px] border-oranje bg-white font-kop text-[22px] font-black lg:left-0 lg:top-4">3</span>
+        <h3 class="text-[28px]">Praktijkexamen</h3>
+        <p class="mt-3">Je doet examen bij het CBR in Leusden. In dat gebied oefen je al tijdens je lessen.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Zo geven wij les -->
+<section class="py-16 lg:py-24">
+  <div class="wrap grid gap-10 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-20">
+    <img src="assets/stock-09.jpg" alt="Handen aan het stuur van een auto" class="aspect-[4/5] w-full rounded-br-[45%] object-cover" style="object-position:76% 50%">
+    <div>
+      <h2>Elke les dezelfde instructeur naast je</h2>
+      <div class="mt-10 space-y-8">
+        <div>
+          <h3 class="text-[24px]">Iemand die weet waar je bent</h3>
+          <p class="mt-2 text-grijs">Je vaste instructeur kent je voortgang, weet wat al goed gaat en waar je nog even op moet oefenen.</p>
+        </div>
+        <div>
+          <h3 class="text-[24px]">Rustig, stap voor stap</h3>
+          <p class="mt-2 text-grijs">Je krijgt duidelijke uitleg in jouw tempo. Vragen mag altijd, daar leer je juist van.</p>
+        </div>
+        <div>
+          <h3 class="text-[24px]">Wanneer het jou past</h3>
+          <p class="mt-2 text-grijs">Naast school, werk of studie les je overdag, 's avonds of in het weekend.</p>
+        </div>
+      </div>
+      <div class="mt-12 border-t-4 border-oranje pt-7">
+        <p class="font-kop font-black leading-[1.02] tracking-tight" style="font-size:clamp(2.2rem,4.2vw,3.75rem)">87% van onze leerlingen slaagt.</p>
+        <p class="mt-3 text-grijs">Ruim 50 leerlingen haalden al hun rijbewijs bij ons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prijzen -->
+<section id="prijzen" class="bg-mist py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Gewoon € 44,50 per les</h2>
+    <div class="mt-10 grid gap-12 lg:grid-cols-[7fr_4fr] lg:gap-20">
+      <table class="w-full border-collapse self-start overflow-hidden rounded-[10px] tabular-nums">
+        <caption class="sr-only">Prijzen per aantal lessen, inclusief btw</caption>
+        <thead class="sr-only"><tr><th>Aantal lessen</th><th>Prijs</th></tr></thead>
+        <tbody class="[&_td]:px-4 [&_th]:px-4 [&_tr]:border-b [&_tr]:border-[#cfd6e6] sm:[&_td]:px-6 sm:[&_th]:px-6 [&_th]:text-left [&_th]:font-normal [&_td]:text-right [&_td]:align-middle [&_th]:align-middle [&_td]:font-kop [&_td]:font-extrabold [&_th]:py-3 [&_td]:py-3">
+          <tr><th scope="row">1 les</th><td>€ 44,50</td></tr>
+          <tr><th scope="row">10 lessen</th><td>€ 445</td></tr>
+          <tr><th scope="row">15 lessen</th><td>€ 667,50</td></tr>
+          <tr class="bg-white text-[22px]"><th scope="row" class="border-l-[8px] border-oranje !py-5"><span class="block font-kop font-extrabold">Pakket S</span><span class="text-[17px] text-grijs">20 lessen</span></th><td class="text-[30px]">€ 890</td></tr>
+          <tr class="bg-white text-[22px]"><th scope="row" class="border-l-[8px] border-oranje !py-5"><span class="block font-kop font-extrabold">Pakket M</span><span class="text-[17px] text-grijs">30 lessen</span></th><td class="text-[30px]">€ 1.335</td></tr>
+          <tr class="bg-white text-[22px]"><th scope="row" class="border-l-[8px] border-oranje !py-5"><span class="block font-kop font-extrabold">Pakket L</span><span class="text-[17px] text-grijs">40 lessen</span></th><td class="text-[30px]">€ 1.780</td></tr>
+          <tr><th scope="row">50 lessen</th><td>€ 2.225</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <h3 class="text-[28px]">Bij pakket S, M en L</h3>
+        <ul class="mt-5 divide-y divide-[#cfd6e6] border-y border-[#cfd6e6]">
+          <li class="py-4">Gratis herexamen</li>
+          <li class="py-4">Geld-terug-garantie <span class="block text-[16px] text-grijs">Vraag ons naar de voorwaarden.</span></li>
+          <li class="py-4">Gratis proefles</li>
+          <li class="py-4">Flexibele planning</li>
+        </ul>
+        <p class="mt-4 text-[16px] text-grijs">Alle prijzen zijn inclusief btw.</p>
+        <a class="knop knop-oranje mt-7 w-full sm:w-auto" href="tel:+31620798999">Bel voor je gratis proefles</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="py-14 lg:py-20">
+  <div class="wrap grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-14">
+    <div>
+      <h2 style="font-size:clamp(1.8rem,2.8vw,2.4rem)">Hier komen jullie eigen foto's</h2>
+      <p class="mt-4 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 sm:pb-8">
+      <div class="duo relative col-span-2 aspect-[4/3] overflow-hidden rounded-tl-[45%] sm:col-span-1"><img src="assets/stock-10.jpg" alt="" class="h-full w-full object-cover"></div>
+      <div class="duo relative aspect-[4/3] overflow-hidden rounded-br-[45%] sm:translate-y-8"><img src="assets/stock-08.jpg" alt="" class="h-full w-full object-cover"></div>
+      <div class="duo relative aspect-[4/3] overflow-hidden rounded-tr-[45%]"><img src="assets/stock-03.jpg" alt="" class="h-full w-full object-cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Regio -->
+<section id="regio" class="relative">
+  <img src="assets/stock-01.jpg" alt="" class="absolute inset-0 h-full w-full object-cover" style="object-position:50% 65%">
+  <div class="absolute inset-0 bg-nacht/[.35]"></div>
+  <div class="wrap relative py-12 lg:py-24">
+    <div class="op-nacht max-w-[860px] rounded-[14px] bg-nacht p-2 text-white">
+      <div class="rounded-[8px] border-[3px] border-white px-5 py-8 sm:px-10 sm:py-10">
+        <h2>We halen je op in de hele regio</h2>
+        <ul class="mt-8 grid grid-cols-1 gap-x-8 gap-y-2 font-kop text-[24px] font-extrabold leading-tight min-[370px]:grid-cols-2 sm:grid-cols-3 sm:text-[30px]">
+          <li class="text-oranje">Amersfoort</li><li>Leusden</li><li>Hoevelaken</li><li>Hoogland</li><li class="min-[370px]:col-span-2 sm:col-span-1">Hooglanderveen</li><li>Nijkerk</li><li>Barneveld</li><li>Soesterberg</li><li>Woudenberg</li><li>Baarn</li><li>Hilversum</li>
+        </ul>
+        <p class="mt-8 border-t border-white/40 pt-5">Thuis ophalen doen we in Leusden, Hoevelaken, Hoogland en Hooglanderveen. Voor andere plaatsen kiezen we samen een handig instappunt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vragen -->
+<section id="vragen" class="py-16 lg:py-24">
+  <div class="wrap grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-20">
+    <h2>Wat je vooraf wilt weten</h2>
+    <div class="border-t-2 border-nacht [&_details]:border-b [&_details]:border-[#cfd6e6] [&_summary]:flex [&_summary]:min-h-[64px] [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-4 [&_summary]:py-4 [&_summary]:font-kop [&_summary]:text-[21px] [&_summary]:font-extrabold [&_summary]:leading-tight [&_p]:pb-6 [&_p]:text-grijs">
+      <details class="vraag" open><summary>Is de proefles echt gratis?</summary><p>Ja. Hij kost niets en is vrijblijvend. Daarna beslis je pas of je bij ons komt lessen.</p></details>
+      <details class="vraag"><summary>Word ik opgehaald?</summary><p>Bij lessen vanuit Leusden, Hoevelaken, Hoogland of Hooglanderveen staat de lesauto bij je voor de deur. Voor andere plaatsen, en voor de proefles, kiezen we een plek die voor jou handig is.</p></details>
+      <details class="vraag"><summary>Wat gebeurt er na de proefles?</summary><p>Je instructeur vertelt hoe ver je al bent en welk aantal lessen daar logisch bij is. Ga je verder, dan zetten we de eerste data in de agenda.</p></details>
+      <details class="vraag"><summary>Waar doe ik examen?</summary><p>Bij het CBR in Leusden. Tijdens je lessen oefen je al uitgebreid in dat examengebied.</p></details>
+      <details class="vraag"><summary>Kan ik 's avonds of in het weekend lessen?</summary><p>Ja, je kunt overdag, 's avonds en in het weekend lessen.</p></details>
+      <details class="vraag"><summary>Rijd ik altijd met dezelfde instructeur?</summary><p>Ja. Elke les zit dezelfde instructeur naast je.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="rounded-tl-[90px] bg-oranje py-16 lg:rounded-tl-[260px] lg:py-24">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="lg:pl-12">
+      <h2>Plan je gratis proefles</h2>
+      <a href="tel:+31620798999" class="mt-8 block font-kop font-black tabular-nums tracking-tight hover:underline" style="font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05">06 20798999</a>
+      <p class="mt-5 flex flex-col items-start gap-2 font-bold">
+        <a class="underline decoration-2 underline-offset-4 hover:no-underline" href="https://wa.me/31620798999">Stuur een WhatsApp</a>
+        <a class="break-all underline decoration-2 underline-offset-4 hover:no-underline" href="mailto:rijschool@oranjewielen.nl">rijschool@oranjewielen.nl</a>
+      </p>
+      <address class="mt-6 not-italic">Soerendonk 30<br>3823 AN Amersfoort</address>
+      <dl class="mt-6 grid max-w-sm grid-cols-[auto_auto] gap-x-6 gap-y-1 tabular-nums">
+        <dt>Maandag t/m vrijdag</dt><dd>09:00-21:00</dd>
+        <dt>Zaterdag en zondag</dt><dd>12:00-21:00</dd>
+      </dl>
+      <p class="mt-6">We reageren binnen 24 uur.</p>
+    </div>
+    <form id="formulier" class="self-start rounded-[10px] bg-white p-6 sm:p-9" action="mailto:rijschool@oranjewielen.nl" method="post" enctype="text/plain">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block font-bold">Voornaam<input class="veld font-normal" name="Voornaam" autocomplete="given-name" required></label>
+        <label class="block font-bold">Telefoon<input class="veld font-normal" type="tel" name="Telefoon" autocomplete="tel" required></label>
+      </div>
+      <label class="mt-5 block font-bold">E-mail<input class="veld font-normal" type="email" name="E-mail" autocomplete="email"></label>
+      <label class="mt-5 block font-bold">Bericht<textarea class="veld font-normal" name="Bericht" rows="4"></textarea></label>
+      <button class="knop knop-nacht mt-6 w-full" type="submit">Vraag proefles aan</button>
+      <p class="mt-3 text-[15px] text-grijs">De knop opent je e-mailprogramma met je bericht klaar om te versturen.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-nacht py-12 text-[16px] text-white">
+  <div class="wrap flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-center gap-4">
+      <img src="assets/logo-oud.png" alt="" width="64" height="64" class="h-16 w-16">
+      <span class="font-kop text-[24px] font-extrabold">Oranje wielen</span>
+    </div>
+    <p class="flex flex-col gap-2 sm:flex-row sm:gap-8">
+      <span>KvK 96576057</span>
+      <span>CBR 2184F7</span>
+      <a class="underline underline-offset-4 hover:text-oranje" href="https://www.instagram.com/rijschool_oranjewielen/">Instagram @rijschool_oranjewielen</a>
+    </p>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-[#cfd6e6] bg-white px-4 py-3 lg:hidden">
+  <a class="knop knop-oranje !min-h-[52px] flex-1" href="tel:+31620798999">Bel ons</a>
+  <a class="knop knop-lijn !min-h-[52px] !px-6" href="https://wa.me/31620798999">WhatsApp</a>
+</div>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').open = false));
+  document.getElementById('formulier').addEventListener('submit', e => {
+    e.preventDefault();
+    const tekst = [...new FormData(e.target)].map(([k, v]) => k + ': ' + v).join('\n');
+    location.href = 'mailto:rijschool@oranjewielen.nl?subject=' + encodeURIComponent('Aanvraag gratis proefles') + '&body=' + encodeURIComponent(tekst);
+  });
+</script>
+</body>
+</html>
