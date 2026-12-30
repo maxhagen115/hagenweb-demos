@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>een TUIN van Jerry | Tuinontwerper en hovenier in Amersfoort</title>
+<meta name="description" content="Natuurlijke, weelderige tuinen met hergebruikte materialen. Ontwerp en aanleg door Jerry van Vliet uit Amersfoort.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Libre+Franklin:wght@400;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--groen:#22A612;--diep:#12580B;--geel:#F7C21A;--aub:#33202F;--licht:#E6F3DF;
+  --g:max(20px,calc((100vw - 1280px)/2));--sec:72px}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Franklin',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--aub);background:#fff;overflow-x:hidden}
+body :is(h1,h2,h3){font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;line-height:.95;text-wrap:balance}
+body h1{font-size:clamp(3.5rem,8vw,7.5rem)}
+body h2{font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:28px}
+body h3{font-size:2rem;font-weight:400}
+p{max-width:62ch}
+a:focus-visible{outline:3px solid var(--aub);outline-offset:3px}
+.donker a:focus-visible,.bar a:focus-visible{outline-color:var(--geel)}
+.wrap{max-width:calc(1280px + 40px);margin:0 auto;padding-left:20px;padding-right:20px}
+.sec{padding-top:var(--sec);padding-bottom:var(--sec)}
+.merk{font-family:'Covered By Your Grace',cursive;font-size:clamp(28px,7.5vw,34px);line-height:1;white-space:nowrap}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 28px;background:var(--geel);color:var(--aub);font-weight:700;font-size:18px;text-align:center;line-height:1.3}
+.knop:hover{background:var(--aub);color:#fff}
+.knop.aub{background:var(--aub);color:#fff}
+.knop.aub:hover{background:#fff;color:var(--aub)}
+.foto{display:block;width:100%;height:100%;object-fit:cover}
+.tegel{position:absolute;display:block}
+
+/* hero */
+.hero-beeld{position:relative;height:max(170px,24svh)}
+.hero-beeld .snede{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 100%,37.5% 100%,37.5% 83%,25% 83%,25% 66%,12.5% 66%,12.5% 83%,0 83%)}
+.hero-beeld .t1{left:12.5%;top:83%;width:12.5%;height:17%;background:var(--geel)}
+.hero-beeld .t2{display:none}
+.hero-tekst{padding:20px 20px 56px}
+
+.trap-rechts{clip-path:polygon(0 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,100% 87.5%,100% 100%,0 100%)}
+.trap-hoek{clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,20% 82%,10% 82%,10% 64%,0 64%)}
+.trap-links{clip-path:polygon(25% 0,100% 0,100% 100%,0 100%,0 50%,12.5% 50%,12.5% 16.67%,25% 16.67%)}
+
+.ruil{display:grid;gap:8px;padding:22px 0;border-top:2px solid rgba(51,32,47,.18)}
+.ruil i{width:24px;height:24px;background:var(--groen)}
+.dienst{padding:28px 0;border-top:2px solid rgba(51,32,47,.18)}
+.kaders{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+.kaders>:first-child{grid-column:1/-1}
+.kader{position:relative;background:var(--groen)}
+.kader img{filter:grayscale(1) brightness(2) contrast(.9)}
+.kader.met::after{content:"";position:absolute;inset:0;background:var(--groen);mix-blend-mode:multiply}
+.stap{display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:center;margin-bottom:20px}
+.stap b{display:grid;place-items:center;width:48px;height:48px;background:var(--groen);font:900 30px/1 'Londrina Solid',sans-serif;color:var(--aub)}
+.mobielbalk{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--geel)}
+.mobielbalk a{display:flex;min-height:48px;align-items:center;justify-content:center;font-weight:700}
+.mobielbalk.weg{display:none}
+
+@media (min-width:768px){.kaders{grid-template-columns:2fr 1fr 1fr;grid-auto-rows:260px}.kaders>:first-child{grid-column:auto}.ruil{grid-template-columns:1fr 24px 1fr;gap:20px;align-items:center}}
+@media (max-width:1023px){body{padding-bottom:78px}}
+@media (min-width:1024px){
+  :root{--sec:120px;--g:max(40px,calc((100vw - 1280px)/2));--w:min(1280px,calc(100vw - 80px))}
+  .wrap{max-width:calc(1280px + 80px);padding-left:40px;padding-right:40px}
+  .mobielbalk{display:none}
+  .hero{display:grid;grid-template-columns:var(--g) calc(var(--w)*5/12) minmax(0,1fr);align-items:center}
+  .hero-beeld{grid-column:3;grid-row:1;height:auto;aspect-ratio:4/3}
+  .hero-tekst{grid-column:2;grid-row:1;padding:24px 24px 24px 0}
+  .hero-beeld .snede{clip-path:polygon(25% 0,100% 0,100% 100%,0 100%,0 83.33%,12.5% 83.33%,12.5% 66.67%,0 66.67%,0 50%,12.5% 50%,12.5% 16.67%,25% 16.67%)}
+  .hero-beeld .tegel{display:block;width:12.5%;height:16.67%}
+  .hero-beeld .t1{left:0;top:0;background:var(--groen)}
+  .hero-beeld .t2{left:0;top:66.67%;background:var(--geel)}
+  body .hero h1{font-size:clamp(4rem,7.4vw,7.25rem)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-beeld .tegel{animation:kantel .6s ease-out both;transform-origin:left bottom}
+  .hero-beeld .t2{animation-delay:.15s}
+}
+@keyframes kantel{from{transform:perspective(400px) rotateX(75deg)}to{transform:none}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="bar text-[14px] leading-snug text-white" style="background:var(--diep)">
+  <p class="wrap py-2" style="max-width:calc(1280px + 80px)">Demo voor een TUIN van Jerry - Duurzaam &amp; Ecologisch Hoveniersbedrijf, Amersfoort eo., gemaakt door <a class="underline font-semibold" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="wrap flex items-center justify-between py-3 lg:py-5">
+  <a href="#top" class="flex items-center gap-3"><img src="assets/logo-oud.png" alt="" width="32" height="32"><span class="merk">een TUIN van Jerry</span></a>
+  <nav class="hidden lg:flex gap-9 text-[16px] font-semibold">
+    <a class="hover:underline underline-offset-8" href="#ontwerp">Ontwerp en aanleg</a>
+    <a class="hover:underline underline-offset-8" href="#hergebruik">Hergebruik</a>
+    <a class="hover:underline underline-offset-8" href="#over">Over Jerry</a>
+    <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-beeld">
+    <div class="snede"><img class="foto" style="object-position:60% 50%" src="assets/stock-02.jpg" alt="Graspad tussen volle borders met stokrozen en een oude boom"></div>
+    <span class="tegel t1" aria-hidden="true"></span><span class="tegel t2" aria-hidden="true"></span>
+  </div>
+  <div class="hero-tekst">
+    <p class="font-semibold text-[16px] lg:text-[18px] mb-2 lg:mb-4">Tuinontwerper en hovenier in Amersfoort</p>
+    <h1>Tegels eruit, leven erin.</h1>
+    <p class="mt-3 lg:mt-6 text-[16px] leading-normal lg:text-[18px] lg:leading-relaxed">Ik ben Jerry van Vliet. Ik ontwerp en maak weelderige, natuurlijke tuinen waar in elk seizoen iets te beleven valt. Groot of klein, en altijd een tikje eigenwijs.</p>
+    <a id="herocta" class="knop mt-4 lg:mt-8 w-full sm:w-auto" href="mailto:tuin@jerryvanvliet.nl?subject=Mijn%20tuin&amp;body=Woonplaats%3A%0D%0A%0D%0AZo%20ligt%20de%20tuin%20erbij%3A%0D%0A%0D%0ADit%20wil%20ik%20graag%3A%0D%0A">Mail Jerry over je tuin</a>
+    <p class="mt-3 text-[16px] font-semibold"><span aria-hidden="true" style="color:var(--geel)">★★★★★</span> 5 sterren op Google, uit 12 reviews</p>
+  </div>
+</section>
+
+<section id="hergebruik" class="mt-4 lg:mt-36" style="background:var(--licht)">
+  <div class="wrap sec grid lg:grid-cols-12 gap-x-8 gap-y-10">
+    <div class="lg:col-span-7">
+      <h2>Wat er al ligt, mag blijven meedoen.</h2>
+      <p class="mb-10">Oud materiaal heeft karakter. En wat ik kan hergebruiken, hoeft niet nieuw gemaakt of aangevoerd te worden. Dat houdt de voetafdruk van je tuin laag.</p>
+      <div class="ruil"><h3>Klinkers van 100 jaar oud</h3><i aria-hidden="true"></i><h3 style="font-weight:900">Regenwater dat de grond in zakt</h3></div>
+      <div class="ruil"><h3>Een eikenhouten tv-meubel</h3><i aria-hidden="true"></i><h3 style="font-weight:900">Een zitje in een stadstuin</h3></div>
+      <div class="ruil"><h3>Gebakken waaltjes en Marktplaatstegels</h3><i aria-hidden="true"></i><h3 style="font-weight:900">Een terras in zon en schaduw</h3></div>
+    </div>
+    <div class="lg:col-start-9 lg:col-span-4 aspect-[4/3] lg:aspect-[3/4] self-start lg:-mt-[200px]">
+      <img class="foto" style="object-position:55% 50%" src="assets/stock-10.jpg" alt="Oude stenen plantenbak tussen flagstones en bloemen" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="ontwerp" class="wrap sec">
+  <h2>Van eerste schets tot laatste plant.</h2>
+  <div class="grid lg:grid-cols-12 gap-x-8">
+    <div class="lg:col-span-7">
+      <div class="dienst"><h3 class="!text-[2.75rem] !font-black mb-3">Tuinontwerp</h3><p class="text-[20px]">Maatwerk, van een compacte stadstuin tot een heel perceel. Ik teken een tuin die past bij je huis, de omgeving en hoe jij hem wilt gebruiken.</p></div>
+      <div class="dienst"><h3 class="!text-[2.75rem] !font-black mb-3">Aanleg</h3><p class="text-[20px]">Je hebt één aanspreekpunt. Meestal werk ik alleen en waar het nodig is haal ik er vakmensen bij. Ook voor een kleinere klus kun je me vragen.</p></div>
+    </div>
+    <div class="lg:col-start-9 lg:col-span-4 text-[16px]">
+      <div class="dienst"><h3 class="mb-2">Timmerwerk</h3><p>Ik hou van hout: pergola's, vlonders, schuren, tuinkasten, plantenbakken en boomhutten.</p></div>
+      <div class="dienst"><h3 class="mb-2">Onderhoud</h3><p>Voor particulieren snoei ik en maai ik het ruigere werk. Daarnaast beheer ik groen voor een VvE en voor de gemeente Nieuwegein.</p></div>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-12 gap-x-8 mt-10">
+    <div class="trap-hoek lg:col-start-4 lg:col-span-9 aspect-[4/3] md:aspect-video"><img class="foto" style="object-position:70% 50%" src="assets/stock-07.jpg" alt="Snoeien met een heggenschaar" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="donker text-white" style="background:var(--diep)">
+  <div class="wrap sec">
+    <h2>Een tuin waar het zoemt, fladdert en ruikt.</h2>
+    <div class="grid lg:grid-cols-12 gap-x-8 gap-y-10 items-center mt-10">
+      <div class="trap-rechts aspect-square lg:col-span-6"><img class="foto" style="object-position:20% 60%;filter:brightness(1.15) contrast(1.15) saturate(1.2)" src="assets/stock-05.jpg" alt="Grote hostabladeren en siergras langs een gazon" loading="lazy"></div>
+      <div class="lg:col-start-8 lg:col-span-5 space-y-8 text-[20px]">
+        <p><strong class="block">Vogels en insecten</strong>Beplanting in lagen geeft ze elk een eigen plek. Met water erbij komen ze drinken en badderen.</p>
+        <p><strong class="block">Hitte</strong>Meer groen houdt het koeler, ook op een dak of balkon.</p>
+        <p><strong class="block">Regen</strong>Ik koppel hemelwater af en laat het in je eigen tuin in de bodem trekken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap py-16 lg:py-20">
+  <h3 class="!font-black mb-2">Hier komen jullie eigen foto's</h3>
+  <p class="text-[16px] mb-6">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+  <div class="kaders">
+    <div class="kader met"><img class="foto" style="object-position:40% 50%" src="assets/stock-12.jpg" alt="" loading="lazy"></div>
+    <div class="kader"></div>
+    <div class="kader met"><img class="foto" style="object-position:20% 50%" src="assets/stock-01.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="over" style="background:var(--licht)">
+  <div class="wrap sec grid lg:grid-cols-12 gap-x-8 gap-y-12">
+    <div class="lg:col-span-6">
+      <h2>Liever buiten dan binnen.</h2>
+      <p class="mb-4">Ik zit 25 jaar in het hoveniersvak. Naast mijn opleiding heb ik het vooral in de praktijk en op gevoel geleerd.</p>
+      <p>Ik hou van wandelen, fotograferen, lekkere koffie en goede muziek. Een bui houdt me niet binnen, en aan een schram meer of minder ben ik gewend.</p>
+    </div>
+    <ol class="lg:col-start-8 lg:col-span-5 self-center font-semibold">
+      <li class="stap"><b>1</b>Kennismaken: je wensen en de plek</li>
+      <li class="stap"><b>2</b>Ontwerp en beplantingsplan</li>
+      <li class="stap"><b>3</b>Aanleg</li>
+      <li class="stap"><b>4</b>Onderhoud, als je dat wilt</li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="relative" style="background:var(--geel)">
+  <div class="wrap sec">
+    <div class="lg:w-[46%]">
+      <h2>Vertel eens over je tuin.</h2>
+      <p class="mb-8">Mail me waar je woont, hoe je tuin er nu bij ligt en wat je ermee wilt.</p>
+      <a class="knop aub w-full sm:w-auto" href="mailto:tuin@jerryvanvliet.nl?subject=Mijn%20tuin&amp;body=Woonplaats%3A%0D%0A%0D%0AZo%20ligt%20de%20tuin%20erbij%3A%0D%0A%0D%0ADit%20wil%20ik%20graag%3A%0D%0A">Mail Jerry over je tuin</a>
+      <p class="mt-3"><a class="underline font-semibold" href="mailto:tuin@jerryvanvliet.nl">tuin@jerryvanvliet.nl</a></p>
+      <div class="grid sm:grid-cols-2 gap-8 mt-12 text-[16px]">
+        <div><strong>Adres</strong><p>Beukstraat 42<br>3812 MK Amersfoort</p></div>
+        <div><strong>Openingstijden</strong><p>Ma t/m do 08:00-20:30<br>Vr 08:00-17:00<br>Za en zo gesloten</p></div>
+        <div class="sm:col-span-2"><strong>Werkgebied</strong><p>Amersfoort, Soest, Hilversum, het Gooi, de Utrechtse Heuvelrug en omgeving.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="trap-links aspect-[4/3] lg:aspect-auto lg:absolute lg:top-0 lg:bottom-0 lg:right-0 lg:left-1/2"><img class="foto" style="object-position:60% 50%" src="assets/stock-09.jpg" alt="Gele tuinstoelen voor een muur van klimop"></div>
+</section>
+</main>
+
+<footer class="wrap py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[16px]">
+  <span class="merk">een TUIN van Jerry</span>
+  <a class="underline" href="mailto:tuin@jerryvanvliet.nl">tuin@jerryvanvliet.nl</a>
+  <span>Beukstraat 42, 3812 MK Amersfoort</span>
+</footer>
+
+<div class="mobielbalk" id="balk"><a href="mailto:tuin@jerryvanvliet.nl?subject=Mijn%20tuin&amp;body=Woonplaats%3A%0D%0A%0D%0AZo%20ligt%20de%20tuin%20erbij%3A%0D%0A%0D%0ADit%20wil%20ik%20graag%3A%0D%0A">Mail Jerry</a></div>
+<script>
+if('IntersectionObserver' in window){
+  const zicht=new Set(),balk=document.getElementById('balk');
+  const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zicht.add(e.target):zicht.delete(e.target));balk.classList.toggle('weg',zicht.size>0)});
+  o.observe(document.getElementById('herocta'));o.observe(document.getElementById('contact'));
+}
+</script>
+</body>
+</html>
