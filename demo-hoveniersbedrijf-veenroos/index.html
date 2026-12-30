@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoveniersbedrijf Veenroos | Hovenier in Amersfoort</title>
+<meta name="description" content="Hovenier in Amersfoort voor tuinontwerp, sierbestrating, onderhoud, vijvers, bomen en erfafscheidingen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23CF2A27'/%3E%3Cpath d='M12 16h11l9 25 9-25h11L37 50H27z' fill='%23fff'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Hepta+Slab:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--groen:#0B3D2E;--limoen:#7DBA2F;--rood:#CF2A27;--mist:#EAF1E6;--tekst:#2B3B34;--in:64px}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;font-size:18px;line-height:1.6;color:var(--tekst);background:#fff}
+.slab,.h1,.h2,.h3{font-family:'Hepta Slab',serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:var(--groen)}
+.h1{font-size:clamp(2.5rem,5vw,4.5rem)}
+.h2{font-size:clamp(1.9rem,3.2vw,2.9rem);text-wrap:balance}
+.h3{font-size:1.5rem;line-height:1.2}
+.maat{max-width:62ch}
+.wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sec{padding-top:72px;padding-bottom:72px}
+.mist{background:var(--mist)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--groen);outline-offset:3px}
+.donker a:focus-visible{outline-color:#fff}
+.link{color:var(--groen);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{text-decoration-thickness:4px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:4px;background:var(--limoen);color:var(--groen);font-weight:600;font-size:1.125rem}
+.knop:hover{background:var(--groen);color:#fff}
+.knop:active{transform:translateY(1px)}
+img{display:block;width:100%;object-fit:cover}
+
+/* halfsteensverband: fotoranden verspringen in 6 rijen */
+.v-links,.v-rechts,.v-onder,.v-boven{--in:28px}
+.v-boven{clip-path:polygon(0 0,16.667% 0,16.667% var(--in),33.333% var(--in),33.333% 0,50% 0,50% var(--in),66.667% var(--in),66.667% 0,83.333% 0,83.333% var(--in),100% var(--in),100% 100%,0 100%)}
+.v-onder{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--in)),83.333% calc(100% - var(--in)),83.333% 100%,66.667% 100%,66.667% calc(100% - var(--in)),50% calc(100% - var(--in)),50% 100%,33.333% 100%,33.333% calc(100% - var(--in)),16.667% calc(100% - var(--in)),16.667% 100%,0 100%)}
+.v-rechts{clip-path:polygon(0 0,100% 0,100% 16.667%,calc(100% - var(--in)) 16.667%,calc(100% - var(--in)) 33.333%,100% 33.333%,100% 50%,calc(100% - var(--in)) 50%,calc(100% - var(--in)) 66.667%,100% 66.667%,100% 83.333%,calc(100% - var(--in)) 83.333%,calc(100% - var(--in)) 100%,0 100%)}
+.v-links{clip-path:polygon(0 0,100% 0,100% 100%,var(--in) 100%,var(--in) 83.333%,0 83.333%,0 66.667%,var(--in) 66.667%,var(--in) 50%,0 50%,0 33.333%,var(--in) 33.333%,var(--in) 16.667%,0 16.667%)}
+
+.patroon svg{display:block;width:100%;height:auto}
+.patroon + .patroon{margin-top:40px}
+.keuze{display:none}
+.js .keuze{display:block}
+.js .patroon{display:none}
+.js .patroon.actief{display:block;margin-top:0}
+.js .patroon figcaption{display:none}
+.keuze button{display:block;width:100%;text-align:left;padding:18px 0 18px 24px;border-left:6px solid #d5e0d1}
+.keuze button:hover{border-left-color:#A9BFAE}
+.keuze button[aria-pressed="true"]{border-left-color:var(--groen)}
+.leg rect{animation:leg .35s ease-out backwards;animation-delay:var(--d)}
+@keyframes leg{from{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.leg rect{animation:none}html{scroll-behavior:auto}}
+
+.voorbeeld{position:relative;height:180px;background:var(--groen);isolation:isolate}
+.voorbeeld img{height:100%;filter:grayscale(1) brightness(1.5)}
+.voorbeeld::after{content:"";position:absolute;inset:0;background:var(--groen);mix-blend-mode:multiply;opacity:.68}
+.veld{display:block;width:100%;border:1px solid #6f857a;border-radius:4px;padding:12px 14px;margin-top:6px;background:#fff}
+.label{display:block;font-weight:600;color:var(--groen)}
+.trap{clip-path:polygon(0 0,16.667% 0,16.667% 24px,33.333% 24px,33.333% 0,50% 0,50% 24px,66.667% 24px,66.667% 0,83.333% 0,83.333% 24px,100% 24px,100% 100%,0 100%)}
+
+@media (min-width:1024px){
+  .sec{padding-top:112px;padding-bottom:112px}
+  .v-links,.v-rechts,.v-onder{--in:64px}
+  .hero{min-height:min(760px,calc(100svh - 128px));grid-template-columns:5fr 7fr}
+  .hero .hero-tekst{padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:8px}
+  .hero .h1{font-size:clamp(2.5rem,4.5vw,4.5rem)}
+  .hero-foto{position:relative}
+  .hero-foto img{position:absolute;inset:0;height:100%;--in:64px;clip-path:polygon(0 0,100% 0,100% 100%,var(--in) 100%,var(--in) 83.333%,0 83.333%,0 66.667%,var(--in) 66.667%,var(--in) 50%,0 50%,0 33.333%,var(--in) 33.333%,var(--in) 16.667%,0 16.667%)}
+  .voorbeeld{height:260px}
+}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] md:pb-0">
+
+<div class="donker bg-[#0B3D2E] text-white text-center text-sm leading-snug px-4 py-2">Demo voor Hoveniersbedrijf Veenroos, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="wrap flex items-center justify-between gap-4 h-[88px]">
+  <a href="#top" class="leading-none">
+    <span class="slab block text-[2rem]" style="color:var(--rood)">Veenroos</span>
+    <span class="block text-[.95rem] font-medium text-[#0B3D2E] mt-1">Hoveniersbedrijf</span>
+  </a>
+  <nav class="hidden md:flex gap-9 font-medium text-[#0B3D2E]" aria-label="Hoofdmenu">
+    <a class="hover:underline underline-offset-8" href="#ontwerp">Ontwerp</a>
+    <a class="hover:underline underline-offset-8" href="#bestrating">Bestrating</a>
+    <a class="hover:underline underline-offset-8" href="#onderhoud">Onderhoud</a>
+    <a class="hover:underline underline-offset-8" href="#contact">Contact</a>
+  </nav>
+  <a class="link whitespace-nowrap" href="tel:+31651671707">06 51671707</a>
+</header>
+
+<main id="top">
+<section class="hero grid">
+  <div class="hero-tekst flex flex-col justify-center px-6 pt-6 pb-10 lg:py-12 lg:pr-10">
+    <p class="font-semibold text-[#0B3D2E] mb-4">Hovenier in Amersfoort</p>
+    <h1 class="h1">Eerst de schets, dan pas de schop.</h1>
+    <p class="mt-6 max-w-[40ch]">U ziet op tekening hoe uw tuin wordt. Pas daarna gaan wij aan het werk, van het eerste straatwerk tot de laatste plant.</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a class="knop" href="tel:+31651671707">Bel 06 51671707</a>
+      <a class="link" href="#contact">Offerte aanvragen</a>
+    </div>
+    <p class="mt-8 text-base">4,6 op Google, uit 26 reviews</p>
+  </div>
+  <div class="hero-foto">
+    <img class="v-boven aspect-[4/3] lg:aspect-auto" src="assets/stock-04.jpg" alt="Graspad tussen volle borders met bloemen en een boom" style="object-position:45% 60%">
+  </div>
+</section>
+
+<section id="ontwerp" class="mist sec">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+    <div class="lg:col-span-5">
+      <img class="v-rechts aspect-[4/5]" src="assets/stock-07.jpg" alt="Tuin met border, boom en stapstenen in het gazon" style="object-position:12% 100%" loading="lazy">
+    </div>
+    <div class="lg:col-span-7 lg:pl-8">
+      <h2 class="h2">Weten waar u ja tegen zegt</h2>
+      <ol class="mt-10 maat">
+        <li class="grid grid-cols-[56px_1fr] py-6 border-t border-[#0B3D2E]/25"><span class="slab text-4xl" aria-hidden="true">1</span><div><h3 class="h3">Op locatie</h3><p class="mt-2">We bekijken samen wat er kan, en zeggen eerlijk wat niet kan.</p></div></li>
+        <li class="grid grid-cols-[56px_1fr] py-6 border-t border-[#0B3D2E]/25"><span class="slab text-4xl" aria-hidden="true">2</span><div><h3 class="h3">De schets</h3><p class="mt-2">U ziet vooraf hoe de tuin eruit komt te zien.</p></div></li>
+        <li class="grid grid-cols-[56px_1fr] py-6 border-y border-[#0B3D2E]/25"><span class="slab text-4xl" aria-hidden="true">3</span><div><h3 class="h3">De aanleg</h3><p class="mt-2">We leggen de tuin aan volgens de tekening.</p></div></li>
+      </ol>
+      <p class="mt-8 maat">Ook aan later denken we: een boom krijgt een plek waar hij u over een paar jaar niet alle zon afneemt.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bestrating" class="sec">
+  <div class="wrap">
+    <h2 class="h2">Het patroon maakt de bestrating sterk</h2>
+    <p class="mt-6 maat">Het verband waarin de stenen liggen bepaalt hoe het eruitziet en hoe stevig het is. Een oprit vraagt daarbij meer dan een terras.</p>
+    <div class="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-16 items-start">
+      <div class="lg:col-span-7">
+        <figure class="patroon actief" data-p="half"><svg viewBox="0 0 700 520" role="img" aria-label="Legpatroon halfsteensverband"><rect x="-97.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:0ms"/><rect x="2.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:9ms"/><rect x="102.5" y="487.5" width="95" height="45" fill="#A9BFAE" style="--d:18ms"/><rect x="202.5" y="487.5" width="95" height="45" fill="#2F5D4A" style="--d:27ms"/><rect x="302.5" y="487.5" width="95" height="45" fill="#2F5D4A" style="--d:36ms"/><rect x="402.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:45ms"/><rect x="502.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:54ms"/><rect x="602.5" y="487.5" width="95" height="45" fill="#A9BFAE" style="--d:63ms"/><rect x="702.5" y="487.5" width="95" height="45" fill="#2F5D4A" style="--d:72ms"/><rect x="-47.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:81ms"/><rect x="52.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:90ms"/><rect x="152.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:99ms"/><rect x="252.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:108ms"/><rect x="352.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:117ms"/><rect x="452.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:126ms"/><rect x="552.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:135ms"/><rect x="652.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:144ms"/><rect x="-97.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:153ms"/><rect x="2.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:162ms"/><rect x="102.5" y="387.5" width="95" height="45" fill="#A9BFAE" style="--d:171ms"/><rect x="202.5" y="387.5" width="95" height="45" fill="#0B3D2E" style="--d:180ms"/><rect x="302.5" y="387.5" width="95" height="45" fill="#0B3D2E" style="--d:189ms"/><rect x="402.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:198ms"/><rect x="502.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:207ms"/><rect x="602.5" y="387.5" width="95" height="45" fill="#A9BFAE" style="--d:216ms"/><rect x="702.5" y="387.5" width="95" height="45" fill="#0B3D2E" style="--d:225ms"/><rect x="-47.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:234ms"/><rect x="52.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:243ms"/><rect x="152.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:252ms"/><rect x="252.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:261ms"/><rect x="352.5" y="337.5" width="95" height="45" fill="#A9BFAE" style="--d:270ms"/><rect x="452.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:279ms"/><rect x="552.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:288ms"/><rect x="652.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:297ms"/><rect x="-97.5" y="287.5" width="95" height="45" fill="#2F5D4A" style="--d:306ms"/><rect x="2.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:315ms"/><rect x="102.5" y="287.5" width="95" height="45" fill="#A9BFAE" style="--d:324ms"/><rect x="202.5" y="287.5" width="95" height="45" fill="#2F5D4A" style="--d:333ms"/><rect x="302.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:342ms"/><rect x="402.5" y="287.5" width="95" height="45" fill="#7DBA2F" style="--d:351ms"/><rect x="502.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:360ms"/><rect x="602.5" y="287.5" width="95" height="45" fill="#A9BFAE" style="--d:369ms"/><rect x="702.5" y="287.5" width="95" height="45" fill="#2F5D4A" style="--d:378ms"/><rect x="-47.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:387ms"/><rect x="52.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:396ms"/><rect x="152.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:405ms"/><rect x="252.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:414ms"/><rect x="352.5" y="237.5" width="95" height="45" fill="#A9BFAE" style="--d:423ms"/><rect x="452.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:432ms"/><rect x="552.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:441ms"/><rect x="652.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:450ms"/><rect x="-97.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:459ms"/><rect x="2.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:468ms"/><rect x="102.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:477ms"/><rect x="202.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:486ms"/><rect x="302.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:495ms"/><rect x="402.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:504ms"/><rect x="502.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:513ms"/><rect x="602.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:522ms"/><rect x="702.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:531ms"/><rect x="-47.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:540ms"/><rect x="52.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:549ms"/><rect x="152.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:558ms"/><rect x="252.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:567ms"/><rect x="352.5" y="137.5" width="95" height="45" fill="#A9BFAE" style="--d:576ms"/><rect x="452.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:585ms"/><rect x="552.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:594ms"/><rect x="652.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:603ms"/><rect x="-97.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:612ms"/><rect x="2.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:621ms"/><rect x="102.5" y="87.5" width="95" height="45" fill="#A9BFAE" style="--d:630ms"/><rect x="202.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:639ms"/><rect x="302.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:648ms"/><rect x="402.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:657ms"/><rect x="502.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:666ms"/><rect x="602.5" y="87.5" width="95" height="45" fill="#A9BFAE" style="--d:675ms"/><rect x="702.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:684ms"/><rect x="-47.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:693ms"/><rect x="52.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:702ms"/><rect x="152.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:711ms"/><rect x="252.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:720ms"/><rect x="352.5" y="37.5" width="95" height="45" fill="#A9BFAE" style="--d:729ms"/><rect x="452.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:738ms"/><rect x="552.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:747ms"/><rect x="652.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:756ms"/><rect x="-97.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:765ms"/><rect x="2.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:774ms"/><rect x="102.5" y="-12.5" width="95" height="45" fill="#A9BFAE" style="--d:783ms"/><rect x="202.5" y="-12.5" width="95" height="45" fill="#2F5D4A" style="--d:792ms"/><rect x="302.5" y="-12.5" width="95" height="45" fill="#2F5D4A" style="--d:801ms"/><rect x="402.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:810ms"/><rect x="502.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:819ms"/><rect x="602.5" y="-12.5" width="95" height="45" fill="#A9BFAE" style="--d:828ms"/><rect x="702.5" y="-12.5" width="95" height="45" fill="#2F5D4A" style="--d:837ms"/></svg><figcaption class="mt-3"><strong>Halfsteensverband.</strong> Rustig en tijdloos, mooi voor een terras of pad.</figcaption></figure>
+<figure class="patroon" data-p="keper"><svg viewBox="0 0 700 520" role="img" aria-label="Legpatroon keperverband"><g transform="translate(350 260) rotate(45)"><rect x="-97.5" y="502.5" width="95" height="45" fill="#2F5D4A" style="--d:0ms"/><rect x="2.5" y="402.5" width="95" height="45" fill="#A9BFAE" style="--d:8ms"/><rect x="102.5" y="302.5" width="95" height="45" fill="#A9BFAE" style="--d:15ms"/><rect x="202.5" y="202.5" width="95" height="45" fill="#2F5D4A" style="--d:22ms"/><rect x="302.5" y="102.5" width="95" height="45" fill="#0B3D2E" style="--d:30ms"/><rect x="402.5" y="2.5" width="95" height="45" fill="#2F5D4A" style="--d:38ms"/><rect x="-47.5" y="402.5" width="45" height="95" fill="#A9BFAE" style="--d:45ms"/><rect x="52.5" y="302.5" width="45" height="95" fill="#2F5D4A" style="--d:52ms"/><rect x="152.5" y="202.5" width="45" height="95" fill="#0B3D2E" style="--d:60ms"/><rect x="252.5" y="102.5" width="45" height="95" fill="#2F5D4A" style="--d:68ms"/><rect x="352.5" y="2.5" width="45" height="95" fill="#A9BFAE" style="--d:75ms"/><rect x="452.5" y="-97.5" width="45" height="95" fill="#A9BFAE" style="--d:82ms"/><rect x="-147.5" y="452.5" width="95" height="45" fill="#A9BFAE" style="--d:90ms"/><rect x="-47.5" y="352.5" width="95" height="45" fill="#0B3D2E" style="--d:98ms"/><rect x="52.5" y="252.5" width="95" height="45" fill="#0B3D2E" style="--d:105ms"/><rect x="152.5" y="152.5" width="95" height="45" fill="#A9BFAE" style="--d:112ms"/><rect x="252.5" y="52.5" width="95" height="45" fill="#2F5D4A" style="--d:120ms"/><rect x="352.5" y="-47.5" width="95" height="45" fill="#A9BFAE" style="--d:128ms"/><rect x="-97.5" y="352.5" width="45" height="95" fill="#2F5D4A" style="--d:135ms"/><rect x="2.5" y="252.5" width="45" height="95" fill="#0B3D2E" style="--d:142ms"/><rect x="102.5" y="152.5" width="45" height="95" fill="#A9BFAE" style="--d:150ms"/><rect x="202.5" y="52.5" width="45" height="95" fill="#0B3D2E" style="--d:158ms"/><rect x="302.5" y="-47.5" width="45" height="95" fill="#2F5D4A" style="--d:165ms"/><rect x="402.5" y="-147.5" width="45" height="95" fill="#2F5D4A" style="--d:172ms"/><rect x="-197.5" y="402.5" width="95" height="45" fill="#A9BFAE" style="--d:180ms"/><rect x="-97.5" y="302.5" width="95" height="45" fill="#0B3D2E" style="--d:188ms"/><rect x="2.5" y="202.5" width="95" height="45" fill="#0B3D2E" style="--d:195ms"/><rect x="102.5" y="102.5" width="95" height="45" fill="#A9BFAE" style="--d:202ms"/><rect x="202.5" y="2.5" width="95" height="45" fill="#2F5D4A" style="--d:210ms"/><rect x="302.5" y="-97.5" width="95" height="45" fill="#A9BFAE" style="--d:218ms"/><rect x="-247.5" y="352.5" width="95" height="45" fill="#2F5D4A" style="--d:225ms"/><rect x="-147.5" y="302.5" width="45" height="95" fill="#A9BFAE" style="--d:232ms"/><rect x="-147.5" y="252.5" width="95" height="45" fill="#A9BFAE" style="--d:240ms"/><rect x="-47.5" y="202.5" width="45" height="95" fill="#2F5D4A" style="--d:248ms"/><rect x="-47.5" y="152.5" width="95" height="45" fill="#A9BFAE" style="--d:255ms"/><rect x="52.5" y="102.5" width="45" height="95" fill="#0B3D2E" style="--d:262ms"/><rect x="52.5" y="52.5" width="95" height="45" fill="#2F5D4A" style="--d:270ms"/><rect x="152.5" y="2.5" width="45" height="95" fill="#2F5D4A" style="--d:278ms"/><rect x="152.5" y="-47.5" width="95" height="45" fill="#0B3D2E" style="--d:285ms"/><rect x="252.5" y="-97.5" width="45" height="95" fill="#A9BFAE" style="--d:292ms"/><rect x="252.5" y="-147.5" width="95" height="45" fill="#2F5D4A" style="--d:300ms"/><rect x="352.5" y="-197.5" width="45" height="95" fill="#A9BFAE" style="--d:308ms"/><rect x="-197.5" y="252.5" width="45" height="95" fill="#0B3D2E" style="--d:315ms"/><rect x="-97.5" y="152.5" width="45" height="95" fill="#A9BFAE" style="--d:322ms"/><rect x="2.5" y="52.5" width="45" height="95" fill="#2F5D4A" style="--d:330ms"/><rect x="102.5" y="-47.5" width="45" height="95" fill="#A9BFAE" style="--d:338ms"/><rect x="202.5" y="-147.5" width="45" height="95" fill="#0B3D2E" style="--d:345ms"/><rect x="302.5" y="-247.5" width="45" height="95" fill="#0B3D2E" style="--d:352ms"/><rect x="-297.5" y="302.5" width="95" height="45" fill="#0B3D2E" style="--d:360ms"/><rect x="-197.5" y="202.5" width="95" height="45" fill="#2F5D4A" style="--d:368ms"/><rect x="-97.5" y="102.5" width="95" height="45" fill="#2F5D4A" style="--d:375ms"/><rect x="2.5" y="2.5" width="95" height="45" fill="#0B3D2E" style="--d:382ms"/><rect x="102.5" y="-97.5" width="95" height="45" fill="#A9BFAE" style="--d:390ms"/><rect x="202.5" y="-197.5" width="95" height="45" fill="#0B3D2E" style="--d:398ms"/><rect x="-247.5" y="202.5" width="45" height="95" fill="#0B3D2E" style="--d:405ms"/><rect x="-147.5" y="102.5" width="45" height="95" fill="#A9BFAE" style="--d:412ms"/><rect x="-47.5" y="2.5" width="45" height="95" fill="#2F5D4A" style="--d:420ms"/><rect x="52.5" y="-97.5" width="45" height="95" fill="#7DBA2F" style="--d:428ms"/><rect x="152.5" y="-197.5" width="45" height="95" fill="#0B3D2E" style="--d:435ms"/><rect x="252.5" y="-297.5" width="45" height="95" fill="#0B3D2E" style="--d:442ms"/><rect x="-347.5" y="252.5" width="95" height="45" fill="#2F5D4A" style="--d:450ms"/><rect x="-247.5" y="152.5" width="95" height="45" fill="#A9BFAE" style="--d:458ms"/><rect x="-147.5" y="52.5" width="95" height="45" fill="#A9BFAE" style="--d:465ms"/><rect x="-47.5" y="-47.5" width="95" height="45" fill="#2F5D4A" style="--d:472ms"/><rect x="52.5" y="-147.5" width="95" height="45" fill="#0B3D2E" style="--d:480ms"/><rect x="152.5" y="-247.5" width="95" height="45" fill="#2F5D4A" style="--d:488ms"/><rect x="-297.5" y="152.5" width="45" height="95" fill="#A9BFAE" style="--d:495ms"/><rect x="-197.5" y="52.5" width="45" height="95" fill="#2F5D4A" style="--d:502ms"/><rect x="-97.5" y="-47.5" width="45" height="95" fill="#0B3D2E" style="--d:510ms"/><rect x="2.5" y="-147.5" width="45" height="95" fill="#2F5D4A" style="--d:518ms"/><rect x="102.5" y="-247.5" width="45" height="95" fill="#A9BFAE" style="--d:525ms"/><rect x="202.5" y="-347.5" width="45" height="95" fill="#A9BFAE" style="--d:532ms"/><rect x="-397.5" y="202.5" width="95" height="45" fill="#A9BFAE" style="--d:540ms"/><rect x="-297.5" y="102.5" width="95" height="45" fill="#0B3D2E" style="--d:548ms"/><rect x="-197.5" y="2.5" width="95" height="45" fill="#0B3D2E" style="--d:555ms"/><rect x="-97.5" y="-97.5" width="95" height="45" fill="#A9BFAE" style="--d:562ms"/><rect x="2.5" y="-197.5" width="95" height="45" fill="#2F5D4A" style="--d:570ms"/><rect x="102.5" y="-297.5" width="95" height="45" fill="#A9BFAE" style="--d:578ms"/><rect x="-447.5" y="152.5" width="95" height="45" fill="#A9BFAE" style="--d:585ms"/><rect x="-347.5" y="102.5" width="45" height="95" fill="#2F5D4A" style="--d:592ms"/><rect x="-347.5" y="52.5" width="95" height="45" fill="#0B3D2E" style="--d:600ms"/><rect x="-247.5" y="2.5" width="45" height="95" fill="#0B3D2E" style="--d:608ms"/><rect x="-247.5" y="-47.5" width="95" height="45" fill="#0B3D2E" style="--d:615ms"/><rect x="-147.5" y="-97.5" width="45" height="95" fill="#A9BFAE" style="--d:622ms"/><rect x="-147.5" y="-147.5" width="95" height="45" fill="#A9BFAE" style="--d:630ms"/><rect x="-47.5" y="-197.5" width="45" height="95" fill="#0B3D2E" style="--d:638ms"/><rect x="-47.5" y="-247.5" width="95" height="45" fill="#2F5D4A" style="--d:645ms"/><rect x="52.5" y="-297.5" width="45" height="95" fill="#2F5D4A" style="--d:652ms"/><rect x="52.5" y="-347.5" width="95" height="45" fill="#A9BFAE" style="--d:660ms"/><rect x="152.5" y="-397.5" width="45" height="95" fill="#2F5D4A" style="--d:668ms"/><rect x="-397.5" y="52.5" width="45" height="95" fill="#A9BFAE" style="--d:675ms"/><rect x="-297.5" y="-47.5" width="45" height="95" fill="#2F5D4A" style="--d:682ms"/><rect x="-197.5" y="-147.5" width="45" height="95" fill="#0B3D2E" style="--d:690ms"/><rect x="-97.5" y="-247.5" width="45" height="95" fill="#2F5D4A" style="--d:698ms"/><rect x="2.5" y="-347.5" width="45" height="95" fill="#A9BFAE" style="--d:705ms"/><rect x="102.5" y="-447.5" width="45" height="95" fill="#A9BFAE" style="--d:712ms"/><rect x="-497.5" y="102.5" width="95" height="45" fill="#2F5D4A" style="--d:720ms"/><rect x="-397.5" y="2.5" width="95" height="45" fill="#A9BFAE" style="--d:728ms"/><rect x="-297.5" y="-97.5" width="95" height="45" fill="#A9BFAE" style="--d:735ms"/><rect x="-197.5" y="-197.5" width="95" height="45" fill="#2F5D4A" style="--d:742ms"/><rect x="-97.5" y="-297.5" width="95" height="45" fill="#0B3D2E" style="--d:750ms"/><rect x="2.5" y="-397.5" width="95" height="45" fill="#2F5D4A" style="--d:758ms"/><rect x="-447.5" y="2.5" width="45" height="95" fill="#0B3D2E" style="--d:765ms"/><rect x="-347.5" y="-97.5" width="45" height="95" fill="#A9BFAE" style="--d:772ms"/><rect x="-247.5" y="-197.5" width="45" height="95" fill="#2F5D4A" style="--d:780ms"/><rect x="-147.5" y="-297.5" width="45" height="95" fill="#A9BFAE" style="--d:788ms"/><rect x="-47.5" y="-397.5" width="45" height="95" fill="#0B3D2E" style="--d:795ms"/><rect x="52.5" y="-497.5" width="45" height="95" fill="#0B3D2E" style="--d:802ms"/><rect x="-547.5" y="52.5" width="95" height="45" fill="#0B3D2E" style="--d:810ms"/><rect x="-447.5" y="-47.5" width="95" height="45" fill="#2F5D4A" style="--d:818ms"/><rect x="-347.5" y="-147.5" width="95" height="45" fill="#2F5D4A" style="--d:825ms"/><rect x="-247.5" y="-247.5" width="95" height="45" fill="#0B3D2E" style="--d:832ms"/><rect x="-147.5" y="-347.5" width="95" height="45" fill="#A9BFAE" style="--d:840ms"/><rect x="-47.5" y="-447.5" width="95" height="45" fill="#0B3D2E" style="--d:848ms"/><rect x="-497.5" y="-47.5" width="45" height="95" fill="#0B3D2E" style="--d:855ms"/><rect x="-397.5" y="-147.5" width="45" height="95" fill="#A9BFAE" style="--d:862ms"/><rect x="-297.5" y="-247.5" width="45" height="95" fill="#2F5D4A" style="--d:870ms"/><rect x="-197.5" y="-347.5" width="45" height="95" fill="#A9BFAE" style="--d:878ms"/><rect x="-97.5" y="-447.5" width="45" height="95" fill="#0B3D2E" style="--d:885ms"/><rect x="2.5" y="-547.5" width="45" height="95" fill="#0B3D2E" style="--d:892ms"/></g></svg><figcaption class="mt-3"><strong>Keperverband.</strong> Stenen haken in elkaar, geschikt voor een oprit.</figcaption></figure>
+<figure class="patroon" data-p="blok"><svg viewBox="0 0 700 520" role="img" aria-label="Legpatroon blokverband"><rect x="2.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:0ms"/><rect x="102.5" y="487.5" width="95" height="45" fill="#A9BFAE" style="--d:9ms"/><rect x="202.5" y="487.5" width="95" height="45" fill="#2F5D4A" style="--d:18ms"/><rect x="302.5" y="487.5" width="95" height="45" fill="#2F5D4A" style="--d:27ms"/><rect x="402.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:36ms"/><rect x="502.5" y="487.5" width="95" height="45" fill="#0B3D2E" style="--d:45ms"/><rect x="602.5" y="487.5" width="95" height="45" fill="#A9BFAE" style="--d:54ms"/><rect x="2.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:63ms"/><rect x="102.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:72ms"/><rect x="202.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:81ms"/><rect x="302.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:90ms"/><rect x="402.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:99ms"/><rect x="502.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:108ms"/><rect x="602.5" y="437.5" width="95" height="45" fill="#A9BFAE" style="--d:117ms"/><rect x="2.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:126ms"/><rect x="102.5" y="387.5" width="95" height="45" fill="#A9BFAE" style="--d:135ms"/><rect x="202.5" y="387.5" width="95" height="45" fill="#0B3D2E" style="--d:144ms"/><rect x="302.5" y="387.5" width="95" height="45" fill="#0B3D2E" style="--d:153ms"/><rect x="402.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:162ms"/><rect x="502.5" y="387.5" width="95" height="45" fill="#2F5D4A" style="--d:171ms"/><rect x="602.5" y="387.5" width="95" height="45" fill="#A9BFAE" style="--d:180ms"/><rect x="2.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:189ms"/><rect x="102.5" y="337.5" width="95" height="45" fill="#A9BFAE" style="--d:198ms"/><rect x="202.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:207ms"/><rect x="302.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:216ms"/><rect x="402.5" y="337.5" width="95" height="45" fill="#0B3D2E" style="--d:225ms"/><rect x="502.5" y="337.5" width="95" height="45" fill="#2F5D4A" style="--d:234ms"/><rect x="602.5" y="337.5" width="95" height="45" fill="#A9BFAE" style="--d:243ms"/><rect x="2.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:252ms"/><rect x="102.5" y="287.5" width="95" height="45" fill="#A9BFAE" style="--d:261ms"/><rect x="202.5" y="287.5" width="95" height="45" fill="#2F5D4A" style="--d:270ms"/><rect x="302.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:279ms"/><rect x="402.5" y="287.5" width="95" height="45" fill="#7DBA2F" style="--d:288ms"/><rect x="502.5" y="287.5" width="95" height="45" fill="#0B3D2E" style="--d:297ms"/><rect x="602.5" y="287.5" width="95" height="45" fill="#A9BFAE" style="--d:306ms"/><rect x="2.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:315ms"/><rect x="102.5" y="237.5" width="95" height="45" fill="#A9BFAE" style="--d:324ms"/><rect x="202.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:333ms"/><rect x="302.5" y="237.5" width="95" height="45" fill="#2F5D4A" style="--d:342ms"/><rect x="402.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:351ms"/><rect x="502.5" y="237.5" width="95" height="45" fill="#0B3D2E" style="--d:360ms"/><rect x="602.5" y="237.5" width="95" height="45" fill="#A9BFAE" style="--d:369ms"/><rect x="2.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:378ms"/><rect x="102.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:387ms"/><rect x="202.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:396ms"/><rect x="302.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:405ms"/><rect x="402.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:414ms"/><rect x="502.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:423ms"/><rect x="602.5" y="187.5" width="95" height="45" fill="#A9BFAE" style="--d:432ms"/><rect x="2.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:441ms"/><rect x="102.5" y="137.5" width="95" height="45" fill="#A9BFAE" style="--d:450ms"/><rect x="202.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:459ms"/><rect x="302.5" y="137.5" width="95" height="45" fill="#0B3D2E" style="--d:468ms"/><rect x="402.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:477ms"/><rect x="502.5" y="137.5" width="95" height="45" fill="#2F5D4A" style="--d:486ms"/><rect x="602.5" y="137.5" width="95" height="45" fill="#A9BFAE" style="--d:495ms"/><rect x="2.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:504ms"/><rect x="102.5" y="87.5" width="95" height="45" fill="#A9BFAE" style="--d:513ms"/><rect x="202.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:522ms"/><rect x="302.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:531ms"/><rect x="402.5" y="87.5" width="95" height="45" fill="#0B3D2E" style="--d:540ms"/><rect x="502.5" y="87.5" width="95" height="45" fill="#2F5D4A" style="--d:549ms"/><rect x="602.5" y="87.5" width="95" height="45" fill="#A9BFAE" style="--d:558ms"/><rect x="2.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:567ms"/><rect x="102.5" y="37.5" width="95" height="45" fill="#A9BFAE" style="--d:576ms"/><rect x="202.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:585ms"/><rect x="302.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:594ms"/><rect x="402.5" y="37.5" width="95" height="45" fill="#2F5D4A" style="--d:603ms"/><rect x="502.5" y="37.5" width="95" height="45" fill="#0B3D2E" style="--d:612ms"/><rect x="602.5" y="37.5" width="95" height="45" fill="#A9BFAE" style="--d:621ms"/><rect x="2.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:630ms"/><rect x="102.5" y="-12.5" width="95" height="45" fill="#A9BFAE" style="--d:639ms"/><rect x="202.5" y="-12.5" width="95" height="45" fill="#2F5D4A" style="--d:648ms"/><rect x="302.5" y="-12.5" width="95" height="45" fill="#2F5D4A" style="--d:657ms"/><rect x="402.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:666ms"/><rect x="502.5" y="-12.5" width="95" height="45" fill="#0B3D2E" style="--d:675ms"/><rect x="602.5" y="-12.5" width="95" height="45" fill="#A9BFAE" style="--d:684ms"/></svg><figcaption class="mt-3"><strong>Blokverband.</strong> Strak en grafisch, voor plekken die weinig te dragen krijgen.</figcaption></figure>
+      </div>
+      <div class="keuze lg:col-span-5" role="group" aria-label="Kies een legverband">
+        <button type="button" data-p="half" aria-pressed="true"><span class="h3 block">Halfsteensverband</span><span class="block mt-1">Rustig en tijdloos, mooi voor een terras of pad.</span></button>
+        <button type="button" data-p="keper" aria-pressed="false"><span class="h3 block">Keperverband</span><span class="block mt-1">Stenen haken in elkaar, geschikt voor een oprit.</span></button>
+        <button type="button" data-p="blok" aria-pressed="false"><span class="h3 block">Blokverband</span><span class="block mt-1">Strak en grafisch, voor plekken die weinig te dragen krijgen.</span></button>
+      </div>
+    </div>
+    <img class="v-onder mt-20 aspect-[4/3] md:aspect-[21/9]" src="assets/stock-05.jpg" alt="Ruim terras met grote tegels langs een begroeide muur" style="object-position:50% 75%" loading="lazy">
+    <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
+      <div><h3 class="h3">Een stevige fundering</h3><p class="mt-3 maat">Wat onder de stenen zit, ziet u straks niet meer. Juist daar besteden we veel aandacht aan, zodat uw terras of oprit niet verzakt.</p></div>
+      <div><h3 class="h3">Steen naar keuze</h3><p class="mt-3 maat">Natuursteen, handgebakken klinkers of kasseien: u kiest wat bij uw huis past. Ligt er al bestrating, dan halen wij die eerst weg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="onderhoud" class="mist sec">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
+    <div>
+      <h2 class="h2">Een tuin die het hele jaar bijblijft</h2>
+      <p class="mt-6 maat">Wilt u het onderhoud uit handen geven? Dan maken we een onderhoudsplan, zodat u weet wanneer wij komen.</p>
+      <h3 class="h3 mt-10">De voorjaarsbeurt</h3>
+      <ul class="mt-4 maat divide-y divide-[#0B3D2E]/20 border-y border-[#0B3D2E]/20">
+        <li class="py-3">Struiken en bomen snoeien</li>
+        <li class="py-3">Onkruid weghalen</li>
+        <li class="py-3">Bemesten</li>
+        <li class="py-3">Gazon verticuteren</li>
+        <li class="py-3">Bladresten opruimen</li>
+        <li class="py-3">Afval afvoeren, als u dat wilt</li>
+      </ul>
+    </div>
+    <img class="v-links aspect-[4/5]" src="assets/stock-01.jpg" alt="Handen met een heggenschaar bij het snoeien van struiken" style="object-position:70% 50%" loading="lazy">
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Ook voor water, bomen en privacy</h2>
+    <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7 bg-[#0B3D2E] text-white p-8 md:p-14 flex flex-col justify-end min-h-[320px]">
+        <h3 class="slab text-5xl md:text-7xl" style="color:#fff">Vijvers</h3>
+        <p class="mt-6 text-xl maat">Van een kleine vijver tot een grotere waterpartij. Natuurlijk, met planten, een mengvorm of speciaal voor koi. We bekleden elke vijver met folie.</p>
+      </div>
+      <div class="lg:col-span-5">
+        <h3 class="h3">Bomen</h3>
+        <p class="mt-3 maat">Takken die gesnoeid moeten worden? Als dat nodig is, komt er een boomklimmer of een hoogwerker aan te pas.</p>
+        <hr class="my-10 border-[#0B3D2E]/25">
+        <img class="aspect-video" src="assets/stock-02.jpg" alt="Jonge haag voor een grijze muur" style="object-position:50% 100%" loading="lazy">
+        <h3 class="h3 mt-6">Schuttingen en hagen</h3>
+        <p class="mt-3 maat">Een struik is zo vervangen, een erfafscheiding niet. Daarom denken we vooraf met u mee over wat het wordt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mist py-16">
+  <div class="wrap">
+    <h2 class="h3">Hier komen jullie eigen foto's</h2>
+    <p class="mt-2">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-12 gap-3">
+      <div class="voorbeeld col-span-2 md:col-span-5"><img src="assets/stock-10.jpg" alt="" loading="lazy"></div>
+      <div class="voorbeeld md:col-span-4"><img src="assets/stock-03.jpg" alt="" loading="lazy"></div>
+      <div class="voorbeeld md:col-span-3"><img src="assets/stock-08.jpg" alt="" style="object-position:30% 60%" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <div class="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <h2 class="h2">Vertel ons over uw tuin</h2>
+      <p class="mt-8"><a class="slab text-[2.5rem] md:text-6xl underline decoration-[#7DBA2F] decoration-4 underline-offset-8" href="tel:+31651671707">06 51671707</a></p>
+      <p class="mt-6"><a class="link" href="mailto:veenroos@casema.nl">veenroos@casema.nl</a></p>
+      <address class="not-italic mt-4">Sikkemapad 13<br>3815 XP Amersfoort</address>
+      <dl class="mt-8 max-w-sm border-y border-[#0B3D2E]/20 py-4 grid grid-cols-[1fr_auto] gap-y-1">
+        <dt>Maandag t/m vrijdag</dt><dd>08:00 tot 18:00</dd>
+        <dt>Zaterdag</dt><dd>09:00 tot 17:00</dd>
+        <dt>Zondag</dt><dd>Gesloten</dd>
+      </dl>
+      <p class="mt-6 max-w-[46ch]">Wij werken tot ongeveer 50 km rondom Amersfoort, voor particulieren, bedrijven en gemeenten.</p>
+    </div>
+    <form id="formulier" action="mailto:veenroos@casema.nl" method="post" enctype="text/plain" class="grid gap-5 content-start">
+      <label class="label">Naam<input class="veld font-normal" name="Naam" autocomplete="name" required></label>
+      <label class="label">Telefoon<input class="veld font-normal" type="tel" name="Telefoon" autocomplete="tel" required></label>
+      <label class="label">E-mail<input class="veld font-normal" type="email" name="E-mail" autocomplete="email" required></label>
+      <label class="label">Bericht<textarea class="veld font-normal" name="Bericht" rows="5" required></textarea></label>
+      <div><button class="knop w-full sm:w-auto" type="submit">Offerte aanvragen</button>
+      <p class="mt-3 text-base">Uw mailprogramma opent met uw bericht.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker trap bg-[#0B3D2E] text-white">
+  <div class="wrap pt-20 pb-12 grid gap-8 md:grid-cols-3">
+    <div><p class="slab text-2xl" style="color:#fff">Hoveniersbedrijf Veenroos</p><p class="mt-2">Hovenier sinds 2005</p></div>
+    <address class="not-italic">Sikkemapad 13<br>3815 XP Amersfoort</address>
+    <p><a class="underline underline-offset-4" href="tel:+31651671707">06 51671707</a><br><a class="underline underline-offset-4" href="mailto:veenroos@casema.nl">veenroos@casema.nl</a></p>
+  </div>
+</footer>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 p-3 bg-white border-t border-[#0B3D2E]/20"><a class="knop w-full" href="tel:+31651671707">Bel 06 51671707</a></div>
+
+<script>
+const knoppen=document.querySelectorAll('.keuze button'),vlakken=document.querySelectorAll('.patroon');
+knoppen.forEach(k=>k.addEventListener('click',()=>{
+  knoppen.forEach(x=>x.setAttribute('aria-pressed',x===k));
+  vlakken.forEach(v=>{const aan=v.dataset.p===k.dataset.p;v.classList.toggle('actief',aan);v.classList.toggle('leg',aan)});
+}));
+document.getElementById('formulier').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target),tekst=[...d].map(([k,v])=>k+': '+v).join('\n');
+  location.href='mailto:veenroos@casema.nl?subject='+encodeURIComponent('Offerte aanvragen')+'&body='+encodeURIComponent(tekst);
+});
+</script>
+</body>
+</html>

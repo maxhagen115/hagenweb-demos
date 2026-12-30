@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klushome | Klusbedrijf in Harderwijk</title>
+<meta name="description" content="Klushome in Harderwijk verbouwt, vernieuwt badkamers en keukens en doet tegel-, schilder- en timmerwerk. Bel 06 11208209 voor een vrijblijvend adviesgesprek.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFEB00'/%3E%3Cpath d='M18 12h10v17l14-17h13L39 31l17 21H43L28 33v19H18z' fill='%231A1819'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--geel:#FFEB00;--inkt:#1A1819;--licht:#F1F1EE;--diep:#F0D800;--grijs:#4A4746;--huis:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--licht);color:var(--grijs);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  @media(min-width:768px){body{font-size:18px}}
+  h1,h2,h3,.kop{font-family:'Sofia Sans Condensed','Arial Narrow',sans-serif;font-weight:800;line-height:.95;letter-spacing:-.01em;color:var(--inkt)}
+  body h1{font-size:clamp(3.5rem,9vw,8.5rem)}
+  body h2{font-size:clamp(2.25rem,4.5vw,4rem)}
+  body h3{font-size:2.25rem}
+  p{max-width:60ch}
+  .wrap{max-width:1280px;margin:0 auto;padding-left:20px;padding-right:20px}
+  @media(min-width:768px){.wrap{padding-left:40px;padding-right:40px}}
+  .sectie{padding-top:72px;padding-bottom:72px}
+  @media(min-width:768px){.sectie{padding-top:112px;padding-bottom:112px}}
+  a:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+  .donker a:focus-visible,.donker:focus-visible{outline-color:var(--geel)}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;background:var(--geel);color:var(--inkt);border:3px solid var(--inkt);border-radius:14px;font-weight:600;font-size:1.2rem;white-space:nowrap}
+  .knop:hover{background:var(--diep)}
+  .knop:active{transform:translateY(1px)}
+  .link{color:var(--inkt);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .link:hover{text-decoration-thickness:4px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:60;background:var(--geel);color:var(--inkt);padding:10px 16px;font-weight:600}
+
+  /* hero */
+  .hero{position:relative;display:flex;flex-direction:column}
+  .hero-tekst{width:100%}
+  .hero-huis{clip-path:var(--huis);aspect-ratio:4/5;width:100%;display:block;object-fit:cover;object-position:74% 50%}
+  .hero-beeld{position:relative;width:86%;margin:40px auto 0}
+  .hero-geel{position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--geel)}
+  @media(min-width:900px){
+    .hero{--h:max(560px,calc(100svh - 112px));--w:min(calc(var(--h) * .64),40vw);height:var(--h);justify-content:center}
+    .hero-geel{left:60%;top:0;height:auto}
+    .hero-kolom{max-width:min(55%,39vw)}
+    .hero-beeld{position:absolute;bottom:0;width:var(--w);margin:0;left:calc(60% - var(--w) * .4)}
+    .hero h1{font-size:min(8.5rem,9vw,17svh)}
+  }
+  .js .hero-beeld img{animation:op .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes op{from{transform:translateY(24px)}to{transform:none}}
+  @media(prefers-reduced-motion:reduce){.js .hero-beeld img{animation:none}html{scroll-behavior:auto}}
+
+  /* huis in doorsnede */
+  .dak{display:block;width:100%;height:clamp(70px,14vw,180px);overflow:visible}
+  .kamers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:var(--inkt);border:3px solid var(--inkt)}
+  .kamer{grid-column:span 12;background:#fff;display:flex;flex-direction:column}
+  .kamer .tekst{padding:24px 22px 28px}
+  .kamer h3{margin:0 0 10px}
+  .kamer p{margin:0}
+  .tegels{background-color:var(--licht);background-image:linear-gradient(#fff 4px,transparent 4px),linear-gradient(90deg,#fff 4px,transparent 4px);background-size:48px 48px}
+  .geeltegels{background-color:var(--geel);background-image:linear-gradient(var(--diep) 4px,transparent 4px),linear-gradient(90deg,var(--diep) 4px,transparent 4px);background-size:52px 52px}
+  .kamerbeeld{display:block;width:100%;object-fit:cover}
+  @media(min-width:900px){
+    .k7{grid-column:span 7}.k5{grid-column:span 5}.k4{grid-column:span 4}.k3{grid-column:span 3}
+    .kamer .tekst{padding:32px 32px 36px}
+  }
+
+  /* eigen foto's */
+  .kader{position:relative;isolation:isolate;clip-path:var(--huis);aspect-ratio:4/5;background:#fff}
+  .kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.08)}
+  .kader::after{content:"";position:absolute;inset:0;background:var(--geel);mix-blend-mode:multiply}
+
+  .stap{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:28px 0;border-top:3px solid var(--inkt)}
+  .stap:last-child{border-bottom:3px solid var(--inkt)}
+  @media(min-width:768px){.stap{grid-template-columns:110px 1fr}}
+  .logo-blok{background:var(--inkt);display:block}
+  @media(max-width:767px){body{padding-bottom:88px}}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a href="#inhoud" class="skip">Naar de inhoud</a>
+
+<div class="bg-white text-center px-4 flex items-center justify-center min-h-[40px] py-1 text-[13px] leading-snug" style="color:var(--inkt)">
+  <span>Demo voor Klushome, Uw klusbedrijf in de regio, gemaakt door <a href="https://hagenweb.nl" class="underline font-semibold">Hagenweb</a></span>
+</div>
+
+<header class="donker relative z-20 h-[72px]" style="background:var(--inkt)">
+  <div class="wrap h-full flex items-center justify-between">
+    <a href="#inhoud" class="logo-blok self-start md:px-2 md:pb-2" aria-label="Klushome, naar boven">
+      <img src="assets/logo-oud.png" alt="Logo van Klushome, verbouwingen en badkamers" width="104" height="104" class="w-[72px] h-[72px] md:w-[104px] md:h-[104px]">
+    </a>
+    <nav class="flex items-center gap-9 text-white font-medium" aria-label="Hoofdmenu">
+      <a href="#diensten" class="hidden md:inline hover:underline underline-offset-8">Diensten</a>
+      <a href="#werkwijze" class="hidden md:inline hover:underline underline-offset-8">Werkwijze</a>
+      <a href="#contact" class="hidden md:inline hover:underline underline-offset-8">Contact</a>
+      <a href="tel:+31611208209" class="kop text-[1.75rem] py-2" style="color:var(--geel)">06 11208209</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+<section class="hero">
+  <div class="hero-geel hidden min-[900px]:block" aria-hidden="true"></div>
+  <div class="hero-tekst wrap relative z-10 pt-10 md:pt-20 min-[900px]:pt-0">
+    <div class="hero-kolom">
+      <p class="font-semibold mb-3" style="color:var(--inkt)">Klusbedrijf in Harderwijk</p>
+      <h1 class="m-0">Van klus<br>naar thuis.</h1>
+      <p class="mt-5 mb-7 max-w-[44ch]">Een nieuwe badkamer, strak tegelwerk of een complete verbouwing? Klushome neemt het werk van u over, vanaf het eerste advies tot alles klaar is.</p>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a class="knop" href="tel:+31611208209">Bel 06 11208209</a>
+        <a class="link" href="mailto:info@klushome.nl">Of stuur een e-mail</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-beeld">
+    <div class="hero-geel min-[900px]:hidden" style="left:-8.14%;right:-8.14%" aria-hidden="true"></div>
+    <img class="hero-huis relative" src="assets/stock-06.jpg" alt="Vakman schroeft met een accuboormachine een scharnier aan een wit raamkozijn">
+  </div>
+</section>
+
+<section id="diensten" class="sectie bg-white">
+  <div class="wrap">
+    <h2 class="mt-0 mb-10 md:mb-14">Welke kamer is aan de beurt?</h2>
+    <div>
+      <svg class="dak" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 100 L50 2 L100 100" fill="#FFEB00" stroke="#1A1819" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="kamers">
+        <article class="kamer" style="background:var(--geel);color:var(--inkt)">
+          <div class="tekst md:!py-12 grid md:grid-cols-12 gap-x-8 md:items-end">
+            <h3 class="md:col-span-7 md:!text-[4rem] md:!mb-0">Verbouwingen</h3>
+            <p class="md:col-span-5">Bij een verbouwing komt veel tegelijk op u af. Klushome regelt het hele traject, zodat u het overzicht houdt.</p>
+          </div>
+        </article>
+
+        <article class="kamer k7 !flex-row min-h-[260px]">
+          <div class="tekst w-[68%] sm:w-3/5">
+            <h3>Badkamers</h3>
+            <p>Helemaal nieuw of alleen een deel vernieuwen. Inclusief tegels, toilet en sanitair.</p>
+          </div>
+          <div class="tegels flex-1" style="border-left:3px solid var(--inkt)" aria-hidden="true"></div>
+        </article>
+        <article class="kamer k5 justify-between min-h-[280px]">
+          <div class="tekst">
+            <h3>Schilderwerk</h3>
+            <p>Netjes werk vraagt geduld. We bekijken eerst samen wat uw schilderklus nodig heeft.</p>
+          </div>
+          <div class="h-24 min-[900px]:h-1/3" style="background:var(--geel)" aria-hidden="true"></div>
+        </article>
+
+        <article class="kamer k5">
+          <img class="kamerbeeld aspect-[4/3]" style="object-position:60% 50%" src="assets/stock-05.jpg" alt="Moderne keuken met grijze kasten en een houten werkblad" loading="lazy">
+          <div class="tekst">
+            <h3>Keukens</h3>
+            <p>Uw keuken een ander gezicht geven? Ook daarvoor kunt u bellen.</p>
+          </div>
+        </article>
+        <article class="kamer k4">
+          <div class="geeltegels h-56 min-[900px]:h-auto min-[900px]:flex-1" aria-hidden="true"></div>
+          <div class="tekst">
+            <h3>Tegelwerk</h3>
+            <p>Voor vloeren en wanden, in de badkamer en de rest van het huis.</p>
+          </div>
+        </article>
+        <article class="kamer k3">
+          <img class="kamerbeeld aspect-square" style="object-position:55% 50%" src="assets/stock-01.jpg" alt="Hand houdt een houten balk vast terwijl er een schroef in wordt gedraaid" loading="lazy">
+          <div class="tekst">
+            <h3>Timmerwerk</h3>
+            <p>Houtwerk in en om uw verbouwing.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="werkwijze" class="sectie">
+  <div class="wrap grid min-[900px]:grid-cols-12 gap-10">
+    <h2 class="m-0 min-[900px]:col-span-5">Eerst praten,<br>dan pas klussen.</h2>
+    <ol class="min-[900px]:col-span-7 m-0 p-0 list-none">
+      <li class="stap">
+        <span class="kop text-7xl md:text-8xl !leading-[.8]" aria-hidden="true">1</span>
+        <div><h3 class="mt-0 mb-2">U belt of mailt.</h3><p class="m-0">Vertel kort wat u wilt laten doen.</p></div>
+      </li>
+      <li class="stap">
+        <span class="kop text-7xl md:text-8xl !leading-[.8]" aria-hidden="true">2</span>
+        <div><h3 class="mt-0 mb-2">We bespreken de klus.</h3><p class="m-0">In een vrijblijvend adviesgesprek nemen we uw wensen door.</p></div>
+      </li>
+      <li class="stap">
+        <span class="kop text-7xl md:text-8xl !leading-[.8]" aria-hidden="true">3</span>
+        <div><h3 class="mt-0 mb-2">Klushome gaat aan de slag.</h3><p class="m-0">U hebt één aanspreekpunt voor het hele werk.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bg-white py-[72px] md:py-24">
+  <div class="wrap grid min-[900px]:grid-cols-12 gap-10 items-end">
+    <div class="min-[900px]:col-span-4">
+      <h2 class="mt-0 mb-3 !text-[2rem]">Hier komen jullie eigen foto's</h2>
+      <p class="m-0">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="min-[900px]:col-span-7 min-[900px]:col-start-6 grid grid-cols-[1fr_1.3fr_1fr] gap-3 md:gap-5 items-end">
+      <div class="kader"><img style="object-position:55% 50%" src="assets/stock-12.jpg" alt="Voorbeeldfoto van een keuken met houten kasten" loading="lazy"></div>
+      <div class="kader"><img style="object-position:60% 50%" src="assets/stock-09.jpg" alt="Voorbeeldfoto van een witte keuken met afzuigkap" loading="lazy"></div>
+      <div class="kader"><img style="object-position:30% 50%" src="assets/stock-07.jpg" alt="Voorbeeldfoto van een keuken met ingebouwde oven" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie" style="background:var(--geel);color:var(--inkt)">
+  <div class="wrap">
+    <h2 class="mt-0 mb-6">Vertel wat er moet gebeuren.</h2>
+    <a href="tel:+31611208209" class="kop inline-block whitespace-nowrap hover:underline underline-offset-8" style="font-size:clamp(3rem,15vw,12rem);line-height:1">06 11208209</a>
+    <div class="grid md:grid-cols-3 gap-8 mt-12 pt-8" style="border-top:3px solid var(--inkt)">
+      <div><h3 class="mt-0 mb-2 !text-2xl">E-mail</h3><a class="link" href="mailto:info@klushome.nl">info@klushome.nl</a></div>
+      <div><h3 class="mt-0 mb-2 !text-2xl">Adres</h3><p class="m-0">Wilhelminalaan<br>3842 KC Harderwijk</p></div>
+      <div><h3 class="mt-0 mb-2 !text-2xl">Bereikbaar</h3><p class="m-0">Maandag t/m vrijdag 08:00 tot 18:00<br>Zaterdag en zondag gesloten</p></div>
+    </div>
+    <p class="mt-10 mb-0 text-[15px]">5 sterren op Google (1 review)</p>
+  </div>
+</section>
+</main>
+
+<footer class="donker text-white py-16" style="background:var(--inkt)">
+  <div class="wrap flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
+    <img src="assets/logo-oud.png" alt="Logo van Klushome" width="160" height="160" loading="lazy">
+    <div>
+      <p class="kop !text-white text-3xl m-0 mb-4" style="color:#fff">Klushome, uw klusbedrijf in de regio</p>
+      <p class="m-0"><a href="tel:+31611208209" class="underline underline-offset-4">06 11208209</a><br><a href="mailto:info@klushome.nl" class="underline underline-offset-4">info@klushome.nl</a></p>
+    </div>
+    <nav class="md:ml-auto flex gap-7 font-medium" aria-label="Voettekst">
+      <a href="#diensten" class="hover:underline">Diensten</a>
+      <a href="#werkwijze" class="hover:underline">Werkwijze</a>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="donker md:hidden fixed bottom-0 inset-x-0 z-50 p-3" style="background:var(--inkt)">
+  <a class="knop w-full" href="tel:+31611208209">Bel 06 11208209</a>
+</div>
+</body>
+</html>
