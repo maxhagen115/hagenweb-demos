@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorrijschool in Amersfoort | Rijschool &amp; Motorshop Bert van den Hoek</title>
+<meta name="description" content="Motorrijles (A1, A2, A), opfrisles en aanhangerrijbewijs BE in Amersfoort, met een eigen motorshop. Bel 033 462 1666.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Saira:ital,wght@1,600;1,700;0,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { blauw:'#0D2F87', nacht:'#071B4A', oranje:'#FF6540', mist:'#EDF1F8', grijs:'#4A5878' },
+  fontFamily: { kop:['Saira','sans-serif'], tekst:['"Instrument Sans"','sans-serif'] }
+}}}
+</script>
+<style type="text/tailwindcss">
+  body { @apply font-tekst text-nacht bg-white; font-size:17px; line-height:1.6; }
+  @screen lg { body { font-size:18px; } }
+  h1, h2, .kop { font-family:Saira,sans-serif; font-style:italic; font-weight:700; line-height:1; letter-spacing:-.02em; text-wrap:balance; }
+  h1 { font-size:clamp(2.9rem,7vw,6.25rem); }
+  h2 { font-size:clamp(2rem,4vw,3.25rem); }
+  h3 { font-family:Saira,sans-serif; font-style:italic; font-weight:700; font-size:1.4rem; line-height:1.15; }
+  p { max-width:62ch; }
+  .wrap { max-width:1240px; margin-inline:auto; padding-inline:20px; }
+  .prijs { font-family:Saira,sans-serif; font-weight:600; font-variant-numeric:tabular-nums; }
+  .knop { @apply inline-flex items-center justify-center rounded-[6px] bg-oranje text-nacht font-semibold px-7 min-h-[54px] transition-colors; }
+  .knop:hover { background:#F04E27; }
+  .knop:active { transform:translateY(1px); }
+  .link { @apply font-semibold underline underline-offset-[6px] decoration-2 inline-flex items-center min-h-[44px]; }
+  a:focus-visible, summary:focus-visible { outline:3px solid #FF6540; outline-offset:3px; }
+  section[id] { scroll-margin-top:16px; }
+</style>
+<style>
+  :root { --tan: .249; }
+  .hero-foto { position:relative; overflow:hidden; height:300px; clip-path:polygon(0 min(97px,24.9vw), 100% 0, 100% 100%, 0 100%); }
+  .hero-foto img { position:absolute; left:0; top:0; height:100%; width:147%; max-width:none; object-fit:cover; object-position:0 80%; }
+  @media (min-width:1024px) {
+    .hero { --h: max(520px, min(760px, calc(100svh - 118px))); height:var(--h); }
+    .hero-foto { position:absolute; right:0; top:0; width:56%; height:var(--h); clip-path:polygon(calc(var(--h) * var(--tan)) 0, 100% 0, 100% 100%, 0 100%); }
+    .hero-foto img { object-position:left center; }
+  }
+  .motor-foto { overflow:hidden; aspect-ratio:4/3; clip-path:polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+  .motor-foto img { width:100%; height:100%; object-fit:cover; object-position:30% 75%; transform:scale(1.6); transform-origin:30% 75%; }
+  .be-foto { position:relative; overflow:hidden; aspect-ratio:4/3; clip-path:polygon(18.7% 0, 100% 0, 100% 100%, 0 100%); }
+  .be-foto img { position:absolute; left:0; bottom:0; width:100%; height:166.7%; object-fit:cover; object-position:50% 100%; }
+  .strook { --d:32px; --h:130px; display:flex; height:var(--h); }
+  .strook > div { position:relative; overflow:hidden; background:#0D2F87; isolation:isolate; clip-path:polygon(var(--d) 0, 100% 0, calc(100% - var(--d)) 100%, 0 100%); }
+  .strook > div + div { margin-left:calc(8px - var(--d)); }
+  .strook img { position:absolute; left:0; top:0; width:100%; height:100%; max-width:none; object-fit:cover; filter:grayscale(1) brightness(1.45) contrast(1.1); }
+  .strook > div::after { content:""; position:absolute; inset:0; background:#0D2F87; opacity:.65; pointer-events:none; mix-blend-mode:multiply; }
+  @media (min-width:768px) { .strook { --d:65px; --h:260px; } }
+  .prijsvlak { clip-path:polygon(0 56px, 100% 0, 100% 100%, 0 100%); }
+  .kegel { position:absolute; width:0; height:0; border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:16px solid #0D2F87; }
+  /* rijlijn tekent zich alleen als JS dat aanzet */
+  .anim .rijlijn .lijn { clip-path:inset(-10% 100% -10% 0); }
+  .anim .rijlijn.teken .lijn { clip-path:inset(-10% 0 -10% 0); transition:clip-path 1.8s cubic-bezier(.45,.05,.35,1); }
+  @media (max-width:767px) {
+    .anim .rijlijn .lijn { clip-path:inset(0 -10% 100% -10%); }
+    .anim .rijlijn.teken .lijn { clip-path:inset(0 -10% 0 -10%); }
+  }
+  details summary { list-style:none; cursor:pointer; }
+  details summary::-webkit-details-marker { display:none; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] md:pb-0">
+
+<div class="bg-nacht text-white text-[13px] leading-snug">
+  <p class="wrap !max-w-[1240px] py-2 text-center">Demo voor Rijschool &amp; Motorshop Bert van den Hoek, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></p>
+</div>
+
+<header class="relative z-20 bg-white border-b border-mist">
+  <div class="wrap flex items-center justify-between gap-3 h-[76px]">
+    <a href="#top" class="flex items-center gap-3 shrink-0">
+      <img src="assets/logo-oud.png" alt="" width="40" height="40" class="w-10 h-10">
+      <span class="leading-tight">
+        <span class="kop block text-[1.2rem] sm:text-[1.35rem] text-blauw">Bert van den Hoek</span>
+        <span class="block text-[13px] text-grijs">Rijschool &amp; Motorshop</span>
+      </span>
+    </a>
+    <nav class="hidden xl:flex gap-7 text-[16px] font-medium" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#motorrijbewijs">Motorrijbewijs</a>
+      <a class="hover:underline underline-offset-4" href="#prijzen">Prijzen</a>
+      <a class="hover:underline underline-offset-4" href="#opfrissen">Opfrissen</a>
+      <a class="hover:underline underline-offset-4" href="#aanhanger">Aanhanger</a>
+      <a class="hover:underline underline-offset-4" href="#motorshop">Motorshop</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:0334621666" class="hidden xl:block kop text-[1.35rem] text-blauw whitespace-nowrap">033 462 1666</a>
+    <details id="menu" class="xl:hidden">
+      <summary class="min-h-[44px] px-4 flex items-center rounded-[6px] border-2 border-blauw text-blauw font-semibold">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bg-white border-b-4 border-blauw px-5 py-3 flex flex-col font-medium" aria-label="Menu">
+        <a class="py-3" href="#motorrijbewijs">Motorrijbewijs</a>
+        <a class="py-3" href="#prijzen">Prijzen</a>
+        <a class="py-3" href="#opfrissen">Opfrissen</a>
+        <a class="py-3" href="#aanhanger">Aanhanger</a>
+        <a class="py-3" href="#motorshop">Motorshop</a>
+        <a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero relative">
+  <div class="wrap h-full flex items-center">
+    <div class="pt-9 pb-8 lg:py-0 lg:w-[46%]">
+      <p class="text-blauw font-semibold mb-4">Motorrijschool in Amersfoort</p>
+      <h1 class="text-blauw">Kijk waar je heen wilt.</h1>
+      <p class="mt-5 text-[1.1rem] lg:text-[1.25rem] text-grijs max-w-[27rem]">De rest leren wij je. Je instructeur rijdt mee op een eigen motor, tot jij met een gerust hart alleen de weg op gaat.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+        <a class="knop w-full sm:w-auto text-[1.1rem]" href="tel:0334621666">Bel voor een proefles</a>
+        <a class="link text-blauw" href="#prijzen">Bekijk de prijzen</a>
+      </div>
+      <p class="mt-6 text-[16px]"><strong class="prijs text-blauw text-[1.3rem]">4,9</strong> op Google uit 86 reviews</p>
+    </div>
+  </div>
+  <div class="hero-foto"><img src="assets/stock-08.jpg" alt="Lage zon boven een heidelandschap met een weg" fetchpriority="high"></div>
+</section>
+
+<section id="motorrijbewijs" class="pt-20 lg:pt-28 pb-20 lg:pb-28">
+  <div class="wrap">
+    <h2 class="text-blauw max-w-[18ch]">Eerst de motor de baas. Dan het verkeer in.</h2>
+    <p class="mt-5 text-grijs">Je instructeur geeft les vanaf een eigen volgmotor. Lessen kan vanaf 17 jaar, afrijden voor de praktijk vanaf 18.</p>
+
+    <div class="rijlijn relative mt-10 md:mt-12 pl-[72px] md:pl-0">
+      <!-- desktop: horizontaal parcours -->
+      <div class="hidden md:block relative h-[150px]" aria-hidden="true">
+        <svg class="lijn absolute inset-0 w-full h-full" viewBox="0 0 1200 150" preserveAspectRatio="none" fill="none">
+          <path d="M0 75 C40 75 50 25 100 25 S160 125 220 125 S290 25 350 25 S420 125 490 125 C570 125 590 75 700 75 L1200 75" stroke="#FF6540" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+        </svg>
+        <i class="kegel" style="left:8.3%;top:72px"></i>
+        <i class="kegel" style="left:18.3%;top:54px"></i>
+        <i class="kegel" style="left:29.2%;top:72px"></i>
+        <i class="kegel" style="left:40.8%;top:54px"></i>
+      </div>
+      <!-- mobiel: verticaal parcours -->
+      <div class="md:hidden absolute left-0 top-0 bottom-0 w-[52px]" aria-hidden="true">
+        <svg class="lijn absolute inset-0 w-full h-full" viewBox="0 0 52 600" preserveAspectRatio="none" fill="none">
+          <path d="M26 0 C26 20 6 25 6 55 S46 90 46 125 S6 165 6 200 S26 260 26 300 L26 600" stroke="#FF6540" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+        </svg>
+        <i class="kegel" style="left:22px;top:8%"></i>
+        <i class="kegel" style="left:8px;top:20%"></i>
+        <i class="kegel" style="left:24px;top:32%"></i>
+      </div>
+
+      <ol class="grid gap-10 md:grid-cols-3 md:gap-12 md:mt-6">
+        <li>
+          <h3 class="text-blauw">1. Theorie</h3>
+          <p class="mt-2">50 vragen, minimaal 41 goed. Je plant het examen zelf bij het CBR en je certificaat is 1,5 jaar geldig. Met een autorijbewijs of theoriecertificaat kun je al beginnen met lessen.</p>
+        </li>
+        <li>
+          <h3 class="text-blauw">2. Voertuigbeheersing (AVB)</h3>
+          <p class="mt-2">De bijzondere verrichtingen leer je op de Yamaha MT-07. Rustig oefenen tot sturen, remmen en uitwijken vanzelf gaan.</p>
+        </li>
+        <li>
+          <h3 class="text-blauw">3. Verkeersdeelneming (AVD)</h3>
+          <p class="mt-2">Nu ga je de weg op. Wil je overstappen op de BMW F 900 R? Dat kan. Voor dit examen heb je je motortheorie nodig.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="mt-20 lg:mt-24 grid lg:grid-cols-[58%_1fr] gap-10 lg:gap-12 items-center">
+    <div class="motor-foto"><img src="assets/stock-07.jpg" alt="Motorrijder op de snelweg" loading="lazy"></div>
+    <div class="px-5 lg:pl-0 lg:pr-[max(20px,calc((100vw-1240px)/2+20px))]">
+      <h3 class="text-blauw !text-[1.75rem]">Onze lesmotoren</h3>
+      <dl class="mt-5 border-t-2 border-blauw">
+        <div class="flex gap-6 py-4 border-b border-blauw/20"><dt class="prijs text-blauw w-10 shrink-0">A1</dt><dd>Yamaha MT-125</dd></div>
+        <div class="flex gap-6 py-4 border-b border-blauw/20"><dt class="prijs text-blauw w-10 shrink-0">A2</dt><dd>Yamaha MT-07 met teruggebracht vermogen</dd></div>
+        <div class="flex gap-6 py-4 border-b border-blauw/20"><dt class="prijs text-blauw w-10 shrink-0">A</dt><dd>Yamaha MT-07 en BMW F 900 R</dd></div>
+      </dl>
+      <p class="mt-5 text-grijs">Motorkleding leen je tijdens de lessen gratis. Zorg zelf voor stevige, enkelhoge schoenen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prijzen" class="prijsvlak bg-blauw text-white pt-28 pb-20 lg:pt-36 lg:pb-28">
+  <div class="wrap">
+    <h2>Dit kost je motorrijbewijs.</h2>
+    <div class="mt-12 grid lg:grid-cols-2 gap-14 lg:gap-24">
+      <div>
+        <h3>Startpakket</h3>
+        <p class="prijs text-[5rem] lg:text-[7.5rem] leading-none mt-2">€999</p>
+        <p class="mt-4 text-[1.1rem]">10 lesuren, het AVB-examen en het AVD-examen. Je krijgt €159 korting.</p>
+        <div class="mt-10 pt-8 border-t border-white/30">
+          <h3>Vervolgpakket</h3>
+          <p class="prijs text-[3rem] leading-none mt-2">€630</p>
+          <p class="mt-3">10 lesuren, met €70 korting.</p>
+        </div>
+      </div>
+      <div>
+        <dl class="border-t-2 border-white">
+          <div class="flex justify-between gap-4 py-4 border-b border-white/25"><dt>Proefles van 90 minuten</dt><dd class="prijs text-[1.3rem]">€85</dd></div>
+          <div class="flex justify-between gap-4 py-4 border-b border-white/25"><dt>Losse les van 60 minuten</dt><dd class="prijs text-[1.3rem]">€70</dd></div>
+          <div class="flex justify-between gap-4 py-4 border-b border-white/25"><dt>AVB-examen</dt><dd class="prijs text-[1.3rem]">€153</dd></div>
+          <div class="flex justify-between gap-4 py-4 border-b border-white/25"><dt>AVD-examen</dt><dd class="prijs text-[1.3rem]">€305</dd></div>
+          <div class="flex justify-between gap-4 py-4 border-b border-white/25"><dt>Opfrisles van 60 minuten</dt><dd class="prijs text-[1.3rem]">€70</dd></div>
+        </dl>
+        <p class="mt-6">Iedereen leert anders. Welke blokken je nodig hebt, stellen we samen met jou vast.</p>
+        <a class="knop mt-7 w-full sm:w-auto" href="tel:0334621666">Bel voor een proefles</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opfrissen" class="relative overflow-hidden bg-mist py-16 lg:py-24">
+  <svg class="hidden lg:block absolute left-0 top-[86px] w-[calc(50%-90px)] h-24" viewBox="0 0 600 96" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 70 C90 70 130 16 230 16 S370 80 450 80 S540 30 600 30" stroke="#FF6540" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="lg:ml-[50%]">
+      <svg class="lg:hidden w-44 h-8 mb-6" viewBox="0 0 176 32" fill="none" aria-hidden="true"><path d="M4 26 C30 26 34 6 62 6 S96 26 122 22 S150 16 172 16" stroke="#FF6540" stroke-width="6" stroke-linecap="round"/></svg>
+      <h2 class="text-blauw">Lang niet gereden?</h2>
+      <p class="mt-5">Na een winter in de stalling, of na jaren zonder motor, mag het best even wennen zijn. We bespreken eerst wat je wilt bijschaven. Daarna stap je op je eigen motor of op een lesmotor, op het oefenterrein of direct in het verkeer.</p>
+      <p class="mt-5 text-blauw"><span class="prijs text-[2rem]">€70</span> per uur, zo lang als jij nodig hebt.</p>
+    </div>
+  </div>
+</section>
+
+<section id="aanhanger" class="py-20 lg:py-28">
+  <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+    <div class="be-foto order-2 lg:order-1 lg:mt-24"><img src="assets/stock-04.jpg" alt="Weg met belijning richting een openstaande brug" loading="lazy"></div>
+    <div class="order-1 lg:order-2">
+      <h2 class="text-blauw">Een zware aanhanger, een rustig hoofd.</h2>
+      <p class="mt-5">Je BE-rijbewijs haal je vanaf 18 jaar, als je al een B-rijbewijs hebt. Je lest met een Volkswagen Transporter automaat en een aanhanger. Een theorie-examen is niet nodig.</p>
+      <dl class="mt-7 border-t-2 border-blauw">
+        <div class="flex justify-between gap-4 py-3 border-b border-blauw/20"><dt>Dagopleiding: 6 lesuren en examen</dt><dd class="prijs text-blauw">€749</dd></div>
+        <div class="flex justify-between gap-4 py-3 border-b border-blauw/20"><dt>Intake van 90 minuten</dt><dd class="prijs text-blauw">€97,50</dd></div>
+        <div class="flex justify-between gap-4 py-3 border-b border-blauw/20"><dt>Losse les</dt><dd class="prijs text-blauw">€80</dd></div>
+        <div class="flex justify-between gap-4 py-3 border-b border-blauw/20"><dt>CBR-examen BE</dt><dd class="prijs text-blauw">€305</dd></div>
+      </dl>
+      <details class="mt-6 bg-mist rounded-[6px]">
+        <summary class="px-5 min-h-[52px] flex items-center justify-between font-semibold text-blauw"><span>Heb ik BE nodig?</span><span aria-hidden="true" class="text-2xl">+</span></summary>
+        <p class="px-5 pb-5">Ja, als je aanhanger zwaarder mag zijn dan 750 kg én auto en aanhanger samen boven de 3500 kg uitkomen. Het gaat om de toegestane maximummassa, die je op de kentekenbewijzen vindt.</p>
+      </details>
+      <a class="link text-blauw mt-4" href="tel:0334621666">Bel over BE: 033 462 1666</a>
+    </div>
+  </div>
+</section>
+
+<section class="pb-20 lg:pb-28" aria-labelledby="fotos">
+  <div class="wrap">
+    <h2 id="fotos" class="text-blauw !text-[1.75rem]">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3 mb-7 text-grijs">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="strook">
+      <div style="flex:5"><img src="assets/stock-05.jpg" alt="" loading="lazy"></div>
+      <div style="flex:3"><img src="assets/stock-07.jpg" alt="" loading="lazy" style="height:225%;object-position:50% 0"></div>
+      <div style="flex:4"><img src="assets/stock-08.jpg" alt="" loading="lazy" style="height:245%;object-position:50% 0"></div>
+    </div>
+  </div>
+</section>
+
+<section id="motorshop" class="bg-mist py-16 lg:py-24">
+  <div class="wrap grid md:grid-cols-[1fr_auto] gap-10 md:gap-20 items-center">
+    <div>
+      <h2 class="text-blauw">Goed ingepakt de weg op.</h2>
+      <p class="mt-5">In onze motorshop koop je motorkleding en motorschoenen. Ook leuk om te geven: een cadeaubon voor een les of voor de winkel.</p>
+      <a class="link text-blauw mt-4" href="mailto:info@bertvdhoek.nl?subject=Motorkleding%20of%20cadeaubon">Mail over kleding of een cadeaubon</a>
+    </div>
+    <p class="text-blauw md:text-right">
+      <span class="kop block text-[6.5rem] lg:text-[10rem]">10%</span>
+      <span class="block font-semibold">korting voor onze leerlingen</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="bg-nacht text-white pt-20 lg:pt-28 pb-10">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-24">
+      <div>
+        <h2>Kom kennismaken.</h2>
+        <p class="mt-5 text-white/85">Al meer dan 40 jaar geven we les in Amersfoort, soms aan meerdere generaties uit één gezin. Elke opleiding stemmen we af op de leerling.</p>
+        <a href="tel:0334621666" class="kop block mt-9 text-[clamp(2.6rem,6vw,4.5rem)] whitespace-nowrap">033 462 1666</a>
+        <a class="knop mt-6 w-full sm:w-auto" href="tel:0334621666">Bel voor een proefles</a>
+      </div>
+      <dl class="space-y-7 lg:pt-3">
+        <div><dt class="text-white/65">E-mail</dt><dd><a class="link" href="mailto:info@bertvdhoek.nl">info@bertvdhoek.nl</a></dd></div>
+        <div><dt class="text-white/65">Adres</dt><dd>Everard Meysterweg 54-A<br>3817 HE Amersfoort<br><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Everard+Meysterweg+54-A,+3817+HE+Amersfoort" target="_blank" rel="noopener">Plan je route</a></dd></div>
+        <div><dt class="text-white/65">Openingstijden</dt><dd>Dinsdag 10:00 tot 14:00, overige dagen gesloten</dd></div>
+      </dl>
+    </div>
+    <div class="mt-16 pt-8 border-t border-white/20 flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-[16px]">
+      <p class="kop text-[1.2rem]">Rijschool &amp; Motorshop Bert van den Hoek</p>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Voettekst">
+        <a href="#motorrijbewijs">Motorrijbewijs</a><a href="#prijzen">Prijzen</a><a href="#opfrissen">Opfrissen</a><a href="#aanhanger">Aanhanger</a><a href="#motorshop">Motorshop</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-mist p-3 flex gap-3">
+  <a class="knop flex-1" href="tel:0334621666">Bel 033 462 1666</a>
+  <a class="inline-flex items-center justify-center min-h-[54px] px-6 rounded-[6px] border-2 border-blauw text-blauw font-semibold" href="mailto:info@bertvdhoek.nl">Mail</a>
+</div>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').open = false));
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('teken'); io.unobserve(e.target); } }), { threshold: .15 });
+    document.querySelectorAll('.rijlijn').forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
