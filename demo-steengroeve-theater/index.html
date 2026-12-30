@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steengroeve Theater Winterswijk | Openluchttheater in de groeve</title>
+<meta name="description" content="Muziektheater in de steengroeve van Winterswijk. Ashton Brothers in augustus 2027. Data, prijzen, kaarten en route.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { groen:'#97BF11', blauw:'#0B4F86', blauwdonker:'#083C67', inkt:'#10242E', kalk:'#EDF0EE', steen:'#D5DCDB', lei:'#A9B7B9', diep:'#123244' },
+  fontFamily: { kop:['"Dela Gothic One"','sans-serif'], tekst:['"Albert Sans"','sans-serif'] }
+}}}
+</script>
+<style>
+  :root { --s: 8.8vw; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Albert Sans", sans-serif; font-size: 18px; line-height: 1.6; color: #10242E; }
+  body h1, body h2, body h3, .kop { font-family: "Dela Gothic One", sans-serif; font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+  body h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+  body h2 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
+  p { max-width: 62ch; }
+  section[id] { scroll-margin-top: 8px; }
+  .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .wrap { padding-inline: 40px; } }
+  .schuin { clip-path: polygon(0 var(--s), 100% 0, 100% 100%, 0 100%); }
+  /* aardlagen schuiven over elkaar heen */
+  .laag { position: relative; margin-top: calc(var(--s) * -1); padding-top: calc(var(--s) + 12px); padding-bottom: calc(var(--s) * .8 + 28px); }
+  .knop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; font-weight: 700; }
+  .knop-blauw { background: #0B4F86; color: #fff; }
+  .knop-blauw:hover { background: #083C67; }
+  .link { color: #0B4F86; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .link:hover { color: #083C67; }
+  a:focus-visible { outline: 3px solid #0B4F86; outline-offset: 3px; }
+  .op-donker a:focus-visible, a.op-donker:focus-visible { outline-color: #97BF11; }
+  /* duotone: zwart wordt diepblauw, hoge lichten blijven wit */
+  .foto { position: relative; overflow: hidden; isolation: isolate; background: #000; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.08) contrast(1.05); }
+  .foto::after, .foto::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .foto::after { background: #123244; mix-blend-mode: screen; }
+  .foto-groen::before { background: #97BF11; mix-blend-mode: multiply; z-index: 2; }
+  .foto-blauw::before { background: #3d8fd0; mix-blend-mode: multiply; z-index: 2; }
+  .hero-foto { height: 230px; }
+  .hero-foto img { object-position: 40% 30%; transform: scale(1.5); transform-origin: 62% 30%; }
+  .hero-foto::before { z-index: 2; background: linear-gradient(215deg, #081a24 0%, rgba(8,26,36,.85) 14%, rgba(8,26,36,0) 34%); }
+  @media (min-width: 1024px) { .hero-foto { height: 400px; } .hero-foto img { transform: none; } }
+  .kader { height: 260px; clip-path: polygon(0 22px, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 768px) { .kader { clip-path: polygon(0 8.75%, 100% 0, 100% 100%, 0 100%); } }
+  .kader img { filter: grayscale(1) brightness(1.7) contrast(1.05); }
+  @keyframes omhoog { from { transform: translateY(40px); } to { transform: none; } }
+  .herovlak { animation: omhoog .7s cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .herovlak { animation: none; } html { scroll-behavior: auto; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white pb-[76px] md:pb-0">
+
+<div class="op-donker bg-inkt text-white text-[13px] sm:text-sm h-9 flex items-center justify-center px-3 whitespace-nowrap">
+  <span>Demo voor Steengroeve Theater, gemaakt door <a class="underline underline-offset-2 font-bold" href="https://hagenweb.nl">Hagenweb</a></span>
+</div>
+
+<header class="bg-white">
+  <div class="wrap h-[76px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo-oud.png" alt="" width="36" height="36" class="w-9 h-9">
+      <span class="kop text-[17px] leading-[1.1]">Steengroeve<br>Theater</span>
+    </a>
+    <nav class="hidden lg:flex gap-8 font-medium text-[17px]" aria-label="Hoofdmenu">
+      <a class="hover:text-blauw" href="#kaarten">Kaarten</a>
+      <a class="hover:text-blauw" href="#groeve">De groeve</a>
+      <a class="hover:text-blauw" href="#voorstellingen">Voorstellingen</a>
+      <a class="hover:text-blauw" href="#meedoen">Meedoen</a>
+      <a class="hover:text-blauw" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:0543519285" class="hidden md:inline-block font-bold tabular-nums text-blauw">0543 519 285</a>
+    <a href="tel:0543519285" class="md:hidden inline-flex items-center min-h-[44px] px-5 border-2 border-inkt font-bold">Bellen</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="overflow-hidden">
+  <div class="foto hero-foto"><img src="assets/stock-06.jpg" alt="Publiek onder een regen van confetti"></div>
+  <div class="herovlak relative z-10" style="margin-top: calc(var(--s) * -1)">
+    <div class="schuin bg-groen" style="padding-top: calc(var(--s) + 4px)">
+      <div class="wrap pb-10 lg:pb-12">
+        <p class="font-bold mb-2 lg:mb-3">Openluchttheater in Winterswijk</p>
+        <h1 class="lg:max-w-[14em]">Hier spelen de rotsen mee.</h1>
+        <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-12">
+          <p class="lg:max-w-[30em] font-medium leading-normal">In augustus 2027 staan de Ashton Brothers in de steengroeve, met liveorkest, koor en dansers. Vier zomeravonden theater, ruim dertig meter diep.</p>
+          <div class="shrink-0">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+              <a class="knop knop-blauw text-xl sm:px-12" href="https://www.theaterdestorm.nl">Koop kaarten</a>
+              <a class="self-center font-bold underline underline-offset-4 decoration-2 tabular-nums" href="tel:0543519285">Bel 0543 519 285</a>
+            </div>
+            <p class="mt-3 text-[15px] text-center sm:text-left">4,4 op Google, 29 reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kaarten -->
+<section id="kaarten" class="py-16 md:py-24">
+  <div class="wrap">
+    <h2>Vier avonden in augustus</h2>
+    <div class="mt-8 md:mt-12 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h3 class="text-2xl">Ashton Brothers 2027</h3>
+        <p class="mt-4">Theater, acrobatiek, muziek en humor door elkaar. De Ashton Brothers maken een nieuwe voorstelling, speciaal voor de groeve, samen met spelers en muzikanten uit de regio.</p>
+      </div>
+      <div class="lg:col-span-8">
+        <ul class="border-t-2 border-inkt tabular-nums">
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[1.4fr_1fr_1fr_auto] items-center gap-x-6 gap-y-1 py-5 border-b border-lei">
+            <span class="kop proportional-nums col-span-2 md:col-span-1 text-[1.65rem] md:text-3xl"><span class="inline-block w-[1.6em]">di</span> 10 aug</span>
+            <span class="col-span-2 md:col-span-1">20.30 tot 23.30</span>
+            <span class="font-bold">vanaf € 59,50</span>
+            <a class="link py-2" href="https://www.theaterdestorm.nl" aria-label="Koop kaarten voor dinsdag 10 augustus">Koop kaarten</a>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[1.4fr_1fr_1fr_auto] items-center gap-x-6 gap-y-1 py-5 border-b border-lei">
+            <span class="kop proportional-nums col-span-2 md:col-span-1 text-[1.65rem] md:text-3xl"><span class="inline-block w-[1.6em]">wo</span> 11 aug</span>
+            <span class="col-span-2 md:col-span-1">20.30 tot 23.30</span>
+            <span class="font-bold">vanaf € 59,50</span>
+            <a class="link py-2" href="https://www.theaterdestorm.nl" aria-label="Koop kaarten voor woensdag 11 augustus">Koop kaarten</a>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[1.4fr_1fr_1fr_auto] items-center gap-x-6 gap-y-1 py-5 border-b border-lei">
+            <span class="kop proportional-nums col-span-2 md:col-span-1 text-[1.65rem] md:text-3xl"><span class="inline-block w-[1.6em]">vr</span> 13 aug</span>
+            <span class="col-span-2 md:col-span-1">20.30 tot 23.30</span>
+            <span class="font-bold">vanaf € 65,00</span>
+            <a class="link py-2" href="https://www.theaterdestorm.nl" aria-label="Koop kaarten voor vrijdag 13 augustus">Koop kaarten</a>
+          </li>
+          <li class="grid grid-cols-[1fr_auto] md:grid-cols-[1.4fr_1fr_1fr_auto] items-center gap-x-6 gap-y-1 py-5 border-b border-lei">
+            <span class="kop proportional-nums col-span-2 md:col-span-1 text-[1.65rem] md:text-3xl"><span class="inline-block w-[1.6em]">za</span> 14 aug</span>
+            <span class="col-span-2 md:col-span-1">20.30 tot 23.30</span>
+            <span class="font-bold">vanaf € 65,00</span>
+            <a class="link py-2" href="https://www.theaterdestorm.nl" aria-label="Koop kaarten voor zaterdag 14 augustus">Koop kaarten</a>
+          </li>
+        </ul>
+        <p class="mt-5 text-base">Prijzen zijn exclusief boekingskosten. Vervoer voor mindervaliden boekt u direct bij uw kaarten; de plaatsen zijn beperkt, dus vol is vol. Bij deze editie is er geen diner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- De groeve -->
+<section id="groeve" class="bg-kalk pt-16 md:pt-24">
+  <div class="wrap" style="padding-bottom: calc(var(--s) + 24px)">
+    <h2>Het decor stond er al</h2>
+    <p class="mt-4">Een werkende steengroeve, die ieder jaar even van het theater is. Hoe verder u afdaalt, hoe ouder het verhaal.</p>
+  </div>
+  <div class="laag schuin bg-white">
+    <div class="wrap grid md:grid-cols-12 gap-3 md:gap-10 md:items-baseline">
+      <h3 class="md:col-span-5 text-2xl md:text-4xl">Drie weken per jaar</h3>
+      <p class="md:col-span-7">Dan wordt de lege groeve omgebouwd tot theater met bijna 3.000 zitplaatsen. Alles moet worden aangevoerd, behalve de rotsen.</p>
+    </div>
+  </div>
+  <div class="laag schuin bg-steen">
+    <div class="wrap grid md:grid-cols-12 gap-3 md:gap-10 md:items-baseline">
+      <h3 class="md:col-span-5 text-2xl md:text-4xl">Sinds 2010</h3>
+      <p class="md:col-span-7">Stichting Steengroeve Theater maakt bijna elke zomer een grote productie. Licht en projecties zetten de ruige wanden mee in het spel.</p>
+    </div>
+  </div>
+  <div class="laag schuin bg-lei">
+    <div class="wrap grid md:grid-cols-12 gap-3 md:gap-10 md:items-baseline">
+      <h3 class="md:col-span-5 text-2xl md:text-4xl">Ruim 80 jaar</h3>
+      <p class="md:col-span-7">Zo lang wordt hier al musselkalk gewonnen. Sibelco werkt in de groeve en is onze gastheer.</p>
+    </div>
+  </div>
+  <div class="laag schuin bg-diep text-kalk" style="padding-bottom: 64px">
+    <div class="wrap grid md:grid-cols-12 gap-3 md:gap-10 md:items-baseline">
+      <h3 class="md:col-span-5 text-2xl md:text-4xl text-groen">235 miljoen jaar terug</h3>
+      <p class="md:col-span-7">Toen liepen hier sauriërs. Hun pootafdrukken en fossielen komen nog altijd tevoorschijn, net als pyriet, het Winterswijks goud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Voorstellingen -->
+<section id="voorstellingen" class="pt-16 md:pt-24 pb-14">
+  <div class="wrap">
+    <h2>Eerder in de groeve</h2>
+    <div class="mt-8 md:mt-12 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <ol class="lg:col-span-7 border-t-2 border-inkt">
+        <li class="grid sm:grid-cols-[6rem_1fr] gap-x-4 py-6 border-b border-lei">
+          <span class="kop text-xl text-blauw tabular-nums sm:pt-1">2026</span>
+          <div><h3 class="text-2xl md:text-[2rem]">Bricks, Stones &amp; Beatles</h3><p class="mt-2">Groot muziektheater rond de nummers van The Beatles en The Rolling Stones.</p></div>
+        </li>
+        <li class="grid sm:grid-cols-[6rem_1fr] gap-x-4 py-6 border-b border-lei">
+          <span class="kop text-xl text-blauw tabular-nums sm:pt-1">2025</span>
+          <div><h3 class="text-2xl md:text-[2rem]">Luna, Life is a mystery</h3><p class="mt-2">Over de maan, die na eeuwen rondjes draaien meer van het leven wil.</p></div>
+        </li>
+        <li class="grid sm:grid-cols-[6rem_1fr] gap-x-4 py-6 border-b border-lei">
+          <span class="kop text-xl text-blauw tabular-nums sm:pt-1">2024</span>
+          <div><h3 class="text-2xl md:text-[2rem]">Deurdonderen</h3><p class="mt-2">Band, orkest, koor en spektakel rond Normaal en wat die band voor het platteland betekende.</p></div>
+        </li>
+      </ol>
+      <ol class="lg:col-span-5 lg:border-t-2 lg:border-inkt lg:pt-3 tabular-nums font-medium">
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2023</span>Romeo+Julia</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2022</span>De Freule</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2019</span>Die Zauberflöte</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold shrink-0">2017</span>Cinema, Hooray for Hollywood!</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2016</span>MZN8D</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2015</span>Symfonia II</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2014</span>The Wall</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2013</span>Symfonia</li>
+        <li class="flex gap-5 py-2"><span class="w-12 text-blauw font-bold">2011</span>Oersprong</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Eigen foto's -->
+<section class="pb-16 md:pb-24">
+  <div class="wrap">
+    <h2 class="!text-2xl md:!text-3xl">Hier komen jullie eigen foto's</h2>
+    <p class="mt-2">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-6 grid gap-3 md:grid-cols-[5fr_4fr_3fr]">
+      <div class="foto foto-groen kader"><img src="assets/stock-07.jpg" alt="" style="object-position:40% 60%" loading="lazy"></div>
+      <div class="foto foto-blauw kader"><img src="assets/stock-04.jpg" alt="" style="object-position:62% 40%" loading="lazy"></div>
+      <div class="foto foto-groen kader"><img src="assets/stock-06.jpg" alt="" style="object-position:78% 30%" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Meedoen -->
+<section id="meedoen" class="bg-steen pt-16 md:pt-24" style="padding-bottom: calc(var(--s) + 56px)">
+  <div class="wrap">
+    <h2>Kom bij de groeve horen</h2>
+    <div class="mt-8 md:mt-12 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7 bg-groen p-7 md:p-12">
+        <h3 class="text-2xl md:text-4xl">Word Groevegenoot</h3>
+        <p class="kop mt-4 text-xl tabular-nums">€ 50 per jaar</p>
+        <p class="mt-4">U steunt het theater en krijgt toegang tot het arrangement op woensdagavond. Vooraf kijkt u achter de schermen en hoort u de soundcheck, daarna zit u op een gereserveerde plek op de tribune.</p>
+        <p class="mt-4 text-base">Maximaal 2 arrangementstickets per Groevegenoot. Uw lidmaatschap wordt niet automatisch verlengd.</p>
+        <a class="knop knop-blauw mt-7 w-full sm:w-auto" href="mailto:productie@steengroevetheater.nl?subject=Ik%20word%20Groevegenoot">Word Groevegenoot</a>
+      </div>
+      <div class="lg:col-span-5 lg:pt-12">
+        <h3 class="text-2xl md:text-3xl">Help als vrijwilliger</h3>
+        <p class="mt-4">Als gastvrouw of gastheer, in de horeca, bij de kaartcontrole, het vervoer of het wijzen van plaatsen. Ook voor op- en afbouw en als portier zoeken we mensen. De voorstelling ziet u zelf bij de generale repetitie.</p>
+        <p class="mt-6"><a class="link break-all" href="mailto:vrijwilligers@steengroevetheater.nl">vrijwilligers@steengroevetheater.nl</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="op-donker schuin relative bg-diep text-kalk" style="margin-top: calc(var(--s) * -1); padding-top: calc(var(--s) + 40px)">
+  <div class="wrap pb-16 md:pb-20">
+    <h2>Tot in de groeve</h2>
+    <div class="mt-10 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6">
+        <h3 class="text-2xl">Route</h3>
+        <p class="kop mt-5 text-2xl md:text-4xl !leading-tight">Steengroeveweg 50<br>7101 PH Winterswijk</p>
+        <p class="mt-5 !max-w-[36ch]">Stel uw navigatie in op "Steengroeveweg Winterswijk" en volg daarna de borden naar het parkeerterrein.</p>
+        <a class="knop mt-7 bg-groen text-inkt hover:bg-white w-full sm:w-auto" href="https://www.google.com/maps/search/?api=1&amp;query=Steengroeveweg+50%2C+7101+PH+Winterswijk">Bekijk de route</a>
+      </div>
+      <div class="lg:col-span-6">
+        <h3 class="text-2xl">Kaarten</h3>
+        <p class="mt-5">Theater De Storm<br>Haitsma Mulierweg 11, 7101 BX Winterswijk<br>
+          <a class="text-groen font-bold underline underline-offset-4 tabular-nums" href="tel:0543519285">0543 519 285</a><br>
+          <a class="text-groen font-bold underline underline-offset-4" href="mailto:info@theaterdestorm.nl">info@theaterdestorm.nl</a></p>
+        <p class="mt-4">Kassa open op dinsdag, donderdag en vrijdag van 10.00 tot 12.00 uur, en een uur voor aanvang.</p>
+        <h3 class="text-2xl mt-10">Overige vragen</h3>
+        <p class="mt-4"><a class="text-groen font-bold underline underline-offset-4 break-all" href="mailto:productie@steengroevetheater.nl">productie@steengroevetheater.nl</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="border-t border-white/20">
+    <p class="wrap !max-w-[1240px] py-6 text-[15px]">Steengroeve Theater, Steengroeveweg 50, Winterswijk</p>
+  </footer>
+</section>
+</main>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-2 p-2 bg-white border-t border-steen">
+  <a class="knop knop-blauw col-span-2" href="https://www.theaterdestorm.nl">Koop kaarten</a>
+  <a class="knop !px-0 bg-white border-2 border-inkt" href="tel:0543519285">Bellen</a>
+</div>
+</body>
+</html>
