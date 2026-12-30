@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Omka | Autorijschool in Amersfoort</title>
+<meta name="description" content="CBR-erkende autorijschool in Amersfoort en omgeving. Bel voor een gratis proefles: 06 24238171.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Overpass:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bord: '#0072BC', diep: '#0B2F4A', geel: '#FFC91F', licht: '#E6F1F8' },
+  fontFamily: { kop: ['Overpass', 'system-ui', 'sans-serif'], sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'] }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #0B2F4A; font-size: 17px; line-height: 1.6; }
+  @media (min-width: 1024px) { body { font-size: 18px; } }
+  h1, h2, h3, .kop { font-family: Overpass, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  body h1 { font-size: clamp(2.75rem, 6.5vw, 6rem); }
+  @media (min-width: 1024px) { body h1 { font-size: clamp(3.25rem, 5.4vw, 5rem); } }
+  body h2 { font-size: clamp(2rem, 4vw, 3.25rem); text-wrap: balance; }
+  body h3 { font-size: 1.5rem; line-height: 1.15; }
+  p { max-width: 62ch; }
+  section[id] { scroll-margin-top: 1rem; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-left: 2rem; padding-right: 2rem; } }
+  .knop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: .75rem 1.6rem; border-radius: 10px; background: #FFC91F; color: #0B2F4A; font-weight: 600; font-size: 1.0625rem; line-height: 1.25; text-align: center; transition: background-color .15s; border: 0; cursor: pointer; }
+  .knop:hover { background: #EDB500; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #0B2F4A; outline-offset: 3px; }
+  .op-blauw a:focus-visible, .op-blauw > a:focus-visible { outline-color: #fff; }
+  .op-blauw form :focus-visible { outline-color: #0B2F4A; }
+
+  /* Hero: foto met bocht en witte wegbelijning */
+  .hero-foto { height: 210px; border-bottom: 8px solid #fff; border-left: 8px solid #fff; border-bottom-left-radius: 84px; overflow: hidden; margin-left: -8px; }
+  .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+  @media (min-width: 1024px) {
+    .hero { --h: max(540px, min(760px, calc(100dvh - 112px))); height: var(--h); position: relative; }
+    .hero-foto { position: absolute; top: 0; right: 0; width: 56%; height: calc(var(--h) - 36px); margin: 0; border-width: 0 0 10px 10px; border-bottom-left-radius: calc(var(--h) * .4); }
+    .hero-foto img { object-position: 50% 35%; }
+  }
+
+  .hoek-ro { border-bottom-right-radius: 96px; }
+  .hoek-rb { border-top-right-radius: 40%  32%; }
+  .hoek-lo { border-bottom-left-radius: 40% 40%; }
+  @media (min-width: 768px) { .hoek-ro { border-bottom-right-radius: 170px; } }
+
+  .duo { background: #0072BC; overflow: hidden; position: relative; }
+  .duo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: .82; }
+
+  label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: .3rem; }
+  .veld { width: 100%; border: 1.5px solid #7B93A6; border-radius: 8px; padding: .65rem .8rem; background: #fff; color: #0B2F4A; font: inherit; }
+
+  /* Routelijn: tekent zich een keer, alleen met JS */
+  .js .teken { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease-in-out; }
+  .js .getekend .teken { stroke-dashoffset: 0; }
+  .weg-mobiel { position: absolute; left: 0; top: 10px; bottom: 0; width: 22px; border-radius: 11px; background: #0B2F4A; transform-origin: top; }
+  .weg-mobiel::after { content: ''; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: repeating-linear-gradient(#fff 0 12px, transparent 12px 24px); }
+  .js .weg-mobiel { transform: scaleY(0); transition: transform 1.6s ease-in-out; }
+  .js .getekend .weg-mobiel { transform: scaleY(1); }
+  @media (prefers-reduced-motion: reduce) { .js .teken, .js .weg-mobiel { transition: none; } }
+</style>
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="bg-white pb-[84px] lg:pb-0">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="bord" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="20" fill="#0072BC"/>
+    <path transform="rotate(7 20 20)" d="M20 6.5 30 18h-6v15h-8V18h-6z" fill="#fff"/>
+  </symbol>
+</svg>
+
+<div class="bg-diep text-white text-sm text-center px-4 py-1.5">
+  <a href="https://hagenweb.nl" class="hover:underline">Demo voor Omka, gemaakt door Hagenweb</a>
+</div>
+
+<header class="bg-white">
+  <div class="wrap flex items-center justify-between h-[72px]">
+    <a href="#top" aria-label="Rijschool Omka" class="kop flex items-center text-[1.35rem] sm:text-2xl" style="font-weight:700">
+      <span aria-hidden="true">Rijschool&nbsp;</span><svg class="w-[1.15em] h-[1.15em] mr-[.03em]" aria-hidden="true"><use href="#bord"/></svg><span aria-hidden="true">mka</span>
+    </a>
+    <nav class="hidden lg:flex gap-8 text-base font-medium">
+      <a class="hover:text-bord" href="#proefles">Proefles</a>
+      <a class="hover:text-bord" href="#route">Route</a>
+      <a class="hover:text-bord" href="#rijlessen">Rijlessen</a>
+      <a class="hover:text-bord" href="#theorie">Theorie</a>
+      <a class="hover:text-bord" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31624238171" class="text-bord font-semibold whitespace-nowrap text-base sm:text-lg hover:underline">06 24238171</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero bg-bord text-white op-blauw">
+  <div class="hero-foto">
+    <img src="assets/stock-09.jpg" alt="Twee mensen voorin een auto op een weg met een bocht">
+  </div>
+  <div class="wrap h-full flex items-center">
+    <div class="pt-6 pb-10 lg:py-0 lg:w-[43%] lg:pr-6">
+      <p class="font-semibold text-lg mb-3">Autorijschool in Amersfoort</p>
+      <h1>Straks rij je gewoon zelf.</h1>
+      <p class="mt-4 lg:mt-6 lg:text-xl max-w-[32rem]">Je leert rijden in je eigen tempo, met steeds dezelfde instructeur naast je. Begin met een gratis proefles en merk meteen of het klikt.</p>
+      <div class="mt-5 lg:mt-8 flex flex-col items-start gap-4">
+        <a class="knop w-full sm:w-auto" href="tel:+31624238171">Bel voor je gratis proefles</a>
+        <a class="underline underline-offset-4 font-medium hover:no-underline" href="#route">Bekijk de route naar je rijbewijs</a>
+      </div>
+      <p class="mt-5 lg:mt-8 text-base"><span class="text-geel" aria-hidden="true">★★★★★</span>&ensp;5 sterren op Google, 95 reviews</p>
+    </div>
+  </div>
+</section>
+
+<section id="proefles" class="wrap py-16 lg:py-28">
+  <h2>Eerst kennismaken, gratis</h2>
+  <div class="mt-8 lg:mt-12 grid lg:grid-cols-12 gap-10">
+    <p class="lg:col-span-5 text-xl lg:text-2xl leading-snug">Je kiest pas als je de instructeur en de auto kent. Stap in, rij een les mee en kijk rustig of je je op je gemak voelt.</p>
+    <dl class="lg:col-span-6 lg:col-start-7 divide-y divide-diep/15 border-y border-diep/15">
+      <div class="py-5"><dt class="kop text-2xl">Je rijdt</dt><dd class="mt-1">De instructeur kijkt naar je rijvaardigheid, je houding en hoe snel je dingen oppikt.</dd></div>
+      <div class="py-5"><dt class="kop text-2xl">Je krijgt advies</dt><dd class="mt-1">Samen kiezen jullie het lespakket dat bij je past.</dd></div>
+      <div class="py-5"><dt class="kop text-2xl">Je weet waar je aan toe bent</dt><dd class="mt-1">Je hoort ongeveer wat het in totaal gaat kosten.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="route" class="bg-licht py-16 lg:py-24">
+  <div class="wrap">
+    <h2>Van 16 naar zelf op weg</h2>
+    <div data-route class="mt-10 lg:mt-12">
+      <svg class="hidden lg:block w-full h-auto overflow-visible" viewBox="0 0 1136 200" fill="none" aria-hidden="true">
+        <mask id="m" maskUnits="userSpaceOnUse" x="-10" y="0" width="1160" height="200">
+          <path class="teken" pathLength="1" d="M0 140H420C500 140 488 50 568 50H1136" stroke="#fff" stroke-width="48"/>
+        </mask>
+        <g mask="url(#m)">
+          <path d="M0 140H420C500 140 488 50 568 50H1136" stroke="#0B2F4A" stroke-width="38"/>
+          <path d="M0 140H420C500 140 488 50 568 50H1136" stroke="#fff" stroke-width="3" stroke-dasharray="18 16"/>
+        </g>
+        <g stroke="#0B2F4A" stroke-width="2" stroke-dasharray="3 6"><path d="M16 160v40M304 160v40M592 70v130M880 70v130"/></g>
+        <g fill="#fff" stroke="#0B2F4A" stroke-width="6"><circle cx="16" cy="140" r="14"/><circle cx="304" cy="140" r="14"/><circle cx="592" cy="50" r="14"/></g>
+        <circle cx="880" cy="50" r="19" fill="#FFC91F" stroke="#0B2F4A" stroke-width="6"/>
+      </svg>
+      <div class="relative">
+        <div class="weg-mobiel lg:hidden" aria-hidden="true"></div>
+        <ol class="grid lg:grid-cols-4 gap-9 lg:gap-0 lg:mt-4">
+          <li class="relative pl-12 lg:pl-1 lg:pr-8"><span class="lg:hidden absolute left-[3px] top-4 w-4 h-4 rounded-full bg-white" aria-hidden="true"></span>
+            <p class="kop text-6xl lg:text-7xl">16</p><p class="mt-2">Je mag je theorie-examen doen bij het CBR. Je certificaat blijft 1,5 jaar geldig.</p></li>
+          <li class="relative pl-12 lg:pl-1 lg:pr-8"><span class="lg:hidden absolute left-[3px] top-4 w-4 h-4 rounded-full bg-white" aria-hidden="true"></span>
+            <p class="kop text-6xl lg:text-7xl">16,5</p><p class="mt-2">Je kunt beginnen met rijlessen.</p></li>
+          <li class="relative pl-12 lg:pl-1 lg:pr-8"><span class="lg:hidden absolute left-[3px] top-4 w-4 h-4 rounded-full bg-white" aria-hidden="true"></span>
+            <p class="kop text-6xl lg:text-7xl">17</p><p class="mt-2">Praktijkexamen, met je theoriecertificaat op zak. Tot je 18e rij je met een vooraf aangewezen begeleider (2toDrive), alleen in Nederland.</p></li>
+          <li class="relative pl-12 lg:pl-1 lg:pr-8"><span class="lg:hidden absolute -left-[1px] top-3 w-6 h-6 rounded-full bg-geel border-4 border-diep" aria-hidden="true"></span>
+            <p class="kop text-6xl lg:text-7xl">18</p><p class="mt-2">Je gaat zelf op pad, zonder begeleider.</p></li>
+        </ol>
+      </div>
+    </div>
+    <p class="mt-12 text-xl font-semibold">Ben je al ouder? Je stapt gewoon in. De lessen zijn er voor alle leeftijden.</p>
+  </div>
+</section>
+
+<section id="rijlessen" class="wrap py-16 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+  <div class="lg:col-span-5">
+    <img src="assets/stock-01.jpg" alt="Handen aan het stuur naast een navigatiescherm" class="hoek-rb w-full aspect-[4/5] object-cover" style="object-position:45% 50%">
+  </div>
+  <div class="lg:col-span-7">
+    <h2>Niet meer lessen dan nodig</h2>
+    <p class="mt-6">Je krijgt een eigen stappenplan. Je instructeur legt duidelijk uit, bouwt de lessen logisch op en volgt jouw tempo. Rijschool Omka is CBR-erkend en je lest in Amersfoort en omgeving.</p>
+    <ul class="mt-8 grid sm:grid-cols-2 gap-x-8 font-semibold">
+      <li class="border-t border-diep/15 py-3.5">Altijd dezelfde instructeur en auto</li>
+      <li class="border-t border-diep/15 py-3.5">Rookvrije Golf VII</li>
+      <li class="border-t border-diep/15 py-3.5">Geen wachttijd, meerdere lessen per week mogelijk</li>
+      <li class="border-t border-diep/15 py-3.5">Betalen in termijnen kan</li>
+      <li class="border-t border-diep/15 py-3.5">Lessen volgens Het Nieuwe Rijden</li>
+      <li class="border-t border-diep/15 py-3.5">Meer dan 18 jaar ervaring, hoog slagingspercentage</li>
+    </ul>
+    <div class="mt-8 bg-licht rounded-[10px] p-6">
+      <h3>Haast? Doe een spoedcursus</h3>
+      <p class="mt-2">Geef je op tijd op en zorg dat je je theorie al hebt gehaald voordat de cursus begint.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pb-16 lg:pb-24">
+  <img src="assets/stock-10.jpg" alt="Snelweg met viaduct van bovenaf" class="hoek-ro w-full h-[240px] md:h-[420px] object-cover" style="object-position:50% 60%">
+  <div class="wrap relative">
+    <div class="bg-white md:-mt-32 pt-8 md:p-10 md:-ml-10 md:pr-14 md:max-w-[640px] md:rounded-tr-[10px]">
+      <h2>Klaar voor je examen</h2>
+      <p class="mt-5">Je doet examen in de omgeving Amersfoort en Leusden, precies waar je ook lest. Een deel van de rit rij je zelfstandig met navigatie en je voert twee bijzondere verrichtingen uit. Ook milieubewust rijden telt mee.</p>
+    </div>
+  </div>
+</section>
+
+<section id="theorie" class="wrap pb-16 lg:pb-28">
+  <h2>Theorie: zelf leren of samen</h2>
+  <div class="mt-8 lg:mt-12 grid lg:grid-cols-12 gap-5">
+    <div class="lg:col-span-7 bg-diep text-white rounded-[10px] p-7 lg:p-10">
+      <h3 class="!text-4xl">In twee dagen</h3>
+      <p class="mt-4">Volg de cursus bij Theoriecentrum Amersfoort, waarmee Omka samenwerkt. Je krijgt vijf uur les per dag. Daarna doe je examen: aansluitend of op de derde dag.</p>
+    </div>
+    <div class="lg:col-span-5 bg-licht rounded-[10px] p-7 lg:p-10">
+      <h3 class="!text-4xl">Thuis</h3>
+      <p class="mt-4">Veel leerlingen leren de theorie prima zelf, uit een boek of online. Een pakket bestel je met korting via Omka.</p>
+    </div>
+  </div>
+  <p class="mt-6"><a class="text-bord font-semibold underline underline-offset-4" href="tel:+31624238171">Vraag naar de actuele prijzen</a></p>
+</section>
+
+<section class="bg-licht py-12 lg:py-16">
+  <div class="wrap grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <h2 style="font-size:clamp(1.75rem,2.8vw,2.25rem)">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-3 gap-3 items-center">
+      <div class="duo hoek-lo h-36 md:h-52"><img src="assets/stock-12.jpg" alt="Buitenspiegel van een auto in een straat" style="object-position:50% 50%"></div>
+      <div class="duo hoek-lo h-44 md:h-64"><img src="assets/stock-07.jpg" alt="Straat met geparkeerde auto's" style="object-position:50% 60%"></div>
+      <div class="duo hoek-lo h-36 md:h-52"><img src="assets/stock-11.jpg" alt="Auto langs een landweg bij lage zon" style="object-position:75% 70%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-bord text-white op-blauw py-16 lg:py-24">
+  <div class="wrap grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-6">
+      <h2>Wanneer stap je in?</h2>
+      <p class="mt-5 text-xl">Bel voor je gratis proefles, of stuur een bericht.</p>
+      <a class="knop mt-8 w-full sm:w-auto" href="tel:+31624238171">Bel voor je gratis proefles</a>
+      <p class="mt-8"><a class="kop block text-4xl lg:text-5xl hover:underline" href="tel:+31624238171">06 24238171</a></p>
+      <p class="mt-4"><a class="underline underline-offset-4 break-all" href="mailto:info@rijschoolomka.nl">info@rijschoolomka.nl</a></p>
+      <address class="mt-4 not-italic">Willem Bontekoestraat 12<br>3814 VG Amersfoort</address>
+    </div>
+    <form id="formulier" class="lg:col-span-6 bg-white text-diep rounded-[10px] p-6 md:p-8 space-y-4" action="mailto:info@rijschoolomka.nl" method="post" enctype="text/plain">
+      <div><label for="naam">Naam</label><input class="veld" id="naam" name="Naam" autocomplete="name" required></div>
+      <div><label for="tel">Telefoon</label><input class="veld" id="tel" name="Telefoon" type="tel" autocomplete="tel" required></div>
+      <div><label for="theorie-al">Heb je je theorie al?</label><select class="veld" id="theorie-al" name="Theorie"><option>Ja</option><option>Nee</option><option>Bezig</option></select></div>
+      <div><label for="bericht">Bericht</label><textarea class="veld" id="bericht" name="Bericht" rows="4"></textarea></div>
+      <button class="knop w-full" type="submit">Vraag je proefles aan</button>
+      <p class="text-sm">Je e-mailprogramma opent met je bericht klaar om te versturen.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="bg-diep text-white py-10">
+  <div class="wrap flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-base">
+    <div class="kop flex items-center text-2xl" style="font-weight:700" role="img" aria-label="Rijschool Omka">
+      <span>Rijschool&nbsp;</span><svg class="w-[1.15em] h-[1.15em] mr-[.03em]" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path transform="rotate(7 20 20)" d="M20 6.5 30 18h-6v15h-8V18h-6z" fill="#0B2F4A"/></svg><span>mka</span>
+    </div>
+    <p>Willem Bontekoestraat 12, 3814 VG Amersfoort</p>
+    <p class="flex flex-wrap gap-x-6"><a class="hover:underline" href="tel:+31624238171">06 24238171</a><a class="hover:underline" href="mailto:info@rijschoolomka.nl">info@rijschoolomka.nl</a></p>
+  </div>
+</footer>
+
+<div class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white border-t border-diep/15 p-3">
+  <a class="knop w-full" href="tel:+31624238171">Bel voor je gratis proefles</a>
+</div>
+
+<script>
+  if (document.documentElement.classList.contains('js')) {
+    var r = document.querySelector('[data-route]');
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { r.classList.add('getekend'); o.disconnect(); }
+    }, { threshold: 0.2 }).observe(r);
+  }
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = Array.from(new FormData(this)).map(function (p) { return p[0] + ': ' + p[1]; }).join('\n');
+    location.href = 'mailto:info@rijschoolomka.nl?subject=' + encodeURIComponent('Aanvraag gratis proefles') + '&body=' + encodeURIComponent(t);
+  });
+</script>
+</body>
+</html>

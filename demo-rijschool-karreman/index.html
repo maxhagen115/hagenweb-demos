@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijschool Karreman | Autorijles in Amersfoort en omstreken</title>
+<meta name="description" content="Autorijles in Amersfoort en omstreken met een vaste instructeur in een vaste auto. Bel voor je proefles: 06 36036359.">
+<link rel="icon" href="assets/logo-oud.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--indigo:#2419B2;--roze:#F564F8;--blauw:#66C4FD;--ijs:#EAF6FF;--inkt:#0E1633}
+  html{scroll-behavior:smooth}
+  html body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--inkt);background:#fff}
+  h1,h2,h3,.kop{font-family:'Gabarito',system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+  body h2{font-size:clamp(2.25rem,4.4vw,3.75rem);text-wrap:balance}
+  p{max-width:62ch}
+  section[id]{scroll-margin-top:1rem}
+  .wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
+  .donker a:focus-visible,.donker :focus-visible{outline-color:#fff}
+  .knop{display:inline-flex;align-items:center;justify-content:center;background:var(--roze);color:var(--inkt);font-family:'Gabarito',sans-serif;font-weight:800;border-radius:6px;padding:.95rem 1.8rem;font-size:1.25rem;line-height:1.2;transition:background-color .2s}
+  .knop:hover{background:#fa92fc}
+  .link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .link:hover{text-decoration-thickness:4px}
+
+  .hero-foto{height:280px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%)}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;filter:brightness(1.15)}
+  .pijlen{position:absolute;left:0;top:50%;width:80px;transform:translateY(-50%);pointer-events:none}
+  .pijlen svg{display:block;width:100%;overflow:visible}
+  .js .pijlen .a{animation:vanlinks .8s cubic-bezier(.2,.7,.2,1) both}
+  .js .pijlen .b{animation:vanrechts .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes vanlinks{from{transform:translateX(-24px)}}
+  @keyframes vanrechts{from{transform:translateX(24px)}}
+  @media (prefers-reduced-motion:reduce){.js .pijlen .a,.js .pijlen .b{animation:none}html{scroll-behavior:auto}}
+  @media (min-width:1024px){
+    .hero-foto{position:absolute;top:0;bottom:0;right:0;left:47%;height:auto}
+    .pijlen{width:150px}
+  }
+
+  .balk{display:flex;align-items:baseline;gap:.5rem;min-height:92px;padding:.75rem 3rem .75rem 1.25rem;align-items:center;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%)}
+  .balk b{font-family:'Gabarito';font-weight:800;font-size:3.5rem;line-height:1;font-variant-numeric:tabular-nums}
+  .balk span{font-family:'Gabarito';font-weight:600;font-size:1.25rem}
+  .prijs{font-family:'Gabarito';font-weight:800;font-size:2.75rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .stap-vorm{display:flex;align-items:center;gap:.75rem;background:var(--ijs);padding:1rem 1.25rem;width:72px;height:72px;justify-content:center;flex:none;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+  @media (min-width:1024px){
+    .stap-vorm{width:calc(100% + 18px);height:96px;justify-content:flex-start;padding-left:42px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,28px 50%)}
+    li:first-child .stap-vorm{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);padding-left:24px}
+    li:last-child .stap-vorm{width:100%}
+  }
+
+  .weg{aspect-ratio:4/3;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+  /* uitvergroot vanaf links, zodat het plaatsnaambord buiten beeld valt */
+  .weg img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;transform:scale(1.42);transform-origin:0 65%}
+  @media (min-width:768px){.weg{aspect-ratio:21/9}}
+
+  .kader{position:relative;aspect-ratio:4/3;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);isolation:isolate}
+  .kader img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.9) contrast(.9)}
+  .kader::after{content:"";position:absolute;inset:0;background:var(--kleur);mix-blend-mode:multiply;opacity:.7}
+
+  .contact-foto{height:220px}
+  .contact-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+  @media (min-width:1024px){
+    .contact-foto{height:auto;position:relative;clip-path:polygon(0 0,calc(100% - 90px) 0,100% 50%,calc(100% - 90px) 100%,0 100%)}
+    .contact-foto img{position:absolute;inset:0}
+  }
+  input,select{width:100%;border:2px solid var(--inkt);border-radius:6px;padding:.7rem .8rem;background:#fff;color:var(--inkt);font:inherit}
+  summary{list-style:none}
+  summary::-webkit-details-marker{display:none}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] md:pb-0">
+
+<div class="donker bg-[#0E1633] text-white text-[13px] leading-snug py-2">
+  <div class="wrap">Demo voor Rijschool Karreman, gemaakt door <a class="underline" href="https://hagenweb.nl">Hagenweb</a></div>
+</div>
+
+<header class="bg-white relative z-30">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="#top" class="flex items-center gap-3" aria-label="Rijschool Karreman, naar boven">
+      <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><polygon fill="#2419B2" points="0,0 20.5,0 20.5,64 0,64"/><polygon fill="#F564F8" points="21,0 43,0 64,17.5 43,35 21,35 39.5,17.5"/><polygon fill="#66C4FD" points="64,29 43,29 21,46.5 43,64 64,64 45.5,46.5"/></svg>
+      <span class="kop text-[1.35rem] !leading-[.95]"><span class="block font-normal">Rijschool</span><span class="block">Karreman</span></span>
+    </a>
+    <nav class="hidden md:flex gap-8 text-[17px]" aria-label="Hoofdmenu">
+      <a class="hover:underline underline-offset-4" href="#pakketten">Pakketten</a>
+      <a class="hover:underline underline-offset-4" href="#zo-werkt-het">Zo werkt het</a>
+      <a class="hover:underline underline-offset-4" href="#de-auto">De auto</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a class="hidden md:inline kop text-[1.35rem] text-[#2419B2] link whitespace-nowrap" href="tel:+31636036359">06 36036359</a>
+    <details class="md:hidden" id="menu">
+      <summary class="cursor-pointer border-2 border-[#0E1633] rounded-[6px] px-4 py-2 font-bold">Menu</summary>
+      <nav class="absolute left-0 right-0 top-full bg-white border-b-4 border-[#2419B2] px-6 pb-4 flex flex-col text-xl" aria-label="Mobiel menu">
+        <a class="py-3 border-b border-[#0E1633]/15" href="#pakketten">Pakketten</a>
+        <a class="py-3 border-b border-[#0E1633]/15" href="#zo-werkt-het">Zo werkt het</a>
+        <a class="py-3 border-b border-[#0E1633]/15" href="#de-auto">De auto</a>
+        <a class="py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="donker bg-[#2419B2] text-white relative overflow-hidden">
+  <div class="wrap lg:min-h-[640px] lg:flex lg:items-center">
+    <div class="pt-9 pb-8 lg:py-14 lg:w-[49%] lg:pr-4">
+      <p class="mb-4 text-[#66C4FD] font-bold text-base lg:text-lg">Rijschool in Amersfoort en omstreken</p>
+      <h1 class="text-[clamp(2.75rem,5.3vw,4.9rem)]">Zenuwen mogen gewoon meerijden.</h1>
+      <p class="mt-5 lg:mt-7 max-w-[30rem]">Bij Rijschool Karreman leer je autorijden in je eigen tempo, altijd met dezelfde instructeur en in dezelfde auto. Je begint met een proefles en krijgt advies over het pakket dat bij je past.</p>
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+        <a class="knop !text-[1.35rem]" href="tel:+31636036359">Bel voor je proefles</a>
+        <a class="link self-center" href="#pakketten">Bekijk de pakketten</a>
+      </div>
+      <p class="mt-6 text-base">5 sterren op Google, uit 140 reviews</p>
+    </div>
+  </div>
+  <div class="relative lg:static">
+    <div class="hero-foto"><img src="assets/stock-11.jpg" alt="Hand aan het stuur tijdens het autorijden"></div>
+    <div class="relative lg:absolute lg:inset-y-0 lg:left-[47%] lg:w-0">
+      <div class="pijlen !top-[-140px] lg:!top-1/2">
+        <svg viewBox="0 0 43 64" aria-hidden="true">
+          <polygon class="a" fill="#F564F8" points="0,0 22,0 43,17.5 22,35 0,35 18.5,17.5"/>
+          <polygon class="b" fill="#66C4FD" points="43,29 22,29 0,46.5 22,64 43,64 24.5,46.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-28">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-12">
+    <h2 class="lg:col-span-5">Waar loop jij tegenaan?</h2>
+    <ul class="lg:col-span-7 border-t-2 border-[#0E1633]">
+      <li class="py-6 border-b border-[#0E1633]/25"><h3 class="text-[1.65rem] !leading-[1.15]">Je eerste les is spannend</h3><p class="mt-2">Daarom begin je met een proefles, om te wennen aan de auto en de instructeur.</p></li>
+      <li class="py-6 border-b border-[#0E1633]/25"><h3 class="text-[1.65rem] !leading-[1.15]">Rijangst of faalangst</h3><p class="mt-2">Je instructeur past zich aan jouw tempo aan, zodat je op je gemak kunt leren.</p></li>
+      <li class="py-6 border-b border-[#0E1633]/25"><h3 class="text-[1.65rem] !leading-[1.15]">Je lest al, maar komt niet verder</h3><p class="mt-2">Met het overstappakket van 10 lessen pak je de draad weer op.</p></li>
+      <li class="py-6 border-b border-[#0E1633]/25"><h3 class="text-[1.65rem] !leading-[1.15]">Stress voor het afrijden</h3><p class="mt-2">Met een tussentijdse toets oefen je het examen een keer in het echt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pakketten" class="bg-[#EAF6FF] py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="text-[#2419B2] max-w-[18ch]">Drie pakketten, examen inbegrepen.</h2>
+    <div class="mt-12 space-y-12">
+      <article>
+        <div class="balk bg-[#66C4FD] w-1/3 min-w-[170px]"><b>10</b><span>lessen</span></div>
+        <div class="mt-4 grid md:grid-cols-[14rem_1fr_auto] gap-x-8 gap-y-3 md:items-center">
+          <p class="prijs">€ 940</p>
+          <div><h3 class="text-2xl">Overstappakket</h3><p>Voor opfrissen, of als je eerder bent gezakt. Je hebt € 50 voordeel.</p></div>
+          <a class="link font-bold py-2" href="tel:+31636036359">Bel over Overstap</a>
+        </div>
+      </article>
+      <article>
+        <div class="balk bg-[#2419B2] text-white w-2/3 min-w-[230px]"><b>20</b><span>lessen</span></div>
+        <div class="mt-4 grid md:grid-cols-[14rem_1fr_auto] gap-x-8 gap-y-3 md:items-center">
+          <p class="prijs">€ 1.530</p>
+          <div><h3 class="text-2xl">Basispakket</h3><p>Voor als je al enige rijervaring hebt. Je hebt € 140 voordeel.</p></div>
+          <a class="link font-bold py-2" href="tel:+31636036359">Bel over Basis</a>
+        </div>
+      </article>
+      <article>
+        <div class="balk bg-[#F564F8] w-full"><b>30</b><span>lessen</span><span class="ml-auto !font-extrabold">Meest gekozen</span></div>
+        <div class="mt-4 grid md:grid-cols-[14rem_1fr_auto] gap-x-8 gap-y-3 md:items-center">
+          <p class="prijs">€ 2.095</p>
+          <div><h3 class="text-2xl">All-in pakket</h3><p>Voor als je nog geen rijervaring hebt. Je hebt € 255 voordeel.</p></div>
+          <a class="link font-bold py-2" href="tel:+31636036359">Bel over All-in</a>
+        </div>
+      </article>
+    </div>
+    <p class="mt-12 pt-6 border-t-2 border-[#0E1633] !max-w-none">Elke les duurt 60 minuten en het praktijkexamen zit bij de prijs in. Betalen in termijnen kan. Het voordeel is vergeleken met losse lessen.</p>
+  </div>
+</section>
+
+<section id="zo-werkt-het" class="py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="text-[#2419B2]">Van proefles tot rijbewijs.</h2>
+    <ol class="mt-12 grid lg:grid-cols-5 gap-7 lg:gap-3">
+      <li class="flex lg:block gap-5"><div class="stap-vorm"><span class="kop text-4xl text-[#2419B2]">1</span></div><div class="lg:mt-5 lg:pr-3"><h3 class="text-2xl mb-2">Proefles</h3><p class="text-[17px]">We maken kennis en je krijgt advies over welk pakket past.</p></div></li>
+      <li class="flex lg:block gap-5"><div class="stap-vorm"><span class="kop text-4xl text-[#2419B2]">2</span></div><div class="lg:mt-5 lg:pr-3"><h3 class="text-2xl mb-2">Theorie</h3><p class="text-[17px]">50 vragen in 30 minuten, minimaal 44 goed. Reserveren doe je op <a class="link" href="https://www.cbr.nl">cbr.nl</a>. Je certificaat is 1,5 jaar geldig.</p></div></li>
+      <li class="flex lg:block gap-5"><div class="stap-vorm"><span class="kop text-4xl text-[#2419B2]">3</span></div><div class="lg:mt-5 lg:pr-3"><h3 class="text-2xl mb-2">Rijlessen</h3><p class="text-[17px]">Lessen van 60 minuten, steeds met dezelfde instructeur en auto.</p></div></li>
+      <li class="flex lg:block gap-5"><div class="stap-vorm"><span class="kop text-4xl text-[#2419B2]">4</span></div><div class="lg:mt-5 lg:pr-3"><h3 class="text-2xl mb-2">Tussentijdse toets</h3><p class="text-[17px]">55 minuten oefenen voor het echt, met kans op vrijstelling voor de bijzondere manoeuvres.</p></div></li>
+      <li class="flex lg:block gap-5"><div class="stap-vorm"><span class="kop text-4xl text-[#2419B2]">5</span></div><div class="lg:mt-5"><h3 class="text-2xl mb-2">Praktijkexamen</h3><p class="text-[17px]">Je rijdt af. Het examen zit al in je pakket.</p></div></li>
+    </ol>
+    <div class="mt-14 bg-[#66C4FD] px-6 py-7 md:px-10 flex flex-col md:flex-row md:items-center gap-3 md:gap-10">
+      <h3 class="text-3xl">Al beginnen op je 16,5e?</h3>
+      <p>Dat kan met 2toDrive. Vanaf je 17e mag je examen doen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="de-auto" class="donker bg-[#2419B2] text-white py-20 lg:py-28">
+  <div class="wrap">
+    <p class="text-[#66C4FD] font-bold">Hierin leer je rijden</p>
+    <h2 class="mt-3 !text-[clamp(3.25rem,10.5vw,9.5rem)]">Ford Focus Titanium</h2>
+    <p class="mt-4">model 2020, diesel</p>
+    <p class="kop !font-semibold mt-10 text-[clamp(1.6rem,3vw,2.6rem)] !leading-[1.25] !max-w-[30ch]">Met airco, stoelverwarming, stuurverwarming en een achteruitrijcamera. En je eigen muziek mag aan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="weg"><img src="assets/stock-09.jpg" alt="Snelweg met meerdere rijstroken en verkeer"></div>
+  <div class="wrap grid lg:grid-cols-2 gap-8 lg:gap-16 py-16 lg:py-24">
+    <div>
+      <h2 class="text-[#2419B2]">Van woonwijk tot snelweg.</h2>
+      <p class="mt-6">Je oefent in rustige wijken en in de drukte van de stad, met invoegen en parkeren. Het examencentrum zit in Amersfoort zelf, dus je rijdt af in een omgeving die je kent.</p>
+    </div>
+    <p class="kop !font-semibold text-[1.6rem] !leading-[1.4] lg:border-l-4 lg:border-[#66C4FD] lg:pl-10 self-center">Je kunt bij ons lessen in Amersfoort, Soest, Leusden, Leusden-Zuid, Hoevelaken, Stoutenburg, Nijkerk, Nijkerkerveen, Hoogland, Hooglanderveen, Nieuwland en Vathorst.</p>
+  </div>
+</section>
+
+<section class="bg-[#EAF6FF] py-14">
+  <div class="wrap">
+    <h2 class="!text-3xl">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-7 grid grid-cols-3 gap-3 md:gap-6 max-w-[900px]">
+      <div class="kader" style="--kleur:#2419B2"><img src="assets/stock-05.jpg" alt=""></div>
+      <div class="kader" style="--kleur:#F564F8"><img src="assets/stock-04.jpg" alt=""></div>
+      <div class="kader" style="--kleur:#66C4FD"><img src="assets/stock-10.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="flex flex-col lg:grid lg:grid-cols-2">
+  <div class="contact-foto order-2 lg:order-1"><img src="assets/stock-08.jpg" alt="Auto langs een landweg bij ondergaande zon"></div>
+  <div class="order-1 lg:order-2 px-6 py-16 lg:py-24 lg:pl-16 lg:pr-[max(1.5rem,calc((100vw-1240px)/2))]">
+    <h2 class="text-[#2419B2]">Plan je proefles.</h2>
+    <a class="kop block mt-6 text-[clamp(2.75rem,5.4vw,4.75rem)] link whitespace-nowrap" href="tel:+31636036359">06 36036359</a>
+    <p class="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+      <a class="link font-bold" href="https://wa.me/31636036359">Stuur een WhatsApp</a>
+      <a class="link break-all" href="mailto:info@rijschoolkarreman.nl">info@rijschoolkarreman.nl</a>
+    </p>
+    <div class="mt-7 grid sm:grid-cols-2 gap-5">
+      <address class="not-italic">Reling 91<br>3863 VB Nijkerk</address>
+      <p>Ma t/m vr 09:00 tot 20:00<br>Za en zo gesloten</p>
+    </div>
+    <form id="formulier" class="mt-10 pt-8 border-t-2 border-[#0E1633] grid sm:grid-cols-2 gap-4 max-w-[560px]" action="mailto:info@rijschoolkarreman.nl" method="post" enctype="text/plain">
+      <label class="block text-base font-bold">Naam<input class="mt-1 font-normal" name="naam" autocomplete="name" required></label>
+      <label class="block text-base font-bold">Telefoon<input class="mt-1 font-normal" name="telefoon" type="tel" autocomplete="tel" required></label>
+      <label class="block text-base font-bold sm:col-span-2">Pakket
+        <select class="mt-1 font-normal" name="pakket">
+          <option>Weet ik nog niet</option>
+          <option>Overstappakket, 10 lessen</option>
+          <option>Basispakket, 20 lessen</option>
+          <option>All-in pakket, 30 lessen</option>
+        </select>
+      </label>
+      <div class="sm:col-span-2"><button class="knop w-full sm:w-auto" type="submit">Vraag proefles aan</button>
+      <p class="mt-2 text-[15px]">Je mailprogramma opent met een ingevuld bericht.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker bg-[#0E1633] text-white py-14">
+  <div class="wrap flex flex-col md:flex-row md:justify-between gap-8">
+    <div class="flex items-center gap-3 self-start">
+      <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><polygon fill="#fff" points="0,0 20.5,0 20.5,64 0,64"/><polygon fill="#F564F8" points="21,0 43,0 64,17.5 43,35 21,35 39.5,17.5"/><polygon fill="#66C4FD" points="64,29 43,29 21,46.5 43,64 64,64 45.5,46.5"/></svg>
+      <span class="kop text-[1.35rem] !leading-[.95]"><span class="block font-normal">Rijschool</span><span class="block">Karreman</span></span>
+    </div>
+    <address class="not-italic">Reling 91<br>3863 VB Nijkerk</address>
+    <p><a class="link" href="tel:+31636036359">06 36036359</a><br><a class="link" href="mailto:info@rijschoolkarreman.nl">info@rijschoolkarreman.nl</a></p>
+    <p><a class="link" href="https://www.rijschoolkarreman.nl/privacy-en-cookieverklaring/">Privacy- en cookieverklaring</a></p>
+  </div>
+</footer>
+
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#0E1633]/20 p-3">
+  <a class="knop w-full" href="tel:+31636036359">Bel voor je proefles</a>
+</div>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').open = false));
+  document.getElementById('formulier').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const tekst = `Hallo,\n\nIk wil graag een proefles aanvragen.\n\nNaam: ${d.get('naam')}\nTelefoon: ${d.get('telefoon')}\nPakket: ${d.get('pakket')}`;
+    location.href = `mailto:info@rijschoolkarreman.nl?subject=${encodeURIComponent('Proefles aanvragen')}&body=${encodeURIComponent(tekst)}`;
+  });
+</script>
+</body>
+</html>
