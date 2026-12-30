@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dak-vakmanschap | Dakdekker in Apeldoorn</title>
+<meta name="description" content="Dakdekker in Apeldoorn en omgeving voor platte en hellende daken. Gratis inspectie, offerte vooraf en 24/7 spoed bij lekkage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C8141B'/%3E%3Cpath fill='%23fff' d='M9 7h7.5c6 0 9.500 3.500 9.500 9s-3.500 9-9.500 9H9zm5 4.300v9.400h2.300c3 0 4.500-1.700 4.500-4.700s-1.500-4.700-4.500-4.700z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--rood:#C8141B;--rood-d:#961015;--antra:#20272B;--tekst:#4C585E;--zink:#E8EDEF;--lijn:#C9D2D6}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--tekst);font-size:17px;line-height:1.6;background:#fff}
+  @media(min-width:768px){body{font-size:18px}}
+  h1,h2,h3,.slab{font-family:'Zilla Slab',Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--antra);text-wrap:balance}
+  body h1{font-size:clamp(3rem,5.5vw,5.25rem)}
+  body h2{font-size:clamp(2rem,3.6vw,3.25rem)}
+  body h3{font-size:1.75rem;line-height:1.1}
+  p{max-width:62ch;text-wrap:pretty}
+  .wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .sectie{padding-top:72px;padding-bottom:72px}
+  @media(min-width:1024px){.sectie{padding-top:112px;padding-bottom:112px}}
+  .knop{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:4px;background:var(--rood);color:#fff;font-weight:600;font-size:1.125rem;cursor:pointer;transition:background .2s}
+  .knop:hover{background:var(--rood-d)}
+  .knop:active{transform:translateY(1px)}
+  .link{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--rood)}
+  .link:hover{text-decoration-thickness:3px}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rood);outline-offset:3px}
+  .donker a:focus-visible{outline-color:#fff}
+
+  /* Eén helling van 9 graden: hoogteverschil = breedte x 0.158 */
+  .helling{container-type:inline-size}
+  .schuin{position:relative;overflow:hidden;clip-path:polygon(0 calc(15.8cqw),100% 0,100% 100%,0 100%)}
+  .schuin>img{width:100%;height:100%;object-fit:cover}
+
+  .hero-foto{position:relative;height:300px}
+  .hero-beeld{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 calc(15.8cqw + 10px),100% 10px,100% 100%,0 100%);background:var(--antra)}
+  .hero-beeld img{position:absolute;max-width:none;width:150%;left:-20%;top:-90px;height:auto;min-height:calc(100% + 90px);object-fit:cover}
+  .band{position:absolute;inset:0;background:var(--rood);clip-path:polygon(0 15.8cqw,100% 0,100% 10px,0 calc(15.8cqw + 10px))}
+  .spoed{position:relative;z-index:2;background:var(--antra);color:#D5DCDF;clip-path:polygon(0 15.8vw,100% 0,100% 100%,0 100%);padding:calc(15.8vw + 40px) 0 72px}
+  .spoed h2,.spoed h3{color:#fff}
+  @media(min-width:1024px){
+    .hero{height:clamp(620px,calc(100svh - 130px),760px)}
+    .hero-foto{position:absolute;top:0;right:0;width:56vw;height:calc(100% + 9vw)}
+    .hero-beeld{clip-path:polygon(0 calc(15.8cqw + 14px),100% 14px,100% 100%,0 100%)}
+    .hero-beeld img{width:120vw;left:-11vw;top:-25vw;height:max(86vw,calc(100% + 25vw));min-height:0;object-position:45% 75%}
+    .band{clip-path:polygon(0 15.8cqw,100% 0,100% 14px,0 calc(15.8cqw + 14px))}
+    .spoed{padding:0 0 104px}
+    .trap li:nth-child(1){margin-top:96px}.trap li:nth-child(2){margin-top:64px}.trap li:nth-child(3){margin-top:32px}
+  }
+  .anim .band{animation:band .7s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes band{from{clip-path:polygon(0 15.8cqw,0 15.8cqw,0 calc(15.8cqw + 14px),0 calc(15.8cqw + 14px))}}
+  .duo img{filter:grayscale(1) contrast(1.05)}
+  .duo::after{content:"";position:absolute;inset:0;background:var(--rood);mix-blend-mode:multiply;opacity:.65}
+  label{display:block;font-weight:600;color:var(--antra);margin-bottom:6px}
+  input,textarea{width:100%;border:1px solid #8C999F;border-radius:4px;padding:13px 14px;background:#fff;color:var(--antra);font:inherit}
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body class="pb-[84px] lg:pb-0 overflow-x-hidden">
+
+<div class="bg-[#20272B] text-white text-sm text-center px-4 py-2">Demo voor Dak-vakmanschap, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></div>
+
+<header class="wrap flex items-center justify-between gap-6 h-[88px]">
+  <a href="#top" class="slab text-[1.7rem] md:text-[1.9rem] relative inline-block pt-3" aria-label="Dak-vakmanschap, naar boven">
+    <svg class="absolute left-0 top-0 w-[1.9em] h-[.5em]" viewBox="0 0 54 14" fill="none" aria-hidden="true"><path d="M2 12 34 3l18 9" stroke="#C8141B" stroke-width="4"/></svg>Dak-vakmanschap
+  </a>
+  <nav class="hidden lg:flex gap-9 font-medium text-[#20272B]" aria-label="Hoofdmenu">
+    <a class="hover:text-[#C8141B]" href="#signalen">Wat ziet u?</a>
+    <a class="hover:text-[#C8141B]" href="#diensten">Diensten</a>
+    <a class="hover:text-[#C8141B]" href="#werkwijze">Werkwijze</a>
+    <a class="hover:text-[#C8141B]" href="#contact">Contact</a>
+  </nav>
+  <a class="hidden lg:block slab text-2xl hover:text-[#C8141B]" href="tel:0617406972">06 17406972</a>
+</header>
+
+<main id="top">
+<section class="hero relative">
+  <div class="wrap lg:h-full">
+    <div class="pt-6 pb-10 lg:pt-0 lg:pb-12 lg:h-full lg:w-[42%] flex flex-col justify-center">
+      <p class="font-semibold text-[#20272B] mb-4">Dakdekker in Apeldoorn en omgeving</p>
+      <h1>Laat het maar regenen.</h1>
+      <p class="mt-6 !max-w-[46ch]">Lekt uw dak of is het aan vervanging toe? Wij zoeken eerst de oorzaak en vertellen eerlijk wat nodig is. De inspectie is gratis en u krijgt vooraf een duidelijke offerte.</p>
+      <div class="mt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center gap-5">
+        <a class="knop !min-h-[64px] !text-xl !px-9" href="tel:0617406972">Bel 06 17406972</a>
+        <a class="link text-[#20272B] self-center lg:self-auto" href="#contact">Gratis inspectie aanvragen</a>
+      </div>
+      <p class="mt-6 text-base"><span class="text-[#C8141B] tracking-wide" aria-hidden="true">★★★★★</span>&nbsp; 5 sterren op Google, 36 reviews</p>
+    </div>
+  </div>
+  <div class="hero-foto helling">
+    <div class="hero-beeld"><img src="assets/stock-03.jpg" alt="Rode nokpannen en een dakgoot in de stromende regen"></div>
+    <div class="band" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="spoed donker" aria-labelledby="spoed-titel">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-6 lg:pt-[calc(15.8vw+24px)]">
+      <h2 id="spoed-titel">Lekt het nu? Bel meteen.</h2>
+      <p class="mt-6 !max-w-[48ch]">Voor spoed zijn we dag en nacht bereikbaar, ook in het weekend. App gerust foto's van de schade, dan zien we sneller wat er speelt.</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-5">
+        <a class="knop" href="tel:0617406972">Bel 06 17406972</a>
+        <a class="link text-white self-center" href="https://wa.me/31617406972">Stuur foto's via WhatsApp</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8 lg:pt-[calc(7vw+40px)]">
+      <h3>Tot we er zijn</h3>
+      <ul class="mt-5 border-t border-white/20">
+        <li class="py-3.5 border-b border-white/20">Zet een emmer onder de druppel.</li>
+        <li class="py-3.5 border-b border-white/20">Haal spullen en meubels opzij.</li>
+        <li class="py-3.5 border-b border-white/20">Maak foto's en noteer wanneer het lekt.</li>
+        <li class="py-3.5 border-b border-white/20">Komt er water bij een lamp of stopcontact? Schakel die groep uit.</li>
+      </ul>
+      <p class="mt-5 font-semibold text-white">Ga niet zelf het dak op.</p>
+    </div>
+  </div>
+</section>
+
+<section id="signalen" class="sectie">
+  <div class="wrap">
+    <h2>U ziet een vlek. Wij zoeken het lek.</h2>
+    <p class="mt-6">Water komt vaak ergens anders binnen dan waar u de vlek ziet. Kijk wat bij uw situatie past. Twijfelt u, dan zoeken we het uit tijdens de gratis inspectie.</p>
+    <dl class="mt-12 border-t-2 border-[#20272B]">
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Vochtplek of druppels</dt><dd><strong class="text-[#20272B]">Daklekkage.</strong> We sporen op waar het water binnenkomt en pakken die plek aan.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Verschoven of gebroken pannen</dt><dd><strong class="text-[#20272B]">Pannendak.</strong> Pannen terugleggen of vervangen, voordat er regen onder komt.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Plassen, scheuren of bobbels op het platte dak</dt><dd><strong class="text-[#20272B]">Bitumen of EPDM.</strong> Herstel van de dakbedekking, of een nieuwe laag als die op is.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">De goot loopt over</dt><dd><strong class="text-[#20272B]">Dakgoten.</strong> We herstellen lekke, hangende of beschadigde goten.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Vocht rond de schoorsteen</dt><dd><strong class="text-[#20272B]">Schoorsteen, lood- en zinkwerk.</strong> We maken de aansluiting met het dak weer dicht.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Een verweerde dakrand</dt><dd><strong class="text-[#20272B]">Boeibeplating.</strong> Rotte boeidelen vervangen en de rand netjes afwerken.</dd></div>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-2 py-6 border-b border-[#C9D2D6]"><dt class="slab text-2xl lg:text-[2rem]">Een koud of tochtig huis</dt><dd><strong class="text-[#20272B]">Dakisolatie.</strong> We kijken wat er nu in het dak zit en welke isolatie past.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="diensten" class="sectie bg-[#E8EDEF]">
+  <div class="wrap">
+    <h2>Plat, schuin en alles eromheen</h2>
+    <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10 items-start">
+      <div class="lg:col-span-7">
+        <div class="helling"><div class="schuin aspect-[3/2]"><img src="assets/stock-07.jpg" alt="Pannendak met dakkapel onder een blauwe lucht" class="scale-[1.25] origin-[50%_85%]"></div></div>
+        <h3 class="mt-6">Pannendaken</h3>
+        <p class="mt-2">Kapotte pannen vervangen, verschoven pannen terugleggen en losse nokvorsten weer vastzetten.</p>
+      </div>
+      <div class="lg:col-span-5 lg:mt-24">
+        <div class="helling"><div class="schuin aspect-[4/5]"><img src="assets/stock-10.jpg" alt="Twee oranje helmen op een licht, vlak dak" class="object-[42%_60%]"></div></div>
+        <h3 class="mt-6">Platte daken</h3>
+        <p class="mt-2">Bitumen en EPDM: van een open naad of dakrand tot een verstopte afvoer of nieuwe dakbedekking.</p>
+      </div>
+    </div>
+    <div class="mt-16 grid md:grid-cols-2 gap-x-10 border-t-2 border-[#20272B]">
+      <ul>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Dakreparatie:</strong> schade op één plek herstellen.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Daklekkage:</strong> de oorzaak opsporen en verhelpen.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Dakrenovatie:</strong> een verouderd dak vernieuwen.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Dakisolatie:</strong> minder warmte kwijt via boven.</li>
+      </ul>
+      <ul>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Dakgoten:</strong> lekkende goten weer laten afvoeren.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Schoorstenen:</strong> herstel van steen en aansluiting.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Lood- en zinkwerk:</strong> waterdichte aansluitingen rondom.</li>
+        <li class="py-4 border-b border-[#C9D2D6]"><strong class="text-[#20272B]">Boeibeplating:</strong> boeidelen en dakranden afwerken.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-10 items-center">
+    <div class="lg:col-span-5 helling"><div class="schuin aspect-[4/5]"><img src="assets/stock-06.jpg" alt="Oud, verweerd pannendak met mos"></div></div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <h2>Niet meer vervangen dan nodig</h2>
+      <p class="mt-7">Zit de schade op één plek, zoals een gebroken pan, een scheur of een losse naad? Dan is een reparatie vaak genoeg en hoeft u niet voor een heel nieuw dak te betalen.</p>
+      <p class="mt-5">Komen de klachten steeds terug of is het dak op meerdere plekken versleten, dan is renoveren verstandiger. Dat is ook het moment om meteen te isoleren. Met 16 jaar ervaring zeggen we u eerlijk wat van de twee bij uw dak past, en op een nieuw dak krijgt u 10 jaar garantie.</p>
+      <a class="link inline-block mt-8 text-[#20272B]" href="#contact">Laat uw dak beoordelen</a>
+    </div>
+  </div>
+</section>
+
+<section id="werkwijze" class="sectie !pt-0">
+  <div class="wrap">
+    <h2>Van eerste blik tot nette oplevering</h2>
+    <ol class="trap mt-10 lg:mt-4 grid gap-8 lg:grid-cols-4 lg:gap-6 items-start">
+      <li class="border-t-4 border-[#C8141B] pt-5"><span class="slab text-5xl !text-[#C8141B]">1</span><h3 class="mt-3">Gratis inspectie</h3><p class="mt-2">We bekijken het hele dak, met de aansluitingen en goten erbij.</p></li>
+      <li class="border-t-4 border-[#C8141B] pt-5"><span class="slab text-5xl !text-[#C8141B]">2</span><h3 class="mt-3">Advies en offerte</h3><p class="mt-2">U hoort wat er nodig is en weet vooraf waar u aan toe bent.</p></li>
+      <li class="border-t-4 border-[#C8141B] pt-5"><span class="slab text-5xl !text-[#C8141B]">3</span><h3 class="mt-3">Uitvoering</h3><p class="mt-2">We gaan aan de slag met een aanpak die bij uw dak hoort.</p></li>
+      <li class="border-t-4 border-[#C8141B] pt-5"><span class="slab text-5xl !text-[#C8141B]">4</span><h3 class="mt-3">Controle</h3><p class="mt-2">We lopen alles na en leveren het netjes op.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bg-[#E8EDEF] py-16 lg:py-20">
+  <div class="wrap">
+    <h2 class="!text-3xl">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-[5fr_4fr_3fr] items-end">
+      <div class="helling"><div class="schuin duo aspect-[4/3]"><img src="assets/stock-04.jpg" alt="Voorbeeldfoto van rode pannendaken"></div></div>
+      <div class="helling"><div class="schuin duo aspect-[4/3]"><img src="assets/stock-09.jpg" alt="Voorbeeldfoto van donkere dakplaten van dichtbij"></div></div>
+      <div class="helling"><div class="schuin duo aspect-[4/3]"><img src="assets/stock-08.jpg" alt="Voorbeeldfoto van daken met dakkapellen en schoorstenen"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sectie">
+  <div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <h2>Laat uw dak gratis nakijken</h2>
+      <a class="slab block mt-8 text-[2.75rem] lg:text-6xl hover:text-[#C8141B]" href="tel:0617406972">06 17406972</a>
+      <p class="mt-4 flex flex-col items-start gap-2 text-[#20272B]">
+        <a class="link" href="https://wa.me/31617406972">WhatsApp</a>
+        <a class="link" href="mailto:info@dak-vakmanschap.nl">info@dak-vakmanschap.nl</a>
+      </p>
+      <address class="not-italic mt-6">Talingweg 92M<br>7331 GR Apeldoorn</address>
+      <dl class="mt-6 max-w-sm border-t border-[#C9D2D6]">
+        <div class="flex justify-between py-2 border-b border-[#C9D2D6]"><dt>Maandag t/m vrijdag</dt><dd>08:00-18:00</dd></div>
+        <div class="flex justify-between py-2 border-b border-[#C9D2D6]"><dt>Zaterdag en zondag</dt><dd>Gesloten</dd></div>
+      </dl>
+      <p class="mt-3 font-semibold text-[#20272B]">Bij spoed kunt u altijd bellen.</p>
+      <p class="mt-6">We werken in Apeldoorn, Vaassen, Lochem, Gorssel, Zutphen en Deventer.</p>
+    </div>
+    <form id="formulier" class="lg:col-span-6 lg:col-start-7 space-y-5" action="mailto:info@dak-vakmanschap.nl" method="post" enctype="text/plain">
+      <div><label for="naam">Naam</label><input id="naam" name="Naam" autocomplete="name" required></div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div><label for="tel">Telefoon</label><input id="tel" name="Telefoon" type="tel" autocomplete="tel" required></div>
+        <div><label for="plaats">Plaats</label><input id="plaats" name="Plaats" autocomplete="address-level2"></div>
+      </div>
+      <div><label for="vraag">Wat ziet u?</label><textarea id="vraag" name="Wat ziet u" rows="5" required></textarea></div>
+      <button class="knop w-full sm:w-auto" type="submit">Inspectie aanvragen</button>
+      <p class="text-base">De knop opent uw e-mailprogramma met een ingevuld bericht. U verstuurt het zelf.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="donker bg-[#20272B] text-[#D5DCDF] py-14">
+  <div class="wrap flex flex-col md:flex-row md:items-end justify-between gap-8">
+    <p class="slab text-3xl !text-white relative pt-3"><svg class="absolute left-0 top-0 w-[1.9em] h-[.5em]" viewBox="0 0 54 14" fill="none" aria-hidden="true"><path d="M2 12 34 3l18 9" stroke="#C8141B" stroke-width="4"/></svg>Dak-vakmanschap</p>
+    <p>Talingweg 92M, 7331 GR Apeldoorn<br>
+      <a class="underline underline-offset-4" href="tel:0617406972">06 17406972</a><br>
+      <a class="underline underline-offset-4" href="mailto:info@dak-vakmanschap.nl">info@dak-vakmanschap.nl</a></p>
+  </div>
+</footer>
+
+<div class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white border-t border-[#C9D2D6] p-3">
+  <a class="knop w-full" href="tel:0617406972">Bel 06 17406972</a>
+</div>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  document.getElementById('formulier').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(this), tekst = [];
+    d.forEach(function (v, k) { tekst.push(k + ': ' + v); });
+    location.href = 'mailto:info@dak-vakmanschap.nl?subject=' + encodeURIComponent('Aanvraag dakinspectie') + '&body=' + encodeURIComponent(tekst.join('\n'));
+  });
+</script>
+</body>
+</html>
