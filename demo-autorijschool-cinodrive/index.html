@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorijschool Cinodrive | Rijles in Nijmegen en omgeving</title>
+<meta name="description" content="Autorijles in Nijmegen en omgeving, in volle uren en met een rustige uitleg. Bel 06 42711765 voor een gratis proefles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23006FA3'/%3E%3Cpath d='M46 14H18v36h28v-9H28V23h18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Overpass:wght@800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cino: '#006FA3', diep: '#0B3550', geel: '#FFC22E', mist: '#E9F1F5', grijs: '#9D9D9C' },
+  fontFamily: { kop: ['Overpass', 'sans-serif'], sans: ['"Hanken Grotesk"', 'sans-serif'] }
+} } };
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply font-sans text-diep bg-white text-[18px] leading-[1.6]; }
+    h1, h2, h3 { @apply font-kop; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); @apply font-extrabold text-cino; }
+    p { max-width: 62ch; }
+    :focus-visible { outline: 3px solid #0B3550; outline-offset: 3px; }
+    .donker :focus-visible { outline-color: #fff; }
+  }
+  @layer components {
+    .wrap { @apply mx-auto w-full max-w-[1240px] px-5 md:px-8; }
+    .sectie { @apply py-[72px] md:py-28; }
+    .knop { @apply inline-flex min-h-[52px] items-center justify-center rounded-[6px] bg-geel px-7 py-3 text-center font-semibold text-diep transition-colors hover:bg-[#EFAE0C]; }
+    .veld { @apply mt-1 w-full rounded-[6px] border border-grijs bg-white px-4 py-3 text-diep; }
+  }
+</style>
+<style>
+  /* Eén helling voor alle schuine randen: ongeveer 0,23 px opzij per px hoogte */
+  .schuin { clip-path: polygon(60px 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
+  .hero-foto { clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%); }
+  .aanpak-foto { clip-path: polygon(0 0, 100% 0, 82.5% 100%, 0 100%); }
+  .contact-vlak { clip-path: polygon(0 56px, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 1024px) { .hero-foto { clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); } }
+  @media (max-width: 767px) { .schuin { clip-path: polygon(34px 0, 100% 0, calc(100% - 34px) 100%, 0 100%); } }
+  .tint::after { content: ""; position: absolute; inset: 0; background: #006FA3; mix-blend-mode: multiply; opacity: .65; }
+  .rijd .streep { animation: licht .45s ease-out both; animation-delay: calc(var(--n) * 90ms); }
+  @keyframes licht { from { opacity: .35; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .rijd .streep { animation: none; } html { scroll-behavior: auto; } }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+
+<div class="donker bg-diep px-4 py-1.5 text-center text-[13px] leading-snug text-white">
+  Demo voor Autorijschool Cinodrive, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a>
+</div>
+
+<div class="flex flex-col lg:h-[calc(100dvh-30px)] lg:min-h-[640px]">
+  <header class="bg-white">
+    <div class="wrap flex h-[68px] items-center justify-between gap-4 md:h-[92px]">
+      <a href="#top" class="shrink-0"><img src="assets/logo-oud.png" alt="Autorijschool Cinodrive" class="w-[150px] md:w-[190px]" width="1080" height="224"></a>
+      <nav class="hidden items-center gap-9 font-medium lg:flex" aria-label="Hoofdmenu">
+        <a class="hover:text-cino" href="#lespakket">Lespakket</a>
+        <a class="hover:text-cino" href="#aanpak">Zo rijd je hier</a>
+        <a class="hover:text-cino" href="#examen">Examen</a>
+        <a class="hover:text-cino" href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+31642711765" class="hidden font-kop text-xl font-extrabold text-cino hover:text-diep md:block">06 42711765</a>
+      <a href="tel:+31642711765" class="grid h-12 w-12 place-items-center rounded-[6px] bg-mist text-cino md:hidden" aria-label="Bel 06 42711765">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="donker relative flex flex-1 flex-col bg-cino text-white">
+    <div class="wrap flex flex-1 items-center py-9 lg:py-8">
+      <div class="lg:w-[52%]">
+        <p class="font-medium text-white">Autorijschool in Nijmegen en omgeving</p>
+        <h1 class="mt-3 max-w-[8.5em] font-black" style="font-size:clamp(3rem,7vw,6.5rem)">Rustig de weg op.</h1>
+        <p class="mt-5 max-w-[29rem]">Leren rijden in lessen van een vol uur, met persoonlijke aandacht en een rustige uitleg. Begin met een gratis proefles en merk zelf of het klikt.</p>
+        <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+          <a class="knop w-full text-lg sm:w-auto" href="tel:+31642711765">Bel voor je gratis proefles</a>
+          <a class="font-medium underline underline-offset-4 hover:no-underline" href="#contact">Liever een bericht sturen</a>
+        </div>
+        <p class="mt-5 text-base">5 sterren op Google, uit 73 reviews</p>
+      </div>
+    </div>
+    <div class="hero-foto relative h-[38vh] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
+      <img src="assets/stock-10.jpg" alt="Blauw L-bord op het dak van een lesauto" class="absolute bottom-0 left-0 h-[120%] w-full object-cover object-[78%_100%] md:max-lg:object-[78%_55%]">
+    </div>
+  </main>
+</div>
+
+<section id="lespakket" class="sectie">
+  <div class="wrap">
+    <h2>Van proefles tot praktijkexamen</h2>
+    <p class="mt-5">Je weet vooraf wat erin zit: een gratis proefles, 17 rijlessen van 60 minuten en je praktijkexamen.</p>
+  </div>
+
+  <div data-weg class="mt-12">
+    <!-- Liggende weg -->
+    <div class="hidden h-[220px] items-stretch bg-diep md:flex">
+      <div class="flex w-[19%] shrink-0 items-center justify-center bg-geel px-4 text-center font-kop text-2xl font-black leading-tight lg:text-3xl">Gratis<br>proefles</div>
+      <div class="relative flex-1 border-y-[3px] border-white/40 my-4">
+        <div class="absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-between gap-[6px] lg:gap-3" aria-hidden="true">
+          <i class="streep h-2.5 flex-1 bg-white" style="--n:0"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:1"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:2"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:3"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:4"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:5"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:6"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:7"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:8"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:9"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:10"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:11"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:12"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:13"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:14"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:15"></i><i class="streep h-2.5 flex-1 bg-white" style="--n:16"></i>
+        </div>
+        <p class="absolute inset-x-0 bottom-5 mx-auto text-center font-kop text-xl font-extrabold text-white lg:text-2xl">17 rijlessen van 60 minuten</p>
+      </div>
+      <div class="flex w-[19%] shrink-0 items-center justify-center bg-geel px-3 text-center font-kop text-xl font-black leading-tight lg:text-3xl">Praktijk&shy;examen</div>
+    </div>
+
+    <!-- Staande weg op mobiel -->
+    <div class="wrap md:hidden">
+      <div class="grid h-[520px] grid-cols-[96px_1fr] gap-x-5">
+        <div class="flex flex-col bg-diep">
+          <div class="h-16 shrink-0 bg-geel"></div>
+          <div class="flex flex-1 flex-col items-center justify-between py-3" aria-hidden="true">
+            <i class="streep h-[14px] w-2 bg-white" style="--n:0"></i><i class="streep h-[14px] w-2 bg-white" style="--n:1"></i><i class="streep h-[14px] w-2 bg-white" style="--n:2"></i><i class="streep h-[14px] w-2 bg-white" style="--n:3"></i><i class="streep h-[14px] w-2 bg-white" style="--n:4"></i><i class="streep h-[14px] w-2 bg-white" style="--n:5"></i><i class="streep h-[14px] w-2 bg-white" style="--n:6"></i><i class="streep h-[14px] w-2 bg-white" style="--n:7"></i><i class="streep h-[14px] w-2 bg-white" style="--n:8"></i><i class="streep h-[14px] w-2 bg-white" style="--n:9"></i><i class="streep h-[14px] w-2 bg-white" style="--n:10"></i><i class="streep h-[14px] w-2 bg-white" style="--n:11"></i><i class="streep h-[14px] w-2 bg-white" style="--n:12"></i><i class="streep h-[14px] w-2 bg-white" style="--n:13"></i><i class="streep h-[14px] w-2 bg-white" style="--n:14"></i><i class="streep h-[14px] w-2 bg-white" style="--n:15"></i><i class="streep h-[14px] w-2 bg-white" style="--n:16"></i>
+          </div>
+          <div class="h-16 shrink-0 bg-geel"></div>
+        </div>
+        <div class="flex flex-col justify-between font-kop font-black leading-tight">
+          <p class="flex h-16 items-center text-2xl">Gratis proefles</p>
+          <p class="text-3xl text-cino">17 rijlessen van 60 minuten</p>
+          <p class="flex h-16 items-center text-2xl">Praktijkexamen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mt-12 grid items-center gap-8 md:grid-cols-[7fr_5fr] md:gap-14">
+    <p class="font-kop font-black text-cino" style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.02em">Autorijlessen vanaf <span class="whitespace-nowrap">€ 1.459</span></p>
+    <div>
+      <p>Bel even, dan hoor je welk pakket bij je past.</p>
+      <a class="knop mt-4" href="tel:+31642711765">Bel 06 42711765</a>
+    </div>
+  </div>
+</section>
+
+<section id="aanpak" class="bg-mist">
+  <div class="grid items-center md:grid-cols-[6fr_5fr]">
+    <div class="aanpak-foto aspect-[4/3] overflow-hidden">
+      <img src="assets/stock-05.jpg" alt="Twee mensen voorin een auto op een landweg" class="h-full w-full object-cover" style="object-position:50% 50%" loading="lazy">
+    </div>
+    <div class="px-5 py-[72px] md:py-12 md:pl-10 md:pr-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pl-16">
+      <h2>Een uur is hier ook echt een uur</h2>
+      <div class="mt-8 divide-y divide-grijs">
+        <div class="pb-5">
+          <h3 class="text-xl font-extrabold">Volle lessen</h3>
+          <p class="mt-1">Zestig minuten per les, zodat je tijd hebt om te oefenen en vragen te stellen.</p>
+        </div>
+        <div class="py-5">
+          <h3 class="text-xl font-extrabold">Aandacht voor jou</h3>
+          <p class="mt-1">We kijken naar wat jij al kunt en waar je nog aan wilt werken.</p>
+        </div>
+        <div class="pt-5">
+          <h3 class="text-xl font-extrabold">Rustig en flexibel</h3>
+          <p class="mt-1">Een vriendelijke uitleg, en lessen die we in overleg plannen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="wrap">
+    <h2 style="font-size:clamp(1.75rem,3vw,2.25rem)">Hier komen jullie eigen foto's</h2>
+    <p class="mt-3">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+    <div class="mt-8 grid gap-3 md:grid-cols-[5fr_4fr_3fr] md:gap-0">
+      <div class="schuin tint relative isolate h-[150px] md:h-[260px]"><img src="assets/stock-07.jpg" alt="" class="h-full w-full object-cover grayscale brightness-125" style="object-position:right center" loading="lazy"></div>
+      <div class="schuin tint relative isolate h-[150px] md:-ml-12 md:h-[260px]"><img src="assets/stock-02.jpg" alt="" class="h-full w-full object-cover grayscale brightness-125" style="object-position:center" loading="lazy"></div>
+      <div class="schuin tint relative isolate h-[150px] md:-ml-12 md:h-[260px]"><img src="assets/stock-12.jpg" alt="" class="h-full w-full object-cover grayscale brightness-125" style="object-position:center 70%" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="examen" class="pb-[72px] md:pb-28">
+  <div class="wrap grid gap-10 md:grid-cols-[5fr_7fr] md:gap-16">
+    <h2>Dit regel je zelf, naast het rijden</h2>
+    <div>
+      <dl class="divide-y divide-grijs border-y border-grijs">
+        <div class="grid gap-1 py-5 lg:grid-cols-[240px_1fr] lg:gap-6"><dt class="font-kop text-xl font-extrabold">Theorie-examen</dt><dd>Vraag je theorie-examen op tijd aan.</dd></div>
+        <div class="grid gap-1 py-5 lg:grid-cols-[240px_1fr] lg:gap-6"><dt class="font-kop text-xl font-extrabold">Gezondheidsverklaring</dt><dd>Vul deze in voordat je praktijkexamen doet.</dd></div>
+        <div class="grid gap-1 py-5 lg:grid-cols-[240px_1fr] lg:gap-6"><dt class="font-kop text-xl font-extrabold">Rijschool machtigen</dt><dd>Met DigiD geef je ons toestemming om je examen te reserveren.</dd></div>
+        <div class="grid gap-1 py-5 lg:grid-cols-[240px_1fr] lg:gap-6"><dt class="font-kop text-xl font-extrabold">Zelfreflectie</dt><dd>Bekijk voor het examen hoe je zelf vindt dat je rijdt.</dd></div>
+        <div class="grid gap-1 py-5 lg:grid-cols-[240px_1fr] lg:gap-6"><dt class="font-kop text-xl font-extrabold">2toDrive</dt><dd>Jong beginnen met rijden? Vraag ons naar de mogelijkheden.</dd></div>
+      </dl>
+      <a class="mt-6 inline-block font-semibold text-cino underline underline-offset-4 hover:text-diep" href="https://www.cbr.nl">Regel het bij het CBR</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-vlak donker bg-cino pb-[72px] pt-32 text-white md:pb-28 md:pt-40">
+  <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2 class="!text-white">Plan je gratis proefles</h2>
+      <a href="tel:+31642711765" class="mt-8 inline-block whitespace-nowrap font-kop font-black leading-none hover:underline" style="font-size:clamp(2.6rem,6vw,4.75rem);letter-spacing:-.02em">06 42711765</a>
+      <p class="mt-6"><a class="break-all underline underline-offset-4" href="mailto:info@rijschoolcinodrive.nl">info@rijschoolcinodrive.nl</a></p>
+      <address class="mt-6 not-italic">Loevesteinstraat 125<br>6535 KZ Nijmegen</address>
+      <p class="mt-6">Maandag tot en met zaterdag 09:00 tot 18:00, zondag gesloten</p>
+    </div>
+    <form id="formulier" action="mailto:info@rijschoolcinodrive.nl" method="post" enctype="text/plain" class="rounded-[6px] bg-white p-6 text-diep md:p-9 [&_:focus-visible]:!outline-diep">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block font-semibold sm:col-span-2">Naam<input class="veld font-normal" name="naam" autocomplete="name" required></label>
+        <label class="block font-semibold">Telefoon<input class="veld font-normal" type="tel" name="telefoon" autocomplete="tel" required></label>
+        <label class="block font-semibold">E-mail<input class="veld font-normal" type="email" name="email" autocomplete="email"></label>
+        <label class="block font-semibold sm:col-span-2">Bericht<textarea class="veld font-normal" name="bericht" rows="4"></textarea></label>
+      </div>
+      <button type="submit" class="knop mt-6 w-full sm:w-auto">Vraag proefles aan</button>
+    </form>
+  </div>
+</section>
+
+<footer class="donker bg-diep pb-[92px] pt-10 text-base text-white md:pb-10">
+  <div class="wrap flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <span class="font-kop text-xl font-extrabold">Autorijschool Cinodrive</span>
+    <span>Loevesteinstraat 125, 6535 KZ Nijmegen</span>
+    <a class="hover:underline" href="tel:+31642711765">06 42711765</a>
+    <a class="hover:underline" href="mailto:info@rijschoolcinodrive.nl">info@rijschoolcinodrive.nl</a>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-50 md:hidden">
+  <a href="tel:+31642711765" class="flex min-h-[60px] items-center justify-center bg-geel text-lg font-semibold text-diep">Bel voor je proefles</a>
+</div>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    const weg = document.querySelector('[data-weg]');
+    const kijker = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { weg.classList.add('rijd'); kijker.disconnect(); }
+    }, { threshold: 0.5 });
+    kijker.observe(weg);
+  }
+  document.getElementById('formulier').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const tekst = `Naam: ${d.get('naam')}\nTelefoon: ${d.get('telefoon')}\nE-mail: ${d.get('email')}\n\n${d.get('bericht')}`;
+    location.href = 'mailto:info@rijschoolcinodrive.nl?subject=' + encodeURIComponent('Aanvraag proefles') + '&body=' + encodeURIComponent(tekst);
+  });
+</script>
+</body>
+</html>

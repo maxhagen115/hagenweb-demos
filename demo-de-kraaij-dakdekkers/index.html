@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Kraaij Dakdekkers | Dakdekker in Harderwijk</title>
+<meta name="description" content="Familiebedrijf uit Harderwijk voor platte en schuine daken. Gratis dakinspectie en spoedhulp bij lekkage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E2A33'/%3E%3Cpath d='M9 7h5v7.5L20 7h6l-7.2 8.6L26.5 25h-6.2L14 16.8V25H9z' fill='%23F95C00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { wolk:'#F2F5F6', zink:'#DCE3E6', leisteen:'#1E2A33', lood:'#50606B', oranje:'#F95C00', oranjelicht:'#FF7A29' },
+  fontFamily: { kop:['Archivo','sans-serif'], tekst:['"Hanken Grotesk"','sans-serif'] }
+} } };
+</script>
+<style type="text/tailwindcss">
+  html { scroll-behavior: smooth; }
+  body { @apply bg-wolk text-leisteen font-tekst; font-size:18px; line-height:1.6; }
+  h1,h2,h3,.kop { @apply font-kop; font-weight:800; font-stretch:120%; letter-spacing:-0.03em; line-height:.95; }
+  h2 { font-size:clamp(2rem,3.8vw,3.5rem); text-wrap:balance; }
+  h3 { font-size:1.6rem; }
+  p { max-width:62ch; }
+  .wrap { @apply mx-auto w-full px-5 md:px-10; max-width:1360px; }
+  .ruimte { @apply py-[72px] lg:py-[112px]; }
+  .knop { @apply inline-flex items-center justify-center rounded-[4px] px-7 py-4 font-bold text-lg transition-colors; }
+  .knop-oranje { @apply knop bg-oranje text-leisteen hover:bg-oranjelicht; }
+  .foto { filter:saturate(.6) contrast(1.05); @apply h-full w-full object-cover; }
+  :focus-visible { outline:3px solid #1E2A33; outline-offset:3px; }
+  .donker :focus-visible, .donker:focus-visible { outline-color:#F2F5F6; }
+
+  /* Daklijn: overal dezelfde helling van 24 graden (tan = 0.445) */
+  .hero-foto { --w:100vw; container-type:inline-size; }
+  .hero-foto > div { clip-path:polygon(0 23.14cqw, 52% 0, 100% 21.36cqw, 100% 100%, 0 100%); }
+  .lek-foto { container-type:inline-size; }
+  .lek-foto > div { clip-path:polygon(0 44.5cqw, 100% 0, 100% 100%, 0 100%); }
+  .werk-foto { container-type:inline-size; }
+  .werk-foto > div { clip-path:polygon(0 0, 100% 44.5cqw, 100% 100%, 0 100%); }
+  .reeks { clip-path:polygon(0 0, 100% 45%, 100% 100%, 0 100%); }
+  @screen lg {
+    .hero { height:clamp(640px, calc(100svh - 40px), 860px); }
+    .lek-foto { container-type:size; }
+    .lek-foto > div { clip-path:polygon(44.5cqh 0, 100% 0, 100% 100%, 0 100%); }
+  }
+
+  .js .daklijn path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.6s ease-in-out; }
+  .js .daklijn.teken path { stroke-dashoffset:0; }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .js .daklijn path { stroke-dasharray:none; stroke-dashoffset:0; transition:none; }
+  }
+  label { @apply block font-bold text-base mb-1; }
+  .veld { @apply w-full rounded-[4px] border border-lood/50 bg-white px-4 py-3 text-leisteen; }
+</style>
+  <script src="/teller.js" defer></script>
+</head>
+<body>
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-wolk focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<div class="donker bg-leisteen text-wolk text-sm">
+  <p class="wrap !max-w-[1360px] flex min-h-[40px] items-center py-1.5 leading-snug"><span>Demo voor De Kraaij Dakdekkers, gemaakt door <a class="underline underline-offset-2" href="https://hagenweb.nl">Hagenweb</a></span></p>
+</div>
+
+<div class="relative">
+<header class="relative z-30 lg:absolute lg:inset-x-0 lg:top-0">
+  <div class="wrap flex items-center justify-between py-5">
+    <a href="#" class="kop leading-none" aria-label="De Kraaij Dakdekkers, naar boven">
+      <span class="block text-[1.7rem]">De Kraaij</span>
+      <span class="mt-1 block text-[.95rem] font-medium tracking-normal">Dakdekkers</span>
+    </a>
+    <!-- desktop: navigatie links naast het woordmerk, zodat de dakpunt vrij blijft -->
+    <nav aria-label="Hoofdmenu" class="mr-auto ml-12 hidden gap-7 text-base font-medium lg:flex">
+      <a class="hover:underline underline-offset-4" href="#lekkage">Lekkage</a>
+      <a class="hover:underline underline-offset-4" href="#dakwerk">Dakwerk</a>
+      <a class="hover:underline underline-offset-4" href="#werkwijze">Werkwijze</a>
+      <a class="hover:underline underline-offset-4" href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+31341783689" class="kop hidden text-xl lg:block lg:bg-wolk lg:px-4 lg:py-2">0341 783 689</a>
+    <details class="relative lg:hidden">
+      <summary class="cursor-pointer list-none rounded-[4px] border-2 border-leisteen px-4 py-1.5 font-bold [&::-webkit-details-marker]:hidden">Menu</summary>
+      <nav aria-label="Mobiel menu" class="donker absolute right-0 top-full mt-2 flex w-56 flex-col bg-leisteen p-2 text-wolk">
+        <a class="px-4 py-3" href="#lekkage">Lekkage</a>
+        <a class="px-4 py-3" href="#dakwerk">Dakwerk</a>
+        <a class="px-4 py-3" href="#werkwijze">Werkwijze</a>
+        <a class="px-4 py-3" href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<section class="hero relative lg:overflow-hidden">
+  <div class="wrap relative z-10 pb-7 pt-1 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-0 lg:pt-20">
+    <p class="mb-4 font-bold text-lood">Dakdekker in Harderwijk</p>
+    <h1 class="text-[clamp(3.2rem,6.8vw,6.5rem)]">Wij hoog.<br>U droog.</h1>
+    <p class="mt-5 !max-w-[27rem] lg:mt-7 lg:!max-w-[min(27rem,calc(42vw-56px))]">Een lek, een versleten dak of gewoon twijfel? Wij klimmen erop, kijken gratis wat er aan de hand is en vertellen eerlijk wat er moet gebeuren.</p>
+    <div class="mt-6 flex flex-col items-start gap-4 lg:mt-8 lg:gap-5">
+      <a href="tel:+31341783689" class="knop-oranje w-full sm:w-auto lg:!px-10 lg:!py-5 lg:!text-xl">Bel 0341 783 689</a>
+      <a href="#contact" class="font-bold underline decoration-2 underline-offset-4">Gratis inspectie aanvragen</a>
+    </div>
+    <p class="mt-6 text-base text-lood lg:mt-10"><strong class="text-leisteen">4,9 op Google</strong> uit 228 reviews</p>
+  </div>
+  <div class="hero-foto aspect-[4/3] w-full lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:aspect-auto lg:w-[58%]">
+    <div class="h-full w-full">
+      <img src="assets/stock-04.jpg" alt="Donkere pannendaken en puntgevels dicht op elkaar" class="foto object-[45%_70%]" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section id="dakwerk" class="ruimte overflow-hidden">
+  <!-- desktop: één doorlopende daklijn -->
+  <div class="relative hidden md:block">
+    <div class="wrap absolute inset-x-0 top-0">
+      <h2>Plat of schuin?</h2>
+      <p class="mt-5 !max-w-[26rem] text-lood">Beide liggen bij ons in goede handen, op een woning en op een bedrijfspand.</p>
+    </div>
+    <svg class="daklijn block w-full" viewBox="0 0 1440 200" fill="none" aria-hidden="true">
+      <path pathLength="1" d="M-10 184H720L1080 24L1450 188.5" stroke="#F95C00" stroke-width="10" stroke-linejoin="miter"/>
+    </svg>
+  </div>
+
+  <div class="wrap md:hidden">
+    <h2>Plat of schuin?</h2>
+    <p class="mt-4 text-lood">Beide liggen bij ons in goede handen, op een woning en op een bedrijfspand.</p>
+  </div>
+
+  <div class="wrap mt-10 grid gap-14 md:grid-cols-2 md:gap-16">
+    <div>
+      <svg class="daklijn mb-6 block w-full md:hidden" viewBox="0 0 350 14" fill="none" aria-hidden="true"><path pathLength="1" d="M0 7H350" stroke="#F95C00" stroke-width="8"/></svg>
+      <h3>Plat dak</h3>
+      <dl class="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div><dt class="font-bold">Bitumen</dt><dd class="mt-1 text-lood">Twee lagen die we aanbranden tot één dicht geheel.</dd></div>
+        <div><dt class="font-bold">Kunststof</dt><dd class="mt-1 text-lood">EPDM, PVC of Resitrix. Licht van gewicht, in grote banen en dus met weinig naden.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <svg class="daklijn mb-6 block w-full overflow-visible md:hidden" viewBox="0 0 350 88" fill="none" aria-hidden="true"><path pathLength="1" d="M0 83L175 5L350 83" stroke="#F95C00" stroke-width="8"/></svg>
+      <h3>Schuin dak</h3>
+      <dl class="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div><dt class="font-bold">Dakpannen</dt><dd class="mt-1 text-lood">De klassieker voor woonhuizen. Een kapotte pan vervangt u per stuk.</dd></div>
+        <div><dt class="font-bold">Shingles</dt><dd class="mt-1 text-lood">Licht en geschikt voor tuinhuis, schuur of carport, vanaf een helling van 15 graden.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="lekkage" class="relative bg-oranje text-leisteen">
+  <div class="wrap ruimte">
+    <div class="lg:w-[50%] lg:pr-6">
+      <h2 class="!text-[clamp(2.4rem,4.6vw,4.4rem)]">Water binnen?<br>Bel meteen.</h2>
+      <p class="mt-7 !max-w-[34rem] font-medium">De vlek op uw plafond zit zelden recht onder het lek. Daarom zoeken we eerst de oorzaak, herstellen die en lopen daarna de rest van het dak na. Bij spoed komen we dag en nacht, ook in het weekend.</p>
+      <a href="tel:+31636220958" class="donker knop mt-9 w-full bg-leisteen text-white hover:bg-black sm:w-auto">Spoed: 06 362 209 58</a>
+    </div>
+  </div>
+  <div class="lek-foto aspect-[4/3] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[45%]">
+    <div class="h-full w-full">
+      <img src="assets/stock-01.jpg" alt="Regen op de nok van een pannendak" class="foto object-[30%_50%]" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="ruimte">
+  <div class="wrap">
+    <h2 class="max-w-[18ch]">En alles wat bij het dak hoort</h2>
+    <ul class="mt-12 border-t border-leisteen/25">
+      <li class="grid gap-2 border-b border-leisteen/25 py-7 md:grid-cols-2 md:items-baseline md:gap-10"><h3>Dakonderhoud</h3><p class="text-lood">We controleren bedekking en aansluitingen en maken goten en afvoeren schoon.</p></li>
+      <li class="grid gap-2 border-b border-leisteen/25 py-7 md:grid-cols-2 md:items-baseline md:gap-10"><h3>Dakisolatie</h3><p class="text-lood">Aan de buitenkant als er een nieuw dak op komt, of gewoon van binnenuit.</p></li>
+      <li class="grid gap-2 border-b border-leisteen/25 py-7 md:grid-cols-2 md:items-baseline md:gap-10"><h3>Lood- en zinkwerk</h3><p class="text-lood">Waterdicht werk rond schoorsteen, gevel, dakkapel en goten.</p></li>
+      <li class="grid gap-2 border-b border-leisteen/25 py-7 md:grid-cols-2 md:items-baseline md:gap-10"><h3>Airconditioning</h3><p class="text-lood">Wij plaatsen en onderhouden Daikin, met een waterdicht afgewerkte doorvoer.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="werkwijze" class="ruimte bg-zink">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-24">
+    <div class="werk-foto order-2 lg:order-1">
+      <div class="aspect-[4/5] w-full">
+        <img src="assets/stock-06.jpg" alt="Dakdekker met gereedschapsriem aan het werk op een schuin dak" class="foto object-[52%_50%]" loading="lazy">
+      </div>
+    </div>
+    <div class="order-1 lg:order-2">
+      <h2>Eerst kijken,<br>dan pas rekenen.</h2>
+      <ol class="mt-12 space-y-10">
+        <li class="grid grid-cols-[3.5rem_1fr]"><span class="kop text-5xl" aria-hidden="true">1</span><div><h3>Gratis inspectie</h3><p class="mt-2 text-lood">We gaan het dak op en bekijken wat er echt nodig is. Soms is dat een nieuw dakvlak, vaak een stuk minder.</p></div></li>
+        <li class="grid grid-cols-[3.5rem_1fr]"><span class="kop text-5xl" aria-hidden="true">2</span><div><h3>Vrijblijvende offerte</h3><p class="mt-2 text-lood">Op papier staat welk werk we doen, met welk materiaal en hoeveel dagen het kost.</p></div></li>
+        <li class="grid grid-cols-[3.5rem_1fr]"><span class="kop text-5xl" aria-hidden="true">3</span><div><h3>Uitvoering na akkoord</h3><p class="mt-2 text-lood">Pas als u ja zegt, gaan we aan de slag. Op het dakwerk krijgt u 10 jaar garantie.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="py-[72px]">
+  <div class="wrap">
+    <div class="grid items-end gap-7 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <div>
+      <h2 class="!text-[clamp(1.6rem,2.4vw,2.2rem)]">Hier komen jullie eigen foto's</h2>
+      <p class="mt-3 text-lood">Deze foto's zijn voorbeelden. Hier komen straks jullie eigen foto's.</p>
+      </div>
+      <div class="reeks grid h-32 grid-cols-[5fr_4fr_3fr] gap-2 md:h-64 md:gap-3">
+        <div class="relative overflow-hidden"><img src="assets/stock-08.jpg" alt="Voorbeeldfoto van donkere dakpanplaten" class="h-full w-full object-cover grayscale"><span class="absolute inset-0 bg-leisteen/45"></span></div>
+        <div class="relative overflow-hidden"><img src="assets/stock-11.jpg" alt="Voorbeeldfoto van daken met dakkapellen" class="h-full w-full object-cover object-[60%_80%] grayscale"><span class="absolute inset-0 bg-leisteen/45"></span></div>
+        <div class="relative overflow-hidden"><img src="assets/stock-10.jpg" alt="Voorbeeldfoto van leien op een dak" class="h-full w-full object-cover grayscale"><span class="absolute inset-0 bg-leisteen/45"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="donker ruimte bg-leisteen text-wolk">
+  <div class="wrap grid gap-14 lg:grid-cols-[6fr_5fr] lg:gap-24">
+    <div>
+      <h2>Een familiebedrijf aan de Pascalstraat.</h2>
+      <p class="mt-7">Met meer dan 30 jaar ervaring werken we aan woningen en bedrijfspanden. Onze dakdekkers hebben het dakdekkersdiploma en VCA.</p>
+      <p class="mt-4">U vindt ons vooral op daken in Harderwijk, Hierden, Ermelo, Putten, Nunspeet, Elburg en Zeewolde, en verder in heel Nederland.</p>
+      <dl class="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div><dt class="text-base text-zink/75">Telefoon</dt><dd><a class="kop text-2xl" href="tel:+31341783689">0341 783 689</a></dd></div>
+        <div><dt class="text-base text-zink/75">Spoed</dt><dd><a class="kop text-2xl" href="tel:+31636220958">06 362 209 58</a></dd></div>
+        <div><dt class="text-base text-zink/75">E-mail</dt><dd><a class="underline underline-offset-4" href="mailto:info@de-kraaij.com">info@de-kraaij.com</a></dd></div>
+        <div><dt class="text-base text-zink/75">Adres</dt><dd>Pascalstraat 35<br>3846 AL Harderwijk</dd></div>
+      </dl>
+      <p class="mt-8 border-t border-wolk/20 pt-6">Ma t/m vr 8.00 tot 17.00 uur, zaterdag op afspraak. Spoed dag en nacht.</p>
+    </div>
+    <form action="mailto:info@de-kraaij.com" method="post" enctype="text/plain" class="self-start bg-wolk p-6 text-leisteen md:p-10 [&_:focus-visible]:!outline-leisteen">
+      <h3>Gratis inspectie</h3>
+      <div class="mt-6 space-y-5">
+        <div><label for="naam">Naam</label><input class="veld" id="naam" name="Naam" autocomplete="name" required></div>
+        <div><label for="tel">Telefoon</label><input class="veld" id="tel" name="Telefoon" type="tel" autocomplete="tel" required></div>
+        <div><label for="vraag">Wat is er met uw dak?</label><textarea class="veld" id="vraag" name="Vraag" rows="4"></textarea></div>
+        <button class="knop-oranje w-full" type="submit">Inspectie aanvragen</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="donker bg-leisteen pb-[calc(84px+env(safe-area-inset-bottom))] text-base text-wolk lg:pb-0">
+  <div class="wrap">
+    <div class="flex flex-col gap-3 border-t border-wolk/20 py-8 md:flex-row md:justify-between">
+      <span class="font-bold">De Kraaij Dakdekkers</span>
+      <span>Pascalstraat 35, 3846 AL Harderwijk</span>
+      <a href="tel:+31341783689">0341 783 689</a>
+      <a href="mailto:info@de-kraaij.com">info@de-kraaij.com</a>
+    </div>
+  </div>
+</footer>
+
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-leisteen/15 bg-wolk px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] lg:hidden">
+  <a href="tel:+31341783689" class="knop-oranje w-full !py-3">Bel 0341 783 689</a>
+</div>
+
+<script>
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('teken'); io.unobserve(e.target); } }), { threshold: .4 });
+  document.querySelectorAll('.daklijn').forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
